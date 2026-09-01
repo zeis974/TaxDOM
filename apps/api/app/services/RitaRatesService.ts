@@ -161,7 +161,16 @@ export class RitaRatesService {
 
       let pruned = 0
       if (options.prune) {
-        const crawledAt = [...rows.values()][0].crawledAt
+        // A crawl resumed the next day leaves two dates in the export; pruning on
+        // either of them would delete the half stamped with the other.
+        const dates = new Set([...rows.values()].map((row) => row.crawledAt))
+        if (dates.size > 1) {
+          throw new Error(
+            `Export spans several crawl dates (${[...dates].sort().join(", ")}) — ` +
+              "re-crawl from an empty rates directory before pruning",
+          )
+        }
+        const crawledAt = [...dates][0]
         const deleted = await this.db
           .delete(customsDutyRates)
           .where(lt(customsDutyRates.crawledAt, crawledAt))
