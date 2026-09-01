@@ -272,7 +272,9 @@ export const customsDutyRates = pgTable(
     country: varchar("country", { length: 10 }),
     excludedCountries: varchar("excluded_countries"),
     rate: decimal("rate", { precision: 10, scale: 3 }),
-    rawRate: varchar("raw_rate", { length: 50 }),
+    // Specific duties are not percentages ("[ 6.1 EUR / TNE 3 ] MIN : [ 30.49 EUR ]"),
+    // so rate stays null and the raw cell is the only source of truth.
+    rawRate: text("raw_rate"),
     taxCode: varchar("tax_code", { length: 20 }),
     legalBase: varchar("legal_base"),
     startDate: date("start_date"),
