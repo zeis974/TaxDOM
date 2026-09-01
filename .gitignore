@@ -49,3 +49,6 @@ dist
 # Nitro 2 (dashboard production server)
 .output/
 .nitro/
+
+# RITA rate exports (~73 MB for a full crawl) — regenerate with tools/scrape_rita_rates.py
+tools/data/rita/rates/
