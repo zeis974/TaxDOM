@@ -59,15 +59,17 @@ def declarable_codes(chapter: int | None) -> list[str]:
 
 
 def attach_prefix(attach: str | None) -> str | None:
-    """Attach level as a nomenclature code prefix ("" = applies to every code)."""
+    """Attach level as a nomenclature code prefix."""
     if attach is None:
         return None
-    if attach == "UE":
-        return ""
     if attach.startswith("Chap "):
         return attach[5:].strip().zfill(2)
     digits = attach.replace(" ", "")
-    return digits if digits.isdigit() else None
+    if not digits.isdigit():
+        # Fail the batch rather than guess: a prefix we misread would attach the
+        # measure to the wrong codes, silently.
+        raise ValueError(f"Unknown attach level {attach!r}")
+    return digits
 
 
 def text_of(node) -> str:

@@ -39,8 +39,14 @@ def main() -> None:
 
     assert attach_prefix("Chap 85") == "85"
     assert attach_prefix("Chap 1") == "01"
-    assert attach_prefix("UE") == ""
     assert attach_prefix("8501 10 10") == "85011010"
+
+    try:
+        attach_prefix("UE")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an unreadable attach level must fail loudly")
 
     print("ok")
 
