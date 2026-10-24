@@ -169,7 +169,7 @@ export type ParcelSimulatorResult = {
     omr: number
     tva: number
   }
-  taxesInfo?: {
+  taxesInfo: {
     applicable: "yes" | "no" | "maybe"
     privateCustomer: boolean
   }

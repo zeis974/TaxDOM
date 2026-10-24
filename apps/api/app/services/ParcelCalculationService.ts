@@ -172,6 +172,10 @@ export class ParcelCalculationService {
         omr,
         tva,
       },
+      taxesInfo: {
+        applicable: taxApplicability,
+        privateCustomer: isBetweenIndividuals,
+      },
     }
   }
 }
