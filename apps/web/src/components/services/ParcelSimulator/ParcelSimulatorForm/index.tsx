@@ -22,6 +22,9 @@ import { Container } from "./ParcelSimulator.styled"
 
 export default function ParcelSimulator() {
   const [state, action] = useActionState(calculateParcel, initialFormState)
+  // The action resolves with either the API result or a server-validation form state.
+  const result = "taxes" in state ? state : null
+  const formState = "taxes" in state ? initialFormState : state
 
   const setHasResult = useParcelSimulatorStore((s) => s.setHasResult)
   const setResult = useParcelSimulatorStore((s) => s.setResult)
@@ -29,11 +32,10 @@ export default function ParcelSimulator() {
   const turnstileRef = useRef<TurnstileInstance>(null)
 
   useEffect(() => {
-    const errorMessage = state.errors?.[0]?.message
+    const errorMessage = formState.errors?.[0]?.message
 
     if (errorMessage === "Too many requests") {
       setHasResult(true)
-      setResult(state)
     }
 
     if (errorMessage === "Please validate the captcha") {
@@ -42,16 +44,16 @@ export default function ParcelSimulator() {
       })
     }
 
-    if (state.taxes) {
+    if (result) {
       setHasResult(true)
-      setResult(state)
+      setResult(result)
       turnstileRef.current?.reset()
     }
-  }, [setHasResult, setResult, state])
+  }, [setHasResult, setResult, formState, result])
 
   const form = useAppForm({
     ...parcelFormOpts,
-    transform: useTransform((baseForm) => mergeForm(baseForm, state ?? {}), [state]),
+    transform: useTransform((baseForm) => mergeForm(baseForm, formState), [formState]),
     onSubmit: async ({ value }) => {
       if (value.products.length === 0) {
         toast.info("Veuillez ajouter au moins un produit")
