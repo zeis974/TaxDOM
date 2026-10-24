@@ -1,0 +1,133 @@
+[
+  {
+    "categoryName": "Téléphonie",
+    "nomenclatureCode": "8517130000",
+    "products": {
+      "SMARTPHONE": "8517130000",
+      "TÉLÉPHONE MOBILE SIMPLE (FEATURE PHONE)": "8517140000"
+    }
+  },
+  {
+    "categoryName": "Objets connectés et réseau",
+    "nomenclatureCode": "8517620000",
+    "products": {
+      "ENCEINTE CONNECTÉE (SMART SPEAKER)": "8517620000",
+      "MONTRE CONNECTÉE (SMARTWATCH)": "8517620000",
+      "BRACELET CONNECTÉ (FITNESS TRACKER)": "8517620000",
+      "ROUTEUR WIFI / BOX INTERNET": "8517620000",
+      "MODEM": "8517620000",
+      "SWITCH RÉSEAU": "8517620000",
+      "RÉPÉTEUR / POINT D'ACCÈS WIFI": "8517620000"
+    }
+  },
+  {
+    "categoryName": "Ordinateurs et tablettes",
+    "nomenclatureCode": "8471300000",
+    "products": {
+      "ORDINATEUR PORTABLE (LAPTOP)": "8471300000",
+      "TABLETTE TACTILE": "8471300000",
+      "ORDINATEUR DE BUREAU (UNITÉ CENTRALE / TOUR)": "8471500000",
+      "PC TOUT-EN-UN (ALL-IN-ONE)": "8471410000",
+      "SERVEUR": "8471500000"
+    }
+  },
+  {
+    "categoryName": "Composants informatiques",
+    "nomenclatureCode": "8473302000",
+    "products": {
+      "CARTE MÈRE": "8473302000",
+      "BARRETTE MÉMOIRE RAM": "8473302000",
+      "CARTE GRAPHIQUE (GPU)": "8473302000",
+      "PROCESSEUR (CPU)": "8542311900",
+      "BOÎTIER D'ORDINATEUR (CASE)": "8473308000"
+    }
+  },
+  {
+    "categoryName": "Stockage",
+    "nomenclatureCode": "8471705000",
+    "products": {
+      "DISQUE DUR INTERNE (HDD)": "8471705000",
+      "DISQUE DUR EXTERNE": "8471705000",
+      "SSD INTERNE (M.2 / 2,5″)": "8471709800",
+      "SSD EXTERNE": "8471709800",
+      "NAS (STOCKAGE EN RÉSEAU)": "8471705000"
+    }
+  },
+  {
+    "categoryName": "Cartes mémoire et clés USB",
+    "nomenclatureCode": "8523511000",
+    "products": {
+      "CLÉ USB": "8523511000",
+      "CARTE MÉMOIRE (MICROSD)": "8523511000"
+    }
+  },
+  {
+    "categoryName": "Périphériques",
+    "nomenclatureCode": "8471607000",
+    "products": {
+      "CLAVIER": "8471606000",
+      "SOURIS": "8471607000",
+      "SCANNER (DOCUMENTS)": "8471607000",
+      "STATION D'ACCUEIL / HUB USB": "8471800000"
+    }
+  },
+  {
+    "categoryName": "Impression",
+    "nomenclatureCode": "8443321000",
+    "products": {
+      "IMPRIMANTE (JET D'ENCRE / LASER)": "8443321000",
+      "IMPRIMANTE MULTIFONCTION": "8443310000",
+      "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)": "8485200000"
+    }
+  },
+  {
+    "categoryName": "Audio",
+    "nomenclatureCode": "8518300090",
+    "products": {
+      "CASQUE AUDIO (FILAIRE)": "8518300090",
+      "ÉCOUTEURS SANS FIL (TWS/BLUETOOTH)": "8518300090",
+      "MICROPHONE": "8518100090",
+      "ENCEINTE / HAUT-PARLEUR": "8518220090"
+    }
+  },
+  {
+    "categoryName": "Écrans et vidéoprojecteurs",
+    "nomenclatureCode": "8528529100",
+    "products": {
+      "ÉCRAN / MONITEUR PC": "8528529100",
+      "VIDÉOPROJECTEUR": "8528620000"
+    }
+  },
+  {
+    "categoryName": "Photo et vidéo",
+    "nomenclatureCode": "8525890000",
+    "products": {
+      "APPAREIL PHOTO NUMÉRIQUE": "8525890000",
+      "CAMÉRA D'ACTION (GOPRO)": "8525890000",
+      "CAMÉRA DE SURVEILLANCE (CCTV)": "8525890000",
+      "WEBCAM": "8525890000"
+    }
+  },
+  {
+    "categoryName": "Chargeurs et câbles",
+    "nomenclatureCode": "8504409590",
+    "products": {
+      "CHARGEUR / ADAPTATEUR SECTEUR USB": "8504409590",
+      "CÂBLE USB / HDMI / ETHERNET": "8544429090"
+    }
+  },
+  {
+    "categoryName": "Batteries",
+    "nomenclatureCode": "8507600090",
+    "products": {
+      "BATTERIE EXTERNE (POWER BANK)": "8507600090"
+    }
+  },
+  {
+    "categoryName": "Jeux vidéo",
+    "nomenclatureCode": "9504500000",
+    "products": {
+      "CONSOLE DE JEUX VIDÉO": "9504500000"
+    }
+  }
+]
