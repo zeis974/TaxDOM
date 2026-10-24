@@ -35,7 +35,10 @@ export default function InputField({
           field.handleBlur()
         }}
         onChange={(e) => {
-          field.handleChange(e.target.value)
+          // Number inputs keep an empty string while cleared so the field stays editable;
+          // the schema reports it as an invalid price until a value is typed.
+          const { value, valueAsNumber } = e.target
+          field.handleChange(type === "number" && value !== "" ? valueAsNumber : value)
         }}
       />
     </InputContainer>
