@@ -16,7 +16,6 @@ interface TaxSimulatorFormProps {
   onFocusInputChange: (value: TaxSimulatorFormLabel | null) => void
   originOptions: { name: string }[]
   territoryOptions: { name: string }[]
-  onCaptureFormData: (formData: FormData) => void
   isPending: boolean
   hasResult: boolean
 }
@@ -28,7 +27,6 @@ const TaxSimulatorForm = withForm({
     onFocusInputChange: () => {},
     originOptions: [],
     territoryOptions: [],
-    onCaptureFormData: () => {},
     isPending: false,
     hasResult: false,
   } as TaxSimulatorFormProps,
@@ -38,7 +36,6 @@ const TaxSimulatorForm = withForm({
     onFocusInputChange,
     originOptions,
     territoryOptions,
-    onCaptureFormData,
     isPending,
     hasResult,
   }) {
@@ -106,21 +103,9 @@ const TaxSimulatorForm = withForm({
       }
     }
 
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
       e.preventDefault()
-
-      const formData = new FormData(e.currentTarget)
-      const token = formData.get("cf-turnstile-response")
-
-      if (!token) {
-        toast.warning("Captcha invalide", {
-          description: "Veuillez valider le captcha",
-        })
-        return
-      }
-
-      onCaptureFormData(formData)
-      await form.handleSubmit()
+      form.handleSubmit()
     }
 
     return (
@@ -166,7 +151,11 @@ const TaxSimulatorForm = withForm({
           )}
         </form.AppField>
         <CaptchaContainer>
-          <Turnstile ref={turnstileRef} />
+          <Turnstile
+            ref={turnstileRef}
+            onSuccess={(token) => form.setFieldValue("cf-turnstile-response", token)}
+            onExpire={() => form.setFieldValue("cf-turnstile-response", "")}
+          />
         </CaptchaContainer>
         <form.AppForm>
           <form.SubscribeButton

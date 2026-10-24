@@ -26,14 +26,21 @@ export default function TaxSimulatorService() {
   const [candidates, setCandidates] = useState<ResolvedCategoryCandidate[]>([])
   const [query, setQuery] = useState("")
   const turnstileRef = useRef<TurnstileInstance>(null)
-  const formDataRef = useRef<FormData | null>(null)
 
   const form = useAppForm({
     ...taxFormOpts,
-    onSubmit: async () => {
-      if (formDataRef.current) {
-        mutation.mutate(formDataRef.current)
-        formDataRef.current = null
+    onSubmit: ({ value }) => {
+      const formData = new FormData()
+      for (const [key, fieldValue] of Object.entries(value)) {
+        formData.set(key, fieldValue)
+      }
+      mutation.mutate(formData)
+    },
+    onSubmitInvalid: ({ value }) => {
+      if (!value["cf-turnstile-response"]) {
+        toast.warning("Captcha invalide", {
+          description: "Veuillez valider le captcha",
+        })
       }
     },
   })
@@ -57,7 +64,7 @@ export default function TaxSimulatorService() {
       return (await res.json()) as ResolveProductTaxesResult
     },
     onSuccess: (data) => {
-      turnstileRef.current?.reset()
+      resetCaptcha()
       setQuery(data.query)
 
       if (data.taxes) {
@@ -83,6 +90,11 @@ export default function TaxSimulatorService() {
   const hasResult = useMemo(() => !!result, [result])
   const hasCandidates = candidates.length > 0 && !hasResult
 
+  function resetCaptcha() {
+    turnstileRef.current?.reset()
+    form.setFieldValue("cf-turnstile-response", "")
+  }
+
   function handleReset() {
     form.reset()
     turnstileRef.current?.reset()
@@ -104,9 +116,6 @@ export default function TaxSimulatorService() {
         onFocusInputChange={setFocusInput}
         originOptions={originOptions}
         territoryOptions={territoryOptions}
-        onCaptureFormData={(fd) => {
-          formDataRef.current = fd
-        }}
         isPending={mutation.isPending}
         hasResult={hasResult}
       />
