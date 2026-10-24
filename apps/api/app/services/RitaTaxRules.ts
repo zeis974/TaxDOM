@@ -8,13 +8,28 @@
 export const DOM_TERRITORIES = ["REUNI", "GUADE", "MARTI", "GUYAN", "MAYOT"] as const
 export type DomTerritory = (typeof DOM_TERRITORIES)[number]
 
-/** The subset of a `customsDutyRates` row `deriveTaxes` needs. */
+/** Our `territories.territory_name` values, mapped to RITA territory codes. */
+export const RITA_TERRITORY_CODES: Record<string, DomTerritory> = {
+  REUNION: "REUNI",
+  GUADELOUPE: "GUADE",
+  MARTINIQUE: "MARTI",
+  GUYANE: "GUYAN",
+  MAYOTTE: "MAYOT",
+}
+
+/** The measure types `deriveTaxes` reads. */
+export const TAX_MEASURE_TYPES = ["OEA", "ORA", "TVA"]
+
+/** The subset of a `customsDutyRates` row the rules need. */
 export type RateRow = {
   measureType: string
   territory: string
+  attachPrefix: string
   cana: string | null
   rawRate: string
   legalBase: string | null
+  startDate: string | null
+  endDate: string | null
 }
 
 /**
@@ -41,6 +56,39 @@ function parseRate(rate: string): number | null {
   return match ? Number(match[1].replace(",", ".")) : null
 }
 
+/** Every prefix a measure can attach to for `code`, from "" (all codes) to the code itself. */
+export function attachPrefixesOf(code: string): string[] {
+  return Array.from({ length: code.length + 1 }, (_, i) => code.slice(0, i))
+}
+
+/**
+ * Keeps the rows that apply to `code` on `date` (ISO). RITA attaches a measure to a
+ * chapter, a heading or the exact code, so a row applies when its prefix covers the code.
+ */
+export function rowsForCode(rows: RateRow[], code: string, date: string): RateRow[] {
+  return rows.filter(
+    (r) =>
+      code.startsWith(r.attachPrefix) &&
+      (r.startDate === null || r.startDate <= date) &&
+      (r.endDate === null || r.endDate >= date),
+  )
+}
+
+/**
+ * The most specific row: the longest attach prefix wins, then the preferred CANA.
+ * A measure on the exact code overrides the chapter-wide one it refines.
+ */
+function mostSpecific<T extends { row: RateRow }>(
+  candidates: T[],
+  preferredCana: string,
+): T | undefined {
+  return candidates.toSorted(
+    (a, b) =>
+      b.row.attachPrefix.length - a.row.attachPrefix.length ||
+      Number(b.row.cana === preferredCana) - Number(a.row.cana === preferredCana),
+  )[0]
+}
+
 /**
  * Nominal rate of a measure type for one territory.
  *
@@ -61,26 +109,46 @@ function nominalRate(
     .map((r) => ({ row: r, rate: parseRate(r.rawRate) }))
     .filter((c): c is { row: RateRow; rate: number } => c.rate !== null)
 
-  const chosen = candidates.find((c) => c.row.cana === "Z002") ?? candidates[0]
+  const chosen = mostSpecific(candidates, "Z002")
   return chosen ? { rate: chosen.rate, legalBasis: chosen.row.legalBase } : null
 }
 
-/** Flattens RITA's duty rate rows into one TVA/OM/OMR triplet per DOM. */
+/**
+ * VAT row of a territory, direct or through its group. An unconditioned row wins;
+ * V002 ("autres") carries the general rate when RITA splits a heading by CANA
+ * (8523 in MGPRE: V002 at 8,5 %, V084 at 2,1 %).
+ */
+function tvaRow(rows: RateRow[], territory: DomTerritory): RateRow | undefined {
+  const usable = rows
+    .filter((r) => r.measureType === "TVA")
+    .filter((r) => !r.cana || r.cana === "V002")
+    .filter((r) => parseRate(r.rawRate) !== null || r.rawRate === "NAPPL")
+
+  const direct = usable.filter((r) => r.territory === territory)
+  const grouped = usable.filter((r) => TVA_GROUPS[r.territory]?.includes(territory))
+
+  // A territory out of VAT scope cannot also inherit a group rate.
+  const nappl = direct.find((r) => r.rawRate === "NAPPL")
+  const groupRate = grouped.find((r) => parseRate(r.rawRate) !== null)
+  if (nappl && groupRate) {
+    throw new Error(
+      `${territory}: RITA reports both NAPPL and ${groupRate.territory} at ${groupRate.rawRate}`,
+    )
+  }
+
+  return mostSpecific(
+    [...direct, ...grouped].map((row) => ({ row })),
+    "",
+  )?.row
+}
+
+/**
+ * Flattens RITA's duty rate rows into one TVA/OM/OMR triplet per DOM. Expects rows
+ * already narrowed to one code, see `resolveTaxes`.
+ */
 export function deriveTaxes(rows: RateRow[]): DerivedTax[] {
-  const tvaRows = rows.filter((r) => r.measureType === "TVA")
-
   return DOM_TERRITORIES.map((territory) => {
-    const direct = tvaRows.find((r) => r.territory === territory)
-    const grouped = tvaRows.find((r) => TVA_GROUPS[r.territory]?.includes(territory))
-
-    // A territory out of VAT scope cannot also inherit a group rate.
-    if (direct?.rawRate === "NAPPL" && grouped && parseRate(grouped.rawRate) !== null) {
-      throw new Error(
-        `${territory}: RITA reports both NAPPL and ${grouped.territory} at ${grouped.rawRate}`,
-      )
-    }
-
-    const tvaRow = direct ?? grouped
+    const tva = tvaRow(rows, territory)
     const om = nominalRate(rows, "OEA", territory)
     const omr = nominalRate(rows, "ORA", territory)
 
@@ -88,11 +156,16 @@ export function deriveTaxes(rows: RateRow[]): DerivedTax[] {
       territory,
       // NAPPL means out of scope, which is a real 0 for the simulator; null
       // means RITA published no VAT measure at all.
-      tva: tvaRow ? (parseRate(tvaRow.rawRate) ?? (tvaRow.rawRate === "NAPPL" ? 0 : null)) : null,
+      tva: tva ? (parseRate(tva.rawRate) ?? 0) : null,
       om: om?.rate ?? null,
       omr: omr?.rate ?? null,
       omLegalBasis: om?.legalBasis ?? null,
       omrLegalBasis: omr?.legalBasis ?? null,
     }
   })
+}
+
+/** TVA/OM/OMR per DOM for a nomenclature code on a given ISO date. */
+export function resolveTaxes(rows: RateRow[], code: string, date: string): DerivedTax[] {
+  return deriveTaxes(rowsForCode(rows, code, date))
 }
