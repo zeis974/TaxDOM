@@ -22,6 +22,8 @@ const serverValidate = createServerValidate({
   },
 })
 
+const toBoolean = (value: FormDataEntryValue | null) => value === "on" || value === "true"
+
 export default async function calculateParcel(_prev: unknown, formData: FormData) {
   const raw = {
     customer: formData.get("customer") as string,
@@ -31,14 +33,8 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
     transporter: formData.get("transporter") as string,
     "cf-turnstile-response": formData.get("cf-turnstile-response") as string,
     products: [] as { name: string; price: number }[],
-    enterprise:
-      formData.get("enterprise") === "on"
-        ? true
-        : formData.get("enterprise") === "true"
-          ? true
-          : false,
-    taxPaid:
-      formData.get("taxPaid") === "on" ? true : formData.get("taxPaid") === "true" ? true : false,
+    enterprise: toBoolean(formData.get("enterprise")),
+    taxPaid: toBoolean(formData.get("taxPaid")),
   }
 
   formData.forEach((value, key) => {
