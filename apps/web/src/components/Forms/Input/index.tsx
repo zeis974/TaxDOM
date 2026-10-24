@@ -31,6 +31,7 @@ export default function InputField({
         value={field.state.value}
         disabled={disabled}
         aria-disabled={disabled}
+        aria-invalid={errors.length > 0}
         onBlur={() => {
           field.handleBlur()
         }}
