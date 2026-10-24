@@ -8,13 +8,14 @@ import { ParcelSimulatorSchema } from "@/components/services/ParcelSimulator/typ
 // Client-side schemas: form values are already typed (numbers, booleans) — no coercion needed.
 // Captcha validated separately (no .min(1) constraint here).
 // enterprise uses z.boolean() (not optional) to match the form's inferred type.
-// transporter uses z.any() — no client-side structural check on the object.
+// transporter is a plain string in the form, so it is checked by the base schema.
 const ParcelClientSchema = ParcelSimulatorSchema.extend({
   "cf-turnstile-response": z.string(),
-  deliveryPrice: z.number().min(0),
+  deliveryPrice: z.number("Prix invalide").min(0, "Prix invalide"),
   enterprise: z.boolean(),
-  products: z.array(z.object({ name: z.string(), price: z.number().min(0) })),
-  transporter: z.any(),
+  products: z.array(
+    z.object({ name: z.string(), price: z.number("Prix invalide").min(0, "Prix invalide") }),
+  ),
 })
 
 const TaxClientSchema = TaxSimulatorFormSchema.extend({
