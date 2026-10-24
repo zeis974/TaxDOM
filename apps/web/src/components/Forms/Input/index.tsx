@@ -1,5 +1,5 @@
 import { useStore } from "@tanstack/react-form"
-
+import { getErrorMessages } from "@/components/Forms/getErrorMessages"
 import type { InputProps } from "@/components/Forms/types"
 import { useFieldContext } from "@/hooks/formContext"
 
@@ -12,13 +12,13 @@ export default function InputField({
   disabled = false,
 }: InputProps) {
   const field = useFieldContext<string | number>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
+  const errors = getErrorMessages(useStore(field.store, (state) => state.meta.errors))
 
   return (
     <InputContainer>
       <label htmlFor={field.name}>
         {label}{" "}
-        {errors.map((error: string) => (
+        {errors.map((error) => (
           <span key={error}>{error}</span>
         ))}
       </label>

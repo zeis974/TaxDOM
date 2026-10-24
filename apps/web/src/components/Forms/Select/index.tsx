@@ -1,5 +1,6 @@
 "use client"
 
+import { getErrorMessages } from "@/components/Forms/getErrorMessages"
 import type { SelectFieldProps } from "@/components/Forms/types"
 import { useFieldContext } from "@/hooks/formContext"
 
@@ -33,7 +34,7 @@ export default function SelectField({
       searchDebounceMs={searchDebounceMs}
       searchMinChars={searchMinChars}
       loading={loading}
-      errors={field.state.meta.errors}
+      errors={getErrorMessages(field.state.meta.errors)}
       noResultsMessage={noResultsMessage}
     />
   )

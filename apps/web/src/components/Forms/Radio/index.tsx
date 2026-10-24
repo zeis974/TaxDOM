@@ -1,21 +1,20 @@
 import { useStore } from "@tanstack/react-form"
-
+import { getErrorMessages } from "@/components/Forms/getErrorMessages"
 import type { RadioProps } from "@/components/Forms/types"
-
 import { useFieldContext } from "@/hooks/formContext"
 
 import { Container } from "./Radio.styled"
 
 export default function RadioField({ label, options, disabled = false }: RadioProps) {
   const field = useFieldContext<string>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
+  const errors = getErrorMessages(useStore(field.store, (state) => state.meta.errors))
 
   return (
     <Container>
       <div>
         <span>
           {label}{" "}
-          {errors.map((error: string) => (
+          {errors.map((error) => (
             <span key={error}>{error}</span>
           ))}
         </span>
