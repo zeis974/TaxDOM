@@ -8,12 +8,15 @@ import { NotFoundError } from "#exceptions/ServiceErrors"
 
 type DB = NodePgDatabase<typeof schema>
 
-// TODO(business): the franchise thresholds, the EU-only rule and applying a
-// single category's rates to the whole parcel are pending business decisions.
+// TODO(business): applying a single category's rates to the whole parcel is a
+// pending business decision.
 
 // As of April 1, 2023, the "franchise threshold" was raised to 400 euros
 const FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS = 400
 const FRANCHISE_THRESHOLD_CUSTOMER = 22
+// Parcels sent from outside the EU keep the 45 euro gift franchise.
+// https://www.douane.gouv.fr/fiche/recevoir-un-colis-envoye-par-un-particulier
+const FRANCHISE_THRESHOLD_FROM_THIRD_COUNTRY = 45
 
 // COLISSIMO
 const COLISSIMO_CARRIER_FEE = 5
@@ -83,13 +86,15 @@ export class ParcelCalculationService {
     origin: string
     transporter: string
   }): "yes" | "no" | "maybe" {
-    const fromEU = this.isEUCountry(origin)
+    const franchiseThreshold = this.isEUCountry(origin)
+      ? FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS
+      : FRANCHISE_THRESHOLD_FROM_THIRD_COUNTRY
 
-    const privateThresholdExceeded = dutyPrice > FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS
+    const privateThresholdExceeded = dutyPrice > franchiseThreshold
     const customerThresholdExceeded = dutyPrice > FRANCHISE_THRESHOLD_CUSTOMER
 
-    const isPrivateApplicable = fromEU && privateThresholdExceeded && !isBetweenIndividuals
-    const isCustomerApplicable = fromEU && customerThresholdExceeded && isBetweenIndividuals
+    const isPrivateApplicable = privateThresholdExceeded && isBetweenIndividuals
+    const isCustomerApplicable = customerThresholdExceeded && !isBetweenIndividuals
 
     if (isCustomerApplicable && transporter === "CHRONOPOST") return "maybe"
     return isPrivateApplicable || isCustomerApplicable ? "yes" : "no"
