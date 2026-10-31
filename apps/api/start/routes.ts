@@ -46,3 +46,8 @@ router
   })
   .use([middleware.auth()])
   .prefix("/v1/admin")
+
+// ─── Health check ────────────────────────────────────────
+// Liveness only: a database probe here would restart-loop the container
+// whenever Postgres is down.
+router.get("/health", () => ({ status: "ok" }))
