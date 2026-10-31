@@ -5,7 +5,7 @@ import { assert } from "@japa/assert"
 import { pluginAdonisJS } from "@japa/plugin-adonisjs"
 import type { Config } from "@japa/runner/types"
 
-import { closeDatabase, pushSchema } from "#tests/helpers/database"
+import { pushSchema } from "#tests/helpers/database"
 
 /**
  * This file is imported by the "bin/test.ts" entrypoint file
@@ -26,7 +26,7 @@ export const plugins: Config["plugins"] = [assert(), apiClient(), pluginAdonisJS
  */
 export const runnerHooks: Required<Pick<Config, "setup" | "teardown">> = {
   setup: [() => pushSchema()],
-  teardown: [() => closeDatabase()],
+  teardown: [],
 }
 
 /**

@@ -60,7 +60,3 @@ export async function truncateDatabase() {
   await db.execute(sql.raw(`TRUNCATE ${tableNames.join(", ")} RESTART IDENTITY CASCADE`))
   await limiter.clear(["memory"])
 }
-
-export async function closeDatabase() {
-  await db.$client.end()
-}
