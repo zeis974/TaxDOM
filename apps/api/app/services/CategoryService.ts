@@ -1,5 +1,5 @@
 import type { Category } from "@taxdom/types"
-import { and, count, eq, type InferSelectModel, ne } from "drizzle-orm"
+import { and, count, eq, ne, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
@@ -12,13 +12,6 @@ type DB = NodePgDatabase<typeof schema>
 
 export type CategoryCountResult = {
   categories_count: number
-}
-
-export type CategoryWithStatsResult = {
-  categoryID: string
-  categoryName: string
-  tax?: { tva: number; om: number; omr: number }
-  relatedProducts: number
 }
 
 export type CreateCategoryInput = {
@@ -34,25 +27,42 @@ export type UpdateCategoryInput = {
   nomenclatureCode?: string | null
 }
 
-function mapCategory(
-  row: InferSelectModel<typeof categories> & {
-    tax?: { tva: string; om: string; omr: string } | null
-    products?: unknown[]
-  },
-): Category {
+/**
+ * `relatedProducts` is counted in SQL so listing categories never loads the
+ * product rows themselves.
+ */
+function categoryQuery(executor: DB) {
+  return executor
+    .select({
+      categoryID: categories.categoryID,
+      categoryName: categories.categoryName,
+      taxID: categories.taxID,
+      nomenclatureCode: categories.nomenclatureCode,
+      tva: taxes.tva,
+      om: taxes.om,
+      omr: taxes.omr,
+      relatedProducts: sql<number>`(
+        select count(*) from ${products} where ${products.categoryID} = ${categories.categoryID}
+      )`.mapWith(Number),
+    })
+    .from(categories)
+    .innerJoin(taxes, eq(categories.taxID, taxes.taxID))
+}
+
+type CategoryRow = Awaited<ReturnType<ReturnType<typeof categoryQuery>["execute"]>>[number]
+
+function mapCategory(row: CategoryRow): Category {
   return {
     categoryID: row.categoryID,
     categoryName: row.categoryName,
-    taxID: row.taxID ?? "",
+    taxID: row.taxID,
     nomenclatureCode: row.nomenclatureCode ?? null,
-    tax: row.tax
-      ? {
-          tva: Number(row.tax.tva),
-          om: Number(row.tax.om),
-          omr: Number(row.tax.omr),
-        }
-      : undefined,
-    relatedProducts: row.products?.length ?? 0,
+    taxes: {
+      tva: Number(row.tva),
+      om: Number(row.om),
+      omr: Number(row.omr),
+    },
+    relatedProducts: row.relatedProducts,
   }
 }
 
@@ -68,80 +78,27 @@ export class CategoryService {
   }
 
   /**
-   * Fetches all categories with their associated tax stats and product counts.
-   */
-  async findAllWithStats(): Promise<CategoryWithStatsResult[]> {
-    const categoriesData = await this.db.query.categories.findMany({
-      with: {
-        tax: {
-          columns: {
-            tva: true,
-            om: true,
-            omr: true,
-          },
-        },
-        products: true,
-      },
-    })
-
-    return categoriesData.map((category) => ({
-      categoryID: category.categoryID,
-      categoryName: category.categoryName,
-      tax: category.tax
-        ? {
-            tva: Number(category.tax.tva),
-            om: Number(category.tax.om),
-            omr: Number(category.tax.omr),
-          }
-        : undefined,
-      relatedProducts: category.products?.length ?? 0,
-    }))
-  }
-
-  /**
-   * Fetches all categories with their tax information and product counts.
+   * Fetches all categories with their tax rates and product counts.
    */
   async findAll(): Promise<Category[]> {
-    const categoriesData = await this.db.query.categories.findMany({
-      with: {
-        tax: {
-          columns: {
-            tva: true,
-            om: true,
-            omr: true,
-          },
-        },
-        products: true,
-      },
-    })
-
-    return categoriesData.map(mapCategory)
+    const rows = await categoryQuery(this.db).orderBy(categories.categoryName)
+    return rows.map(mapCategory)
   }
 
   /**
-   * Finds a single category by its ID with relations.
+   * Finds a single category by its ID with its tax rates and product count.
    * @throws NotFoundError if the category does not exist.
    */
   async findById(categoryId: string): Promise<Category> {
-    const categoryData = await this.db.query.categories.findFirst({
-      where: eq(categories.categoryID, categoryId),
-      with: {
-        tax: {
-          columns: {
-            tva: true,
-            om: true,
-            omr: true,
-          },
-        },
-        products: true,
-      },
-    })
+    return this.loadCategory(this.db, categoryId)
+  }
 
-    if (!categoryData) {
+  private async loadCategory(executor: DB, categoryId: string): Promise<Category> {
+    const [row] = await categoryQuery(executor).where(eq(categories.categoryID, categoryId))
+    if (!row) {
       throw new NotFoundError("Category not found")
     }
-
-    return mapCategory(categoryData)
+    return mapCategory(row)
   }
 
   /**
@@ -199,25 +156,7 @@ export class CategoryService {
         })
         .returning()
 
-      const createdCategoryData = await tx.query.categories.findFirst({
-        where: eq(categories.categoryID, newCategory[0].categoryID),
-        with: {
-          tax: {
-            columns: {
-              tva: true,
-              om: true,
-              omr: true,
-            },
-          },
-          products: true,
-        },
-      })
-
-      if (!createdCategoryData) {
-        throw new NotFoundError("Error retrieving the created category")
-      }
-
-      return mapCategory(createdCategoryData)
+      return this.loadCategory(tx, newCategory[0].categoryID)
     })
   }
 
@@ -272,25 +211,7 @@ export class CategoryService {
 
       await tx.update(categories).set(updateData).where(eq(categories.categoryID, categoryId))
 
-      const updatedCategoryData = await tx.query.categories.findFirst({
-        where: eq(categories.categoryID, categoryId),
-        with: {
-          tax: {
-            columns: {
-              tva: true,
-              om: true,
-              omr: true,
-            },
-          },
-          products: true,
-        },
-      })
-
-      if (!updatedCategoryData) {
-        throw new NotFoundError("Error retrieving the updated category")
-      }
-
-      return mapCategory(updatedCategoryData)
+      return this.loadCategory(tx, categoryId)
     })
   }
 
