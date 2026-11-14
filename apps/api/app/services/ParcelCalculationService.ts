@@ -8,6 +8,9 @@ import { NotFoundError } from "#exceptions/ServiceErrors"
 
 type DB = NodePgDatabase<typeof schema>
 
+// TODO(business): the franchise thresholds, the EU-only rule and applying a
+// single category's rates to the whole parcel are pending business decisions.
+
 // As of April 1, 2023, the "franchise threshold" was raised to 400 euros
 const FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS = 400
 const FRANCHISE_THRESHOLD_CUSTOMER = 22
@@ -93,11 +96,9 @@ export class ParcelCalculationService {
   }
 
   private getChronopostFee(dutyPrice: number, isBetweenIndividuals: boolean): number {
-    if (dutyPrice < 100) {
-      return isBetweenIndividuals ? CHRONOPOST_CARRIER_FEE_INF_1000 : CHRONOPOST_CARRIER_FEE
+    if (dutyPrice < 100 && !isBetweenIndividuals) {
+      return CHRONOPOST_CARRIER_FEE
     }
-    if (dutyPrice < 1000) return CHRONOPOST_CARRIER_FEE_INF_1000
-
     return CHRONOPOST_CARRIER_FEE_INF_1000
   }
 
@@ -115,9 +116,10 @@ export class ParcelCalculationService {
       transporter,
     })
 
-    const productNames = products.map((product) => product.name.toUpperCase())
+    const productNames = [...new Set(products.map((product) => product.name.toUpperCase()))]
     const productResults = await this.db
       .select({
+        productName: productsTable.productName,
         categoryName: categories.categoryName,
         tva: taxes.tva,
         om: taxes.om,
@@ -127,6 +129,14 @@ export class ParcelCalculationService {
       .innerJoin(categories, eq(productsTable.categoryID, categories.categoryID))
       .innerJoin(taxes, eq(categories.taxID, taxes.taxID))
       .where(inArray(sql`upper(${productsTable.productName})`, productNames))
+      .orderBy(sql`upper(${productsTable.productName})`, categories.categoryName)
+
+    const resolvedNames = new Set(productResults.map((result) => result.productName.toUpperCase()))
+    const missingNames = productNames.filter((name) => !resolvedNames.has(name))
+
+    if (missingNames.length > 0) {
+      throw new NotFoundError(`Produit(s) introuvable(s) : ${missingNames.join(", ")}`)
+    }
 
     const availableCategories = productResults.map((result) => ({
       categoryName: result.categoryName,
@@ -134,10 +144,6 @@ export class ParcelCalculationService {
       om: Number(result.om),
       omr: Number(result.omr),
     }))
-
-    if (availableCategories.length === 0) {
-      throw new NotFoundError("Aucun produit trouvé pour le calcul de taxes")
-    }
 
     const { tva, om, omr } = availableCategories[0]
 
