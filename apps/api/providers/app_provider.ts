@@ -9,7 +9,7 @@ import { OriginService } from "#services/OriginService"
 import { ParcelCalculationService } from "#services/ParcelCalculationService"
 import { ProductService } from "#services/ProductService"
 import { TerritoryService } from "#services/TerritoryService"
-// import { TransporterRulesService } from "#services/TransporterRulesService"
+import { TransporterRulesService } from "#services/TransporterRulesService"
 import { TransporterService } from "#services/TransporterService"
 
 export default class AppProvider {
@@ -28,9 +28,9 @@ export default class AppProvider {
       return new CustomsNomenclaturesService(db)
     })
 
-    // this.app.container.singleton(TransporterRulesService, () => {
-    //   return new TransporterRulesService(db)
-    // })
+    this.app.container.singleton(TransporterRulesService, () => {
+      return new TransporterRulesService(db)
+    })
 
     this.app.container.singleton(ParcelCalculationService, () => {
       return new ParcelCalculationService(db)

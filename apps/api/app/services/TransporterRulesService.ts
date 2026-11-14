@@ -13,6 +13,8 @@ import { BadRequestError, NotFoundError } from "#exceptions/ServiceErrors"
 
 type DB = NodePgDatabase<typeof schema>
 
+type Tx = Parameters<Parameters<DB["transaction"]>[0]>[0]
+
 export type FlowNodeInput = {
   nodeID?: string
   nodeType: "start" | "condition" | "fee"
@@ -102,59 +104,8 @@ export class TransporterRulesService {
     await this.assertTransporterExists(transporterId)
 
     await this.db.transaction(async (tx) => {
-      await tx
-        .delete(transporterFlowEdges)
-        .where(eq(transporterFlowEdges.transporterID, transporterId))
-      await tx
-        .delete(transporterFlowNodes)
-        .where(eq(transporterFlowNodes.transporterID, transporterId))
-
-      const idMapping: Record<string, string> = {}
-
-      if (nodes && nodes.length > 0) {
-        const nodesToInsert = nodes.map((node) => {
-          const newId = node.nodeID || uuidv7()
-          idMapping[node.nodeID || newId] = newId
-          return {
-            nodeID: newId,
-            transporterID: transporterId,
-            nodeType: node.nodeType,
-            positionX: node.positionX,
-            positionY: node.positionY,
-            nodeData: node.nodeData ?? {},
-          }
-        })
-        await tx.insert(transporterFlowNodes).values(nodesToInsert)
-      }
-
-      if (edges && edges.length > 0) {
-        const validNodeIds = new Set(Object.values(idMapping))
-        const edgesToInsert = edges.map((edge) => {
-          const sourceNodeID = idMapping[edge.sourceNodeID]
-          const targetNodeID = idMapping[edge.targetNodeID]
-
-          if (!sourceNodeID || !validNodeIds.has(sourceNodeID)) {
-            throw new BadRequestError(
-              `Edge references non-existent source node: ${edge.sourceNodeID}`,
-            )
-          }
-          if (!targetNodeID || !validNodeIds.has(targetNodeID)) {
-            throw new BadRequestError(
-              `Edge references non-existent target node: ${edge.targetNodeID}`,
-            )
-          }
-
-          return {
-            edgeID: edge.edgeID || uuidv7(),
-            transporterID: transporterId,
-            sourceNodeID,
-            targetNodeID,
-            sourceHandle: edge.sourceHandle || null,
-            edgeLabel: edge.edgeLabel || null,
-          }
-        })
-        await tx.insert(transporterFlowEdges).values(edgesToInsert)
-      }
+      await this.clearFlow(tx, transporterId)
+      await this.insertFlow(tx, transporterId, nodes, edges)
     })
   }
 
@@ -166,23 +117,8 @@ export class TransporterRulesService {
     await this.assertTransporterExists(transporterId)
 
     await this.db.transaction(async (tx) => {
-      await tx
-        .delete(transporterFeeRules)
-        .where(eq(transporterFeeRules.transporterID, transporterId))
-
-      if (rules && rules.length > 0) {
-        const rulesToInsert = rules.map((rule) => ({
-          ruleID: rule.ruleID || uuidv7(),
-          transporterID: transporterId,
-          minAmount: rule.minAmount !== null ? String(rule.minAmount) : null,
-          maxAmount: rule.maxAmount !== null ? String(rule.maxAmount) : null,
-          isIndividual: rule.isIndividual,
-          originIsEU: rule.originIsEU,
-          fee: rule.fee,
-          priority: rule.priority,
-        }))
-        await tx.insert(transporterFeeRules).values(rulesToInsert)
-      }
+      await this.clearRules(tx, transporterId)
+      await this.insertRules(tx, transporterId, rules)
     })
   }
 
@@ -198,95 +134,99 @@ export class TransporterRulesService {
     await this.assertTransporterExists(transporterId)
 
     await this.db.transaction(async (tx) => {
-      await tx
-        .delete(transporterFlowEdges)
-        .where(eq(transporterFlowEdges.transporterID, transporterId))
-      await tx
-        .delete(transporterFlowNodes)
-        .where(eq(transporterFlowNodes.transporterID, transporterId))
-      await tx
-        .delete(transporterFeeRules)
-        .where(eq(transporterFeeRules.transporterID, transporterId))
-
-      const idMapping: Record<string, string> = {}
-
-      if (nodes && nodes.length > 0) {
-        const nodesToInsert = nodes.map((node) => {
-          const newId = node.nodeID || uuidv7()
-          idMapping[node.nodeID || newId] = newId
-          return {
-            nodeID: newId,
-            transporterID: transporterId,
-            nodeType: node.nodeType,
-            positionX: node.positionX,
-            positionY: node.positionY,
-            nodeData: node.nodeData ?? {},
-          }
-        })
-        await tx.insert(transporterFlowNodes).values(nodesToInsert)
-      }
-
-      if (edges && edges.length > 0) {
-        const validNodeIds = new Set(Object.values(idMapping))
-        const edgesToInsert = edges.map((edge) => {
-          const sourceNodeID = idMapping[edge.sourceNodeID]
-          const targetNodeID = idMapping[edge.targetNodeID]
-
-          if (!sourceNodeID || !validNodeIds.has(sourceNodeID)) {
-            throw new BadRequestError(
-              `Edge references non-existent source node: ${edge.sourceNodeID}`,
-            )
-          }
-          if (!targetNodeID || !validNodeIds.has(targetNodeID)) {
-            throw new BadRequestError(
-              `Edge references non-existent target node: ${edge.targetNodeID}`,
-            )
-          }
-
-          return {
-            edgeID: edge.edgeID || uuidv7(),
-            transporterID: transporterId,
-            sourceNodeID,
-            targetNodeID,
-            sourceHandle: edge.sourceHandle || null,
-            edgeLabel: edge.edgeLabel || null,
-          }
-        })
-        await tx.insert(transporterFlowEdges).values(edgesToInsert)
-      }
-
-      if (rules && rules.length > 0) {
-        const rulesToInsert = rules.map((rule) => ({
-          ruleID: rule.ruleID || uuidv7(),
-          transporterID: transporterId,
-          minAmount: rule.minAmount !== null ? String(rule.minAmount) : null,
-          maxAmount: rule.maxAmount !== null ? String(rule.maxAmount) : null,
-          isIndividual: rule.isIndividual,
-          originIsEU: rule.originIsEU,
-          fee: rule.fee,
-          priority: rule.priority,
-        }))
-        await tx.insert(transporterFeeRules).values(rulesToInsert)
-      }
+      await this.clearFlow(tx, transporterId)
+      await this.clearRules(tx, transporterId)
+      await this.insertFlow(tx, transporterId, nodes, edges)
+      await this.insertRules(tx, transporterId, rules)
     })
   }
 
-  /**
-   * Delete all flow data and rules for a transporter.
-   */
-  async deleteByTransporterId(transporterId: string): Promise<void> {
-    await this.assertTransporterExists(transporterId)
+  private async clearFlow(tx: Tx, transporterId: string): Promise<void> {
+    await tx
+      .delete(transporterFlowEdges)
+      .where(eq(transporterFlowEdges.transporterID, transporterId))
+    await tx
+      .delete(transporterFlowNodes)
+      .where(eq(transporterFlowNodes.transporterID, transporterId))
+  }
 
-    await this.db.transaction(async (tx) => {
-      await tx
-        .delete(transporterFlowEdges)
-        .where(eq(transporterFlowEdges.transporterID, transporterId))
-      await tx
-        .delete(transporterFlowNodes)
-        .where(eq(transporterFlowNodes.transporterID, transporterId))
-      await tx
-        .delete(transporterFeeRules)
-        .where(eq(transporterFeeRules.transporterID, transporterId))
-    })
+  private async clearRules(tx: Tx, transporterId: string): Promise<void> {
+    await tx.delete(transporterFeeRules).where(eq(transporterFeeRules.transporterID, transporterId))
+  }
+
+  /**
+   * Inserts the flow with server-generated UUIDs. The dashboard uses client-side
+   * ids ("start", "fee-colissimo", …), so every node is re-keyed and the
+   * client-id → new-id mapping resolves the edges.
+   */
+  private async insertFlow(
+    tx: Tx,
+    transporterId: string,
+    nodes: FlowNodeInput[],
+    edges: FlowEdgeInput[],
+  ): Promise<void> {
+    const idMapping = new Map<string, string>()
+
+    if (nodes.length > 0) {
+      const nodesToInsert = nodes.map((node) => {
+        const nodeID = uuidv7()
+        if (node.nodeID) {
+          idMapping.set(node.nodeID, nodeID)
+        }
+        return {
+          nodeID,
+          transporterID: transporterId,
+          nodeType: node.nodeType,
+          positionX: node.positionX,
+          positionY: node.positionY,
+          nodeData: node.nodeData ?? {},
+        }
+      })
+      await tx.insert(transporterFlowNodes).values(nodesToInsert)
+    }
+
+    if (edges.length > 0) {
+      const edgesToInsert = edges.map((edge) => {
+        const sourceNodeID = idMapping.get(edge.sourceNodeID)
+        const targetNodeID = idMapping.get(edge.targetNodeID)
+
+        if (!sourceNodeID) {
+          throw new BadRequestError(
+            `Edge references non-existent source node: ${edge.sourceNodeID}`,
+          )
+        }
+        if (!targetNodeID) {
+          throw new BadRequestError(
+            `Edge references non-existent target node: ${edge.targetNodeID}`,
+          )
+        }
+
+        return {
+          edgeID: uuidv7(),
+          transporterID: transporterId,
+          sourceNodeID,
+          targetNodeID,
+          sourceHandle: edge.sourceHandle ?? null,
+          edgeLabel: edge.edgeLabel ?? null,
+        }
+      })
+      await tx.insert(transporterFlowEdges).values(edgesToInsert)
+    }
+  }
+
+  private async insertRules(tx: Tx, transporterId: string, rules: FeeRuleInput[]): Promise<void> {
+    if (rules.length === 0) return
+
+    const rulesToInsert = rules.map((rule) => ({
+      ruleID: uuidv7(),
+      transporterID: transporterId,
+      minAmount: rule.minAmount !== null ? String(rule.minAmount) : null,
+      maxAmount: rule.maxAmount !== null ? String(rule.maxAmount) : null,
+      isIndividual: rule.isIndividual,
+      originIsEU: rule.originIsEU,
+      fee: rule.fee,
+      priority: rule.priority,
+    }))
+    await tx.insert(transporterFeeRules).values(rulesToInsert)
   }
 }

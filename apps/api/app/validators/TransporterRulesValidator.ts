@@ -1,4 +1,5 @@
 import vine from "@vinejs/vine"
+import type { FieldContext } from "@vinejs/vine/types"
 
 export const ConditionNodeDataSchema = vine.object({
   conditionType: vine.enum(["eu", "individual", "amount"]),
@@ -16,18 +17,28 @@ export const StartNodeDataSchema = vine.object({
   label: vine.string().maxLength(100).optional(),
 })
 
-export const NodeDataSchema = vine.union([
-  ConditionNodeDataSchema,
-  FeeNodeDataSchema,
-  StartNodeDataSchema,
-])
+/**
+ * Union conditionals receive the field's own value (`nodeData`); the flow node
+ * carrying `nodeType` is `field.parent`.
+ */
+function nodeTypeIs(nodeType: "start" | "condition" | "fee") {
+  return (_value: unknown, field: FieldContext) => field.parent?.nodeType === nodeType
+}
 
+/**
+ * The dashboard sends client-side ids ("start", "fee-colissimo", …), never UUIDs:
+ * the service re-keys every node and edge, so ids only need to be strings.
+ */
 export const FlowNodeSchema = vine.object({
   nodeID: vine.string().maxLength(100).optional(),
   nodeType: vine.enum(["start", "condition", "fee"]),
-  positionX: vine.number().min(-50_000).max(50_000),
-  positionY: vine.number().min(-50_000).max(50_000),
-  nodeData: NodeDataSchema,
+  positionX: vine.number().withoutDecimals().min(-50_000).max(50_000),
+  positionY: vine.number().withoutDecimals().min(-50_000).max(50_000),
+  nodeData: vine.union([
+    vine.union.if(nodeTypeIs("start"), StartNodeDataSchema),
+    vine.union.if(nodeTypeIs("condition"), ConditionNodeDataSchema),
+    vine.union.if(nodeTypeIs("fee"), FeeNodeDataSchema),
+  ]),
 })
 
 export const FlowEdgeSchema = vine.object({
