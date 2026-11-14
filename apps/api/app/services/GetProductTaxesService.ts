@@ -12,6 +12,31 @@ type DB = NodePgDatabase<typeof schema>
 
 const CACHE_TTL_SECONDS = 3600
 
+const CACHE_KEY_PREFIXES = ["product_taxes:", "category_taxes:"] as const
+
+/**
+ * Drops every cached rate. Called whenever a category, product, origin or
+ * territory changes, so dashboard edits are visible on the next request instead
+ * of after the TTL.
+ * Failures only warn: the stale entry will expire on its own.
+ */
+export async function invalidateTaxesCache(): Promise<void> {
+  try {
+    for (const prefix of CACHE_KEY_PREFIXES) {
+      let cursor = "0"
+      do {
+        const [nextCursor, keys] = await redis.scan(cursor, "MATCH", `${prefix}*`, "COUNT", 100)
+        cursor = nextCursor
+        if (keys.length > 0) {
+          await redis.del(...keys)
+        }
+      } while (cursor !== "0")
+    }
+  } catch (err) {
+    logger.warn("Failed to invalidate product taxes cache: %O", err)
+  }
+}
+
 export type ProductTaxesInput = {
   product: string
   origin: string

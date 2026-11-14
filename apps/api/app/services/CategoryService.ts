@@ -7,6 +7,7 @@ import type * as schema from "#database/schema"
 import { categories, products, taxes } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
 import { normalizeName } from "#lib/normalize_name"
+import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -108,7 +109,7 @@ export class CategoryService {
   async create(input: CreateCategoryInput): Promise<Category> {
     const normalizedName = normalizeName(input.categoryName)
 
-    return await this.db.transaction(async (tx) => {
+    const category = await this.db.transaction(async (tx) => {
       const existingCategory = await tx.query.categories.findFirst({
         where: eq(categories.categoryName, normalizedName),
       })
@@ -158,6 +159,9 @@ export class CategoryService {
 
       return this.loadCategory(tx, newCategory[0].categoryID)
     })
+
+    await invalidateTaxesCache()
+    return category
   }
 
   /**
@@ -167,7 +171,7 @@ export class CategoryService {
    * @throws BadRequestError if the specified tax does not exist.
    */
   async update(categoryId: string, input: UpdateCategoryInput): Promise<Category> {
-    return await this.db.transaction(async (tx) => {
+    const category = await this.db.transaction(async (tx) => {
       const existingCategory = await tx.query.categories.findFirst({
         where: eq(categories.categoryID, categoryId),
       })
@@ -213,6 +217,9 @@ export class CategoryService {
 
       return this.loadCategory(tx, categoryId)
     })
+
+    await invalidateTaxesCache()
+    return category
   }
 
   /**
@@ -243,5 +250,7 @@ export class CategoryService {
 
       await tx.delete(categories).where(eq(categories.categoryID, categoryId))
     })
+
+    await invalidateTaxesCache()
   }
 }
