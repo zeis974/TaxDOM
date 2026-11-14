@@ -125,10 +125,4 @@ export class RitaSyncService {
 
     return { totalImported, failedChapters }
   }
-
-  async getRunStatus(runId: string) {
-    return this.db.query.ritaSyncRuns.findFirst({
-      where: eq(ritaSyncRuns.id, runId),
-    })
-  }
 }

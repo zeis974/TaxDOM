@@ -71,16 +71,6 @@ export function extractProductFromUrl(rawUrl: string): MerchantExtraction | null
   return { merchant: parser.name, productName }
 }
 
-/** Whether a host is in the supported registry (regardless of the exact path). */
-export function isSupportedMerchant(rawUrl: string): boolean {
-  try {
-    const host = new URL(rawUrl).hostname.replace(/^www\./i, "").toLowerCase()
-    return PARSERS.some((p) => p.hosts.some((h) => host === h || host.endsWith(`.${h}`)))
-  } catch {
-    return false
-  }
-}
-
 function pathSegments(url: URL): string[] {
   return url.pathname.split("/").filter(Boolean)
 }

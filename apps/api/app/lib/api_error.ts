@@ -1,7 +1,3 @@
-import type { HttpContext } from "@adonisjs/core/http"
-
-import ApplicationException from "#exceptions/ApplicationException"
-
 export type ErrorCode =
   | "VALIDATION_ERROR"
   | "BAD_REQUEST"
@@ -28,17 +24,4 @@ export function makeErrorPayload(code: ErrorCode, message: string): ApiErrorPayl
       message,
     },
   }
-}
-
-export function sendError(
-  response: HttpContext["response"],
-  status: number,
-  code: ErrorCode,
-  message: string,
-) {
-  return response.status(status).send(makeErrorPayload(code, message))
-}
-
-export function throwHttpError(status: number, code: ErrorCode, message: string): never {
-  throw new ApplicationException(message, status, code)
 }
