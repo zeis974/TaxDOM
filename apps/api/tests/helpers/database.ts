@@ -2,6 +2,7 @@ import { execFile } from "node:child_process"
 import { promisify } from "node:util"
 import app from "@adonisjs/core/services/app"
 import limiter from "@adonisjs/limiter/services/main"
+import redis from "@adonisjs/redis/services/main"
 import { getTableName, is, sql } from "drizzle-orm"
 import { PgTable } from "drizzle-orm/pg-core"
 
@@ -53,12 +54,17 @@ export async function pushSchema() {
 
 /**
  * Drizzle counterpart of `testUtils.db().truncate()`, meant for `group.each.setup()`. Also
- * resets the in-memory rate limiters so throttled routes start every test with a full quota.
+ * resets the in-memory rate limiters so throttled routes start every test with a full quota,
+ * and flushes the test Redis db so no cached tax rate outlives the rows it was computed from.
  */
 export async function truncateDatabase() {
   assertTestDatabase()
+  if (env.get("REDIS_DB", 0) === 0) {
+    throw new Error("Refusing to flush Redis db 0 (the dev cache): set REDIS_DB in .env.test")
+  }
   await db.execute(sql.raw(`TRUNCATE ${tableNames.join(", ")} RESTART IDENTITY CASCADE`))
   await limiter.clear(["memory"])
+  await redis.flushdb()
 }
 
 export async function closeDatabase() {

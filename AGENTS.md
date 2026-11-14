@@ -5,10 +5,10 @@
 ```bash
 # Infrastructure (required before API)
 pnpm dev:db                    # Postgres 5432 (container `taxdom_db`) only
-docker compose -f compose.dev.yml up -d redis  # Redis 6379, only needed with LIMITER_STORE=redis
+docker compose -f compose.dev.yml up -d redis  # Redis 6379: tax cache, LIMITER_STORE=redis, API tests
 
 # Tests: only the API has a suite (Japa, `node ace test`). Don't assume `pnpm test` elsewhere.
-pnpm --filter @taxdom/api test # needs Postgres + a `taxdom_test` database, created once with
+pnpm --filter @taxdom/api test # needs Redis (db 15, flushed per test), Postgres + a `taxdom_test` database, created once with
                                # `docker exec taxdom_db createdb -U postgres taxdom_test`
 node ace test unit             # one suite (from apps/api): unit | functional
 node ace test --files tests/unit/cloudflare.spec.ts  # one file; `--tests "<title>"` for one test
