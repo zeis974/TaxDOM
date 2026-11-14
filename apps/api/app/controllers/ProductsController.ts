@@ -1,9 +1,10 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
 import logger from "@adonisjs/core/services/logger"
-import { BadRequestError } from "#exceptions/ServiceErrors"
+import { assertUuidParam } from "#lib/uuid_param"
 import { ProductService } from "#services/ProductService"
 import { CreateProductValidator, UpdateProductValidator } from "#validators/CreateProductValidator"
+import { ProductsIndexValidator } from "#validators/ProductListValidator"
 
 @inject()
 export default class ProductsController {
@@ -22,8 +23,7 @@ export default class ProductsController {
   }
 
   async index({ request }: HttpContext) {
-    const page = Math.max(1, request.input("page", 1))
-    const limit = Math.min(Math.max(1, request.input("limit", 20)), 100)
+    const { page = 1, limit = 20 } = await request.validateUsing(ProductsIndexValidator)
     return await this.productService.findAllPaginated(page, limit)
   }
 
@@ -35,20 +35,14 @@ export default class ProductsController {
   }
 
   async show({ params }: HttpContext) {
-    const productId: string = params.id
-    if (!productId || typeof productId !== "string") {
-      throw new BadRequestError("ID de produit invalide")
-    }
+    const productId = assertUuidParam(params.id, "ID de produit invalide")
     const product = await this.productService.findById(productId)
     logger.info(`Fetched product ${productId} successfully`)
     return product
   }
 
   async update({ params, request }: HttpContext) {
-    const productId: string = params.id
-    if (!productId) {
-      throw new BadRequestError("ID de produit invalide")
-    }
+    const productId = assertUuidParam(params.id, "ID de produit invalide")
     const validatedData = await request.validateUsing(UpdateProductValidator)
     const product = await this.productService.update(productId, validatedData)
     logger.info(`Updated product ${productId} successfully`)
@@ -56,10 +50,7 @@ export default class ProductsController {
   }
 
   async destroy({ params, response }: HttpContext) {
-    const productId: string = params.id
-    if (!productId) {
-      throw new BadRequestError("ID de produit invalide")
-    }
+    const productId = assertUuidParam(params.id, "ID de produit invalide")
     await this.productService.delete(productId)
     logger.info(`Deleted product ${productId} successfully`)
     return response.ok({ message: "Produit supprimé avec succès" })

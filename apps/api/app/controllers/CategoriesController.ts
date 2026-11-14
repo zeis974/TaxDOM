@@ -1,7 +1,7 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
 import logger from "@adonisjs/core/services/logger"
-import { BadRequestError } from "#exceptions/ServiceErrors"
+import { assertUuidParam } from "#lib/uuid_param"
 import { CategoryService } from "#services/CategoryService"
 import { CreateCategoryValidator, UpdateCategoryValidator } from "#validators/CategoryValidator"
 
@@ -14,7 +14,7 @@ export default class CategoriesController {
   }
 
   async withStats() {
-    return await this.categoryService.findAllWithStats()
+    return await this.categoryService.findAll()
   }
 
   async index() {
@@ -29,20 +29,14 @@ export default class CategoriesController {
   }
 
   async show({ params }: HttpContext) {
-    const categoryId: string = params.id
-    if (!categoryId || typeof categoryId !== "string") {
-      throw new BadRequestError("Invalid category ID")
-    }
+    const categoryId = assertUuidParam(params.id, "ID de catégorie invalide")
     const category = await this.categoryService.findById(categoryId)
     logger.info(`Fetched category ${categoryId} successfully`)
     return category
   }
 
   async update({ params, request }: HttpContext) {
-    const categoryId: string = params.id
-    if (!categoryId) {
-      throw new BadRequestError("Invalid category ID")
-    }
+    const categoryId = assertUuidParam(params.id, "ID de catégorie invalide")
     const validatedData = await request.validateUsing(UpdateCategoryValidator)
     const category = await this.categoryService.update(categoryId, validatedData)
     logger.info(`Updated category ${categoryId} successfully`)
@@ -50,10 +44,7 @@ export default class CategoriesController {
   }
 
   async destroy({ params, response }: HttpContext) {
-    const categoryId: string = params.id
-    if (!categoryId) {
-      throw new BadRequestError("Invalid category ID")
-    }
+    const categoryId = assertUuidParam(params.id, "ID de catégorie invalide")
     await this.categoryService.delete(categoryId)
     logger.info(`Deleted category ${categoryId} successfully`)
     return response.ok({ message: "Category deleted successfully" })
