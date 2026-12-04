@@ -14,23 +14,23 @@
     "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/mdx": "8.1.6",
     "@astrojs/react": "7.1.9",
-    "@astrojs/sitemap": "3.7.5",
-    "@types/react": "^19.3.0",
+    "@astrojs/sitemap": "3.7.7",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "7.4.12",
+    "astro": "7.4.14",
     "date-fns": "4.4.0",
     "motion": "14.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@pandacss/dev": "2.5.0",
-    "@pandacss/vite": "2.5.0",
+    "@pandacss/dev": "2.6.0",
+    "@pandacss/vite": "2.6.0",
     "@taxdom/ui": "workspace:*"
   },
   "engines": {
     "node": ">=26",
     "pnpm": ">=12"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.26.0"
 }
