@@ -20,3 +20,16 @@ overrides:
   better-auth>@tanstack/react-start: "-"
   better-auth>solid-js: "-"
   better-auth>drizzle-kit: "-"
+
+permissions:
+  "@pandacss/dev":
+    skills: [panda-css, panda-css-theming]
+  "@tanstack/react-router":
+    skills: [react-router, router-query]
+  "@tanstack/react-start":
+    skills: [react-start]
+
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills
