@@ -109,6 +109,16 @@ test.group("Parcel simulator", (group) => {
     response.assertBodyContains({ totalTaxes: 30, taxes: { om: 8, omr: 8, tva: 8 } })
   })
 
+  test("accepts a parcel with free delivery", async ({ client }) => {
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", "test-api-key")
+      .json(parcel([{ name: "SMARTPHONE", price: 100 }], 0))
+
+    response.assertStatus(200)
+    response.assertBodyContains({ dutyPrice: 100, totalTaxes: 4 + 3 + 9 })
+  })
+
   test("rejects a parcel holding an unknown product", async ({ client }) => {
     const response = await client
       .post("/v1/public/simulator/parcel")
