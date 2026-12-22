@@ -1,10 +1,15 @@
 import { BaseCommand, flags } from "@adonisjs/core/ace"
+import type { CommandOptions } from "@adonisjs/core/types/ace"
 import { db } from "#config/database"
+import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 import { RitaRatesService } from "#services/RitaRatesService"
 
 export default class RitaRates extends BaseCommand {
   static commandName = "rita:rates"
   static description = "Importe les taux OM/OMR/TVA par DOM depuis les exports RITA"
+
+  // The booted app provides the Redis client holding the cached rates
+  static options: CommandOptions = { startApp: true }
 
   @flags.boolean({ description: "Supprime les mesures absentes du dernier crawl" })
   declare prune: boolean
@@ -14,6 +19,7 @@ export default class RitaRates extends BaseCommand {
 
     try {
       const result = await service.import({ prune: this.prune })
+      await invalidateTaxesCache()
 
       this.logger.success(
         `${result.rows} mesures importées depuis ${result.files} fichiers — ` +
