@@ -1,7 +1,7 @@
 import type { ApplicationService } from "@adonisjs/core/types"
 
 import { adminEmails } from "#config/auth"
-import { db } from "#config/database"
+import { db, pool } from "#config/database"
 import { revokeNonAdminSessions } from "#lib/admin_access"
 import { CategoryService } from "#services/CategoryService"
 import { CustomsNomenclaturesService } from "#services/CustomsNomenclaturesService"
@@ -53,5 +53,9 @@ export default class AppProvider {
     if (this.app.getEnvironment() === "web") {
       await revokeNonAdminSessions(adminEmails)
     }
+  }
+
+  async shutdown() {
+    await pool.end()
   }
 }

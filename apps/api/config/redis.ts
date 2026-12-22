@@ -22,9 +22,14 @@ const redisConfig = defineConfig({
       password: env.get("REDIS_PASSWORD", ""),
       db: env.get("REDIS_DB", 0),
       keyPrefix: "",
+      // Keep reconnecting with a capped backoff: giving up would leave the
+      // Redis limiter store failing every throttled request until a restart.
       retryStrategy(times) {
-        return times > 10 ? null : times * 50
+        return Math.min(times * 50, 2_000)
       },
+      // Commands issued while disconnected fail after one retry instead of
+      // waiting in the offline queue.
+      maxRetriesPerRequest: 1,
     },
   },
 })

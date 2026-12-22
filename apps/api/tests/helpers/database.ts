@@ -66,7 +66,3 @@ export async function truncateDatabase() {
   await limiter.clear(["memory"])
   await redis.flushdb()
 }
-
-export async function closeDatabase() {
-  await db.$client.end()
-}
