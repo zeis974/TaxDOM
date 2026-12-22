@@ -153,7 +153,7 @@ export const Informations = styled("div", {
 export const TaxesInformations = styled("div", {
   base: {
     padding: "10px",
-    '&[data-taxes="false"] h1': {
+    '&[data-taxed="false"] h1': {
       color: "{colors.successFg}",
     },
     "& h1": {

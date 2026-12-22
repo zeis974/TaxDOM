@@ -16,69 +16,60 @@ export default function ParcelSimulatorResult() {
 
   if (!result) return null
 
-  const omrPrice = Math.round((result?.dutyPrice * result?.taxes?.omr) / 100)
-  const omPrice = Math.round((result?.dutyPrice * result?.taxes?.om) / 100)
-  const tvaPrice = Math.round((result?.dutyPrice * result?.taxes?.tva) / 100)
+  const { applicable: taxesApplicability, privateCustomer: isBetweenIndividuals } = result.taxesInfo
+  const isTaxed = taxesApplicability !== "no"
 
-  const totalPrice = omrPrice + omPrice + tvaPrice + result?.carrierFee
+  const omrPrice = Math.round((result.dutyPrice * result.taxes.omr) / 100)
+  const omPrice = Math.round((result.dutyPrice * result.taxes.om) / 100)
+  const tvaPrice = Math.round((result.dutyPrice * result.taxes.tva) / 100)
+
+  const estimatedTotal = result.totalTaxes.toFixed(2)
+
+  const headlines = {
+    no: "Votre envoi ne sera pas taxé et vous recevrez le colis sans surcoût.",
+    maybe: `Votre colis peut être soumis à des droits et taxes de douane (estimation : ${estimatedTotal} €).`,
+    yes: `Votre colis est soumis à des droits et taxes de douane (estimation : ${estimatedTotal} €).`,
+  }
 
   return (
     <Container>
       <Informations>
-        <TaxesInformations data-taxes={result?.taxesInfo?.applicable}>
-          {result?.taxesInfo?.applicable ? (
-            <h1>
-              Votre colis nécessite le règlement de droits et taxes de douane d'un montant de{" "}
-              {`${totalPrice === result?.totalTaxes ? totalPrice : null}€`}
-            </h1>
-          ) : (
-            <h1>Votre envoi ne sera pas taxés et vous recevrez le colis sans surcoût.</h1>
-          )}
+        <TaxesInformations data-taxed={isTaxed}>
+          <h1>{headlines[taxesApplicability]}</h1>
           <hr />
           <div>
             <h3>Comprendre la taxation</h3>
             <div>
-              {result?.taxesInfo?.applicable ? (
-                <>
-                  <div>
-                    <p>
-                      Le montant se compose de <span>{omrPrice} euros</span> d'OMR,{" "}
-                      <span>{omPrice} euros</span> euros d'OM et <span>{tvaPrice} euros</span> euros
-                      de TVA.
-                    </p>
-                    {result?.taxesInfo?.privateCustomer ? (
-                      <p>
-                        La valeur du colis éxcede <span>400 euros</span>
-                      </p>
-                    ) : (
-                      <p>
-                        La valeur du colis éxcede <span>22 euros</span>
-                      </p>
-                    )}
-                    <p>
-                      Des <span>frais des gestions</span> de <span>{result?.carrierFee} euros</span>{" "}
-                      vont seront prélevés pour le dédouanement de votre colis.
-                    </p>
-                  </div>
-                </>
+              {isTaxed ? (
+                <div>
+                  <p>
+                    Le montant se compose de <span>{omrPrice} euros</span> d'OMR,{" "}
+                    <span>{omPrice} euros</span> d'OM et <span>{tvaPrice} euros</span> de TVA.
+                  </p>
+                  <p>
+                    {isBetweenIndividuals
+                      ? "Votre envoi est déclaré comme un envoi entre particuliers."
+                      : "Votre envoi est déclaré comme un envoi commercial."}
+                  </p>
+                  <p>
+                    Les droits et taxes sont calculés sur la valeur en douane du colis. Seul le
+                    bureau de douane fixe le montant définitif.
+                  </p>
+                  <p>
+                    Des <span>frais de gestion</span> de <span>{result.carrierFee} euros</span> vous
+                    seront prélevés pour le dédouanement de votre colis.
+                  </p>
+                </div>
               ) : (
                 <>
-                  <p>
-                    Le colis provient de la <span>Métropole</span> ou d'un autre{" "}
-                    <span>territoire de l'union européene</span>.
-                  </p>
-                  {result?.taxesInfo?.privateCustomer && (
+                  {isBetweenIndividuals && (
                     <p>
                       Envoyé entre <span>particuliers</span>
                     </p>
                   )}
                   <p>
-                    La valeur du colis n'éxcede pas
-                    {result?.taxesInfo?.privateCustomer ? (
-                      <span>400 euros</span>
-                    ) : (
-                      <span>22 euros</span>
-                    )}
+                    La valeur déclarée du colis ne dépasse pas le seuil de franchise applicable à
+                    votre envoi.
                   </p>
                   <p>
                     Les frais sont prélevés seulement si des taxes sont dues. Si vous en êtes

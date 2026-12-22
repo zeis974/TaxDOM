@@ -81,7 +81,8 @@ test.group("Parcel calculation", (group) => {
     const body = response.body()
     assert.equal(body.products[0].name, "routeur wifi / box internet")
     assert.equal(body.dutyPrice, 40)
-    assert.deepEqual(body.taxes, { applicable: "no", om: 2, omr: 1.5, tva: 8.5 })
+    assert.deepEqual(body.taxes, { applicable: "yes", om: 2, omr: 1.5, tva: 8.5 })
+    assert.deepEqual(body.taxesInfo, { applicable: "yes", privateCustomer: false })
     assert.equal(body.carrierFee, 5)
     assert.equal(body.totalTaxes, 1 + 1 + 3 + 5)
   })
@@ -210,7 +211,7 @@ test.group("Parcel calculation", (group) => {
     assert.equal(response.body().carrierFee, 10)
   })
 
-  test("charges 21 € of Chronopost fee at or above 100 €", async ({ client, assert }) => {
+  test("charges 21 € of Chronopost fee from 100 € to 1000 €", async ({ client, assert }) => {
     await seedCatalogue()
 
     const response = await client
@@ -222,6 +223,20 @@ test.group("Parcel calculation", (group) => {
 
     response.assertStatus(200)
     assert.equal(response.body().carrierFee, 21)
+  })
+
+  test("charges 29 € of Chronopost fee from 1000 €", async ({ client, assert }) => {
+    await seedCatalogue()
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 995, transporter: "CHRONOPOST" }),
+      )
+
+    response.assertStatus(200)
+    assert.equal(response.body().carrierFee, 29)
   })
 
   test("charges 21 € of Chronopost fee between individuals under 100 €", async ({
@@ -239,56 +254,47 @@ test.group("Parcel calculation", (group) => {
 
     response.assertStatus(200)
     assert.equal(response.body().carrierFee, 21)
-    assert.equal(response.body().taxes.applicable, "maybe")
   })
 
-  test("keeps the current 22 € / 400 € franchise thresholds", async ({ client, assert }) => {
+  const franchiseCases = [
+    { sender: "an EU individual", customer: "Oui", origin: "FRANCE", threshold: 400 },
+    { sender: "a non-EU individual", customer: "Oui", origin: "CHINE", threshold: 45 },
+    { sender: "an EU business", customer: "Non", origin: "FRANCE", threshold: 22 },
+    { sender: "a non-EU business", customer: "Non", origin: "CHINE", threshold: 22 },
+  ] as const
+
+  for (const { sender, customer, origin, threshold } of franchiseCases) {
+    test(`taxes a parcel from ${sender} only above ${threshold} €`, async ({ client, assert }) => {
+      await seedCatalogue()
+
+      const applicability = async (price: number) => {
+        const response = await client
+          .post("/v1/public/simulator/parcel")
+          .header("X-Api-Key", API_KEY)
+          .json(
+            parcelPayload({ customer, deliveryPrice: 5, origin, price, transporter: "COLISSIMO" }),
+          )
+        response.assertStatus(200)
+        return response.body().taxesInfo
+      }
+
+      const privateCustomer = customer === "Oui"
+      assert.deepEqual(await applicability(threshold - 5), { applicable: "no", privateCustomer })
+      assert.deepEqual(await applicability(threshold - 4), { applicable: "yes", privateCustomer })
+    })
+  }
+
+  test("reports a business Chronopost parcel as possibly taxed", async ({ client, assert }) => {
     await seedCatalogue()
 
-    const betweenIndividualsAtThreshold = await client
+    const response = await client
       .post("/v1/public/simulator/parcel")
       .header("X-Api-Key", API_KEY)
       .json(
-        parcelPayload({ customer: "Oui", deliveryPrice: 5, price: 17, transporter: "COLISSIMO" }),
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 35, transporter: "CHRONOPOST" }),
       )
-    betweenIndividualsAtThreshold.assertStatus(200)
-    assert.equal(betweenIndividualsAtThreshold.body().taxes.applicable, "no")
 
-    const betweenIndividualsAbove = await client
-      .post("/v1/public/simulator/parcel")
-      .header("X-Api-Key", API_KEY)
-      .json(
-        parcelPayload({
-          customer: "Oui",
-          deliveryPrice: 5,
-          price: 17.01,
-          transporter: "COLISSIMO",
-        }),
-      )
-    betweenIndividualsAbove.assertStatus(200)
-    assert.equal(betweenIndividualsAbove.body().taxes.applicable, "yes")
-
-    const privateCustomerAtThreshold = await client
-      .post("/v1/public/simulator/parcel")
-      .header("X-Api-Key", API_KEY)
-      .json(
-        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 395, transporter: "COLISSIMO" }),
-      )
-    privateCustomerAtThreshold.assertStatus(200)
-    assert.equal(privateCustomerAtThreshold.body().taxes.applicable, "no")
-
-    const privateCustomerAbove = await client
-      .post("/v1/public/simulator/parcel")
-      .header("X-Api-Key", API_KEY)
-      .json(
-        parcelPayload({
-          customer: "Non",
-          deliveryPrice: 5,
-          price: 395.01,
-          transporter: "COLISSIMO",
-        }),
-      )
-    privateCustomerAbove.assertStatus(200)
-    assert.equal(privateCustomerAbove.body().taxes.applicable, "yes")
+    response.assertStatus(200)
+    assert.equal(response.body().taxesInfo.applicable, "maybe")
   })
 })
