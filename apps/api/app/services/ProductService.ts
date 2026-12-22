@@ -367,7 +367,10 @@ export class ProductService {
           categoryID: validated.categoryID,
           originID: validated.originID,
           territoryID: validated.territoryID,
-          nomenclatureCode: input.nomenclatureCode ?? null,
+          // Omitted means unchanged: the dashboard edit form never sends the code
+          ...(input.nomenclatureCode !== undefined && {
+            nomenclatureCode: input.nomenclatureCode ?? null,
+          }),
           updatedAt: new Date(),
         })
         .where(eq(products.productID, productId))
