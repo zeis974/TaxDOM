@@ -1,79 +1,37 @@
 # STYLING.md — The styling rule
 
-> **This file is the rule. It applies to every change and every new feature.**
-> If a styling need does not fit within it, change this file first — do not work around it.
+Applies to every style change. If a need does not fit, change this file first; do not work around it.
+Token values live in `packages/ui/theme/`, visual intent in `docs/DESIGN.md`. On conflict the theme
+wins: fix the wrong document in the same PR.
 
-Values live in `packages/ui/theme/`; this document describes **how** to use them.
-`docs/DESIGN.md` describes visual intent. When the two disagree, the code in
-`packages/ui/theme/` wins and the wrong document must be fixed in the same PR.
+## 1. Rules
 
----
-
-## 1. The five non-negotiables
-
-1. **No raw values** for a color, a spacing or a radius. Go through `token()`.
-2. **No token created "just in case."** A token exists only if it has at least one real consumer, and a token that loses its last consumer is deleted.
-3. **Spacing follows the 4dp grid** (Material). Every spacing value is a multiple of 4.
-4. **One styling API:** `styled(element, { base })` object syntax. No `css()`, `cva()`, `cx()`, no template literals.
+1. **No raw color, spacing or radius.** Use a token: `"{colors.primary}"`.
+2. **Spacing is a multiple of 4.** Off the scale? Take the nearest step, never a new off-grid token.
+3. **No token without a consumer.** Delete a token when its last consumer goes.
+4. **One API:** `styled(element, { base })`. No `css()`, `cva()`, `cx()`, `variants` or template literals.
 5. **Every interactive element has a `focus-visible` state.**
-
----
+6. **No border on a component at rest.** `border` is for dividers and hover, focus or error states.
 
 ## 2. Architecture
 
-The system is a **Panda CSS preset** in `packages/ui/` (`@taxdom/ui`), consumed by the three
-frontends (`web`, `dashboard`, `blog`). It is **not** a component library.
+`packages/ui` (`@taxdom/ui`) is a Panda CSS preset shared by `web`, `dashboard` and `blog`, plus
+shared icons and hooks. It is not a component library.
 
 ```
 packages/ui/
-  preset.js                   ← definePreset(), light/dark/touch conditions
-  theme/
-    tokens.ts                 ← fonts, fontSizes, sizes, radii, spacing
-    semantic-tokens.ts        ← all colors (light/dark aware)
-    keyframes.ts              ← animation keyframes
-    utilities.ts              ← CSS property → token scale mapping
-    index.ts                  ← re-exports the four above
+  preset.js                 ← baseConfig, light/dark/touch conditions
+  theme/tokens.ts           ← fonts, fontSizes, sizes, radii, spacing
+  theme/semantic-tokens.ts  ← all colors
+  theme/keyframes.ts
+  theme/utilities.ts        ← CSS property → token scale
+  src/Icons, src/hooks      ← @taxdom/ui/icons, @taxdom/ui/hooks
 ```
 
-`styled-system/` is generated and gitignored in every app. Regenerate with `pnpm prepare`, or
-`pnpm --filter @taxdom/<app> exec panda codegen`. **Never edit it** — fixes belong in
-`packages/ui/theme/`.
-
-Shared across the three apps (`baseConfig` in `preset.js`): `include: ./src/**/*.{ts,tsx,js,jsx}`, `preflight: false`,
-`jsxStyleProps: "none"` (no `syntax` option — object syntax is Panda's default), `jsxFramework: "react"`, `importMap: "@/panda"`.
-
-Hashing, however, **differs**:
-
-| App | `hash` | CSS variable names |
-|---|---|---|
-| `web`, `dashboard` | `true` | hashed — `--izTOlS` |
-| `blog` | `{ className: true, cssVar: false }` | readable — `--colors-elevated` |
-
-This is deliberate: `<style>` blocks in `.astro` files are plain CSS that Panda does not process, so
-`var(--colors-primary)` is the only way to reach a token there. The blog keeps readable names for
-exactly that reason.
-
-The rule cuts both ways, and both directions fail **silently** — the declaration is simply dropped,
-with no build error:
-
-> ⚠️ **Outside an Astro `<style>` block, never hand-write a CSS variable name**, keyframes included.
-> `var(--colors-elevated)` resolves on the blog and resolves to **nothing** on web and dashboard.
-> Inside a Panda style object (keyframes included), a token reference is written `"{colors.elevated}"`.
->
-> A custom property you declare yourself is not a token and is never hashed: set it with a token
-> value and read it back in the same component, e.g. `"--scene-accent": "{colors.primary}"` then
-> `color: "var(--scene-accent)"`. Use it when a value must reach descendants that reset the
-> property, or feed a `color-mix()`.
->
-> ⚠️ **Inside an Astro `<style>` block, never write `token(...)`.** The blog's Panda `include` covers
-> `ts,tsx,js,jsx` only, so `.astro` is never processed: `gap: token(spacing.s20)` is emitted verbatim
-> and dropped by the browser as invalid CSS. Use `var(--spacing-s20)` there.
-
----
+`styled-system/` is generated: never edit it. Regenerate with `pnpm prepare` **from the app
+directory** (at the repo root, that script only runs Husky).
 
 ## 3. Writing styles
-
-### The API: `styled` object syntax
 
 ```ts
 import { styled } from "@/panda/jsx"
@@ -81,328 +39,128 @@ import { styled } from "@/panda/jsx"
 export const Card = styled("div", {
   base: {
     background: "{colors.elevated}",
-    borderRadius: "{radii.lg}",
     padding: "{spacing.md}",
+    border: "1px solid transparent",
+    "&:hover": { borderColor: "{colors.border}" },
   },
 })
 ```
 
-Works on any HTML element and on third-party components:
+Third-party components work too: `styled(m.div, { base })`. Nested selectors must contain `&`. Style
+props are disabled: `width` or `transition` on the JSX element is forwarded to it, not turned into CSS.
 
-```ts
-import * as m from "motion/react-m"
+| Where | Write |
+|---|---|
+| Style object, keyframes, `panda.config.ts` | `"{colors.border}"`, also inside a value: `"1px solid {colors.border}"` |
+| JS value (inline style, third-party prop) | `token("colors.border")` from `@/panda/tokens` |
+| Canvas | `getComputedStyle(el).color`: `token()` returns `var(--…)` for colors, which a canvas cannot read |
+| Astro `<style>` block (blog only) | `var(--colors-border)`, `var(--spacing-s20)` |
 
-export const Backdrop = styled(m.div, {
-  base: {
-    background: "{colors.overlay}",
-  },
-})
-```
+### Silent failures
 
-Properties are camelCase CSS (`borderRadius`, not `border-radius`), values are strings, and nested
-selectors and `@media` are keys (`"&:hover"`, `"& > a"`, `"@media (width < 768px)"`). Nested
-selectors must contain `&`.
+These produce broken CSS, usually with no error:
 
-`jsxStyleProps: "none"` is deliberate: props such as `transition`, `width` or `fill` are forwarded to
-the element (or to `motion`) instead of being swallowed as style props. Style only through `base`.
+- **Short token names.** `padding: "md"` is emitted as is. Always use the curly form.
+- **Panda's default shortcuts.** No base preset is loaded, so `_hover`, `bg`, `px` and breakpoints do
+  not exist. Use `"&:hover"`, `background`, `paddingInline`, `@media`. Only `_light`, `_dark` and
+  `_touch` are defined.
+- **Hand-written token variables outside Astro.** `var(--colors-border)` resolves to nothing on `web`
+  and `dashboard`, where names are hashed. A custom property you declare yourself is fine:
+  `"--accent": "{colors.primary}"`, then `var(--accent)`.
+- **`token()` or `{…}` in an Astro `<style>` block.** Panda does not process `.astro` files.
 
-### Token syntax per context
+Keep JS `token()` out of style objects: it inlines spacing and radii as raw pixels.
 
-| Context | Syntax | Import |
-|---|---|---|
-| Style object (`base`, nested selectors, `panda.config.ts`) | `"{colors.foreground}"`, also inside composite values: `"1px solid {colors.border}"` | none |
-| JS value (inline style, canvas, third-party API) | `token("colors.foreground")` | `@/panda/tokens` |
+### Tints
 
-⚠️ **The classic mistake — calling the JS `token()` inside a style object:**
+For decorative surfaces (hover fill, focus ring), derive the tint inline:
+`"color-mix(in srgb, {colors.primary} 12%, transparent)"`.
 
-```ts
-// ❌ evaluated at runtime; Panda never sees a token reference
-background: token("colors.elevated"),
+`foreground` is the only text color allowed on a light tint like this one. For colored text, use a
+status pair such as `infoFg` on `infoBg`: `primary` on its own tint fails contrast in light mode.
 
-// ✅ both resolve to the same CSS variable; the repo standard is the curly form
-background: "{colors.elevated}",
-color: "{colors.foreground}",
-```
+## 4. Files
 
-In JS, `token(path)` returns the **value** while `token.var(path)` returns the **CSS variable**. For
-a semantic color both yield the variable (so dark mode works); for `spacing` or `radii`, `token()`
-returns the literal (`"16px"`) and `token.var()` returns `var(--…)`.
-
-### Subtle tints — `color-mix`
-
-There are **no** "subtle" tokens. Derive them inline — but only for **decorative** surfaces: hover
-fills, focus rings, faint separators.
-
-```ts
-background: "color-mix(in srgb, {colors.primary} 12%, transparent)",
-boxShadow: "0 0 0 3px color-mix(in srgb, {colors.primary} 15%, transparent)",
-```
-
-> ⚠️ **Never place a *coloured* text token on a `color-mix()` surface.** The tint lands at opposite
-> lightness in the two modes, so no single one stays readable on both: `primary` scores 4.27:1 on the
-> light tint and 6.17:1 on the dark one. A tinted surface that carries text is a *status*, so use the
-> matching `<status>Bg` / `<status>Fg` pair — `infoBg` / `infoFg` covers the neutral-emphasis case.
->
-> The one exception is `foreground`, which inverts with the mode and therefore always opposes a tint
-> derived from `background` (17.9:1 and 15.7:1). It is the only text token allowed on a `color-mix()`.
-
----
-
-## 4. File organization
-
-Styles live in a `.styled.tsx` file next to their logic. **The logic file contains no styling** — it
-only passes `data-*` attributes.
-
-```
-components/Button/
-  Button.tsx           ← logic: imports ButtonStyled, passes data-variant
-  Button.styled.tsx    ← export const ButtonStyled = styled("button", { base: {…} })
-```
+Styles go in `Button.styled.tsx`, next to `Button.tsx`. The logic file holds no styling and only
+passes `data-*` attributes.
 
 ## 5. Variants
 
-No `cva()`. Variants use `data-*` attributes and CSS attribute selectors:
-
-```ts
-export const ButtonStyled = styled("button", {
-  base: {
-    background: "{colors.elevated}",
-    color: "{colors.foreground}",
-
-    '&[data-variant="danger"]': {
-      background: "{colors.errorBg}",
-      color: "{colors.errorFg}",
-    },
-  },
-})
-```
-
 ```tsx
-<ButtonStyled data-variant={variant}>…</ButtonStyled>
+'&[data-variant="danger"]': { background: "{colors.errorBg}", color: "{colors.errorFg}" }
+
+<ButtonStyled data-variant={variant} />
 ```
 
-Attributes in use: `data-active`, `data-type`, `data-variant`, `data-selected`, `data-status`,
-`data-condition`, `data-option-index`, `data-available`, `data-highlighted`, `data-orphaned`,
-`data-taxes`, `data-has-products`, `data-focus`, `data-active-index`, `data-indicator`.
+Reuse an existing attribute name (`data-variant`, `data-active`, `data-selected`, `data-status`…)
+before adding one. When two attribute selectors of equal specificity both match, source order does not
+decide which wins: nest one inside the other.
 
----
+## 6. Tokens
 
-## 6. Token catalogue
+### Colors (22, all light/dark aware)
 
-### Colors — 22 semantic tokens
-
-All are mode-aware (`{ base, _dark }`), so dark mode is **automatic**: you should normally never
-hand-write a `.dark &` condition.
-
-**Neutrals**
-
-| Token | Light | Dark | Usage |
-|---|---|---|---|
-| `foreground` | `black` | `white` | Default text |
-| `background` | `white` | `#121212` | Page background |
-| `elevated` | `#f1f3f4` | `#1e1e1e` | Cards, sidebars, inputs |
-| `border` | `#838e96` | `#6a6a6a` | Dividers, separators, hover outlines |
-| `textMuted` | `#617087` | `#94a3b8` | Secondary text, placeholders |
-| `shadow` | `rgba(0,0,0,.1)` | `rgba(0,0,0,.5)` | Box shadows |
-| `overlay` | `rgba(15,23,42,.45)` | `rgba(0,0,0,.6)` | Modal scrims |
-
-> `border` is a **line** color. Muted text is `textMuted`, never `border` or `elevated` — those fail
-> contrast badly as text (`elevated` on white is 1.07:1, i.e. invisible).
-
-**Brand**
-
-| Token | Light | Dark | Usage |
-|---|---|---|---|
-| `primary` | `#1f74af` | `#60a5fa` | Primary actions, links, focus |
-| `primaryHover` | `#1a6092` | `#3b82f6` | Emphasized figures in simulator results, their hover |
-
-**Status** — always used as an `Fg` / `Bg` **pair**. Never mix one status's `Fg` with another's `Bg`.
-
-| Token | Light | Dark |
-|---|---|---|
-| `successFg` / `successBg` | `#166534` / `#dcfce7` | `#4ade80` / `#14321f` |
-| `warningFg` / `warningBg` | `#b45309` / `#fef3c7` | `#fbbf24` / `#3a2f0c` |
-| `errorFg` / `errorBg` | `#960000` / `#fee2e2` | `#ff9b9b` / `#3a1212` |
-| `infoFg` / `infoBg` | `#1e40af` / `#dbeafe` | `#93c5fd` / `#172554` |
-
-**Categorical accents** — for things told apart by *hue* rather than by status: diagram nodes, chart
-series. Readable on `background` in both modes, so they work as border, icon or text.
-**Never use them to express a status.**
-
-| Token | Light | Dark |
-|---|---|---|
-| `accentGreen` | `#059669` | `#34d399` |
-| `accentCyan` | `#0891b2` | `#22d3ee` |
-| `accentViolet` | `#7c3aed` | `#a78bfa` |
-| `accentPink` | `#db2777` | `#f472b6` |
-| `accentOrange` | `#ea580c` | `#fb923c` |
-
-> The set contains **no blue on purpose**: blue is the brand hue, and an accent blue is
-> indistinguishable from `primary` in dark mode. Greens are emerald for the same reason against
-> `successFg`. If you add an accent, check it against every existing accent *and* against `primary`
-> and the status foregrounds, in both modes.
-
-### Contrast constraints
-
-These are requirements, not measurements. Changing a color token means re-checking them.
-
-Text tokens are checked against **both `background` and `elevated`**. In light mode `elevated` is
-the stricter surface, so it sets the value: a token tuned only against white fails inside a card.
-
-| Pair | Threshold |
+| Token | Use |
 |---|---|
-| `foreground`, `textMuted`, `primary`, `primaryHover` / `background` **and** `elevated` | 4.5:1 |
-| `background` / `primary` (button label) | 4.5:1 |
-| `<status>Fg` / `<status>Bg` | 4.5:1 |
-| accents / `background` **and** `elevated` | 3:1 |
-| `border` / `background` **and** `elevated` | 3:1 |
+| `foreground` | Default text |
+| `textMuted` | Secondary text, placeholders. Never use `border` or `elevated` as text |
+| `background` | Page |
+| `elevated` | Cards, sidebars, inputs |
+| `border` | Dividers, interaction outlines |
+| `shadow`, `overlay` | Box shadows, modal scrims |
+| `primary` | Actions, links, focus |
+| `primaryHover` | Emphasized figures in simulator results, VAT in the dashboard tax bar |
+| `successFg/Bg`, `warningFg/Bg`, `errorFg/Bg`, `infoFg/Bg` | Status. Never mix two statuses in a pair |
+| `accentGreen`, `accentCyan`, `accentViolet`, `accentPink`, `accentOrange` | Categories: diagram nodes, tool icons, chart series. Never a status |
 
-33 combinations are verified across both modes.
+- `elevated` barely stands out from `background` in either mode: separate cards with spacing.
+- Never convey a status by its tint alone; add an icon or a label.
+- There is no blue accent, because it would be confused with `primary`.
 
-**Two known weaknesses the thresholds above do not catch.** Contrast ratios say nothing about
-whether two *surfaces* are told apart, so these need care rather than a number:
+Changing a color means re-checking these contrasts in both modes:
 
-- **`elevated` barely separates from `background` in dark mode** — ΔE 5.8 in CIELAB, below the
-  threshold of perceptibility. A card that relies on its fill alone is effectively invisible against
-  the page at night. Do **not** compensate with a border: components carry no border at rest.
-  Separate elevated surfaces through spacing and layout, and keep `border` for dividers and
-  interaction states (hover, focus, error).
-- **`successBg` and `warningBg` are 1.3% apart in luminance** (90.6% vs 89.3%). Desaturated — in
-  greyscale, or for a viewer with severe colour vision deficiency — they are the same. Never convey a
-  status by its tint alone: pair it with an icon, a label, or its `Fg` colour.
-
-> **Never put text on a hand-rolled `color-mix()` surface.** No single token stays readable on such a
-> tint in both modes: the one that passes on the light tint fails on the dark one. Use the matching
-> `<status>Bg` / `<status>Fg` pair — that is what `infoBg` / `infoFg` exists for.
-
-### Spacing — 4dp grid
-
-| Token | Value |
+| Pair | Minimum |
 |---|---|
-| `xs` | 4px |
-| `sm` | 8px |
-| `s12` | 12px |
-| `md` | 16px |
-| `s20` | 20px |
-| `lg` | 24px |
-| `xl` | 32px |
+| `foreground`, `textMuted`, `primary`, `primaryHover` on `background` and `elevated` | 4.5:1 |
+| `background` on `primary`, each `<status>Fg` on its `<status>Bg` | 4.5:1 |
+| accents, `border` on `background` and `elevated` | 3:1 |
 
-Need a value that is not on the scale? Take the nearest step. Do **not** add an off-grid token, and
-do not hardcode a px value to work around the grid.
+### Scales
 
-### Radii
-
-| Token | Value | Usage |
-|---|---|---|
-| `sm` | 4px | Micro-elements, skeletons |
-| `md` | 8px | Buttons, inputs, selects |
-| `lg` | 12px | Cards, modals, sidebar, flow nodes |
-| `full` | 9999px | Pills, badges, avatars |
-
-### Typography
-
-Two families only:
-
-- `nativeFont` — system stack, **all text**.
-- `rowdies` — `var(--rowdies), serif`, **display only**: the TaxDOM wordmark, the blog search field
-  and the headline figures of the web simulators.
-
-| Token | Value | Usage |
-|---|---|---|
-| `headline-lg` | 1.5rem (24px) | Page titles |
-| `headline-md` | 1.125rem (18px) | Section titles |
-| `body-md` | 1rem (16px) | Body text |
-| `body-sm` | 0.875rem (14px) | Secondary text |
-| `label-md` | 0.75rem (12px) | Labels, badges, metadata |
-
-### Sizes
-
-| Token | Value |
+| Scale | Tokens |
 |---|---|
-| `navbarHeight` | 95px |
-| `maxWidth` | 2400px |
-| `toolIcon` | 48px |
-
-### Keyframes
-
-`fadeIn`, `rotate`, `skeleton`, `skeleton-shimmer`, `spin`, `pulse`, `highlightPulse`.
-
----
+| `spacing` | `xs` 4, `sm` 8, `s12` 12, `md` 16, `s20` 20, `lg` 24, `xl` 32 (px) |
+| `radii` | `sm` 4px skeletons, `md` 8px buttons and inputs, `lg` 12px cards and modals, `full` pills and avatars |
+| `fontSizes` | `headline-lg` 24px, `headline-md` 18px, `body-md` 16px, `body-sm` 14px, `label-md` 12px (defined in rem) |
+| `fonts` | `nativeFont` for all text; `rowdies` only for the wordmark, blog search and simulator headline figures |
+| `sizes` | `navbarHeight` 95px, `maxWidth` 2400px, `toolIcon` 48px |
+| keyframes | `fadeIn`, `popIn`, `rotate`, `spin`, `pulse`, `highlightPulse`, `skeleton`, `skeleton-shimmer` |
 
 ## 7. Dark mode
 
-Two color-mode conditions are defined in `packages/ui/preset.js`:
-
-```
-light: ".light &"
-dark:  ".dark &, [data-theme="dark"] &"
-```
-
-They exist for residual cases. **The rule is to rely on semantic tokens**, which already handle both
-modes. Hand-writing `.dark &` is a sign that a token is missing, or that the wrong one is being used.
+Automatic through color tokens. Needing `_dark` usually means a token is missing or misused.
 
 ## 8. Responsive
 
-Plain `@media` keys inside `base` — Panda's breakpoint conditions are not used.
+Use `"@media (width < 768px)"` keys inside `base`, and `clamp()` for fluid sizes. For anything tied to
+the floating mobile tab bar, use `_touch` (narrow viewports and touch devices) instead of a query.
 
-The one exception is `_touch`, defined in `packages/ui/preset.js`: the layout contract of the
-floating mobile tab bar (narrow viewports and every touch device). Every rule that depends on that
-layout uses `_touch` instead of repeating the query, `globalCss` included.
+## 9. Before merging
 
-```
-touch: "@media (width < 768px), (hover: none) and (pointer: coarse)"
-```
-
-```ts
-base: {
-  "@media (width < 768px)": {
-    gridTemplateColumns: "1fr",
-  },
-}
-```
-
-Fluid sizing with `clamp()`:
-
-```ts
-fontSize: "clamp(0.875rem, 0.85rem + 0.09vw, 1rem)",
-```
-
----
-
-## 9. Checklist before merging a styling PR
-
-- [ ] No hardcoded hex / rgb — `grep -nE '#[0-9a-fA-F]{3,6}'` over the diff.
-- [ ] No hardcoded spacing or radius that matches an existing token.
-- [ ] Every spacing value introduced is a multiple of 4.
-- [ ] No token added without a consumer, no orphaned token left behind.
-- [ ] `"{colors.x}"` inside `styled`, `token("colors.x")` in JS.
-- [ ] No hand-written `var(--…)` outside Astro `<style>` blocks.
-- [ ] Muted text uses `textMuted`, not `border` or `elevated`.
-- [ ] No border on a component at rest — `border` is for dividers and interaction states.
-- [ ] Interactive elements have `focus-visible`.
-- [ ] Checked in light **and** dark mode.
-- [ ] `typecheck` and `lint` pass for the affected apps.
-
-### Tooling
+Check light **and** dark mode, then run `typecheck` and `lint` for the affected apps. Nothing enforces
+the rules above automatically, so grep the diff for hex values and run:
 
 ```bash
-# color tokens referenced in code but not defined in the theme
+# color tokens used in code: each must exist in semantic-tokens.ts
 grep -rhoE '(\{|token(\.var)?\(["'"'"']?)colors\.[a-zA-Z0-9]+' apps/*/src \
   | sed -E 's/.*colors\.//' | sort -u
-# compare against packages/ui/theme/semantic-tokens.ts
 
-# spacing / radius values that bypass a token
+# raw spacing and radii (known backlog: 173)
 grep -rnE '^\s*(gap|padding|margin|borderRadius): "[^"]*[0-9]+px' apps/*/src \
   --include='*.tsx' | grep -v '{'
 ```
 
-`pnpm design:lint` validates `docs/DESIGN.md` against the `@google/design.md` schema.
+Existing code still breaks some of these rules: do not copy it as a precedent.
 
-There is currently **no automated check** for the rules above — they are reviewed by hand against
-the checklist. A known backlog exists: 183 raw spacing/radius values (second command above) and
-interactive elements still missing a `focus-visible` state.
-
-A Panda MCP server is also available. `get_config`, `get_tokens` and `get_semantic_tokens` report
-the **resolved** theme — useful to confirm what the engine actually sees rather than what the source
-suggests. Note that `get_usage_report` only works when the server resolves a config whose `include`
-paths exist, i.e. when it runs from an app directory rather than the repo root.
+`pnpm design:lint` validates `docs/DESIGN.md`. The Panda MCP server shows the resolved theme, but it
+runs in `apps/web`: a token it reports as unused may still be used by `dashboard` or `blog`.
