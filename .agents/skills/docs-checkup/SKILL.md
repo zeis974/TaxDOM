@@ -48,8 +48,8 @@ in those three files from the actual repo state and fixes what's drifted.
   each app's `panda.config.ts` for the Panda claim, route directories, the auth-schema generation
   script. A gotcha naming a dependency that's installed but never wired into config (no config
   flag, no import) is stale — remove it, don't leave it as aspirational.
-- **Trailing pointers** (`docs/STYLING.md`, `docs/COMMITS.md`, `DESIGN.md`) still exist at those
-  paths, and `pnpm design:lint` still lints `DESIGN.md`. Its Overview still names the right stack
+- **Trailing pointers** (`docs/STYLING.md`, `docs/COMMITS.md`, `docs/DESIGN.md`) still exist at those
+  paths, and `pnpm design:lint` still lints `docs/DESIGN.md`. Its Overview still names the right stack
   for web, dashboard and blog — `design:lint` checks structure and tokens, never prose.
 
 ```bash
@@ -81,7 +81,7 @@ python3 -c "import json;print(json.load(open('biome.json'))['files']['includes']
 - **Backlog counts** (raw spacing/radius values, missing `focus-visible`) are point-in-time and
   drift fast — regenerate them with the two commands in STYLING.md §9 rather than trusting the
   written numbers.
-- **Code vs `DESIGN.md`** — STYLING.md states code in `packages/ui/theme/` wins on conflict; spot
+- **Code vs `docs/DESIGN.md`** — STYLING.md states code in `packages/ui/theme/` wins on conflict; spot
   check a handful of values rather than diffing every one.
 
 ```bash
