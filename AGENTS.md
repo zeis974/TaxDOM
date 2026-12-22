@@ -43,7 +43,7 @@ Only commands with a non-obvious prerequisite or side effect belong here; the re
 
 ## Design system
 
-All tokens live in `packages/ui/theme/`. Before writing or modifying any styles, read `docs/STYLING.md`. `DESIGN.md` at the root is the design spec (colors, typography) checked by `pnpm design:lint`.
+All tokens live in `packages/ui/theme/`. Before writing or modifying any styles, read `docs/STYLING.md`. `docs/DESIGN.md` is the design spec (colors, typography) checked by `pnpm design:lint`.
 
 ## Commits & PRs
 

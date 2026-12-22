@@ -4,7 +4,7 @@
 > If a styling need does not fit within it, change this file first — do not work around it.
 
 Values live in `packages/ui/theme/`; this document describes **how** to use them.
-`DESIGN.md` (repo root) describes visual intent. When the two disagree, the code in
+`docs/DESIGN.md` describes visual intent. When the two disagree, the code in
 `packages/ui/theme/` wins and the wrong document must be fixed in the same PR.
 
 ---
@@ -396,7 +396,7 @@ grep -rnE '^\s*(gap|padding|margin|borderRadius): "[^"]*[0-9]+px' apps/*/src \
   --include='*.tsx' | grep -v '{'
 ```
 
-`pnpm design:lint` validates `DESIGN.md` against the `@google/design.md` schema.
+`pnpm design:lint` validates `docs/DESIGN.md` against the `@google/design.md` schema.
 
 There is currently **no automated check** for the rules above — they are reviewed by hand against
 the checklist. A known backlog exists: 183 raw spacing/radius values (second command above) and
