@@ -211,7 +211,7 @@ test.group("Parcel calculation", (group) => {
     assert.equal(response.body().carrierFee, 10)
   })
 
-  test("charges 21 € of Chronopost fee at or above 100 €", async ({ client, assert }) => {
+  test("charges 21 € of Chronopost fee from 100 € to 1000 €", async ({ client, assert }) => {
     await seedCatalogue()
 
     const response = await client
@@ -223,6 +223,20 @@ test.group("Parcel calculation", (group) => {
 
     response.assertStatus(200)
     assert.equal(response.body().carrierFee, 21)
+  })
+
+  test("charges 29 € of Chronopost fee from 1000 €", async ({ client, assert }) => {
+    await seedCatalogue()
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 995, transporter: "CHRONOPOST" }),
+      )
+
+    response.assertStatus(200)
+    assert.equal(response.body().carrierFee, 29)
   })
 
   test("charges 21 € of Chronopost fee between individuals under 100 €", async ({

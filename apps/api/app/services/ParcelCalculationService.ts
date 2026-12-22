@@ -23,6 +23,7 @@ const COLISSIMO_CARRIER_FEE = 5
 
 // CHRONOPOST
 const CHRONOPOST_CARRIER_FEE_INF_1000 = 21
+const CHRONOPOST_CARRIER_FEE_SUP_1000 = 29
 const CHRONOPOST_CARRIER_FEE = 10
 
 const EU_COUNTRIES = [
@@ -104,7 +105,7 @@ export class ParcelCalculationService {
     if (dutyPrice < 100 && !isBetweenIndividuals) {
       return CHRONOPOST_CARRIER_FEE
     }
-    return CHRONOPOST_CARRIER_FEE_INF_1000
+    return dutyPrice < 1000 ? CHRONOPOST_CARRIER_FEE_INF_1000 : CHRONOPOST_CARRIER_FEE_SUP_1000
   }
 
   async calculate(input: ParcelCalculationInput): Promise<ParcelSimulatorResult> {
