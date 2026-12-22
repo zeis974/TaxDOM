@@ -29,24 +29,6 @@ export class UnsupportedMerchantError extends ApplicationException {
   }
 }
 
-export class ValidationError extends ApplicationException {
-  constructor(message: string) {
-    super(message, 422, "VALIDATION_ERROR")
-  }
-}
-
-export class UnauthorizedError extends ApplicationException {
-  constructor(message: string) {
-    super(message, 401, "UNAUTHORIZED")
-  }
-}
-
-export class ForbiddenError extends ApplicationException {
-  constructor(message: string) {
-    super(message, 403, "FORBIDDEN")
-  }
-}
-
 export class InternalServerError extends ApplicationException {
   constructor(message: string) {
     super(message, 500, "INTERNAL_ERROR")

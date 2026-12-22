@@ -1,6 +1,6 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
-import { BadRequestError } from "#exceptions/ServiceErrors"
+import { assertUuidParam } from "#lib/uuid_param"
 import { OriginService } from "#services/OriginService"
 import { createOriginValidator, updateOriginValidator } from "#validators/OriginValidator"
 
@@ -31,21 +31,15 @@ export default class OriginsController {
   }
 
   async update({ params, request, response }: HttpContext) {
-    const originIdParam: string = params.id
-    if (!originIdParam) {
-      throw new BadRequestError("Paramètre manquant")
-    }
+    const originId = assertUuidParam(params.id, "ID d'origine invalide")
     const validatedData = await request.validateUsing(updateOriginValidator)
-    const origin = await this.originService.update(originIdParam, validatedData)
+    const origin = await this.originService.update(originId, validatedData)
     return response.status(200).json({ message: "Origine mise à jour", origin })
   }
 
   async destroy({ params, response }: HttpContext) {
-    const originIdParam: string = params.id
-    if (!originIdParam) {
-      throw new BadRequestError("Paramètre manquant")
-    }
-    await this.originService.delete(originIdParam)
+    const originId = assertUuidParam(params.id, "ID d'origine invalide")
+    await this.originService.delete(originId)
     return response.status(200).json({ message: "Origine supprimée" })
   }
 }

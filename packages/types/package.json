@@ -8,7 +8,8 @@
     ".": {
       "import": "./src/index.ts",
       "require": "./src/index.ts"
-    }
+    },
+    "./countryFlags": "./src/countryFlags.ts"
   },
   "files": [
     "src"

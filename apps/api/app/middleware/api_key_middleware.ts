@@ -1,7 +1,7 @@
 import crypto from "node:crypto"
 import type { HttpContext } from "@adonisjs/core/http"
-import type { NextFn } from "@adonisjs/core/types/http"
 import logger from "@adonisjs/core/services/logger"
+import type { NextFn } from "@adonisjs/core/types/http"
 import env from "#start/env"
 
 const WWW_AUTH_HEADER = "ApiKey"

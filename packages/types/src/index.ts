@@ -1,4 +1,6 @@
-export * from "./countryFlags"
+/** Flag lookup lives in its own module, reached through the package's
+ * `./countryFlags` subpath: a `.js` relative import would break Next's bundler. */
+export * from "@taxdom/types/countryFlags"
 
 export type Origin = {
   originID: string

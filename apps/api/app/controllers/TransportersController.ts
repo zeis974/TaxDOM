@@ -1,6 +1,6 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
-import { BadRequestError } from "#exceptions/ServiceErrors"
+import { assertUuidParam } from "#lib/uuid_param"
 import { TransporterService } from "#services/TransporterService"
 import {
   CreateTransporterValidator,
@@ -24,11 +24,8 @@ export default class TransportersController {
   }
 
   async show({ params }: HttpContext) {
-    const { id } = params
-    if (!id) {
-      throw new BadRequestError("ID du transporteur requis")
-    }
-    return await this.transporterService.findById(id)
+    const transporterId = assertUuidParam(params.id, "ID du transporteur invalide")
+    return await this.transporterService.findById(transporterId)
   }
 
   async store({ request, response }: HttpContext) {
@@ -38,21 +35,15 @@ export default class TransportersController {
   }
 
   async update({ params, request }: HttpContext) {
-    const { id } = params
-    if (!id) {
-      throw new BadRequestError("ID du transporteur requis")
-    }
+    const transporterId = assertUuidParam(params.id, "ID du transporteur invalide")
     const payload = await request.validateUsing(UpdateTransporterValidator)
-    const transporter = await this.transporterService.update(id, payload)
+    const transporter = await this.transporterService.update(transporterId, payload)
     return { message: "Transporteur mis à jour", transporter }
   }
 
   async destroy({ params }: HttpContext) {
-    const { id } = params
-    if (!id) {
-      throw new BadRequestError("ID du transporteur requis")
-    }
-    await this.transporterService.delete(id)
+    const transporterId = assertUuidParam(params.id, "ID du transporteur invalide")
+    await this.transporterService.delete(transporterId)
     return { message: "Transporteur supprimé" }
   }
 }

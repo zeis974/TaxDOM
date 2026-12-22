@@ -1,7 +1,7 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
 
-import { BadRequestError } from "#exceptions/ServiceErrors"
+import { assertUuidParam } from "#lib/uuid_param"
 import { TerritoryService } from "#services/TerritoryService"
 import { createTerritoryValidator, updateTerritoryValidator } from "#validators/TerritoryValidator"
 
@@ -26,11 +26,8 @@ export default class TerritoriesController {
   }
 
   async show({ params }: HttpContext) {
-    const territoryIdParam: string = params.id
-    if (!territoryIdParam) {
-      throw new BadRequestError("Paramètre manquant")
-    }
-    return this.territoryService.findById(territoryIdParam)
+    const territoryId = assertUuidParam(params.id, "ID de territoire invalide")
+    return this.territoryService.findById(territoryId)
   }
 
   async store({ request, response }: HttpContext) {
@@ -40,21 +37,15 @@ export default class TerritoriesController {
   }
 
   async update({ params, request, response }: HttpContext) {
-    const territoryIdParam: string = params.id
-    if (!territoryIdParam) {
-      throw new BadRequestError("Paramètre manquant")
-    }
+    const territoryId = assertUuidParam(params.id, "ID de territoire invalide")
     const validatedData = await request.validateUsing(updateTerritoryValidator)
-    const territory = await this.territoryService.update(territoryIdParam, validatedData)
+    const territory = await this.territoryService.update(territoryId, validatedData)
     return response.status(200).json({ message: "Territoire mis à jour", territory })
   }
 
   async destroy({ params, response }: HttpContext) {
-    const territoryIdParam: string = params.id
-    if (!territoryIdParam) {
-      throw new BadRequestError("Paramètre manquant")
-    }
-    await this.territoryService.delete(territoryIdParam)
+    const territoryId = assertUuidParam(params.id, "ID de territoire invalide")
+    await this.territoryService.delete(territoryId)
     return response.status(200).json({ message: "Territoire supprimé" })
   }
 }

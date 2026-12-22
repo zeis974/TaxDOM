@@ -7,6 +7,7 @@ import type * as schema from "#database/schema"
 import { categories, origins, products, templateProducts, territories } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
 import { normalizeName } from "#lib/normalize_name"
+import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -323,6 +324,7 @@ export class ProductService {
       return created
     })
 
+    await invalidateTaxesCache()
     return mapProduct(productData)
   }
 
@@ -387,6 +389,7 @@ export class ProductService {
       return updated
     })
 
+    await invalidateTaxesCache()
     return mapProduct(productData)
   }
 
@@ -420,6 +423,8 @@ export class ProductService {
 
       await tx.delete(products).where(eq(products.productID, productId))
     })
+
+    await invalidateTaxesCache()
   }
 
   /**

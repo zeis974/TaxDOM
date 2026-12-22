@@ -6,6 +6,7 @@ import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
 import { origins, products } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
+import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -170,6 +171,8 @@ export class OriginService {
       throw new NotFoundError("Origine introuvable")
     }
 
+    await invalidateTaxesCache()
+
     return {
       originID: updated.originID,
       name: updated.originName,
@@ -196,5 +199,7 @@ export class OriginService {
       }
       throw err
     }
+
+    await invalidateTaxesCache()
   }
 }

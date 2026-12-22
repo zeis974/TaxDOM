@@ -6,6 +6,7 @@ import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
 import { products, territories } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
+import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -177,6 +178,8 @@ export class TerritoryService {
       throw new NotFoundError("Territoire introuvable")
     }
 
+    await invalidateTaxesCache()
+
     return {
       territoryID: updated.territoryID,
       territoryName: updated.territoryName,
@@ -202,5 +205,7 @@ export class TerritoryService {
       }
       throw err
     }
+
+    await invalidateTaxesCache()
   }
 }
