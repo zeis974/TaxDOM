@@ -132,10 +132,18 @@ def parse_rows(html: str, crawled_at: str) -> list[dict]:
     return rows
 
 
-def serialize_token(body: bytes, fallback: str) -> str:
-    """RITA carries the search state in a serialized Java object, refreshed on every step."""
-    match = SERIALIZE_RE.search(body.decode("iso-8859-1"))
-    return match.group(1) if match else fallback
+def checked_token(resp, step: str) -> str:
+    """RITA carries the search state in a serialized Java object, refreshed on every step.
+
+    A step that fails would leave the search short of a code or a territory, so the
+    whole batch fails instead of being saved and skipped on later runs.
+    """
+    if resp.status != 200:
+        raise RuntimeError(f"HTTP {resp.status} on {step}")
+    match = SERIALIZE_RE.search(resp.body.decode("iso-8859-1"))
+    if not match:
+        raise RuntimeError(f"No search state returned by {step}")
+    return match.group(1)
 
 
 def fetch_batch(session, codes: list[str], date_critere: str) -> str:
@@ -145,7 +153,7 @@ def fetch_batch(session, codes: list[str], date_critere: str) -> str:
         stealthy_headers=True,
         timeout=90,
     )
-    token = serialize_token(resp.body, "")
+    token = checked_token(resp, "init")
 
     for code in codes[1:]:
         resp = session.post(
@@ -153,7 +161,7 @@ def fetch_batch(session, codes: list[str], date_critere: str) -> str:
             data={"serializeRecherche": token, "nomenclatureCritere": code, "dateCritere": date_critere},
             timeout=90,
         )
-        token = serialize_token(resp.body, token)
+        token = checked_token(resp, f"adding code {code}")
 
     for territory in TERRITORIES:
         resp = session.post(
@@ -161,7 +169,7 @@ def fetch_batch(session, codes: list[str], date_critere: str) -> str:
             data={"serializeRecherche": token, "territoireCritere": territory, "dateCritere": date_critere},
             timeout=90,
         )
-        token = serialize_token(resp.body, token)
+        token = checked_token(resp, f"adding territory {territory}")
 
     resp = session.post(
         f"{BASE_URL}/ajaxSubmitForm.action",
