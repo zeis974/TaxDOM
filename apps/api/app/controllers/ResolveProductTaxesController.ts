@@ -57,6 +57,7 @@ export default class ResolveProductTaxesController {
         )
         taxes = await taxesService.getTaxesForCategory({
           categoryID: exact.categoryID,
+          nomenclatureCode: exact.nomenclatureCode,
           label: exact.categoryName,
           origin: payload.origin,
           territory: payload.territory,

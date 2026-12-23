@@ -96,6 +96,7 @@ export type ProductSearchHit = {
   productName: string
   categoryID: string
   categoryName: string
+  nomenclatureCode: string | null
 }
 
 export type CategoryDistributionResult = {
@@ -171,6 +172,7 @@ export class ProductService {
         productName: products.productName,
         categoryID: products.categoryID,
         categoryName: categories.categoryName,
+        nomenclatureCode: products.nomenclatureCode,
       })
       .from(products)
       .innerJoin(categories, eq(products.categoryID, categories.categoryID))

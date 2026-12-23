@@ -13,7 +13,7 @@ type DB = NodePgDatabase<typeof schema>
 
 const CACHE_TTL_SECONDS = 3600
 // Bumped when the resolution changes so stale results are not served for an hour.
-const CACHE_VERSION = "v2"
+const CACHE_VERSION = "v3"
 
 const CACHE_KEY_PREFIXES = ["product_taxes:", "category_taxes:"] as const
 
@@ -48,6 +48,8 @@ export type ProductTaxesInput = {
 
 export type CategoryTaxesInput = {
   categoryID: string
+  /** Code of the exact product being priced, preferred over the category's. */
+  nomenclatureCode?: string | null
   label: string
   origin: string
   territory: string
@@ -167,16 +169,16 @@ export class GetProductTaxesService {
   }
 
   /**
-   * Resolves taxes from a category rather than a specific product, through the
-   * category's representative nomenclature code. Origin only gates availability,
-   * and per-product codes do not apply here. Used by the unified resolver when
-   * the input maps to a category but not an exact product.
+   * Resolves taxes from a category rather than a product row, through the given
+   * product code or the category's representative one. Origin only gates
+   * availability. Used by the unified resolver when the input maps to a category,
+   * or to a product with no row for this origin and territory.
    */
   async getTaxesForCategory(input: CategoryTaxesInput): Promise<ProductTaxesSimulatorResult> {
     const originName = input.origin.toUpperCase()
     const territoryName = input.territory.toUpperCase()
 
-    const cacheKey = `category_taxes:${CACHE_VERSION}:${input.categoryID}:${originName}:${territoryName}`
+    const cacheKey = `category_taxes:${CACHE_VERSION}:${input.categoryID}:${input.nomenclatureCode ?? ""}:${originName}:${territoryName}`
 
     let cached: string | null = null
     try {
@@ -225,7 +227,11 @@ export class GetProductTaxesService {
 
     const result: ProductTaxesSimulatorResult = {
       product: input.label,
-      taxes: await this.resolveTaxes(row.categoryCode, territoryName, row),
+      taxes: await this.resolveTaxes(
+        input.nomenclatureCode ?? row.categoryCode,
+        territoryName,
+        row,
+      ),
     }
 
     try {

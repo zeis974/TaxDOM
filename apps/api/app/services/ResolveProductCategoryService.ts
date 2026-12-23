@@ -17,6 +17,7 @@ export type ExactProduct = {
   productName: string
   categoryID: string
   categoryName: string
+  nomenclatureCode: string | null
 }
 
 export type CategoryMatch = {
@@ -97,6 +98,7 @@ export class ResolveProductCategoryService {
             productName: exactHit.productName,
             categoryID: exactHit.categoryID,
             categoryName: exactHit.categoryName,
+            nomenclatureCode: exactHit.nomenclatureCode,
           }
         : undefined,
       candidates,
