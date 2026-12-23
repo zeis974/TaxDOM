@@ -120,16 +120,23 @@ export class ParcelCalculationService {
     }
 
     const resolver = new RitaTaxResolverService(this.db)
-    const ratesByName = new Map<string, ResolvedTaxes>()
+    // Product names are not unique: the first row of each one wins.
+    const firstResults = new Map<string, (typeof productResults)[number]>()
     for (const result of productResults) {
-      if (ratesByName.has(result.productName)) continue
-      const code = result.productCode ?? result.categoryCode
-      const resolved = code ? await resolver.resolve(code, territory) : null
-      ratesByName.set(
-        result.productName,
-        resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
-      )
+      if (!firstResults.has(result.productName)) firstResults.set(result.productName, result)
     }
+    const ratesByName = new Map<string, ResolvedTaxes>(
+      await Promise.all(
+        [...firstResults.values()].map(async (result): Promise<[string, ResolvedTaxes]> => {
+          const code = result.productCode ?? result.categoryCode
+          const resolved = code ? await resolver.resolve(code, territory) : null
+          return [
+            result.productName,
+            resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
+          ]
+        }),
+      ),
+    )
 
     // Each product is taxed at its own rates; delivery is spread pro rata to value,
     // since it is part of the customs value of every item in the parcel.

@@ -333,6 +333,38 @@ test.group("Parcel calculation", (group) => {
     })
   }
 
+  test("taxes a name shared by several products at its first category's rates", async ({
+    client,
+    assert,
+  }) => {
+    await seedCatalogue()
+    const [product] = await db.select().from(products)
+    const [tax] = await db
+      .insert(taxes)
+      .values({ tva: "20.00", om: "20.00", omr: "20.00" })
+      .returning()
+    const [category] = await db
+      .insert(categories)
+      .values({ categoryName: "ALIMENTATION", taxID: tax.taxID })
+      .returning()
+    await db.insert(products).values({
+      productName: "ROUTEUR WIFI / BOX INTERNET",
+      categoryID: category.categoryID,
+      originID: product.originID,
+      territoryID: product.territoryID,
+    })
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 0, price: 100, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(200)
+    assert.deepEqual(response.body().amounts, { om: 20, omr: 20, tva: 20 })
+  })
+
   test("reports a business Chronopost parcel as possibly taxed", async ({ client, assert }) => {
     await seedCatalogue()
 
