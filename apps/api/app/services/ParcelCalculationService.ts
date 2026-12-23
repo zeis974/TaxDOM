@@ -194,6 +194,7 @@ export class ParcelCalculationService {
       dutyPrice,
       products,
       totalTaxes,
+      amounts: { om: omPrice, omr: omrPrice, tva: tvaPrice },
       taxes: {
         applicable: taxApplicability,
         om,

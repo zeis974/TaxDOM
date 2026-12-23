@@ -95,6 +95,7 @@ test.group("Parcel simulator", (group) => {
     response.assertBodyContains({
       dutyPrice: 440,
       totalTaxes: 32 + 11 + 37,
+      amounts: { om: 32, omr: 11, tva: 37 },
       taxes: { om: 7.25, omr: 2.5, tva: 8.5 },
     })
   })
