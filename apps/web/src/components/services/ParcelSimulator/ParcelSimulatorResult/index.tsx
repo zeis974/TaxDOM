@@ -19,9 +19,7 @@ export default function ParcelSimulatorResult() {
   const { applicable: taxesApplicability, privateCustomer: isBetweenIndividuals } = result.taxesInfo
   const isTaxed = taxesApplicability !== "no"
 
-  const omrPrice = Math.round((result.dutyPrice * result.taxes.omr) / 100)
-  const omPrice = Math.round((result.dutyPrice * result.taxes.om) / 100)
-  const tvaPrice = Math.round((result.dutyPrice * result.taxes.tva) / 100)
+  const { om: omPrice, omr: omrPrice, tva: tvaPrice } = result.amounts
 
   const estimatedTotal = result.totalTaxes.toFixed(2)
 
