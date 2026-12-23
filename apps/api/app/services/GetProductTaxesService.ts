@@ -7,10 +7,13 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import type * as schema from "#database/schema"
 import { categories, origins, products, taxes, territories } from "#database/schema"
 import { NotFoundError } from "#exceptions/ServiceErrors"
+import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
 type DB = NodePgDatabase<typeof schema>
 
 const CACHE_TTL_SECONDS = 3600
+// Bumped when the resolution changes so stale results are not served for an hour.
+const CACHE_VERSION = "v3"
 
 const CACHE_KEY_PREFIXES = ["product_taxes:", "category_taxes:"] as const
 
@@ -45,6 +48,8 @@ export type ProductTaxesInput = {
 
 export type CategoryTaxesInput = {
   categoryID: string
+  /** Code of the exact product being priced, preferred over the category's. */
+  nomenclatureCode?: string | null
   label: string
   origin: string
   territory: string
@@ -58,7 +63,7 @@ export class GetProductTaxesService {
     const originName = input.origin.toUpperCase()
     const territoryName = input.territory.toUpperCase()
 
-    const cacheKey = `product_taxes:${productName}:${originName}:${territoryName}`
+    const cacheKey = `product_taxes:${CACHE_VERSION}:${productName}:${originName}:${territoryName}`
 
     let cached: string | null = null
     try {
@@ -75,6 +80,8 @@ export class GetProductTaxesService {
         tva: taxes.tva,
         om: taxes.om,
         omr: taxes.omr,
+        productCode: products.nomenclatureCode,
+        categoryCode: categories.nomenclatureCode,
       })
       .from(products)
       .innerJoin(categories, eq(products.categoryID, categories.categoryID))
@@ -131,11 +138,7 @@ export class GetProductTaxesService {
 
     const result: ProductTaxesSimulatorResult = {
       product: productName,
-      taxes: {
-        tva: Number(row.tva),
-        om: Number(row.om),
-        omr: Number(row.omr),
-      },
+      taxes: await this.resolveTaxes(row.productCode ?? row.categoryCode, territoryName, row),
     }
 
     try {
@@ -148,16 +151,34 @@ export class GetProductTaxesService {
   }
 
   /**
-   * Resolves taxes from a category rather than a specific product. Tax rates
-   * live on the category (`category.taxID`); origin/territory only gate
-   * availability, and per-product overrides do not apply here. Used by the
-   * unified resolver when the input maps to a category but not an exact product.
+   * RITA rates of `code` in the territory, falling back to the category's `taxes`
+   * row when there is no code or RITA lacks one of the three rates.
+   */
+  private async resolveTaxes(
+    code: string | null,
+    territoryName: string,
+    fallback: { tva: string; om: string; omr: string },
+  ): Promise<ResolvedTaxes> {
+    const resolved = code
+      ? await new RitaTaxResolverService(this.db).resolve(code, territoryName)
+      : null
+    if (resolved) return resolved
+
+    logger.warn("[RITA TAX MISS] code=%s territory=%s, using category taxes", code, territoryName)
+    return { tva: Number(fallback.tva), om: Number(fallback.om), omr: Number(fallback.omr) }
+  }
+
+  /**
+   * Resolves taxes from a category rather than a product row, through the given
+   * product code or the category's representative one. Origin only gates
+   * availability. Used by the unified resolver when the input maps to a category,
+   * or to a product with no row for this origin and territory.
    */
   async getTaxesForCategory(input: CategoryTaxesInput): Promise<ProductTaxesSimulatorResult> {
     const originName = input.origin.toUpperCase()
     const territoryName = input.territory.toUpperCase()
 
-    const cacheKey = `category_taxes:${input.categoryID}:${originName}:${territoryName}`
+    const cacheKey = `category_taxes:${CACHE_VERSION}:${input.categoryID}:${input.nomenclatureCode ?? ""}:${originName}:${territoryName}`
 
     let cached: string | null = null
     try {
@@ -193,6 +214,7 @@ export class GetProductTaxesService {
         tva: taxes.tva,
         om: taxes.om,
         omr: taxes.omr,
+        categoryCode: categories.nomenclatureCode,
       })
       .from(categories)
       .innerJoin(taxes, eq(categories.taxID, taxes.taxID))
@@ -205,11 +227,11 @@ export class GetProductTaxesService {
 
     const result: ProductTaxesSimulatorResult = {
       product: input.label,
-      taxes: {
-        tva: Number(row.tva),
-        om: Number(row.om),
-        omr: Number(row.omr),
-      },
+      taxes: await this.resolveTaxes(
+        input.nomenclatureCode ?? row.categoryCode,
+        territoryName,
+        row,
+      ),
     }
 
     try {

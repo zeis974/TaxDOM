@@ -99,7 +99,7 @@ export default defineConfig({
   | the production build.
   |
   */
-  metaFiles: [],
+  metaFiles: [{ pattern: "database/seeds/*.json", reloadServer: false }],
 
   hooks: {
     init: [

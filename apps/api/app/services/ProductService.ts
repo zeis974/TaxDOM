@@ -96,6 +96,7 @@ export type ProductSearchHit = {
   productName: string
   categoryID: string
   categoryName: string
+  nomenclatureCode: string | null
 }
 
 export type CategoryDistributionResult = {
@@ -127,7 +128,9 @@ function validateNomenclatureHierarchy(
   productCode: string,
   categoryCode: string | null | undefined,
 ): void {
-  if (!categoryCode) return
+  // A full 10-digit category code is the representative the simulator falls back
+  // on, not a prefix its products must share.
+  if (!categoryCode || categoryCode.length === 10) return
   if (!productCode.startsWith(categoryCode)) {
     throw new BadRequestError(
       `Le code SH produit "${productCode}" doit commencer par le préfixe de la catégorie "${categoryCode}"`,
@@ -169,6 +172,7 @@ export class ProductService {
         productName: products.productName,
         categoryID: products.categoryID,
         categoryName: categories.categoryName,
+        nomenclatureCode: products.nomenclatureCode,
       })
       .from(products)
       .innerJoin(categories, eq(products.categoryID, categories.categoryID))

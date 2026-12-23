@@ -163,6 +163,12 @@ export type ParcelSimulatorResult = {
   carrierFee: number
   dutyPrice: number
   totalTaxes: number
+  /** Euros charged per tax, rounded: with `carrierFee` they add up to `totalTaxes`. */
+  amounts: {
+    om: number
+    omr: number
+    tva: number
+  }
   taxes: {
     applicable: "yes" | "no" | "maybe"
     om: number

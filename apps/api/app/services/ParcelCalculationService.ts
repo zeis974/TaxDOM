@@ -5,11 +5,9 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import type * as schema from "#database/schema"
 import { categories, products as productsTable, taxes } from "#database/schema"
 import { NotFoundError } from "#exceptions/ServiceErrors"
+import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
 type DB = NodePgDatabase<typeof schema>
-
-// TODO(business): applying a single category's rates to the whole parcel is a
-// pending business decision.
 
 // As of April 1, 2023, the "franchise threshold" was raised to 400 euros
 const FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS = 400
@@ -66,6 +64,7 @@ export type ParcelCalculationInput = {
   deliveryPrice: number
   origin: string
   products: ParcelProductInput[]
+  territory: string
   transporter: string
 }
 
@@ -109,7 +108,7 @@ export class ParcelCalculationService {
   }
 
   async calculate(input: ParcelCalculationInput): Promise<ParcelSimulatorResult> {
-    const { customer, deliveryPrice, origin, products, transporter } = input
+    const { customer, deliveryPrice, origin, products, territory, transporter } = input
 
     const totalProductPrice = products.reduce((acc, product) => acc + product.price, 0)
     const dutyPrice = totalProductPrice + deliveryPrice
@@ -125,8 +124,9 @@ export class ParcelCalculationService {
     const productNames = [...new Set(products.map((product) => product.name.toUpperCase()))]
     const productResults = await this.db
       .select({
-        productName: productsTable.productName,
-        categoryName: categories.categoryName,
+        productName: sql<string>`upper(${productsTable.productName})`,
+        productCode: productsTable.nomenclatureCode,
+        categoryCode: categories.nomenclatureCode,
         tva: taxes.tva,
         om: taxes.om,
         omr: taxes.omr,
@@ -137,25 +137,47 @@ export class ParcelCalculationService {
       .where(inArray(sql`upper(${productsTable.productName})`, productNames))
       .orderBy(sql`upper(${productsTable.productName})`, categories.categoryName)
 
-    const resolvedNames = new Set(productResults.map((result) => result.productName.toUpperCase()))
+    const resolvedNames = new Set(productResults.map((result) => result.productName))
     const missingNames = productNames.filter((name) => !resolvedNames.has(name))
 
     if (missingNames.length > 0) {
       throw new NotFoundError(`Produit(s) introuvable(s) : ${missingNames.join(", ")}`)
     }
 
-    const availableCategories = productResults.map((result) => ({
-      categoryName: result.categoryName,
-      tva: Number(result.tva),
-      om: Number(result.om),
-      omr: Number(result.omr),
-    }))
+    const resolver = new RitaTaxResolverService(this.db)
+    const ratesByName = new Map<string, ResolvedTaxes>()
+    for (const result of productResults) {
+      if (ratesByName.has(result.productName)) continue
+      const code = result.productCode ?? result.categoryCode
+      const resolved = code ? await resolver.resolve(code, territory) : null
+      ratesByName.set(
+        result.productName,
+        resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
+      )
+    }
 
-    const { tva, om, omr } = availableCategories[0]
+    // Each product is taxed at its own rates; delivery is spread pro rata to value,
+    // since it is part of the customs value of every item in the parcel.
+    const amounts = { om: 0, omr: 0, tva: 0 }
+    for (const product of products) {
+      const rates = ratesByName.get(product.name.toUpperCase()) as ResolvedTaxes
+      const share = totalProductPrice > 0 ? product.price / totalProductPrice : 0
+      const base = product.price + deliveryPrice * share
+      amounts.om += (base * rates.om) / 100
+      amounts.omr += (base * rates.omr) / 100
+      amounts.tva += (base * rates.tva) / 100
+    }
 
-    const omrPrice = Math.round((dutyPrice * omr) / 100)
-    const omPrice = Math.round((dutyPrice * om) / 100)
-    const tvaPrice = Math.round((dutyPrice * tva) / 100)
+    const omPrice = Math.round(amounts.om)
+    const omrPrice = Math.round(amounts.omr)
+    const tvaPrice = Math.round(amounts.tva)
+
+    // Effective rates over the whole parcel, equal to the product rates when they all match.
+    const effectiveRate = (amount: number) =>
+      dutyPrice > 0 ? Math.round((amount / dutyPrice) * 10000) / 100 : 0
+    const om = effectiveRate(amounts.om)
+    const omr = effectiveRate(amounts.omr)
+    const tva = effectiveRate(amounts.tva)
 
     let carrierFee = 0
 
@@ -172,6 +194,7 @@ export class ParcelCalculationService {
       dutyPrice,
       products,
       totalTaxes,
+      amounts: { om: omPrice, omr: omrPrice, tva: tvaPrice },
       taxes: {
         applicable: taxApplicability,
         om,

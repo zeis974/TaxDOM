@@ -257,3 +257,34 @@ export const TransporterFeeRulesRelations = relations(transporterFeeRules, ({ on
     references: [transporters.transporterID],
   }),
 }))
+
+export const customsDutyRates = pgTable(
+  "customs_duty_rates",
+  {
+    measureID: varchar("measure_id", { length: 40 }).notNull(),
+    territory: varchar("territory", { length: 10 }).notNull(),
+    domain: varchar("domain", { length: 20 }).notNull(),
+    measureType: varchar("measure_type", { length: 10 }).notNull(),
+    // Nomenclature prefix the measure attaches to ("" = every code). The code RITA
+    // displays is only the first queried code it matched, so this is the real link.
+    attachPrefix: varchar("attach_prefix", { length: 10 }).notNull(),
+    cana: varchar("cana", { length: 10 }),
+    country: varchar("country", { length: 10 }),
+    excludedCountries: varchar("excluded_countries"),
+    rate: decimal("rate", { precision: 10, scale: 3 }),
+    // Specific duties are not percentages ("[ 6.1 EUR / TNE 3 ] MIN : [ 30.49 EUR ]"),
+    // so rate stays null and the raw cell is the only source of truth.
+    rawRate: text("raw_rate"),
+    taxCode: varchar("tax_code", { length: 20 }),
+    legalBase: varchar("legal_base"),
+    startDate: date("start_date"),
+    endDate: date("end_date"),
+    crawledAt: date("crawled_at").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.measureID, table.territory] }),
+    index("customs_duty_rates_attachPrefix_idx").on(table.attachPrefix),
+    index("customs_duty_rates_territory_idx").on(table.territory),
+  ],
+)
