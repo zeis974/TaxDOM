@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
-import { eq, lt, sql } from "drizzle-orm"
+import { and, eq, inArray, lt, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
-import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
-import { customsDutyRates, ritaSyncRuns } from "#database/schema"
+import { customsDutyRates } from "#database/schema"
+import { attachPrefixesOf } from "#services/RitaTaxRules"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -12,6 +12,9 @@ const DATA_DIR =
   process.env.RITA_RATES_DATA_PATH ?? resolve(process.cwd(), "../../tools/data/rita/rates")
 
 const BATCH_SIZE = 500
+
+const rateKey = (row: { measureID: string; territory: string }) =>
+  `${row.measureID}|${row.territory}`
 
 export type ScrapedRate = {
   measureID: string
@@ -53,41 +56,55 @@ function toISODate(french: string | null): string | null {
 }
 
 export class RitaRatesService {
-  constructor(private db: DB) {}
+  constructor(
+    private db: DB,
+    private dataDir = DATA_DIR,
+  ) {}
 
-  /** Deduplicated by (measureID, territory) — a measure attaching above the queried
-   *  code shows up in every batch that touched its subtree. */
-  readExports(): { files: number; rows: Map<string, ScrapedRate> } {
-    const files = readdirSync(DATA_DIR).filter((f) => f.startsWith("batch_") && f.endsWith(".json"))
+  /** Deduplicated by (measureID, territory), newest crawl first: a measure attaching
+   *  above the queried code shows up in every batch that touched its subtree.
+   *  `codes` lists the nomenclature codes those batches queried. */
+  readExports(): { files: number; rows: Map<string, ScrapedRate>; codes: string[] } {
+    const files = readdirSync(this.dataDir).filter(
+      (f) => f.startsWith("batch_") && f.endsWith(".json"),
+    )
     const rows = new Map<string, ScrapedRate>()
+    const codes: string[] = []
 
     for (const file of files) {
-      const parsed = JSON.parse(readFileSync(resolve(DATA_DIR, file), "utf-8"))
+      const parsed = JSON.parse(readFileSync(resolve(this.dataDir, file), "utf-8"))
+      codes.push(...(parsed.codes as string[]))
       for (const row of parsed.rows as ScrapedRate[]) {
-        rows.set(`${row.measureID}|${row.territory}`, row)
+        const kept = rows.get(rateKey(row))
+        if (!kept || row.crawledAt >= kept.crawledAt) rows.set(rateKey(row), row)
       }
     }
 
-    return { files: files.length, rows }
+    return { files: files.length, rows, codes }
   }
 
   async import(options: { prune?: boolean } = {}): Promise<ImportResult> {
-    const runID = uuidv7()
-    await this.db
-      .insert(ritaSyncRuns)
-      .values({ id: runID, startedAt: new Date(), status: "running" })
+    const { files, rows, codes } = this.readExports()
+    if (rows.size === 0) {
+      throw new Error(
+        `No rate export found in ${this.dataDir} — run tools/scrape_rita_rates.py first`,
+      )
+    }
 
-    try {
-      const { files, rows } = this.readExports()
-      if (rows.size === 0) {
-        throw new Error(
-          `No rate export found in ${DATA_DIR} — run tools/scrape_rita_rates.py first`,
-        )
-      }
+    // A crawl resumed the next day leaves two dates in the export; pruning on
+    // either of them would delete the half stamped with the other.
+    const dates = [...new Set([...rows.values()].map((row) => row.crawledAt))].sort()
+    if (options.prune && dates.length > 1) {
+      throw new Error(
+        `Export spans several crawl dates (${dates.join(", ")}) — ` +
+          "re-crawl from an empty rates directory before pruning",
+      )
+    }
 
+    return this.db.transaction(async (tx) => {
       const existing = new Map(
         (
-          await this.db
+          await tx
             .select({
               measureID: customsDutyRates.measureID,
               territory: customsDutyRates.territory,
@@ -95,7 +112,7 @@ export class RitaRatesService {
               rawRate: customsDutyRates.rawRate,
             })
             .from(customsDutyRates)
-        ).map((r) => [`${r.measureID}|${r.territory}`, r.rate ?? r.rawRate]),
+        ).map((r) => [rateKey(r), r.rate ?? r.rawRate]),
       )
 
       const changed: RateChange[] = []
@@ -135,7 +152,7 @@ export class RitaRatesService {
       }))
 
       for (let i = 0; i < values.length; i += BATCH_SIZE) {
-        await this.db
+        await tx
           .insert(customsDutyRates)
           .values(values.slice(i, i + BATCH_SIZE))
           .onConflictDoUpdate({
@@ -159,38 +176,42 @@ export class RitaRatesService {
           })
       }
 
-      let pruned = 0
-      if (options.prune) {
-        // A crawl resumed the next day leaves two dates in the export; pruning on
-        // either of them would delete the half stamped with the other.
-        const dates = new Set([...rows.values()].map((row) => row.crawledAt))
-        if (dates.size > 1) {
-          throw new Error(
-            `Export spans several crawl dates (${[...dates].sort().join(", ")}) — ` +
-              "re-crawl from an empty rates directory before pruning",
-          )
-        }
-        const crawledAt = [...dates][0]
-        const deleted = await this.db
-          .delete(customsDutyRates)
-          .where(lt(customsDutyRates.crawledAt, crawledAt))
-          .returning({ measureID: customsDutyRates.measureID })
-        pruned = deleted.length
-      }
-
-      await this.db
-        .update(ritaSyncRuns)
-        .set({ finishedAt: new Date(), rowsImported: rows.size, status: "ok" })
-        .where(eq(ritaSyncRuns.id, runID))
+      const pruned = options.prune ? await this.prune(tx, codes, dates[0]) : 0
 
       return { files, rows: rows.size, inserted, changed, pruned }
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      await this.db
-        .update(ritaSyncRuns)
-        .set({ finishedAt: new Date(), rowsImported: 0, status: "error", errorMessage: message })
-        .where(eq(ritaSyncRuns.id, runID))
-      throw error
+    })
+  }
+
+  /**
+   * Deletes the rates older than the crawl that it should have returned: those
+   * attached to a prefix of a queried code. A partial crawl leaves the rest alone.
+   */
+  private async prune(tx: DB, codes: string[], crawledAt: string): Promise<number> {
+    const covered = new Set(codes.flatMap(attachPrefixesOf))
+    const older = await tx
+      .select({
+        measureID: customsDutyRates.measureID,
+        territory: customsDutyRates.territory,
+        attachPrefix: customsDutyRates.attachPrefix,
+      })
+      .from(customsDutyRates)
+      .where(lt(customsDutyRates.crawledAt, crawledAt))
+    const stale = older.filter((row) => covered.has(row.attachPrefix))
+
+    for (const [territory, group] of Map.groupBy(stale, (row) => row.territory)) {
+      for (let i = 0; i < group.length; i += BATCH_SIZE) {
+        const ids = group.slice(i, i + BATCH_SIZE).map((row) => row.measureID)
+        await tx
+          .delete(customsDutyRates)
+          .where(
+            and(
+              eq(customsDutyRates.territory, territory),
+              inArray(customsDutyRates.measureID, ids),
+            ),
+          )
+      }
     }
+
+    return stale.length
   }
 }
