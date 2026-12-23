@@ -24,36 +24,6 @@ const CHRONOPOST_CARRIER_FEE_INF_1000 = 21
 const CHRONOPOST_CARRIER_FEE_SUP_1000 = 29
 const CHRONOPOST_CARRIER_FEE = 10
 
-const EU_COUNTRIES = [
-  "ALLEMAGNE",
-  "AUTRICHE",
-  "BELGIQUE",
-  "BULGARIE",
-  "CHYPRE",
-  "CROATIE",
-  "DANEMARK",
-  "ESPAGNE",
-  "ESTONIE",
-  "FINLANDE",
-  "FRANCE",
-  "GRECE",
-  "HONGRIE",
-  "IRLANDE",
-  "ITALIE",
-  "LETTONIE",
-  "LITUANIE",
-  "LUXEMBOURG",
-  "MALTE",
-  "PAYS-BAS",
-  "POLOGNE",
-  "PORTUGAL",
-  "REPUBLIQUE TCHEQUE",
-  "ROUMANIE",
-  "SLOVAQUIE",
-  "SLOVENIE",
-  "SUEDE",
-] as const
-
 export type ParcelProductInput = {
   name: string
   price: number
@@ -71,22 +41,26 @@ export type ParcelCalculationInput = {
 export class ParcelCalculationService {
   constructor(private db: DB) {}
 
-  private isEUCountry(country: string): boolean {
-    return (EU_COUNTRIES as readonly string[]).includes(country.toUpperCase())
+  private async isEUOrigin(originName: string): Promise<boolean> {
+    const origin = await this.db.query.origins.findFirst({
+      where: (origins, { eq }) => eq(origins.originName, originName.toUpperCase()),
+      columns: { isEU: true },
+    })
+    return origin?.isEU ?? false
   }
 
   private getTaxApplicability({
     dutyPrice,
     isBetweenIndividuals,
-    origin,
+    isEU,
     transporter,
   }: {
     dutyPrice: number
     isBetweenIndividuals: boolean
-    origin: string
+    isEU: boolean
     transporter: string
   }): "yes" | "no" | "maybe" {
-    const franchiseThreshold = this.isEUCountry(origin)
+    const franchiseThreshold = isEU
       ? FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS
       : FRANCHISE_THRESHOLD_FROM_THIRD_COUNTRY
 
@@ -113,11 +87,12 @@ export class ParcelCalculationService {
     const totalProductPrice = products.reduce((acc, product) => acc + product.price, 0)
     const dutyPrice = totalProductPrice + deliveryPrice
     const isBetweenIndividuals = customer === "Oui"
+    const isEU = await this.isEUOrigin(origin)
 
     const taxApplicability = this.getTaxApplicability({
       dutyPrice,
       isBetweenIndividuals,
-      origin,
+      isEU,
       transporter,
     })
 
@@ -181,9 +156,9 @@ export class ParcelCalculationService {
 
     let carrierFee = 0
 
-    if (transporter === "CHRONOPOST" && this.isEUCountry(origin)) {
+    if (transporter === "CHRONOPOST" && isEU) {
       carrierFee = this.getChronopostFee(dutyPrice, isBetweenIndividuals)
-    } else if (transporter === "COLISSIMO" && this.isEUCountry(origin)) {
+    } else if (transporter === "COLISSIMO" && isEU) {
       carrierFee = COLISSIMO_CARRIER_FEE
     }
 
