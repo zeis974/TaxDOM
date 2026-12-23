@@ -5,6 +5,7 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import { categories, customsNomenclatures, products } from "#database/schema"
+import { normalizeName } from "#lib/normalize_name"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -67,8 +68,9 @@ export class CatalogueCategoriesService {
         const matchedNames = new Set(matched.map((row) => row.name))
         result.unmatchedProducts.push(...names.filter((name) => !matchedNames.has(name)))
 
+        const categoryName = normalizeName(entry.categoryName)
         let category = await tx.query.categories.findFirst({
-          where: eq(categories.categoryName, entry.categoryName),
+          where: sql`upper(${categories.categoryName}) = ${categoryName}`,
         })
         if (!category) {
           // New categories keep the tax row of their products' current category as the
@@ -77,16 +79,16 @@ export class CatalogueCategoriesService {
           ;[category] = await tx
             .insert(categories)
             .values({
-              categoryName: entry.categoryName,
+              categoryName,
               taxID: matched[0].taxID,
               nomenclatureCode: entry.nomenclatureCode,
             })
             .returning()
-          result.categoriesCreated.push(entry.categoryName)
-        } else if (category.nomenclatureCode !== entry.nomenclatureCode) {
+          result.categoriesCreated.push(categoryName)
+        } else {
           await tx
             .update(categories)
-            .set({ nomenclatureCode: entry.nomenclatureCode })
+            .set({ categoryName, nomenclatureCode: entry.nomenclatureCode })
             .where(eq(categories.categoryID, category.categoryID))
         }
 
