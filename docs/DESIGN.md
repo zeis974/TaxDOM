@@ -174,7 +174,7 @@ a pair; never mix one status's foreground with another's background.
 - **errorFg (#960000/#ff9b9b) + errorBg (#fee2e2/#3a1212):** Errors, critical actions.
 - **infoFg (#1e40af/#93c5fd) + infoBg (#dbeafe/#172554):** Neutral emphasis, selected items,
   informational chips. Use this rather than tinting `primary` by hand — a `color-mix` surface
-  cannot carry readable text in both modes.
+  cannot carry readable colored text in both modes.
 
 **Categorical accents** — for elements distinguished by *hue* rather than by status: flow/diagram
 nodes, chart series. Readable on `background` in both modes, so they work as border, icon or text.
@@ -240,8 +240,8 @@ inside a card.
 | accents / `background`, `elevated` | 3:1 | Borders and icons (WCAG 1.4.11, non-text) |
 | `border` / `background`, `elevated` | 3:1 | A divider or hover outline must stay visible |
 
-33 combinations are verified across both modes. Never put text on a hand-rolled
-`color-mix()` surface: use the matching `<status>Bg` / `<status>Fg` pair instead.
+Never put colored text on a hand-rolled `color-mix()` surface: use the matching `<status>Bg` /
+`<status>Fg` pair instead. `foreground` is the only text token allowed on a light tint.
 
 ## Spacing
 
