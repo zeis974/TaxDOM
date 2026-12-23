@@ -6,6 +6,7 @@ import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
 import { products, territories } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
+import { isForeignKeyViolation, isUniqueViolation } from "#lib/pg_error"
 import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
@@ -173,6 +174,12 @@ export class TerritoryService {
       .set(updateData)
       .where(eq(territories.territoryID, territoryId))
       .returning()
+      .catch((err) => {
+        if (isUniqueViolation(err)) {
+          throw new ConflictError("Un territoire avec ce nom existe déjà")
+        }
+        throw err
+      })
 
     if (!updated) {
       throw new NotFoundError("Territoire introuvable")
@@ -198,7 +205,7 @@ export class TerritoryService {
         throw new NotFoundError("Territoire introuvable")
       }
     } catch (err) {
-      if (err && typeof err === "object" && "code" in err && err.code === "23503") {
+      if (isForeignKeyViolation(err)) {
         throw new ConflictError(
           "Impossible de supprimer le territoire car il est utilisé par des produits",
         )

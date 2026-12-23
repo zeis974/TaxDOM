@@ -6,6 +6,7 @@ import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
 import { origins, products } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
+import { isForeignKeyViolation, isUniqueViolation } from "#lib/pg_error"
 import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
@@ -166,6 +167,12 @@ export class OriginService {
       .set(updateData)
       .where(eq(origins.originID, originId))
       .returning()
+      .catch((err) => {
+        if (isUniqueViolation(err)) {
+          throw new ConflictError("Une origine avec ce nom existe déjà")
+        }
+        throw err
+      })
 
     if (!updated) {
       throw new NotFoundError("Origine introuvable")
@@ -192,7 +199,7 @@ export class OriginService {
         throw new NotFoundError("Origine introuvable")
       }
     } catch (err) {
-      if (err && typeof err === "object" && "code" in err && err.code === "23503") {
+      if (isForeignKeyViolation(err)) {
         throw new ConflictError(
           "Impossible de supprimer l'origine car elle est utilisée par des produits",
         )
