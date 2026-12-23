@@ -14,6 +14,7 @@ function row(overrides: Partial<RateRow>): RateRow {
     legalBase: null,
     startDate: "2015-07-01",
     endDate: null,
+    crawledAt: "2026-09-01",
     ...overrides,
   }
 }
@@ -100,6 +101,35 @@ test.group("RitaTaxRules", () => {
     const [reunion] = resolveTaxes(rows, "8523511000", DATE)
 
     assert.equal(reunion.tva, 8.5)
+  })
+
+  test("prefers the newest of two equally specific measures", ({ assert }) => {
+    const rows = [
+      row({ rawRate: "4 %", startDate: "2015-07-01" }),
+      row({ rawRate: "6 %", startDate: "2026-01-01" }),
+    ]
+
+    assert.equal(resolveTaxes(rows, "8517130000", DATE)[0].om, 6)
+    assert.equal(resolveTaxes(rows.toReversed(), "8517130000", DATE)[0].om, 6)
+  })
+
+  test("prefers an unconditioned VAT row over V002", ({ assert }) => {
+    const vat = { measureType: "TVA", territory: "MGPRE" }
+    const rows = [
+      row({ ...vat, cana: "V002", rawRate: "2.1 %" }),
+      row({ ...vat, cana: null, rawRate: "8.5 %" }),
+    ]
+
+    assert.equal(resolveTaxes(rows, "8517130000", DATE)[0].tva, 8.5)
+  })
+
+  test("reports no VAT for a territory both out of scope and in a group", ({ assert }) => {
+    const rows = [
+      row({ measureType: "TVA", territory: "REUNI", rawRate: "NAPPL" }),
+      row({ measureType: "TVA", territory: "MGPRE", rawRate: "8.5 %" }),
+    ]
+
+    assert.isNull(resolveTaxes(rows, "8517130000", DATE)[0].tva)
   })
 
   test("leaves a tax null when RITA has no usable rate", ({ assert }) => {

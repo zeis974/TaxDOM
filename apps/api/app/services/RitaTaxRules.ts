@@ -30,6 +30,7 @@ export type RateRow = {
   legalBase: string | null
   startDate: string | null
   endDate: string | null
+  crawledAt: string
 }
 
 /**
@@ -76,7 +77,9 @@ export function rowsForCode(rows: RateRow[], code: string, date: string): RateRo
 
 /**
  * The most specific row: the longest attach prefix wins, then the preferred CANA.
- * A measure on the exact code overrides the chapter-wide one it refines.
+ * A measure on the exact code overrides the chapter-wide one it refines. Between
+ * equally specific rows the newest measure wins: an import without `--prune`
+ * keeps the ones RITA has since replaced.
  */
 function mostSpecific<T extends { row: RateRow }>(
   candidates: T[],
@@ -85,7 +88,9 @@ function mostSpecific<T extends { row: RateRow }>(
   return candidates.toSorted(
     (a, b) =>
       b.row.attachPrefix.length - a.row.attachPrefix.length ||
-      Number(b.row.cana === preferredCana) - Number(a.row.cana === preferredCana),
+      Number((b.row.cana ?? "") === preferredCana) - Number((a.row.cana ?? "") === preferredCana) ||
+      (b.row.startDate ?? "").localeCompare(a.row.startDate ?? "") ||
+      b.row.crawledAt.localeCompare(a.row.crawledAt),
   )[0]
 }
 
@@ -127,14 +132,10 @@ function tvaRow(rows: RateRow[], territory: DomTerritory): RateRow | undefined {
   const direct = usable.filter((r) => r.territory === territory)
   const grouped = usable.filter((r) => TVA_GROUPS[r.territory]?.includes(territory))
 
-  // A territory out of VAT scope cannot also inherit a group rate.
-  const nappl = direct.find((r) => r.rawRate === "NAPPL")
-  const groupRate = grouped.find((r) => parseRate(r.rawRate) !== null)
-  if (nappl && groupRate) {
-    throw new Error(
-      `${territory}: RITA reports both NAPPL and ${groupRate.territory} at ${groupRate.rawRate}`,
-    )
-  }
+  // A territory cannot be out of VAT scope and inherit a group rate: report no
+  // VAT for it rather than pick one, the simulator then uses its fallback.
+  const outOfScope = direct.some((r) => r.rawRate === "NAPPL")
+  if (outOfScope && grouped.some((r) => parseRate(r.rawRate) !== null)) return undefined
 
   return mostSpecific(
     [...direct, ...grouped].map((row) => ({ row })),

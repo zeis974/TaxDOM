@@ -45,6 +45,7 @@ export class RitaTaxResolverService {
         legalBase: customsDutyRates.legalBase,
         startDate: customsDutyRates.startDate,
         endDate: customsDutyRates.endDate,
+        crawledAt: customsDutyRates.crawledAt,
       })
       .from(customsDutyRates)
       .where(
