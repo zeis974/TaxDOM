@@ -79,6 +79,11 @@ export default function ParcelSimulator() {
       return
     }
 
+    // The form action runs even when the client validation fails, so invalid values must block it
+    if (!parcelFormOpts.validators.onSubmit.safeParse(form.state.values).success) {
+      e.preventDefault()
+    }
+
     await form.handleSubmit()
   }
 
