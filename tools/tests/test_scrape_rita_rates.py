@@ -13,7 +13,7 @@ FIXTURE = Path(__file__).parent / "fixture_rates.html"
 
 def main() -> None:
     rows = {r["measureID"]: r for r in parse_rows(FIXTURE.read_text("iso-8859-1"), "2026-09-01")}
-    assert len(rows) == 5, rows.keys()
+    assert len(rows) == 6, rows.keys()
 
     om = rows["OCTROIMER-193145"]
     assert om["measureType"] == "OEA"
@@ -44,6 +44,11 @@ def main() -> None:
 
     preference = rows["DROITS3755699"]
     assert (preference["country"], preference["excludedCountries"]) == ("2005", "KH")
+
+    # Anti-dumping duties sit in a section of their own
+    dumping = rows["DMPRETORS4233775"]
+    assert (dumping["domain"], dumping["measureType"], dumping["rate"]) == ("DMPRETORS", "552", 79.0)
+    assert (dumping["country"], dumping["attachPrefix"]) == ("CN", "6911100090")
 
     assert attach_prefix("Chap 85") == "85"
     assert attach_prefix("Chap 1") == "01"

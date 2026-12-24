@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Scrape RITA "Réglementation" rates (OCTROIMER + FISCALITES per DOM, DROITS per country) per SH code.
+Scrape RITA "Réglementation" rates per SH code: OCTROIMER + FISCALITES per DOM, DROITS (customs
+duties) + DMPRETORS (anti-dumping and retaliatory duties) per country.
 
 Reads declarable codes (Type=1) from tools/data/rita/xml/chapter_*.xml, then queries
 RITA in batches of 10 codes x 5 territories and writes one JSON file per batch.
@@ -38,7 +39,7 @@ BATCH_SIZE = 10  # RITA rejects more than 10 nomenclature criteria per search
 SERIALIZE_RE = re.compile(r'name="serializeRecherche"[^>]*value="([^"]*)"')
 ATTACH_RE = re.compile(r"\(([^)]{1,25})\)\s*$")
 # "OCTROIMER-193145", but "DROITS1467308"
-ROW_ID_RE = re.compile(r"^(OCTROIMER-|FISCALITES-|DROITS)(\d+)$")
+ROW_ID_RE = re.compile(r"^(OCTROIMER-|FISCALITES-|DROITS|DMPRETORS)(\d+)$")
 RATE_RE = re.compile(r"^([\d.,]+)\s*%$")
 
 
@@ -125,7 +126,7 @@ def parse_rows(html: str, crawled_at: str) -> list[dict]:
                 "rate": float(match.group(1).replace(",", ".")) if match else None,
                 "rawRate": raw_rate,
                 "renvoi": [t for a in tds[8].css("a") if (t := text_of(a))] or None,
-                # Empty for DROITS: customs duties are the same in every DOM
+                # Empty for customs duties, the same in every DOM
                 "territory": text_of(tds[9]),
                 "taxCode": text_of(tds[12]) or None,
                 "legalBase": text_of(tds[14]) or None,
