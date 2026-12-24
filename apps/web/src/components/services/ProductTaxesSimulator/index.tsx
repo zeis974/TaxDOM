@@ -1,7 +1,7 @@
 "use client"
 
 import type { TurnstileInstance } from "@marsidev/react-turnstile"
-import { useStore } from "@tanstack/react-form"
+import { useSelector } from "@tanstack/react-form"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import type {
   ProductTaxesSimulatorResult,
@@ -48,8 +48,8 @@ export default function TaxSimulatorService() {
   const { data: originOptions = [] } = useQuery(originQueryOptions)
   const { data: territoryOptions = [] } = useQuery(territoryQueryOptions)
 
-  const originValue = useStore(form.store, (state) => state.values.origin)
-  const territoryValue = useStore(form.store, (state) => state.values.territory)
+  const originValue = useSelector(form.store, (state) => state.values.origin)
+  const territoryValue = useSelector(form.store, (state) => state.values.territory)
 
   const mutation = useMutation<ResolveProductTaxesResult, Error, FormData>({
     mutationFn: async (formData: FormData) => {

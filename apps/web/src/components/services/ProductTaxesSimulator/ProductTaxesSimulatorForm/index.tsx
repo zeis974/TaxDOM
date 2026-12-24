@@ -1,7 +1,7 @@
 "use client"
 
 import type { TurnstileInstance } from "@marsidev/react-turnstile"
-import { useStore } from "@tanstack/react-form"
+import { useSelector } from "@tanstack/react-form"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import type { TaxSimulatorFormLabel } from "@/components/services/ProductTaxesSimulator/types"
@@ -39,7 +39,7 @@ const TaxSimulatorForm = withForm({
     isPending,
     hasResult,
   }) {
-    const queryValue = useStore(form.store, (s) => s.values.query)
+    const queryValue = useSelector(form.store, (s) => s.values.query)
     const [isScraping, setIsScraping] = useState(false)
     // URL that last triggered a "product not found" error — used to clear the
     // inline error as soon as the user edits the input.

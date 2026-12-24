@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form"
+import { useSelector } from "@tanstack/react-form"
 import { getErrorMessages } from "@/components/Forms/getErrorMessages"
 import type { InputProps } from "@/components/Forms/types"
 import { useFieldContext } from "@/hooks/formContext"
@@ -12,7 +12,7 @@ export default function InputField({
   disabled = false,
 }: InputProps) {
   const field = useFieldContext<string | number>()
-  const errors = getErrorMessages(useStore(field.store, (state) => state.meta.errors))
+  const errors = getErrorMessages(useSelector(field.store, (state) => state.meta.errors))
 
   return (
     <InputContainer>
