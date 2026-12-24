@@ -1,12 +1,11 @@
 "use client"
 
-import { createFormHook, createFormHookContexts } from "@tanstack/react-form"
+import { createFormHook } from "@tanstack/react-form"
 import { lazy } from "react"
 
-export { parcelFormOpts, taxFormOpts } from "@/shared/formOpts"
+import { fieldContext, formContext } from "@/hooks/formContext"
 
-export const { fieldContext, useFieldContext, formContext, useFormContext } =
-  createFormHookContexts()
+export { parcelFormOpts, taxFormOpts } from "@/shared/formOpts"
 
 const InputField = lazy(() => import("@/components/Forms/Input"))
 const RadioField = lazy(() => import("@/components/Forms/Radio"))
