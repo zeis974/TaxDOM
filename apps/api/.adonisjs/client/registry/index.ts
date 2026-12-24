@@ -152,12 +152,6 @@ const routes = {
     tokens: [[0,"v1"],[0,"admin"],[0,"origins"],[0,"count"]],
     types: placeholder as Registry['origins.count']['types'],
   },
-  'origins.top': {
-    methods: ["GET","HEAD"],
-    pattern: '/v1/admin/origins/top',
-    tokens: [[0,"v1"],[0,"admin"],[0,"origins"],[0,"top"]],
-    types: placeholder as Registry['origins.top']['types'],
-  },
   'origins.index': {
     methods: ["GET","HEAD"],
     pattern: '/v1/admin/origins',
@@ -241,12 +235,6 @@ const routes = {
     pattern: '/v1/admin/territories/count',
     tokens: [[0,"v1"],[0,"admin"],[0,"territories"],[0,"count"]],
     types: placeholder as Registry['territories.count']['types'],
-  },
-  'territories.top': {
-    methods: ["GET","HEAD"],
-    pattern: '/v1/admin/territories/top',
-    tokens: [[0,"v1"],[0,"admin"],[0,"territories"],[0,"top"]],
-    types: placeholder as Registry['territories.top']['types'],
   },
   'territories.index': {
     methods: ["GET","HEAD"],

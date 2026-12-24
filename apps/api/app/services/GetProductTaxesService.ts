@@ -13,7 +13,7 @@ type DB = NodePgDatabase<typeof schema>
 
 const CACHE_TTL_SECONDS = 3600
 // Bumped when the resolution changes so stale results are not served for an hour.
-const CACHE_VERSION = "v3"
+const CACHE_VERSION = "v4"
 
 const CACHE_KEY_PREFIXES = ["product_taxes:", "category_taxes:"] as const
 
@@ -75,6 +75,8 @@ export class GetProductTaxesService {
       return JSON.parse(cached) as ProductTaxesSimulatorResult
     }
 
+    await this.assertAvailable(originName, territoryName)
+
     const [row] = await this.db
       .select({
         tva: taxes.tva,
@@ -86,17 +88,8 @@ export class GetProductTaxesService {
       .from(products)
       .innerJoin(categories, eq(products.categoryID, categories.categoryID))
       .innerJoin(taxes, eq(categories.taxID, taxes.taxID))
-      .innerJoin(origins, eq(products.originID, origins.originID))
-      .innerJoin(territories, eq(products.territoryID, territories.territoryID))
       .where(
-        and(
-          sql`upper(${products.productName}) = ${productName}`,
-          eq(origins.originName, originName),
-          eq(origins.available, true),
-          eq(territories.territoryName, territoryName),
-          eq(territories.available, true),
-          eq(products.available, true),
-        ),
+        and(sql`upper(${products.productName}) = ${productName}`, eq(products.available, true)),
       )
       .limit(1)
 
@@ -107,24 +100,6 @@ export class GetProductTaxesService {
         originName,
         territoryName,
       )
-
-      const [originRow, territoryRow] = await Promise.all([
-        this.db.query.origins.findFirst({
-          where: and(eq(origins.originName, originName), eq(origins.available, true)),
-          columns: { originID: true },
-        }),
-        this.db.query.territories.findFirst({
-          where: and(eq(territories.territoryName, territoryName), eq(territories.available, true)),
-          columns: { territoryID: true },
-        }),
-      ])
-
-      if (!originRow) {
-        throw new NotFoundError("Origin not found")
-      }
-      if (!territoryRow) {
-        throw new NotFoundError("Territory not found")
-      }
 
       throw new NotFoundError(`No tax found for product "${productName}"`)
     }
@@ -150,6 +125,27 @@ export class GetProductTaxesService {
     return result
   }
 
+  /** Rates only depend on the product and the territory: the origin just has to be available. */
+  private async assertAvailable(originName: string, territoryName: string): Promise<void> {
+    const [originRow, territoryRow] = await Promise.all([
+      this.db.query.origins.findFirst({
+        where: and(eq(origins.originName, originName), eq(origins.available, true)),
+        columns: { originID: true },
+      }),
+      this.db.query.territories.findFirst({
+        where: and(eq(territories.territoryName, territoryName), eq(territories.available, true)),
+        columns: { territoryID: true },
+      }),
+    ])
+
+    if (!originRow) {
+      throw new NotFoundError("Origin not found")
+    }
+    if (!territoryRow) {
+      throw new NotFoundError("Territory not found")
+    }
+  }
+
   /**
    * RITA rates of `code` in the territory, falling back to the category's `taxes`
    * row when there is no code or RITA lacks one of the three rates.
@@ -172,7 +168,7 @@ export class GetProductTaxesService {
    * Resolves taxes from a category rather than a product row, through the given
    * product code or the category's representative one. Origin only gates
    * availability. Used by the unified resolver when the input maps to a category,
-   * or to a product with no row for this origin and territory.
+   * or to a product that is not available.
    */
   async getTaxesForCategory(input: CategoryTaxesInput): Promise<ProductTaxesSimulatorResult> {
     const originName = input.origin.toUpperCase()
@@ -191,23 +187,7 @@ export class GetProductTaxesService {
       return { ...parsed, product: input.label }
     }
 
-    const [originRow, territoryRow] = await Promise.all([
-      this.db.query.origins.findFirst({
-        where: and(eq(origins.originName, originName), eq(origins.available, true)),
-        columns: { originID: true },
-      }),
-      this.db.query.territories.findFirst({
-        where: and(eq(territories.territoryName, territoryName), eq(territories.available, true)),
-        columns: { territoryID: true },
-      }),
-    ])
-
-    if (!originRow) {
-      throw new NotFoundError("Origin not found")
-    }
-    if (!territoryRow) {
-      throw new NotFoundError("Territory not found")
-    }
+    await this.assertAvailable(originName, territoryName)
 
     const [row] = await this.db
       .select({

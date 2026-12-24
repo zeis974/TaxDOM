@@ -1,7 +1,7 @@
 import { test } from "@japa/runner"
 
 import { db } from "#config/database"
-import { categories, origins, products, taxes, territories } from "#database/schema"
+import { categories, products, taxes } from "#database/schema"
 import { ProductService } from "#services/ProductService"
 import { truncateDatabase } from "#tests/helpers/database"
 
@@ -11,13 +11,9 @@ async function seedProduct() {
     .insert(categories)
     .values({ categoryName: "ELECTRONIQUE", taxID: tax.taxID })
     .returning()
-  const [origin] = await db.insert(origins).values({ originName: "FRANCE", isEU: true }).returning()
-  const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
 
   const relations = {
     categoryID: category.categoryID,
-    originID: origin.originID,
-    territoryID: territory.territoryID,
   }
   const [product] = await db
     .insert(products)

@@ -4,7 +4,6 @@ import { db } from "#config/database"
 import { territories } from "#database/schema"
 import { createAdminSession } from "#tests/helpers/auth"
 import { truncateDatabase } from "#tests/helpers/database"
-import { seedProduct } from "#tests/helpers/products"
 
 test.group("Public territories", (group) => {
   group.each.setup(() => truncateDatabase())
@@ -40,24 +39,6 @@ test.group("Admin territories", (group) => {
 
     response.assertStatus(401)
     response.assertBody({ error: "Unauthorized access" })
-  })
-
-  test("returns 409 when deleting a territory used by a product", async ({ client, assert }) => {
-    const { territoryID } = await seedProduct()
-    const session = await createAdminSession()
-
-    const response = await client
-      .delete(`/v1/admin/territories/${territoryID}`)
-      .header("Cookie", session)
-
-    response.assertStatus(409)
-    response.assertBodyContains({
-      error: {
-        code: "CONFLICT",
-        message: "Impossible de supprimer le territoire car il est utilisé par des produits",
-      },
-    })
-    assert.lengthOf(await db.select().from(territories), 1)
   })
 
   test("returns 409 when creating a territory with an existing name", async ({

@@ -36,8 +36,7 @@ export default class ResolveProductTaxesController {
     const resolution = await this.resolver.resolve({ query: payload.name, url: payload.url })
 
     // Exact product hit → product path first (honours per-product overrides),
-    // falling back to the category rate if no product exists for this
-    // origin/territory pair.
+    // falling back to the category rate if the product is not available.
     if (resolution.exactProduct) {
       const exact = resolution.exactProduct
       let taxes: ProductTaxesSimulatorResult
@@ -50,7 +49,7 @@ export default class ResolveProductTaxesController {
       } catch (err) {
         if (!(err instanceof NotFoundError)) throw err
         logger.info(
-          "[RESOLVE] no product row for '%s' (%s/%s), falling back to category",
+          "[RESOLVE] no rates for product '%s' (%s/%s), falling back to category",
           exact.productName,
           payload.origin,
           payload.territory,

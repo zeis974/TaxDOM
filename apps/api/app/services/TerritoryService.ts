@@ -1,12 +1,12 @@
 import type { Territory } from "@taxdom/types"
-import { asc, count, desc, eq, sql } from "drizzle-orm"
+import { count, eq } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
 import type * as schema from "#database/schema"
-import { products, territories } from "#database/schema"
+import { territories } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
-import { isForeignKeyViolation, isUniqueViolation } from "#lib/pg_error"
+import { isUniqueViolation } from "#lib/pg_error"
 import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
@@ -17,10 +17,6 @@ export type TerritoryCountResult = {
 
 export type TerritoryPublicResult = {
   name: string
-}
-
-export type TerritoryWithProductCount = Territory & {
-  productsCount: number
 }
 
 export type CreateTerritoryInput = {
@@ -57,58 +53,7 @@ export class TerritoryService {
       orderBy: (territories, { asc }) => [asc(territories.territoryName)],
     })
 
-    return allTerritories || []
-  }
-
-  async findAllWithProductCount(): Promise<TerritoryWithProductCount[]> {
-    const productsCountExpr = sql<number>`count(${products.productID})`.as("productsCount")
-
-    const rows = await this.db
-      .select({
-        territoryID: territories.territoryID,
-        territoryName: territories.territoryName,
-        available: territories.available,
-        productsCount: productsCountExpr,
-      })
-      .from(territories)
-      .leftJoin(products, eq(products.territoryID, territories.territoryID))
-      .groupBy(territories.territoryID, territories.territoryName, territories.available)
-      .orderBy(asc(territories.territoryName))
-
-    return rows.map((row) => ({
-      territoryID: row.territoryID,
-      territoryName: row.territoryName,
-      available: row.available,
-      productsCount: Number(row.productsCount ?? 0),
-    }))
-  }
-
-  async findTopByProductCount(): Promise<{ top_territories: TerritoryWithProductCount[] }> {
-    const productsCountExpr = sql<number>`count(${products.productID})`.as("productsCount")
-
-    const rows = await this.db
-      .select({
-        territoryID: territories.territoryID,
-        territoryName: territories.territoryName,
-        available: territories.available,
-        productsCount: productsCountExpr,
-      })
-      .from(territories)
-      .leftJoin(products, eq(products.territoryID, territories.territoryID))
-      .where(eq(territories.available, true))
-      .groupBy(territories.territoryID, territories.territoryName, territories.available)
-      .having(sql`count(${products.productID}) > 0`)
-      .orderBy(desc(sql`count(${products.productID})`))
-      .limit(5)
-
-    return {
-      top_territories: rows.map((row) => ({
-        territoryID: row.territoryID,
-        territoryName: row.territoryName,
-        available: row.available,
-        productsCount: Number(row.productsCount ?? 0),
-      })),
-    }
+    return allTerritories
   }
 
   async findById(territoryId: string): Promise<Territory> {
@@ -193,22 +138,13 @@ export class TerritoryService {
   }
 
   async delete(territoryId: string): Promise<void> {
-    try {
-      const [deleted] = await this.db
-        .delete(territories)
-        .where(eq(territories.territoryID, territoryId))
-        .returning()
+    const [deleted] = await this.db
+      .delete(territories)
+      .where(eq(territories.territoryID, territoryId))
+      .returning()
 
-      if (!deleted) {
-        throw new NotFoundError("Territoire introuvable")
-      }
-    } catch (err) {
-      if (isForeignKeyViolation(err)) {
-        throw new ConflictError(
-          "Impossible de supprimer le territoire car il est utilisé par des produits",
-        )
-      }
-      throw err
+    if (!deleted) {
+      throw new NotFoundError("Territoire introuvable")
     }
 
     await invalidateTaxesCache()

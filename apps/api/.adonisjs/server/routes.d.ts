@@ -28,7 +28,6 @@ export type ScannedRoutes = {
     'customs_nomenclatures.trigger_sync': { paramsTuple?: []; params?: {} }
     'customs_nomenclatures.sync_stream': { paramsTuple: [ParamValue]; params: {'runId': ParamValue} }
     'origins.count': { paramsTuple?: []; params?: {} }
-    'origins.top': { paramsTuple?: []; params?: {} }
     'origins.index': { paramsTuple?: []; params?: {} }
     'origins.store': { paramsTuple?: []; params?: {} }
     'origins.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -43,7 +42,6 @@ export type ScannedRoutes = {
     'products.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territories.count': { paramsTuple?: []; params?: {} }
-    'territories.top': { paramsTuple?: []; params?: {} }
     'territories.index': { paramsTuple?: []; params?: {} }
     'territories.store': { paramsTuple?: []; params?: {} }
     'territories.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -77,7 +75,6 @@ export type ScannedRoutes = {
     'customs_nomenclatures.last_sync': { paramsTuple?: []; params?: {} }
     'customs_nomenclatures.sync_stream': { paramsTuple: [ParamValue]; params: {'runId': ParamValue} }
     'origins.count': { paramsTuple?: []; params?: {} }
-    'origins.top': { paramsTuple?: []; params?: {} }
     'origins.index': { paramsTuple?: []; params?: {} }
     'origins.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.count': { paramsTuple?: []; params?: {} }
@@ -86,7 +83,6 @@ export type ScannedRoutes = {
     'products.index': { paramsTuple?: []; params?: {} }
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territories.count': { paramsTuple?: []; params?: {} }
-    'territories.top': { paramsTuple?: []; params?: {} }
     'territories.index': { paramsTuple?: []; params?: {} }
     'territories.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'transporters.count': { paramsTuple?: []; params?: {} }
@@ -111,7 +107,6 @@ export type ScannedRoutes = {
     'customs_nomenclatures.last_sync': { paramsTuple?: []; params?: {} }
     'customs_nomenclatures.sync_stream': { paramsTuple: [ParamValue]; params: {'runId': ParamValue} }
     'origins.count': { paramsTuple?: []; params?: {} }
-    'origins.top': { paramsTuple?: []; params?: {} }
     'origins.index': { paramsTuple?: []; params?: {} }
     'origins.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.count': { paramsTuple?: []; params?: {} }
@@ -120,7 +115,6 @@ export type ScannedRoutes = {
     'products.index': { paramsTuple?: []; params?: {} }
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territories.count': { paramsTuple?: []; params?: {} }
-    'territories.top': { paramsTuple?: []; params?: {} }
     'territories.index': { paramsTuple?: []; params?: {} }
     'territories.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'transporters.count': { paramsTuple?: []; params?: {} }

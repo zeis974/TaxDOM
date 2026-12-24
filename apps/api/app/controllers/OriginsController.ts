@@ -17,11 +17,7 @@ export default class OriginsController {
   }
 
   async index() {
-    return await this.originService.findAllWithProductCount()
-  }
-
-  async top() {
-    return await this.originService.findTopByProductCount()
+    return await this.originService.findAll()
   }
 
   async store({ request, response }: HttpContext) {

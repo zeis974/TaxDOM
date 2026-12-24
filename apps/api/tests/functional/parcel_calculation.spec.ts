@@ -13,25 +13,21 @@ async function seedCatalogue() {
     .insert(categories)
     .values({ categoryName: "ELECTRONIQUE", taxID: tax.taxID })
     .returning()
-  const [origin] = await db.insert(origins).values({ originName: "FRANCE", isEU: true }).returning()
   await db.insert(origins).values([
+    { originName: "FRANCE", isEU: true },
     { originName: "GRÈCE", isEU: true },
     { originName: "CHINE", isEU: false },
   ])
-  const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
+  await db.insert(territories).values({ territoryName: "REUNION" })
 
   await db.insert(products).values([
     {
       productName: "ROUTEUR WIFI / BOX INTERNET",
       categoryID: category.categoryID,
-      originID: origin.originID,
-      territoryID: territory.territoryID,
     },
     {
       productName: "TÉLÉPHONE MOBILE SIMPLE (FEATURE PHONE)",
       categoryID: category.categoryID,
-      originID: origin.originID,
-      territoryID: territory.territoryID,
     },
   ])
 }
@@ -364,11 +360,6 @@ test.group("Parcel calculation", (group) => {
     assert,
   }) => {
     await seedCatalogue()
-    const [product] = await db
-      .select()
-      .from(products)
-      .where(eq(products.productName, "ROUTEUR WIFI / BOX INTERNET"))
-      .limit(1)
     const [tax] = await db
       .insert(taxes)
       .values({ tva: "20.00", om: "20.00", omr: "20.00" })
@@ -380,8 +371,6 @@ test.group("Parcel calculation", (group) => {
     await db.insert(products).values({
       productName: "ROUTEUR WIFI / BOX INTERNET",
       categoryID: category.categoryID,
-      originID: product.originID,
-      territoryID: product.territoryID,
     })
 
     const response = await client
