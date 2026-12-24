@@ -9,6 +9,7 @@ Usage:
     python tools/scrape_rita_rates.py --limit 1        # smoke test: first batch only
     python tools/scrape_rita_rates.py                  # full crawl (~7h)
     python tools/scrape_rita_rates.py --chapter 85     # single chapter
+    python tools/scrape_rita_rates.py --codes list.txt # only these codes, one per line
 
 Output: tools/data/rita/rates/batch_<first code>.json (skipped if already present)
 """
@@ -193,6 +194,7 @@ def fetch_batch(session, codes: list[str], date_critere: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Scrape RITA duty rates per DOM")
     parser.add_argument("--chapter", type=int, help="Restrict to a single chapter (1-99)")
+    parser.add_argument("--codes", type=Path, help="Only scrape the codes of this file, one per line")
     parser.add_argument("--limit", type=int, help="Stop after N batches (smoke test)")
     parser.add_argument("--force", action="store_true", help="Re-scrape existing batch files")
     parser.add_argument("--delay", type=float, default=0.5, help="Pause between requests (s)")
@@ -202,7 +204,7 @@ def main() -> None:
     date_critere = datetime.date.today().strftime("%d/%m/%Y")
     crawled_at = datetime.date.today().isoformat()
 
-    codes = declarable_codes(args.chapter)
+    codes = args.codes.read_text().split() if args.codes else declarable_codes(args.chapter)
     batches = [codes[i : i + BATCH_SIZE] for i in range(0, len(codes), BATCH_SIZE)]
     if args.limit:
         batches = batches[: args.limit]
