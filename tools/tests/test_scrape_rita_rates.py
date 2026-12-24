@@ -13,7 +13,7 @@ FIXTURE = Path(__file__).parent / "fixture_rates.html"
 
 def main() -> None:
     rows = {r["measureID"]: r for r in parse_rows(FIXTURE.read_text("iso-8859-1"), "2026-09-01")}
-    assert len(rows) == 3, rows.keys()
+    assert len(rows) == 5, rows.keys()
 
     om = rows["OCTROIMER-193145"]
     assert om["measureType"] == "OEA"
@@ -36,6 +36,14 @@ def main() -> None:
     assert napp["rate"] is None
     assert napp["rawRate"] == "NAPPL"
     assert napp["attachPrefix"] == "2203"
+
+    # Customs duties: no territory, but a country or group of countries
+    duty = rows["DROITS1467308"]
+    assert (duty["domain"], duty["measureType"], duty["rate"]) == ("DROITS", "103", 12.0)
+    assert (duty["country"], duty["territory"], duty["attachPrefix"]) == ("1011", "", "6109")
+
+    preference = rows["DROITS3755699"]
+    assert (preference["country"], preference["excludedCountries"]) == ("2005", "KH")
 
     assert attach_prefix("Chap 85") == "85"
     assert attach_prefix("Chap 1") == "01"

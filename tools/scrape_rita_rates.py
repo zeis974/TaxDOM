@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Scrape RITA "Réglementation" duty rates (OCTROIMER + FISCALITES) per SH code and DOM.
+Scrape RITA "Réglementation" rates (OCTROIMER + FISCALITES per DOM, DROITS per country) per SH code.
 
 Reads declarable codes (Type=1) from tools/data/rita/xml/chapter_*.xml, then queries
 RITA in batches of 10 codes x 5 territories and writes one JSON file per batch.
@@ -36,6 +36,8 @@ BATCH_SIZE = 10  # RITA rejects more than 10 nomenclature criteria per search
 
 SERIALIZE_RE = re.compile(r'name="serializeRecherche"[^>]*value="([^"]*)"')
 ATTACH_RE = re.compile(r"\(([^)]{1,25})\)\s*$")
+# "OCTROIMER-193145", but "DROITS1467308"
+ROW_ID_RE = re.compile(r"^(OCTROIMER-|FISCALITES-|DROITS)(\d+)$")
 RATE_RE = re.compile(r"^([\d.,]+)\s*%$")
 
 
@@ -80,9 +82,10 @@ def parse_rows(html: str, crawled_at: str) -> list[dict]:
     from scrapling import Selector
 
     rows = []
-    for tr in Selector(html).css('tr[id^="OCTROIMER-"], tr[id^="FISCALITES-"]'):
+    for tr in Selector(html).css("tr[id]"):
+        row_id = ROW_ID_RE.match(tr.attrib["id"])
         tds = tr.css("td")
-        if len(tds) != 17:
+        if not row_id or len(tds) != 17:
             continue
 
         nomenclature = tds[2]
@@ -102,7 +105,7 @@ def parse_rows(html: str, crawled_at: str) -> list[dict]:
         raw_rate = text_of(tds[7])
         match = RATE_RE.match(raw_rate)
 
-        domain, _, sid = tr.attrib["id"].partition("-")
+        domain, sid = row_id.group(1).rstrip("-"), row_id.group(2)
         rows.append(
             {
                 "measureID": tr.attrib["id"],
@@ -121,6 +124,7 @@ def parse_rows(html: str, crawled_at: str) -> list[dict]:
                 "rate": float(match.group(1).replace(",", ".")) if match else None,
                 "rawRate": raw_rate,
                 "renvoi": [t for a in tds[8].css("a") if (t := text_of(a))] or None,
+                # Empty for DROITS: customs duties are the same in every DOM
                 "territory": text_of(tds[9]),
                 "taxCode": text_of(tds[12]) or None,
                 "legalBase": text_of(tds[14]) or None,
