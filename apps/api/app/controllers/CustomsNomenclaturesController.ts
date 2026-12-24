@@ -243,7 +243,7 @@ async function runFullSync(masterRunId: string): Promise<void> {
   try {
     // syncAllChapters already accumulates the imported rows; just feed progress
     // back to the master run instead of re-querying each chapter (no N+1).
-    const { totalImported } = await service.syncAllChapters(async (chapter) => {
+    const { totalImported, failedChapters } = await service.syncAllChapters(async (chapter) => {
       await db
         .update(ritaSyncRuns)
         .set({ chapter, status: "running" })
@@ -252,7 +252,13 @@ async function runFullSync(masterRunId: string): Promise<void> {
 
     await db
       .update(ritaSyncRuns)
-      .set({ finishedAt: new Date(), status: "ok", rowsImported: totalImported })
+      .set({
+        finishedAt: new Date(),
+        status: failedChapters.length > 0 ? "error" : "ok",
+        rowsImported: totalImported,
+        errorMessage:
+          failedChapters.length > 0 ? `Failed chapters: ${failedChapters.join(", ")}` : null,
+      })
       .where(eq(ritaSyncRuns.id, masterRunId))
     // Nomenclature search runs on plain SQL against this table — no reindex needed.
   } catch (error) {
