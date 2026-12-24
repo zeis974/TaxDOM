@@ -39,7 +39,7 @@ Only commands with a non-obvious prerequisite or side effect belong here; the re
 - **The API suite pushes the schema and truncates every table of `DB_URL`.** An exported `DB_URL`
   wins over `.env.test`, so the helpers refuse any database not ending in `_test`. Run one suite
   at a time per test database: concurrent runs truncate each other and clash on port 3334.
-- **No CI, and no root `typecheck` script.** Nothing runs lint, typecheck or tests for you: Husky's pre-commit only runs `biome format --write` on staged files. Verify with `pnpm --filter @taxdom/<app> typecheck` (the package in `apps/web` is `@taxdom/app`, not `@taxdom/web`) and `biome check <files>`: a repo-wide `pnpm lint` also reports errors unrelated to your change.
+- **CI only typechecks and runs the API tests** (`.github/workflows/ci.yml`: `api`, `web` and `dashboard` typechecks, then the API suite). Nothing runs lint or builds for you, and there is no root `typecheck` script: Husky's pre-commit only runs `biome format --write` on staged files. Verify with `pnpm --filter @taxdom/<app> typecheck` (the package in `apps/web` is `@taxdom/app`, not `@taxdom/web`) and `biome check <files>`: a repo-wide `pnpm lint` also reports errors unrelated to your change.
 
 ## Design system
 
