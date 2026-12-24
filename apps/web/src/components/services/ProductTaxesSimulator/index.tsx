@@ -85,6 +85,11 @@ export default function TaxSimulatorService() {
         description: "Essayez un autre nom de produit ou un lien marchand.",
       })
     },
+    onError: (error) => {
+      // A failed request leaves the single-use captcha token spent
+      resetCaptcha()
+      toast.error("Recherche impossible", { description: error.message })
+    },
   })
 
   const hasResult = useMemo(() => !!result, [result])
