@@ -1,11 +1,10 @@
 "use client"
 
-import { initialFormState, mergeForm, useTransform } from "@tanstack/react-form-nextjs"
+import { TurnstileInstance } from "@marsidev/react-turnstile"
+import { mergeForm, useTransform } from "@tanstack/react-form-nextjs"
 import { useQuery } from "@tanstack/react-query"
 import { useActionState, useEffect, useRef } from "react"
 import { toast } from "sonner"
-
-import { TurnstileInstance } from "@marsidev/react-turnstile"
 
 import calculateParcel from "@/actions/calculateParcel"
 import { parcelFormOpts, useAppForm } from "@/hooks/form"
@@ -20,10 +19,10 @@ import ParcelSimulatorFormFields from "../ParcelSimulatorFormFields"
 import { Container } from "./ParcelSimulator.styled"
 
 export default function ParcelSimulator() {
-  const [state, action] = useActionState(calculateParcel, initialFormState)
-  // The action resolves with either the API result or a server-validation form state.
-  const result = "taxes" in state ? state : null
-  const formState = "taxes" in state ? initialFormState : state
+  const [state, action] = useActionState(calculateParcel, null)
+  // Only a server-validation form state may be merged: mergeForm copies every key, and the
+  // other action results have no values, which would wipe the form.
+  const formState = state && "errors" in state ? state : null
 
   const setHasResult = useParcelSimulatorStore((s) => s.setHasResult)
   const setResult = useParcelSimulatorStore((s) => s.setResult)
@@ -31,28 +30,32 @@ export default function ParcelSimulator() {
   const turnstileRef = useRef<TurnstileInstance>(null)
 
   useEffect(() => {
-    const errorMessage = formState.errors?.[0]?.message
+    if (!state) return
 
-    if (errorMessage === "Too many requests") {
-      setHasResult(true)
+    if ("apiError" in state) {
+      toast.error("Calcul impossible", { description: state.apiError })
+      turnstileRef.current?.reset()
     }
 
-    if (errorMessage === "Please validate the captcha") {
+    if ("errors" in state && state.errors?.[0]?.message === "Please validate the captcha") {
       toast.warning("Captcha invalide", {
         description: "Veuillez valider le captcha",
       })
     }
 
-    if (result) {
+    if ("taxes" in state) {
       setHasResult(true)
-      setResult(result)
+      setResult(state)
       turnstileRef.current?.reset()
     }
-  }, [setHasResult, setResult, formState, result])
+  }, [setHasResult, setResult, state])
 
   const form = useAppForm({
     ...parcelFormOpts,
-    transform: useTransform((baseForm) => mergeForm(baseForm, formState), [formState]),
+    transform: useTransform(
+      (baseForm) => (formState ? mergeForm(baseForm, formState) : baseForm),
+      [formState],
+    ),
     onSubmit: async ({ value }) => {
       if (value.products.length === 0) {
         toast.info("Veuillez ajouter au moins un produit")

@@ -1,6 +1,7 @@
 "use server"
 
 import { createServerValidate, ServerValidateError } from "@tanstack/react-form-nextjs"
+import { TuyauHTTPError } from "@tuyau/core/client"
 import { headers } from "next/headers"
 
 import { validateTurnstileCaptcha } from "@/actions/validateTurnstileToken"
@@ -16,7 +17,7 @@ const serverValidate = createServerValidate({
       return "Please add at least one product"
     }
 
-    if (value["cf-turnstile-response"] === "") {
+    if (!value["cf-turnstile-response"]) {
       return "Please validate the captcha"
     }
   },
@@ -55,7 +56,10 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
     await serverValidate(formData)
 
     const parsed = ParcelSimulatorSchema.parse(raw)
-    await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
+    const captcha = await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
+    if (!captcha.success) {
+      return { apiError: "Captcha invalide" } as const
+    }
 
     const res = await apiClient.api.calculateParcel({
       body: {
@@ -73,6 +77,19 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
   } catch (e) {
     if (e instanceof ServerValidateError) {
       return e.formState
+    }
+
+    // A thrown server action replaces the whole page with an error screen
+    if (e instanceof TuyauHTTPError) {
+      if (e.status === 404) {
+        return { apiError: "Un des produits est introuvable dans le catalogue." } as const
+      }
+      if (e.status === 422) {
+        return { apiError: "Les informations du colis sont invalides." } as const
+      }
+      if (e.status === 429) {
+        return { apiError: "Trop de requêtes, réessayez dans quelques minutes." } as const
+      }
     }
 
     throw e
