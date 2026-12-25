@@ -1,12 +1,10 @@
-import type { Transporter } from "@taxdom/types"
-
 import { z } from "zod"
 
 export const ParcelSimulatorSchema = z.object({
   customer: z.enum(["Oui", "Non"]),
   deliveryPrice: z.coerce.number().min(0),
   enterprise: z.boolean().optional(),
-  origin: z.string(),
+  origin: z.string().min(1, "Origine requise"),
   products: z.array(
     z.object({
       name: z.string(),
@@ -14,8 +12,8 @@ export const ParcelSimulatorSchema = z.object({
     }),
   ),
   taxPaid: z.boolean(),
-  territory: z.string(),
-  transporter: z.custom<Transporter>(),
+  territory: z.string().min(1, "Territoire requis"),
+  transporter: z.string().min(1, "Transporteur requis"),
   "cf-turnstile-response": z.string().min(1, "Captcha manquant"),
 })
 

@@ -1,30 +1,31 @@
-import { useStore } from "@tanstack/react-form"
-
+import { useSelector } from "@tanstack/react-form"
+import { useId } from "react"
+import { getErrorMessages } from "@/components/Forms/getErrorMessages"
 import type { RadioProps } from "@/components/Forms/types"
-
-import { useFieldContext } from "@/hooks/form"
+import { useFieldContext } from "@/hooks/formContext"
 
 import { Container } from "./Radio.styled"
 
 export default function RadioField({ label, options, disabled = false }: RadioProps) {
   const field = useFieldContext<string>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
+  const labelId = useId()
+  const errors = getErrorMessages(useSelector(field.store, (state) => state.meta.errors))
 
   return (
     <Container>
       <div>
-        <span>
+        <span id={labelId}>
           {label}{" "}
-          {errors.map((error: string) => (
+          {errors.map((error) => (
             <span key={error}>{error}</span>
           ))}
         </span>
-        <div>
+        <div role="radiogroup" aria-labelledby={labelId} aria-invalid={errors.length > 0}>
           {options.map((option: string) => (
             <div key={option}>
               <input
                 type="radio"
-                id={option}
+                id={`${field.name}-${option}`}
                 name={field.name}
                 value={option}
                 checked={field.state.value === option}
@@ -34,7 +35,7 @@ export default function RadioField({ label, options, disabled = false }: RadioPr
                 }}
                 disabled={disabled}
               />
-              <label htmlFor={option}>{option.toString()}</label>
+              <label htmlFor={`${field.name}-${option}`}>{option.toString()}</label>
             </div>
           ))}
         </div>

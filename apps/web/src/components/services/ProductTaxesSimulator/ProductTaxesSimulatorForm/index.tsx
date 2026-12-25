@@ -1,7 +1,7 @@
 "use client"
 
 import type { TurnstileInstance } from "@marsidev/react-turnstile"
-import { useStore } from "@tanstack/react-form"
+import { useSelector } from "@tanstack/react-form"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import type { TaxSimulatorFormLabel } from "@/components/services/ProductTaxesSimulator/types"
@@ -11,12 +11,25 @@ import { searchProducts } from "@/lib/queries/products"
 
 import { CaptchaContainer, ConvertButton, InputWrapper } from "./TaxSimulatorForm.styled"
 
+function looksLikeUrl(value: string): boolean {
+  try {
+    const url = new URL(value)
+    return url.protocol === "http:" || url.protocol === "https:"
+  } catch {
+    return false
+  }
+}
+
+// The field stays searchable for links too: leaving search mode would freeze its value
+async function searchCatalogue(value: string) {
+  return looksLikeUrl(value) ? [] : searchProducts(value)
+}
+
 interface TaxSimulatorFormProps {
   turnstileRef: React.RefObject<TurnstileInstance | null>
   onFocusInputChange: (value: TaxSimulatorFormLabel | null) => void
   originOptions: { name: string }[]
   territoryOptions: { name: string }[]
-  onCaptureFormData: (formData: FormData) => void
   isPending: boolean
   hasResult: boolean
 }
@@ -28,7 +41,6 @@ const TaxSimulatorForm = withForm({
     onFocusInputChange: () => {},
     originOptions: [],
     territoryOptions: [],
-    onCaptureFormData: () => {},
     isPending: false,
     hasResult: false,
   } as TaxSimulatorFormProps,
@@ -38,24 +50,14 @@ const TaxSimulatorForm = withForm({
     onFocusInputChange,
     originOptions,
     territoryOptions,
-    onCaptureFormData,
     isPending,
     hasResult,
   }) {
-    const queryValue = useStore(form.store, (s) => s.values.query)
+    const queryValue = useSelector(form.store, (s) => s.values.query)
     const [isScraping, setIsScraping] = useState(false)
     // URL that last triggered a "product not found" error — used to clear the
     // inline error as soon as the user edits the input.
     const notFoundUrlRef = useRef<string | null>(null)
-
-    function looksLikeUrl(value: string): boolean {
-      try {
-        const url = new URL(value)
-        return url.protocol === "http:" || url.protocol === "https:"
-      } catch {
-        return false
-      }
-    }
 
     const isUrl = looksLikeUrl(queryValue)
 
@@ -106,21 +108,9 @@ const TaxSimulatorForm = withForm({
       }
     }
 
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
       e.preventDefault()
-
-      const formData = new FormData(e.currentTarget)
-      const token = formData.get("cf-turnstile-response")
-
-      if (!token) {
-        toast.warning("Captcha invalide", {
-          description: "Veuillez valider le captcha",
-        })
-        return
-      }
-
-      onCaptureFormData(formData)
-      await form.handleSubmit()
+      form.handleSubmit()
     }
 
     return (
@@ -131,11 +121,11 @@ const TaxSimulatorForm = withForm({
               <field.SelectField
                 label="Produit"
                 placeholder="Nom du produit ou lien marchand (https://…)"
-                // Free-text autocomplete over the catalogue. Skipped when the value
-                // is a URL — that path is handled by the "Convertir" button instead.
-                onSearch={isUrl ? undefined : searchProducts}
+                // Free-text autocomplete over the catalogue. A URL has no suggestion,
+                // it is handled by the "Convertir" button instead.
+                onSearch={searchCatalogue}
                 onFocus={() => onFocusInputChange("query")}
-                noResultsMessage="Aucun produit trouvé"
+                noResultsMessage={isUrl ? undefined : "Aucun produit trouvé"}
               />
             )}
           </form.AppField>
@@ -166,7 +156,11 @@ const TaxSimulatorForm = withForm({
           )}
         </form.AppField>
         <CaptchaContainer>
-          <Turnstile ref={turnstileRef} />
+          <Turnstile
+            ref={turnstileRef}
+            onSuccess={(token) => form.setFieldValue("cf-turnstile-response", token)}
+            onExpire={() => form.setFieldValue("cf-turnstile-response", "")}
+          />
         </CaptchaContainer>
         <form.AppForm>
           <form.SubscribeButton
