@@ -444,10 +444,10 @@ export interface Registry {
       body: {}
       paramsTuple: []
       params: {}
-      query: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/ProductListValidator').ProductsIndexValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['index']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['index']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'products.store': {
