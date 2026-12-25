@@ -420,6 +420,20 @@ export default function BaseSelect({
     }
   }
 
+  // A static select only holds one of its options: match the typed text, clear, or revert
+  const commitTypedValue = () => {
+    if (isSearchMode || options.length === 0) return
+
+    const typed = normalize(inputValue.trim())
+    const match = options.find((option) => normalize(option.name) === typed)
+    const current = options.find((option) => (option.value ?? option.name) === value)
+    const next = match ?? (typed ? current : undefined)
+    const nextValue = next ? (next.value ?? next.name) : ""
+
+    setInputValue(next?.name ?? "")
+    if (nextValue !== value) onChange(nextValue)
+  }
+
   const handleBlur = () => {
     if (ignoreBlurRef.current) {
       ignoreBlurRef.current = false
@@ -427,6 +441,7 @@ export default function BaseSelect({
       return
     }
     closeListbox()
+    commitTypedValue()
     onBlur?.()
   }
 
