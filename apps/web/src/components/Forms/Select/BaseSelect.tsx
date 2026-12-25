@@ -268,6 +268,7 @@ export default function BaseSelect({
   const [activeIndex, setActiveIndex] = useState(-1)
   const [searchResults, setSearchResults] = useState<SelectOption[]>([])
   const [searchLoading, setSearchLoading] = useState(false)
+  const [searchError, setSearchError] = useState<string | null>(null)
 
   const debouncedInputValue = useDebounce(inputValue, searchDebounceMs)
 
@@ -282,6 +283,7 @@ export default function BaseSelect({
 
   const performSearch = useCallback(
     async (query: string) => {
+      setSearchError(null)
       if (!onSearch || query.length < searchMinChars) {
         setSearchResults([])
         return
@@ -290,8 +292,9 @@ export default function BaseSelect({
       try {
         const results = await onSearch(query)
         setSearchResults(results)
-      } catch {
+      } catch (error) {
         setSearchResults([])
+        setSearchError(error instanceof Error ? error.message : null)
       } finally {
         setSearchLoading(false)
       }
@@ -461,6 +464,7 @@ export default function BaseSelect({
     isSearchMode &&
     isOpen &&
     !searchLoading &&
+    !searchError &&
     filteredOptions.length === 0 &&
     inputValue.length >= searchMinChars &&
     !!noResultsMessage
@@ -472,6 +476,7 @@ export default function BaseSelect({
         {required ? " *" : null}
         {errors.length > 0 ? <span> {errors.join(", ")}</span> : null}
         {showNoResults ? <span> {noResultsMessage}</span> : null}
+        {isSearchMode && isOpen && searchError ? <span> {searchError}</span> : null}
       </label>
       <input
         {...inputProps}
