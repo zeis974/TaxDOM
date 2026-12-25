@@ -28,8 +28,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # No pnpm store cache: restoring it takes as long as downloading the packages
+      - run: pnpm install --frozen-lockfile --filter "@taxdom/api..." --filter "@taxdom/app..." --filter "@taxdom/dashboard..."
       - run: pnpm --filter @taxdom/api exec node ace codegen
         env:
           # Codegen validates the environment: `.env.test` provides every variable
@@ -65,6 +65,5 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter "@taxdom/api..."
       - run: pnpm --filter @taxdom/api test
