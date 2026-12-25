@@ -30,6 +30,9 @@ export default function TaxSimulatorService() {
   const form = useAppForm({
     ...taxFormOpts,
     onSubmit: ({ value }) => {
+      // The client schema accepts an empty token, so that no stale field error blocks a resubmit
+      if (!value["cf-turnstile-response"]) return warnMissingCaptcha()
+
       const formData = new FormData()
       for (const [key, fieldValue] of Object.entries(value)) {
         formData.set(key, fieldValue)
@@ -37,11 +40,7 @@ export default function TaxSimulatorService() {
       mutation.mutate(formData)
     },
     onSubmitInvalid: ({ value }) => {
-      if (!value["cf-turnstile-response"]) {
-        toast.warning("Captcha invalide", {
-          description: "Veuillez valider le captcha",
-        })
-      }
+      if (!value["cf-turnstile-response"]) warnMissingCaptcha()
     },
   })
 
@@ -94,6 +93,12 @@ export default function TaxSimulatorService() {
 
   const hasResult = useMemo(() => !!result, [result])
   const hasCandidates = candidates.length > 0 && !hasResult
+
+  function warnMissingCaptcha() {
+    toast.warning("Captcha invalide", {
+      description: "Veuillez valider le captcha",
+    })
+  }
 
   function resetCaptcha() {
     turnstileRef.current?.reset()
