@@ -30,7 +30,17 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @taxdom/api exec node ace codegen
+        env:
+          # Codegen validates the environment: `.env.test` provides every variable
+          NODE_ENV: test
       - run: pnpm --filter @taxdom/api --filter @taxdom/app --filter @taxdom/dashboard typecheck
+      # The frontends compile against the committed registry: it must match the routes
+      - name: Check the generated API files are committed
+        if: ${{ !cancelled() }}
+        run: |
+          git add --intent-to-add apps/api/.adonisjs
+          git diff --exit-code apps/api/.adonisjs
 
   api-tests:
     name: API tests
