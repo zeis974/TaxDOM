@@ -50,18 +50,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Not `services:`, which holds every step back until the containers are healthy:
       # here the images are pulled while the dependencies are installed
-      - name: Start Postgres and Redis in the background
-        run: nohup docker compose -f compose.dev.yml up -d --quiet-pull > "$RUNNER_TEMP/services.log" 2>&1 &
+      - name: Start Postgres locally and Redis in Docker in the background
+        run: |
+          cat > "$RUNNER_TEMP/start-services.sh" <<'SCRIPT'
+          set -e
+          cd /tmp
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+          sudo -u postgres createdb taxdom_test
+          docker compose -f "$GITHUB_WORKSPACE/compose.dev.yml" up -d --quiet-pull redis
+          SCRIPT
+          nohup sh "$RUNNER_TEMP/start-services.sh" > "$RUNNER_TEMP/services.log" 2>&1 &
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - run: pnpm install --frozen-lockfile --filter "@taxdom/api..."
-      - name: Wait for the services and create the test database
+      - name: Wait for the services
         run: |
-          # `-h localhost`: the temporary server of the Postgres first start only listens on a socket
-          timeout 90 sh -c 'until docker exec taxdom_db pg_isready -q -h localhost -U postgres && docker exec taxdom_redis redis-cli ping; do sleep 1; done' > /dev/null 2>&1 \
+          timeout 90 sh -c 'until PGPASSWORD=postgres psql -h localhost -U postgres -d taxdom_test -tAc "select 1" >/dev/null 2>&1 && docker exec taxdom_redis redis-cli ping; do sleep 1; done' > /dev/null 2>&1 \
             || { cat "$RUNNER_TEMP/services.log"; exit 1; }
-          docker exec taxdom_db createdb -U postgres taxdom_test
       # `.env.test` provides every variable
       - run: pnpm --filter @taxdom/api test
