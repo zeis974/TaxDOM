@@ -11,26 +11,26 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "0.5.0",
-    "@astrojs/mdx": "8.2.0",
-    "@astrojs/react": "7.1.10",
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/react": "7.1.11",
     "@astrojs/sitemap": "3.7.8",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "7.5.1",
+    "astro": "7.5.3",
     "date-fns": "4.4.0",
-    "motion": "15.0.2",
+    "motion": "15.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@pandacss/dev": "2.7.0",
-    "@pandacss/vite": "2.7.0",
+    "@pandacss/dev": "2.8.0",
+    "@pandacss/vite": "2.8.0",
     "@taxdom/ui": "workspace:*"
   },
   "engines": {
     "node": ">=26",
     "pnpm": ">=12"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }
