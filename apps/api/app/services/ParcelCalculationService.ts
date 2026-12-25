@@ -135,11 +135,20 @@ export class ParcelCalculationService {
     for (const result of productResults) {
       if (!firstResults.has(result.productName)) firstResults.set(result.productName, result)
     }
+    const resolvedByCode = new Map<string, Promise<ResolvedTaxes | null>>()
     const ratesByName = new Map<string, ResolvedTaxes>(
       await Promise.all(
         [...firstResults.values()].map(async (result): Promise<[string, ResolvedTaxes]> => {
           const code = result.productCode ?? result.categoryCode
-          const resolved = code ? await resolver.resolve(code, territory) : null
+          let pending: Promise<ResolvedTaxes | null> | undefined
+          if (code) {
+            pending = resolvedByCode.get(code)
+            if (!pending) {
+              pending = resolver.resolve(code, territory)
+              resolvedByCode.set(code, pending)
+            }
+          }
+          const resolved = pending ? await pending : null
           return [
             result.productName,
             resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
