@@ -40,7 +40,7 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA...HEAD" -- apps/api/app apps/api/start apps/api/config apps/api/types | grep -q .; then
+          if git diff --name-only "$BASE_SHA" HEAD -- apps/api/app apps/api/start apps/api/config apps/api/types | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
