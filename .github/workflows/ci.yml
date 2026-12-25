@@ -18,32 +18,8 @@ env:
   NODE_VERSION: 26.13.1
 
 jobs:
-  typecheck:
-    name: Typecheck
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-      # No pnpm store cache: restoring it takes as long as downloading the packages
-      - run: pnpm install --frozen-lockfile --filter "@taxdom/api..." --filter "@taxdom/app..." --filter "@taxdom/dashboard..."
-      - run: pnpm --filter @taxdom/api exec node ace codegen
-        env:
-          # Codegen validates the environment: `.env.test` provides every variable
-          NODE_ENV: test
-      - run: pnpm --filter @taxdom/api --filter @taxdom/app --filter @taxdom/dashboard --no-bail --no-sort typecheck
-      # The frontends compile against the committed registry: it must match the routes
-      - name: Check the generated API files are committed
-        if: ${{ !cancelled() }}
-        run: |
-          git add --intent-to-add apps/api/.adonisjs
-          git diff --exit-code apps/api/.adonisjs
-
-  api-tests:
-    name: API tests
+  checks:
+    name: Checks
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -56,12 +32,31 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - run: pnpm install --frozen-lockfile --filter "@taxdom/api..."
+      # No pnpm store cache: restoring it takes as long as downloading the packages
+      - run: pnpm install --frozen-lockfile --filter "@taxdom/api..." --filter "@taxdom/app..." --filter "@taxdom/dashboard..."
+      - run: pnpm --filter @taxdom/api exec node ace codegen
+        env:
+          # Codegen validates the environment: `.env.test` provides every variable
+          NODE_ENV: test
       - name: Wait for the services and create the test database
         run: |
           # `-h localhost`: the temporary server of the Postgres first start only listens on a socket
           timeout 90 sh -c 'until docker exec taxdom_db pg_isready -q -h localhost -U postgres && docker exec taxdom_redis redis-cli ping; do sleep 1; done' > /dev/null 2>&1 \
             || { cat "$RUNNER_TEMP/services.log"; exit 1; }
           docker exec taxdom_db createdb -U postgres taxdom_test
-      # `.env.test` provides every variable
-      - run: pnpm --filter @taxdom/api test
+      - name: Run API tests and typechecks
+        run: |
+          pnpm --filter @taxdom/api test &
+          tests_pid=$!
+          pnpm --filter @taxdom/api --filter @taxdom/app --filter @taxdom/dashboard --no-bail --no-sort typecheck &
+          typecheck_pid=$!
+          status=0
+          wait "$tests_pid" || status=1
+          wait "$typecheck_pid" || status=1
+          exit "$status"
+      # The frontends compile against the committed registry: it must match the routes
+      - name: Check the generated API files are committed
+        if: ${{ !cancelled() }}
+        run: |
+          git add --intent-to-add apps/api/.adonisjs
+          git diff --exit-code apps/api/.adonisjs
