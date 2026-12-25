@@ -12,14 +12,11 @@ async function seedCatalogue() {
     .insert(categories)
     .values({ categoryName: "ELECTRONIQUE", taxID: tax.taxID })
     .returning()
-  const [origin] = await db
-    .insert(origins)
-    .values([
-      { originName: "FRANCE", isEU: true },
-      { originName: "GRÈCE", isEU: true },
-      { originName: "CHINE", isEU: false },
-    ])
-    .returning()
+  const [origin] = await db.insert(origins).values({ originName: "FRANCE", isEU: true }).returning()
+  await db.insert(origins).values([
+    { originName: "GRÈCE", isEU: true },
+    { originName: "CHINE", isEU: false },
+  ])
   const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
 
   await db.insert(products).values([
@@ -201,24 +198,29 @@ test.group("Parcel calculation", (group) => {
     assert.equal(nonEuResponse.body().carrierFee, 0)
   })
 
-  test("charges the Colissimo fee for an accented EU origin", async ({ client, assert }) => {
+  test("charges the Colissimo fee for an accented or unaccented EU origin", async ({
+    client,
+    assert,
+  }) => {
     await seedCatalogue()
 
-    const response = await client
-      .post("/v1/public/simulator/parcel")
-      .header("X-Api-Key", API_KEY)
-      .json(
-        parcelPayload({
-          customer: "Non",
-          deliveryPrice: 5,
-          origin: "Grèce",
-          price: 35,
-          transporter: "COLISSIMO",
-        }),
-      )
+    for (const origin of ["Grèce", "Grece"]) {
+      const response = await client
+        .post("/v1/public/simulator/parcel")
+        .header("X-Api-Key", API_KEY)
+        .json(
+          parcelPayload({
+            customer: "Non",
+            deliveryPrice: 5,
+            origin,
+            price: 35,
+            transporter: "COLISSIMO",
+          }),
+        )
 
-    response.assertStatus(200)
-    assert.equal(response.body().carrierFee, 5)
+      response.assertStatus(200)
+      assert.equal(response.body().carrierFee, 5)
+    }
   })
 
   test("treats an origin absent from the catalogue as non-EU", async ({ client, assert }) => {
@@ -307,6 +309,7 @@ test.group("Parcel calculation", (group) => {
   const franchiseCases = [
     { sender: "an EU individual", customer: "Oui", origin: "FRANCE", threshold: 400 },
     { sender: "an accented EU individual", customer: "Oui", origin: "GRÈCE", threshold: 400 },
+    { sender: "an unaccented EU individual", customer: "Oui", origin: "Grece", threshold: 400 },
     { sender: "a non-EU individual", customer: "Oui", origin: "CHINE", threshold: 45 },
     { sender: "an EU business", customer: "Non", origin: "FRANCE", threshold: 22 },
     { sender: "a non-EU business", customer: "Non", origin: "CHINE", threshold: 22 },

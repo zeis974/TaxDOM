@@ -1,9 +1,9 @@
-import type { ParcelSimulatorResult } from "@taxdom/types"
+import { normalizeCountryName, type ParcelSimulatorResult } from "@taxdom/types"
 import { eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
-import { categories, products as productsTable, taxes } from "#database/schema"
+import { categories, origins, products as productsTable, taxes } from "#database/schema"
 import { NotFoundError } from "#exceptions/ServiceErrors"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
@@ -42,11 +42,21 @@ export class ParcelCalculationService {
   constructor(private db: DB) {}
 
   private async isEUOrigin(originName: string): Promise<boolean> {
-    const origin = await this.db.query.origins.findFirst({
+    const exact = await this.db.query.origins.findFirst({
       where: (origins, { eq }) => eq(origins.originName, originName.toUpperCase()),
       columns: { isEU: true },
     })
-    return origin?.isEU ?? false
+    if (exact) return exact.isEU
+
+    // Origin names may be stored with or without accents: "GRÈCE" and "GRECE".
+    const normalized = normalizeCountryName(originName)
+    const candidates = await this.db
+      .select({ originName: origins.originName, isEU: origins.isEU })
+      .from(origins)
+    return (
+      candidates.find((origin) => normalizeCountryName(origin.originName) === normalized)?.isEU ??
+      false
+    )
   }
 
   private getTaxApplicability({
