@@ -34,7 +34,7 @@ jobs:
         env:
           # Codegen validates the environment: `.env.test` provides every variable
           NODE_ENV: test
-      - run: pnpm --filter @taxdom/api --filter @taxdom/app --filter @taxdom/dashboard typecheck
+      - run: pnpm --filter @taxdom/api --filter @taxdom/app --filter @taxdom/dashboard --no-bail --no-sort typecheck
       # The frontends compile against the committed registry: it must match the routes
       - name: Check the generated API files are committed
         if: ${{ !cancelled() }}
