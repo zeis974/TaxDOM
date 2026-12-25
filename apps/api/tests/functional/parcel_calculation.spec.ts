@@ -1,4 +1,5 @@
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import { categories, origins, products, taxes, territories } from "#database/schema"
@@ -341,7 +342,11 @@ test.group("Parcel calculation", (group) => {
     assert,
   }) => {
     await seedCatalogue()
-    const [product] = await db.select().from(products)
+    const [product] = await db
+      .select()
+      .from(products)
+      .where(eq(products.productName, "ROUTEUR WIFI / BOX INTERNET"))
+      .limit(1)
     const [tax] = await db
       .insert(taxes)
       .values({ tva: "20.00", om: "20.00", omr: "20.00" })
