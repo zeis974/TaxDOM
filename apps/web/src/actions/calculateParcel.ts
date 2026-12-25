@@ -3,6 +3,7 @@
 import { createServerValidate, ServerValidateError } from "@tanstack/react-form-nextjs"
 import { TuyauHTTPError } from "@tuyau/core/client"
 import { headers } from "next/headers"
+import { ZodError } from "zod"
 
 import { validateTurnstileCaptcha } from "@/actions/validateTurnstileToken"
 import { ParcelSimulatorSchema } from "@/components/services/ParcelSimulator/types"
@@ -80,6 +81,10 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
     }
 
     // A thrown server action replaces the whole page with an error screen
+    if (e instanceof ZodError) {
+      return { apiError: "Les informations du colis sont invalides." } as const
+    }
+
     if (e instanceof TuyauHTTPError) {
       if (e.status === 404) {
         return { apiError: "Un des produits est introuvable dans le catalogue." } as const
