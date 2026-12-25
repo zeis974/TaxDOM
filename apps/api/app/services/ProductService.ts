@@ -478,3 +478,5 @@ export class ProductService {
     }
   }
 }
+
+// benchmark: API surface touched
