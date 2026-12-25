@@ -42,8 +42,26 @@ jobs:
           git add --intent-to-add apps/api/.adonisjs
           git diff --exit-code apps/api/.adonisjs
 
+  changes:
+    name: Changed files
+    runs-on: ubuntu-26.04
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+    steps:
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            api:
+              - 'apps/api/**'
+              - 'packages/**'
+              - 'compose.dev.yml'
+              - 'pnpm-lock.yaml'
+
   api-tests:
     name: API tests
+    needs: changes
+    if: ${{ needs.changes.outputs.api == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
