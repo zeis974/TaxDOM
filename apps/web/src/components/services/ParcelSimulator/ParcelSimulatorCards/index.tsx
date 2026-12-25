@@ -1,10 +1,9 @@
 import { AnimatePresence } from "motion/react"
 import dynamic from "next/dynamic"
-
-import { parcelFormOpts, withForm } from "@/hooks/form"
-import { useParcelSimulatorStore } from "@/providers/ParcelSimulatorStoreProvider"
-
 import { AddIcon, TaxDOMLogo } from "@/components/Icons"
+import { parcelFormOpts, withForm } from "@/hooks/form"
+import { searchProducts } from "@/lib/queries/products"
+import { useParcelSimulatorStore } from "@/providers/ParcelSimulatorStoreProvider"
 import ParcelSimulatorResult from "../ParcelSimulatorResult"
 
 const ParcelSimulatorTemplate = dynamic(() => import("../ParcelSimulatorTemplate"), {
@@ -71,6 +70,8 @@ export const ParcelSimulatorCards = withForm({
                         label="Produit"
                         placeholder="Type de produit"
                         options={[]}
+                        onSearch={searchProducts}
+                        noResultsMessage="Aucun produit trouvé"
                       />
                     )}
                   </form.AppField>

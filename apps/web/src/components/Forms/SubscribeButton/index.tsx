@@ -1,18 +1,28 @@
 "use client"
 
 import { useFormStatus } from "react-dom"
-
-import { useFormContext } from "@/hooks/form"
+import { LoadingIcon } from "@/components/Icons"
+import { useFormContext } from "@/hooks/formContext"
 import { styled } from "@/panda/jsx"
 
-export default function SubscribeButton({ label }: { label: string }) {
+export default function SubscribeButton({
+  label,
+  disabled = false,
+}: {
+  label: string
+  disabled?: boolean
+}) {
   const form = useFormContext()
   const { pending } = useFormStatus()
 
   return (
     <form.Subscribe selector={(state) => [state.canSubmit]}>
       {([canSubmit]) => (
-        <StyledButton type="submit" disabled={!canSubmit} aria-disabled={!canSubmit}>
+        <StyledButton
+          type="submit"
+          disabled={!canSubmit || disabled || pending}
+          aria-disabled={!canSubmit || disabled || pending}
+        >
           {pending ? <LoadingIcon /> : label}
         </StyledButton>
       )}
@@ -47,20 +57,3 @@ const StyledButton = styled("button", {
     },
   },
 })
-
-function LoadingIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-    </svg>
-  )
-}

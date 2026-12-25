@@ -1,7 +1,7 @@
 "use client"
 
 import type { TurnstileInstance } from "@marsidev/react-turnstile"
-import { useStore } from "@tanstack/react-form"
+import { useSelector } from "@tanstack/react-form"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import type {
   ProductTaxesSimulatorResult,
@@ -26,23 +26,29 @@ export default function TaxSimulatorService() {
   const [candidates, setCandidates] = useState<ResolvedCategoryCandidate[]>([])
   const [query, setQuery] = useState("")
   const turnstileRef = useRef<TurnstileInstance>(null)
-  const formDataRef = useRef<FormData | null>(null)
 
   const form = useAppForm({
     ...taxFormOpts,
-    onSubmit: async () => {
-      if (formDataRef.current) {
-        mutation.mutate(formDataRef.current)
-        formDataRef.current = null
+    onSubmit: ({ value }) => {
+      // The client schema accepts an empty token, so that no stale field error blocks a resubmit
+      if (!value["cf-turnstile-response"]) return warnMissingCaptcha()
+
+      const formData = new FormData()
+      for (const [key, fieldValue] of Object.entries(value)) {
+        formData.set(key, fieldValue)
       }
+      mutation.mutate(formData)
+    },
+    onSubmitInvalid: ({ value }) => {
+      if (!value["cf-turnstile-response"]) warnMissingCaptcha()
     },
   })
 
   const { data: originOptions = [] } = useQuery(originQueryOptions)
   const { data: territoryOptions = [] } = useQuery(territoryQueryOptions)
 
-  const originValue = useStore(form.store, (state) => state.values.origin)
-  const territoryValue = useStore(form.store, (state) => state.values.territory)
+  const originValue = useSelector(form.store, (state) => state.values.origin)
+  const territoryValue = useSelector(form.store, (state) => state.values.territory)
 
   const mutation = useMutation<ResolveProductTaxesResult, Error, FormData>({
     mutationFn: async (formData: FormData) => {
@@ -57,7 +63,7 @@ export default function TaxSimulatorService() {
       return (await res.json()) as ResolveProductTaxesResult
     },
     onSuccess: (data) => {
-      turnstileRef.current?.reset()
+      resetCaptcha()
       setQuery(data.query)
 
       if (data.taxes) {
@@ -78,10 +84,26 @@ export default function TaxSimulatorService() {
         description: "Essayez un autre nom de produit ou un lien marchand.",
       })
     },
+    onError: (error) => {
+      // A failed request leaves the single-use captcha token spent
+      resetCaptcha()
+      toast.error("Recherche impossible", { description: error.message })
+    },
   })
 
   const hasResult = useMemo(() => !!result, [result])
   const hasCandidates = candidates.length > 0 && !hasResult
+
+  function warnMissingCaptcha() {
+    toast.warning("Captcha invalide", {
+      description: "Veuillez valider le captcha",
+    })
+  }
+
+  function resetCaptcha() {
+    turnstileRef.current?.reset()
+    form.setFieldValue("cf-turnstile-response", "")
+  }
 
   function handleReset() {
     form.reset()
@@ -104,9 +126,6 @@ export default function TaxSimulatorService() {
         onFocusInputChange={setFocusInput}
         originOptions={originOptions}
         territoryOptions={territoryOptions}
-        onCaptureFormData={(fd) => {
-          formDataRef.current = fd
-        }}
         isPending={mutation.isPending}
         hasResult={hasResult}
       />

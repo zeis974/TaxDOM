@@ -1,7 +1,9 @@
 "use server"
 
 import { createServerValidate, ServerValidateError } from "@tanstack/react-form-nextjs"
+import { TuyauHTTPError } from "@tuyau/core/client"
 import { headers } from "next/headers"
+import { ZodError } from "zod"
 
 import { validateTurnstileCaptcha } from "@/actions/validateTurnstileToken"
 import { ParcelSimulatorSchema } from "@/components/services/ParcelSimulator/types"
@@ -16,11 +18,13 @@ const serverValidate = createServerValidate({
       return "Please add at least one product"
     }
 
-    if (value["cf-turnstile-response"] === "") {
+    if (!value["cf-turnstile-response"]) {
       return "Please validate the captcha"
     }
   },
 })
+
+const toBoolean = (value: FormDataEntryValue | null) => value === "on" || value === "true"
 
 export default async function calculateParcel(_prev: unknown, formData: FormData) {
   const raw = {
@@ -31,14 +35,8 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
     transporter: formData.get("transporter") as string,
     "cf-turnstile-response": formData.get("cf-turnstile-response") as string,
     products: [] as { name: string; price: number }[],
-    enterprise:
-      formData.get("enterprise") === "on"
-        ? true
-        : formData.get("enterprise") === "true"
-          ? true
-          : false,
-    taxPaid:
-      formData.get("taxPaid") === "on" ? true : formData.get("taxPaid") === "true" ? true : false,
+    enterprise: toBoolean(formData.get("enterprise")),
+    taxPaid: toBoolean(formData.get("taxPaid")),
   }
 
   formData.forEach((value, key) => {
@@ -59,7 +57,10 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
     await serverValidate(formData)
 
     const parsed = ParcelSimulatorSchema.parse(raw)
-    await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
+    const captcha = await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
+    if (!captcha.success) {
+      return { apiError: "Captcha invalide" } as const
+    }
 
     const res = await apiClient.api.calculateParcel({
       body: {
@@ -69,7 +70,6 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
         products: parsed.products,
         territory: parsed.territory,
         transporter: parsed.transporter,
-        token: parsed["cf-turnstile-response"],
       },
       headers: clientIpHeaders(await headers()),
     })
@@ -78,6 +78,23 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
   } catch (e) {
     if (e instanceof ServerValidateError) {
       return e.formState
+    }
+
+    // A thrown server action replaces the whole page with an error screen
+    if (e instanceof ZodError) {
+      return { apiError: "Les informations du colis sont invalides." } as const
+    }
+
+    if (e instanceof TuyauHTTPError) {
+      if (e.status === 404) {
+        return { apiError: "Un des produits est introuvable dans le catalogue." } as const
+      }
+      if (e.status === 422) {
+        return { apiError: "Les informations du colis sont invalides." } as const
+      }
+      if (e.status === 429) {
+        return { apiError: "Trop de requêtes, réessayez dans quelques minutes." } as const
+      }
     }
 
     throw e

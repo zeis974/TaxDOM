@@ -1,7 +1,7 @@
-import { useStore } from "@tanstack/react-form"
-
+import { useSelector } from "@tanstack/react-form"
+import { getErrorMessages } from "@/components/Forms/getErrorMessages"
 import type { InputProps } from "@/components/Forms/types"
-import { useFieldContext } from "@/hooks/form"
+import { useFieldContext } from "@/hooks/formContext"
 
 import { InputContainer } from "./Input.styled"
 
@@ -12,13 +12,13 @@ export default function InputField({
   disabled = false,
 }: InputProps) {
   const field = useFieldContext<string | number>()
-  const errors = useStore(field.store, (state) => state.meta.errors)
+  const errors = getErrorMessages(useSelector(field.store, (state) => state.meta.errors))
 
   return (
     <InputContainer>
       <label htmlFor={field.name}>
         {label}{" "}
-        {errors.map((error: string) => (
+        {errors.map((error) => (
           <span key={error}>{error}</span>
         ))}
       </label>
@@ -31,11 +31,15 @@ export default function InputField({
         value={field.state.value}
         disabled={disabled}
         aria-disabled={disabled}
+        aria-invalid={errors.length > 0}
         onBlur={() => {
           field.handleBlur()
         }}
         onChange={(e) => {
-          field.handleChange(e.target.value)
+          // Number inputs keep an empty string while cleared so the field stays editable;
+          // the schema reports it as an invalid price until a value is typed.
+          const { value, valueAsNumber } = e.target
+          field.handleChange(type === "number" && value !== "" ? valueAsNumber : value)
         }}
       />
     </InputContainer>

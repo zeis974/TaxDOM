@@ -1,12 +1,10 @@
 "use client"
 
-import { mergeForm } from "@tanstack/react-form"
-import { initialFormState, useTransform } from "@tanstack/react-form-nextjs"
+import { TurnstileInstance } from "@marsidev/react-turnstile"
+import { mergeForm, useTransform } from "@tanstack/react-form-nextjs"
 import { useQuery } from "@tanstack/react-query"
 import { useActionState, useEffect, useRef } from "react"
 import { toast } from "sonner"
-
-import { TurnstileInstance } from "@marsidev/react-turnstile"
 
 import calculateParcel from "@/actions/calculateParcel"
 import { parcelFormOpts, useAppForm } from "@/hooks/form"
@@ -21,7 +19,10 @@ import ParcelSimulatorFormFields from "../ParcelSimulatorFormFields"
 import { Container } from "./ParcelSimulator.styled"
 
 export default function ParcelSimulator() {
-  const [state, action] = useActionState(calculateParcel, initialFormState)
+  const [state, action] = useActionState(calculateParcel, null)
+  // Only a server-validation form state may be merged: mergeForm copies every key, and the
+  // other action results have no values, which would wipe the form.
+  const formState = state && "errors" in state ? state : null
 
   const setHasResult = useParcelSimulatorStore((s) => s.setHasResult)
   const setResult = useParcelSimulatorStore((s) => s.setResult)
@@ -29,20 +30,20 @@ export default function ParcelSimulator() {
   const turnstileRef = useRef<TurnstileInstance>(null)
 
   useEffect(() => {
-    const errorMessage = state.errors?.[0]?.message
+    if (!state) return
 
-    if (errorMessage === "Too many requests") {
-      setHasResult(true)
-      setResult(state)
+    if ("apiError" in state) {
+      toast.error("Calcul impossible", { description: state.apiError })
+      turnstileRef.current?.reset()
     }
 
-    if (errorMessage === "Please validate the captcha") {
+    if ("errors" in state && state.errors?.[0]?.message === "Please validate the captcha") {
       toast.warning("Captcha invalide", {
         description: "Veuillez valider le captcha",
       })
     }
 
-    if (state.taxes) {
+    if ("taxes" in state) {
       setHasResult(true)
       setResult(state)
       turnstileRef.current?.reset()
@@ -51,8 +52,11 @@ export default function ParcelSimulator() {
 
   const form = useAppForm({
     ...parcelFormOpts,
-    transform: useTransform((baseForm) => mergeForm(baseForm, state ?? {}), [state]),
-    onSubmit: async ({ value }) => {
+    transform: useTransform(
+      (baseForm) => (formState ? mergeForm(baseForm, formState) : baseForm),
+      [formState],
+    ),
+    onSubmitInvalid: ({ value }) => {
       if (value.products.length === 0) {
         toast.info("Veuillez ajouter au moins un produit")
       }
@@ -73,6 +77,11 @@ export default function ParcelSimulator() {
         description: "Veuillez valider le captcha",
       })
       return
+    }
+
+    // The form action runs even when the client validation fails, so invalid values must block it
+    if (!parcelFormOpts.validators.onSubmit.safeParse(form.state.values).success) {
+      e.preventDefault()
     }
 
     await form.handleSubmit()
