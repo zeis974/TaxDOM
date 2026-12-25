@@ -56,7 +56,7 @@ export default function ParcelSimulator() {
       (baseForm) => (formState ? mergeForm(baseForm, formState) : baseForm),
       [formState],
     ),
-    onSubmit: async ({ value }) => {
+    onSubmitInvalid: ({ value }) => {
       if (value.products.length === 0) {
         toast.info("Veuillez ajouter au moins un produit")
       }

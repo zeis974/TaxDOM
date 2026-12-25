@@ -11,9 +11,9 @@ const ParcelClientSchema = ParcelSimulatorSchema.extend({
   "cf-turnstile-response": z.string(),
   deliveryPrice: z.number("Prix invalide").min(0, "Prix invalide"),
   enterprise: z.boolean(),
-  products: z.array(
-    z.object({ name: z.string(), price: z.number("Prix invalide").min(0, "Prix invalide") }),
-  ),
+  products: z
+    .array(z.object({ name: z.string(), price: z.number("Prix invalide").min(0, "Prix invalide") }))
+    .min(1, "Ajoutez au moins un produit"),
 })
 
 const TaxClientSchema = TaxSimulatorFormSchema.extend({
