@@ -43,21 +43,13 @@ export class ParcelCalculationService {
   constructor(private db: DB) {}
 
   private async isEUOrigin(originName: string): Promise<boolean> {
-    const exact = await this.db.query.origins.findFirst({
-      where: (origins, { eq }) => eq(origins.originName, originName.toUpperCase()),
-      columns: { isEU: true },
-    })
-    if (exact) return exact.isEU
-
     // Origin names may be stored with or without accents: "GRÈCE" and "GRECE".
     const normalized = normalizeCountryName(originName)
-    const candidates = await this.db
-      .select({ originName: origins.originName, isEU: origins.isEU })
+    const euOrigins = await this.db
+      .select({ originName: origins.originName })
       .from(origins)
-    return (
-      candidates.find((origin) => normalizeCountryName(origin.originName) === normalized)?.isEU ??
-      false
-    )
+      .where(eq(origins.isEU, true))
+    return euOrigins.some((origin) => normalizeCountryName(origin.originName) === normalized)
   }
 
   private getTaxApplicability({
