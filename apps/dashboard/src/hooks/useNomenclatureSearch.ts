@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react"
-
-const API_BASE =
-  (import.meta as { env: Record<string, string> }).env.VITE_API_URL || "http://localhost:3333"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useDebounce } from "@taxdom/ui/hooks"
+import { api } from "@/lib/api"
 
 export type NomenclatureSuggestion = {
   code: string
@@ -12,42 +11,25 @@ export type NomenclatureSuggestion = {
 }
 
 export function useNomenclatureSearch(query: string, minLength = 2) {
-  const [suggestions, setSuggestions] = useState<NomenclatureSuggestion[]>([])
-  const [isLoading, setIsLoading] = useState(false)
+  const debouncedQuery = useDebounce(query, 300)
+  const isSearchable = [query, debouncedQuery].every((q) => q.trim().length >= minLength)
+  const q = isSearchable ? debouncedQuery.trim() : ""
 
-  useEffect(() => {
-    if (query.trim().length < minLength) {
-      setSuggestions([])
-      return
-    }
+  const { data, isFetching } = useQuery(
+    api.customsNomenclatures.search.queryOptions(
+      { query: { q } },
+      {
+        enabled: isSearchable,
+        // Seeding the idle state stops keepPreviousData from bringing back the
+        // results of the search made before the field was cleared.
+        initialData: isSearchable ? undefined : { data: [] },
+        placeholderData: keepPreviousData,
+        tuyau: { abortOnUnmount: true },
+      },
+    ),
+  )
 
-    const controller = new AbortController()
-    let timeout: ReturnType<typeof setTimeout>
+  const suggestions: NomenclatureSuggestion[] = data?.data ?? []
 
-    const doFetch = async () => {
-      setIsLoading(true)
-      try {
-        const res = await fetch(
-          `${API_BASE}/v1/admin/customs-nomenclatures/search?q=${encodeURIComponent(query)}`,
-          { credentials: "include", signal: controller.signal },
-        )
-        if (!res.ok) return
-        const json = await res.json()
-        setSuggestions(json.data ?? [])
-      } catch {
-        // aborted or network error — ignore
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    timeout = setTimeout(doFetch, 300)
-
-    return () => {
-      clearTimeout(timeout)
-      controller.abort()
-    }
-  }, [query, minLength])
-
-  return { suggestions, isLoading }
+  return { suggestions, isLoading: isFetching }
 }
