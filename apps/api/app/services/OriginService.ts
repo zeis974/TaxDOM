@@ -118,14 +118,6 @@ export class OriginService {
     const trimmedName = input.originName.trim().toUpperCase()
     const resolvedAvailable = input.available ?? true
 
-    const existingOrigin = await this.db.query.origins.findFirst({
-      where: (origins, { eq }) => eq(origins.originName, trimmedName),
-    })
-
-    if (existingOrigin) {
-      throw new ConflictError("Une origine avec ce nom existe déjà")
-    }
-
     const originID = uuidv7()
     const [newOrigin] = await this.db
       .insert(origins)
@@ -136,6 +128,12 @@ export class OriginService {
         isEU: input.isEU,
       })
       .returning()
+      .catch((err) => {
+        if (isUniqueViolation(err)) {
+          throw new ConflictError("Une origine avec ce nom existe déjà")
+        }
+        throw err
+      })
 
     return {
       originID: newOrigin.originID,

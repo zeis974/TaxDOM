@@ -81,6 +81,25 @@ test.group("Admin territories", (group) => {
     assert.lengthOf(await db.select().from(territories), 1)
   })
 
+  test("returns 409 when creating a territory with an existing name", async ({
+    client,
+    assert,
+  }) => {
+    await db.insert(territories).values({ territoryName: "REUNION" })
+    const session = await createAdminSession()
+
+    const response = await client
+      .post("/v1/admin/territories")
+      .header("Cookie", session)
+      .json({ territoryName: "reunion" })
+
+    response.assertStatus(409)
+    response.assertBodyContains({
+      error: { code: "CONFLICT", message: "Un territoire avec ce nom existe déjà" },
+    })
+    assert.lengthOf(await db.select().from(territories), 1)
+  })
+
   test("returns 409 when renaming a territory to an existing name", async ({ client }) => {
     const [first] = await db
       .insert(territories)

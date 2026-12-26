@@ -130,14 +130,6 @@ export class TerritoryService {
   async create(input: CreateTerritoryInput): Promise<Territory> {
     const trimmedName = input.territoryName.trim().toUpperCase()
 
-    const existingTerritory = await this.db.query.territories.findFirst({
-      where: (territories, { eq }) => eq(territories.territoryName, trimmedName),
-    })
-
-    if (existingTerritory) {
-      throw new ConflictError("Un territoire avec ce nom existe déjà")
-    }
-
     const territoryID = uuidv7()
     const [newTerritory] = await this.db
       .insert(territories)
@@ -147,6 +139,12 @@ export class TerritoryService {
         available: true,
       })
       .returning()
+      .catch((err) => {
+        if (isUniqueViolation(err)) {
+          throw new ConflictError("Un territoire avec ce nom existe déjà")
+        }
+        throw err
+      })
 
     return {
       territoryID: newTerritory.territoryID,
