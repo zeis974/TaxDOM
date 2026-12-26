@@ -4,6 +4,9 @@ import type { NextFn } from "@adonisjs/core/types/http"
 
 import { adminEmails, auth } from "#config/auth"
 import { isDashboardAdmin } from "#lib/admin_access"
+// Loads the HttpContext augmentation (types/http.ts) for consumers that only
+// compile this middleware transitively, such as the Tuyau client in web.
+import type {} from "#types/http"
 
 export default class Auth {
   async handle(ctx: HttpContext, next: NextFn) {
