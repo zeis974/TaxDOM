@@ -13,6 +13,7 @@ pnpm --filter @taxdom/api test
 node ace test --files tests/unit/cloudflare.spec.ts  # from apps/api; or `unit` / `functional`, `--tests "<title>"`
 
 # From apps/api
+node ace db:migrate               # apply the pending migrations
 node ace rita:sync [--chapter N]  # import HS nomenclatures from the committed XML in tools/data/rita/xml
 ```
 
@@ -22,7 +23,7 @@ Only commands with a non-obvious prerequisite or side effect belong here; the re
 
 - **`@taxdom/ui` is a Panda CSS preset plus shared icons (`@taxdom/ui/icons`) and hooks (`@taxdom/ui/hooks`), not a full component library.** Apps consume `baseConfig` from `@taxdom/ui/preset` (it sets `presets: [taxdomPreset]` and `importMap: "@/panda"`); an app config only adds `globalCss` or overrides `hash` (blog), never the preset itself.
 - **`styled-system/` is gitignored** in every frontend. `panda codegen` runs on `pnpm prepare`; if imports from `@/panda` fail, run `pnpm install` or `pnpm prepare` in the app.
-- **Drizzle migrations are gitignored** (`apps/api/database/migrations`). Use `db:push` for dev iteration; `db:generate` only when you need migration files. `db:push` drops every table missing from the current branch's schema: if the local database holds data from another branch (e.g. `customs_duty_rates` from the RITA branches), don't push from a branch without that table.
+- **Drizzle migrations are committed** (`apps/api/database/migrations`). After changing `schema.ts`, run `drizzle-kit generate` from `apps/api` and commit the result: the API suite builds its database from the migrations. `db:push` skips them and drops every table and column missing from the current branch's schema: don't run it on a database you want to keep.
 - **`database/auth-schema.ts` is auto-generated** by Better Auth CLI. The `db:generate` script runs both `drizzle-kit generate` and `auth generate`. Never edit it by hand.
 - **AdonisJS auto-generates `.adonisjs/`** (server indexes + Tuyau client registry) via `init` hooks in `adonisrc.ts`. Do not edit these files. Route files reference controllers through `#generated/controllers`, so run `node ace codegen` after adding a controller or changing a route.
 - **Dashboard is TanStack Start, not a plain SPA.** The `tanstackStart()` Vite plugin generates `routeTree.gen.ts`; route files go in `apps/dashboard/src/routes/`. `pnpm build` emits a Nitro server in `.output/`, served by `pnpm start`. `getRouter()` in `src/router.tsx` builds a fresh `QueryClient` per request, exposes it as router context and wires `@tanstack/react-router-ssr-query`, so data prefetched in route loaders is dehydrated to the client; the `QueryClientProvider` lives in `__root.tsx`.
@@ -33,10 +34,10 @@ Only commands with a non-obvious prerequisite or side effect belong here; the re
 - **Some skills are symlinks managed by pnpm.** The Panda and TanStack ones in `.agents/skills` and `.claude/skills` point into `node_modules/.pnpm` and are declared in `pnpm-workspace.yaml` (`permissions`, `skills.dirs`). `pnpm install` creates them and the `.gitignore` next to them: never edit or commit the links.
 - **API tests follow the AdonisJS testing guide with Drizzle in place of Lucid.** Specs go in
   `apps/api/tests/{unit,functional}/`; `.env.test` overrides `.env`. Lucid-only helpers
-  (`testUtils.db()`, `dbAssertions`) and `@adonisjs/auth` plugins don't apply: the schema is
-  pushed once per run and `truncateDatabase()` from `#tests/helpers/database` resets tables and
+  (`testUtils.db()`, `dbAssertions`) and `@adonisjs/auth` plugins don't apply: the test database
+  is rebuilt from the migrations once per run and `truncateDatabase()` from `#tests/helpers/database` resets tables and
   rate limiters in `group.each.setup()`.
-- **The API suite pushes the schema and truncates every table of `DB_URL`.** An exported `DB_URL`
+- **The API suite drops, rebuilds and truncates the database of `DB_URL`.** An exported `DB_URL`
   wins over `.env.test`, so the helpers refuse any database not ending in `_test`. Run one suite
   at a time per test database: concurrent runs truncate each other and clash on port 3334.
 - **CI only typechecks and runs the API tests** (`.github/workflows/ci.yml`: `api`, `web` and `dashboard` typechecks plus a check that the committed `apps/api/.adonisjs` files match `node ace codegen`, and the API suite). Nothing runs lint or builds for you, and there is no root `typecheck` script: Husky's pre-commit only runs `biome format --write` on staged files. Verify with `pnpm --filter @taxdom/<app> typecheck` (the package in `apps/web` is `@taxdom/app`, not `@taxdom/web`) and `biome check <files>`: a repo-wide `pnpm lint` also reports errors unrelated to your change.

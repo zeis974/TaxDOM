@@ -1,17 +1,14 @@
-import { execFile } from "node:child_process"
-import { promisify } from "node:util"
 import app from "@adonisjs/core/services/app"
 import limiter from "@adonisjs/limiter/services/main"
 import redis from "@adonisjs/redis/services/main"
 import { getTableName, is, sql } from "drizzle-orm"
+import { migrate } from "drizzle-orm/node-postgres/migrator"
 import { PgTable } from "drizzle-orm/pg-core"
 
 import { db } from "#config/database"
 import * as authSchema from "#database/auth-schema"
 import * as schema from "#database/schema"
 import env from "#start/env"
-
-const run = promisify(execFile)
 
 const schemaExports: unknown[] = [...Object.values(schema), ...Object.values(authSchema)]
 
@@ -22,7 +19,7 @@ const tableNames = schemaExports
 const databaseName = new URL(env.get("DB_URL")).pathname.slice(1)
 
 /**
- * An exported DB_URL takes precedence over `.env.test`, so refuse to push or truncate anything
+ * An exported DB_URL takes precedence over `.env.test`, so refuse to reset or truncate anything
  * that is not a dedicated test database.
  */
 function assertTestDatabase() {
@@ -32,24 +29,16 @@ function assertTestDatabase() {
 }
 
 /**
- * Drizzle counterpart of `testUtils.db().migrate()`. Migrations are gitignored, so the test
- * database is synced from the schema files with `drizzle-kit push` instead.
+ * Drizzle counterpart of `testUtils.db().migrate()`. Starts from an empty database, so a schema
+ * change without its migration fails the suite.
  */
-export async function pushSchema() {
+export async function migrateDatabase() {
   assertTestDatabase()
 
-  try {
-    await run("pnpm", ["exec", "drizzle-kit", "push", "--force"], {
-      cwd: app.makePath(),
-      env: { ...process.env, DB_URL: env.get("DB_URL") },
-    })
-  } catch (error) {
-    // drizzle-kit exits without printing anything, so point at the usual causes
-    throw new Error(
-      `drizzle-kit push failed for "${databaseName}". Is Postgres running and the database created? (docker exec taxdom_db createdb -U postgres ${databaseName})`,
-      { cause: error },
-    )
-  }
+  await db.execute(sql`DROP SCHEMA IF EXISTS drizzle CASCADE`)
+  await db.execute(sql`DROP SCHEMA public CASCADE`)
+  await db.execute(sql`CREATE SCHEMA public`)
+  await migrate(db, { migrationsFolder: app.makePath("database/migrations") })
 }
 
 /**
