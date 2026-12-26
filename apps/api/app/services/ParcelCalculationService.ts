@@ -3,8 +3,9 @@ import { eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
-import { categories, products as productsTable, taxes } from "#database/schema"
+import { categories, origins, products as productsTable, taxes } from "#database/schema"
 import { NotFoundError } from "#exceptions/ServiceErrors"
+import { normalizeCountryName } from "#lib/normalize_name"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
 type DB = NodePgDatabase<typeof schema>
@@ -24,36 +25,6 @@ const CHRONOPOST_CARRIER_FEE_INF_1000 = 21
 const CHRONOPOST_CARRIER_FEE_SUP_1000 = 29
 const CHRONOPOST_CARRIER_FEE = 10
 
-const EU_COUNTRIES = [
-  "ALLEMAGNE",
-  "AUTRICHE",
-  "BELGIQUE",
-  "BULGARIE",
-  "CHYPRE",
-  "CROATIE",
-  "DANEMARK",
-  "ESPAGNE",
-  "ESTONIE",
-  "FINLANDE",
-  "FRANCE",
-  "GRECE",
-  "HONGRIE",
-  "IRLANDE",
-  "ITALIE",
-  "LETTONIE",
-  "LITUANIE",
-  "LUXEMBOURG",
-  "MALTE",
-  "PAYS-BAS",
-  "POLOGNE",
-  "PORTUGAL",
-  "REPUBLIQUE TCHEQUE",
-  "ROUMANIE",
-  "SLOVAQUIE",
-  "SLOVENIE",
-  "SUEDE",
-] as const
-
 export type ParcelProductInput = {
   name: string
   price: number
@@ -71,22 +42,28 @@ export type ParcelCalculationInput = {
 export class ParcelCalculationService {
   constructor(private db: DB) {}
 
-  private isEUCountry(country: string): boolean {
-    return (EU_COUNTRIES as readonly string[]).includes(country.toUpperCase())
+  private async isEUOrigin(originName: string): Promise<boolean> {
+    // Origin names may be stored with or without accents: "GRÈCE" and "GRECE".
+    const normalized = normalizeCountryName(originName)
+    const euOrigins = await this.db
+      .select({ originName: origins.originName })
+      .from(origins)
+      .where(eq(origins.isEU, true))
+    return euOrigins.some((origin) => normalizeCountryName(origin.originName) === normalized)
   }
 
   private getTaxApplicability({
     dutyPrice,
     isBetweenIndividuals,
-    origin,
+    isEU,
     transporter,
   }: {
     dutyPrice: number
     isBetweenIndividuals: boolean
-    origin: string
+    isEU: boolean
     transporter: string
   }): "yes" | "no" | "maybe" {
-    const franchiseThreshold = this.isEUCountry(origin)
+    const franchiseThreshold = isEU
       ? FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS
       : FRANCHISE_THRESHOLD_FROM_THIRD_COUNTRY
 
@@ -113,11 +90,12 @@ export class ParcelCalculationService {
     const totalProductPrice = products.reduce((acc, product) => acc + product.price, 0)
     const dutyPrice = totalProductPrice + deliveryPrice
     const isBetweenIndividuals = customer === "Oui"
+    const isEU = await this.isEUOrigin(origin)
 
     const taxApplicability = this.getTaxApplicability({
       dutyPrice,
       isBetweenIndividuals,
-      origin,
+      isEU,
       transporter,
     })
 
@@ -145,16 +123,32 @@ export class ParcelCalculationService {
     }
 
     const resolver = new RitaTaxResolverService(this.db)
-    const ratesByName = new Map<string, ResolvedTaxes>()
+    // Product names are not unique: the first row of each one wins.
+    const firstResults = new Map<string, (typeof productResults)[number]>()
     for (const result of productResults) {
-      if (ratesByName.has(result.productName)) continue
-      const code = result.productCode ?? result.categoryCode
-      const resolved = code ? await resolver.resolve(code, territory) : null
-      ratesByName.set(
-        result.productName,
-        resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
-      )
+      if (!firstResults.has(result.productName)) firstResults.set(result.productName, result)
     }
+    const resolvedByCode = new Map<string, Promise<ResolvedTaxes | null>>()
+    const ratesByName = new Map<string, ResolvedTaxes>(
+      await Promise.all(
+        [...firstResults.values()].map(async (result): Promise<[string, ResolvedTaxes]> => {
+          const code = result.productCode ?? result.categoryCode
+          let pending: Promise<ResolvedTaxes | null> | undefined
+          if (code) {
+            pending = resolvedByCode.get(code)
+            if (!pending) {
+              pending = resolver.resolve(code, territory)
+              resolvedByCode.set(code, pending)
+            }
+          }
+          const resolved = pending ? await pending : null
+          return [
+            result.productName,
+            resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
+          ]
+        }),
+      ),
+    )
 
     // Each product is taxed at its own rates; delivery is spread pro rata to value,
     // since it is part of the customs value of every item in the parcel.
@@ -181,9 +175,9 @@ export class ParcelCalculationService {
 
     let carrierFee = 0
 
-    if (transporter === "CHRONOPOST" && this.isEUCountry(origin)) {
+    if (transporter === "CHRONOPOST" && isEU) {
       carrierFee = this.getChronopostFee(dutyPrice, isBetweenIndividuals)
-    } else if (transporter === "COLISSIMO" && this.isEUCountry(origin)) {
+    } else if (transporter === "COLISSIMO" && isEU) {
       carrierFee = COLISSIMO_CARRIER_FEE
     }
 
