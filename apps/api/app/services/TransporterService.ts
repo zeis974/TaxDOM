@@ -1,5 +1,5 @@
 import type { Transporter } from "@taxdom/types"
-import { count, eq } from "drizzle-orm"
+import { and, count, eq, ne } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
@@ -93,7 +93,19 @@ export class TransporterService {
     const updateData: Partial<typeof transporters.$inferInsert> = {}
 
     if (input.transporterName) {
-      updateData.transporterName = input.transporterName.toUpperCase()
+      const name = input.transporterName.toUpperCase()
+      const duplicate = await this.db.query.transporters.findFirst({
+        where: and(
+          eq(transporters.transporterName, name),
+          ne(transporters.transporterID, transporterId),
+        ),
+      })
+
+      if (duplicate) {
+        throw new ConflictError("Un transporteur avec ce nom existe déjà")
+      }
+
+      updateData.transporterName = name
     }
     if (typeof input.available === "boolean") {
       updateData.available = input.available
