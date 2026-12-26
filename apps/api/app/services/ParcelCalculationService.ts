@@ -1,10 +1,11 @@
-import { normalizeCountryName, type ParcelSimulatorResult } from "@taxdom/types"
+import type { ParcelSimulatorResult } from "@taxdom/types"
 import { eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import { categories, origins, products as productsTable, taxes } from "#database/schema"
 import { NotFoundError } from "#exceptions/ServiceErrors"
+import { normalizeCountryName } from "#lib/normalize_name"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
 type DB = NodePgDatabase<typeof schema>
