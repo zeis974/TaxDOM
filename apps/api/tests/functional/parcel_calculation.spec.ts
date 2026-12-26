@@ -307,6 +307,28 @@ test.group("Parcel calculation", (group) => {
     assert.equal(response.body().carrierFee, 21)
   })
 
+  test("follows the catalogue EU flag over the country name", async ({ client, assert }) => {
+    await seedCatalogue()
+    await db.update(origins).set({ isEU: true }).where(eq(origins.originName, "CHINE"))
+    await db.update(origins).set({ isEU: false }).where(eq(origins.originName, "FRANCE"))
+
+    const simulate = async (origin: string, customer: "Oui" | "Non", price: number) => {
+      const response = await client
+        .post("/v1/public/simulator/parcel")
+        .header("X-Api-Key", API_KEY)
+        .json(
+          parcelPayload({ customer, deliveryPrice: 5, origin, price, transporter: "COLISSIMO" }),
+        )
+      response.assertStatus(200)
+      return response.body()
+    }
+
+    assert.equal((await simulate("CHINE", "Non", 35)).carrierFee, 5)
+    assert.equal((await simulate("FRANCE", "Non", 35)).carrierFee, 0)
+    assert.equal((await simulate("CHINE", "Oui", 100)).taxesInfo.applicable, "no")
+    assert.equal((await simulate("FRANCE", "Oui", 100)).taxesInfo.applicable, "yes")
+  })
+
   const franchiseCases = [
     { sender: "an EU individual", customer: "Oui", origin: "FRANCE", threshold: 400 },
     { sender: "an accented EU individual", customer: "Oui", origin: "GRÈCE", threshold: 400 },
