@@ -6,7 +6,6 @@ import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
 import { transporters } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
-import { isForeignKeyViolation } from "#lib/pg_error"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -118,20 +117,13 @@ export class TransporterService {
   }
 
   async delete(transporterId: string): Promise<void> {
-    try {
-      const [deleted] = await this.db
-        .delete(transporters)
-        .where(eq(transporters.transporterID, transporterId))
-        .returning()
+    const [deleted] = await this.db
+      .delete(transporters)
+      .where(eq(transporters.transporterID, transporterId))
+      .returning()
 
-      if (!deleted) {
-        throw new NotFoundError("Transporteur introuvable")
-      }
-    } catch (err) {
-      if (isForeignKeyViolation(err)) {
-        throw new ConflictError("Impossible de supprimer le transporteur car il est utilisé")
-      }
-      throw err
+    if (!deleted) {
+      throw new NotFoundError("Transporteur introuvable")
     }
   }
 }
