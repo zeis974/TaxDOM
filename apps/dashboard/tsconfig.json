@@ -3,7 +3,6 @@
     "target": "ESNext",
     "module": "ESNext",
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
     "experimentalDecorators": true,
     "jsx": "react-jsx",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
