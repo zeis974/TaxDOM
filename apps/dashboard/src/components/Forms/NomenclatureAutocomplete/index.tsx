@@ -3,6 +3,7 @@ import { InputContainer } from "@/components/Forms/Input/Input.styled"
 import { useNomenclatureSearch } from "@/hooks/useNomenclatureSearch"
 import { styled } from "@/panda/jsx"
 import { token } from "@/panda/tokens"
+import { SearchError } from "./NomenclatureAutocomplete.styled"
 
 const Wrapper = styled("div", {
   base: {
@@ -115,7 +116,7 @@ export default function NomenclatureAutocomplete({
   const [inputText, setInputText] = useState(value)
   const [open, setOpen] = useState(false)
   const [highlightedCode, setHighlightedCode] = useState("")
-  const { suggestions, isStale } = useNomenclatureSearch(inputText)
+  const { suggestions, isStale, hasFailed } = useNomenclatureSearch(inputText)
   // The highlight follows its code, and falls back to the first row once it is gone
   const highlighted = Math.max(
     suggestions.findIndex((s) => s.code === highlightedCode),
@@ -206,6 +207,11 @@ export default function NomenclatureAutocomplete({
             ))}
           </SuggestionsBox>
         )}
+        {open && hasFailed && suggestions.length === 0 ? (
+          <SuggestionsBox as="div">
+            <SearchError role="alert">La recherche a échoué</SearchError>
+          </SuggestionsBox>
+        ) : null}
       </Wrapper>
       {hint && (
         <span style={{ fontSize: "11px", color: token("colors.textMuted"), marginTop: "4px" }}>
