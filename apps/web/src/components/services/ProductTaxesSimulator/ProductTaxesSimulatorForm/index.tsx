@@ -8,13 +8,6 @@ import { searchProducts } from "@/lib/queries/products"
 
 import { CaptchaContainer } from "./TaxSimulatorForm.styled"
 
-const MAX_NAME_LENGTH = 200
-
-// The search API rejects longer input, which the field would report as an outage
-async function searchCatalogue(value: string) {
-  return value.trim().length > MAX_NAME_LENGTH ? [] : searchProducts(value)
-}
-
 interface TaxSimulatorFormProps {
   turnstileRef: React.RefObject<TurnstileInstance | null>
   onFocusInputChange: (value: TaxSimulatorFormLabel | null) => void
@@ -55,7 +48,7 @@ const TaxSimulatorForm = withForm({
             <field.SelectField
               label="Produit"
               placeholder="Nom du produit"
-              onSearch={searchCatalogue}
+              onSearch={searchProducts}
               onFocus={() => onFocusInputChange("query")}
               noResultsMessage="Aucun produit trouvé"
             />
