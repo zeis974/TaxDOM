@@ -21,6 +21,8 @@ export function useNomenclatureSearch(query: string, minLength = 2) {
       { query: { q } },
       {
         enabled: isSearchable,
+        // A RITA sync changes the results, so a term searched again is fetched again.
+        staleTime: 0,
         // Seeding the idle state stops keepPreviousData from bringing back the
         // results of the search made before the field was cleared.
         initialData: isSearchable ? undefined : { data: [] },
