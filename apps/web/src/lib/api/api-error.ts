@@ -15,6 +15,10 @@ export function apiErrorResponse(e: unknown, route: string, error: string) {
     )
   }
 
+  if (status === 404) {
+    return Response.json({ error: "Origine ou territoire indisponible" }, { status: 404 })
+  }
+
   console.error(`[${route}] API call failed (status ${status ?? "none"}): ${(e as Error).message}`)
   return Response.json({ error }, { status: 500 })
 }
