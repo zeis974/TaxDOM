@@ -6,7 +6,7 @@ import { clientIpHeaders } from "@/lib/api/client-ip"
 const verifyEndpoint = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 const secret = process.env.NEXT_TURNSTILE_SECRET_KEY as string
 
-async function validateTurnstileCaptcha(token: string) {
+async function isValidCaptcha(token: string) {
   const response = await fetch(verifyEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -18,11 +18,7 @@ async function validateTurnstileCaptcha(token: string) {
   }
 
   const result = await response.json()
-  if (!result.success) {
-    throw new Error("Invalid captcha")
-  }
-
-  return result
+  return Boolean(result.success)
 }
 
 export async function POST(request: Request) {
@@ -51,7 +47,12 @@ export async function POST(request: Request) {
       )
     }
 
-    await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
+    if (!(await isValidCaptcha(parsed["cf-turnstile-response"]))) {
+      return Response.json(
+        { error: "Captcha invalide ou expiré, veuillez réessayer" },
+        { status: 400 },
+      )
+    }
 
     const res = await apiClient.api.resolveProductTaxes({
       body: {
