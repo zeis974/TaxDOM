@@ -11,7 +11,8 @@ export type NomenclatureSuggestion = {
 }
 
 export function useNomenclatureSearch(query: string, minLength = 2) {
-  const debouncedQuery = useDebounce(query, 300)
+  // A too short input is not debounced, so the term it replaces is forgotten at once.
+  const debouncedQuery = useDebounce(query, query.trim().length < minLength ? 0 : 300)
   const isSearchable = [query, debouncedQuery].every((q) => q.trim().length >= minLength)
   const q = isSearchable ? debouncedQuery.trim() : ""
 
