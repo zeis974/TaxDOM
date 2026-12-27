@@ -15,7 +15,9 @@ export function apiErrorResponse(e: unknown, route: string, error: string) {
     )
   }
 
-  if (status === 404) {
+  // The API also answers 404 for a missing tax, and so does a wrong API_URL
+  const message = (e as { response?: { error?: { message?: string } } }).response?.error?.message
+  if (status === 404 && /^(Origin|Territory) not found$/.test(message ?? "")) {
     return Response.json({ error: "Origine ou territoire indisponible" }, { status: 404 })
   }
 
