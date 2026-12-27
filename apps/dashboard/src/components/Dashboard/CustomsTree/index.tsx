@@ -154,6 +154,7 @@ type Suggestion = { code: string; description: string; chapter: number }
 interface SuggestionDropdownProps {
   anchorRef: React.RefObject<HTMLDivElement | null>
   suggestions: Suggestion[]
+  isStale: boolean
   onSelect: (code: string, chapter: number) => void
   onClose: () => void
 }
@@ -161,6 +162,7 @@ interface SuggestionDropdownProps {
 function SuggestionDropdown({
   anchorRef,
   suggestions,
+  isStale,
   onSelect,
   onClose,
 }: SuggestionDropdownProps) {
@@ -189,9 +191,14 @@ function SuggestionDropdown({
   if (suggestions.length === 0) return null
 
   return (
-    <SuggestionList style={style}>
+    <SuggestionList style={style} aria-busy={isStale}>
       {suggestions.map((s) => (
-        <SuggestionItem key={s.code} type="button" onClick={() => onSelect(s.code, s.chapter)}>
+        <SuggestionItem
+          key={s.code}
+          type="button"
+          disabled={isStale}
+          onClick={() => onSelect(s.code, s.chapter)}
+        >
           <SuggestionCode>{formatHsCode(s.code)}</SuggestionCode>
           <SuggestionDescription title={s.description}>{s.description}</SuggestionDescription>
         </SuggestionItem>
@@ -212,7 +219,8 @@ export default function CustomsTree() {
     queryClient.invalidateQueries({ queryKey: ["customs-nomenclatures"] }),
   )
 
-  const { suggestions: codeSuggestions } = useNomenclatureSearch(codeSearch)
+  const { suggestions: codeSuggestions, isStale: isCodeSearchStale } =
+    useNomenclatureSearch(codeSearch)
 
   const { data: chapters = [], isLoading: chaptersLoading } = useQuery<ChapterSummary[]>({
     queryKey: ["customs-nomenclatures", "chapters"],
@@ -441,6 +449,7 @@ export default function CustomsTree() {
                     <SuggestionDropdown
                       anchorRef={searchAnchorRef}
                       suggestions={codeSuggestions}
+                      isStale={isCodeSearchStale}
                       onSelect={handleCodeSuggestionSelect}
                       onClose={() => setCodeSearch("")}
                     />

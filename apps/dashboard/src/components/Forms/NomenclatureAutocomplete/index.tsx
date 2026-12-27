@@ -26,6 +26,11 @@ const SuggestionsBox = styled("ul", {
     listStyle: "none",
     padding: "{spacing.xs}",
     margin: "0",
+    // Only the rows are dimmed: a translucent box would show the form behind it
+    '&[data-stale="true"] > li': {
+      opacity: "0.5",
+      cursor: "default",
+    },
   },
 })
 
@@ -110,7 +115,7 @@ export default function NomenclatureAutocomplete({
   const [inputText, setInputText] = useState(value)
   const [open, setOpen] = useState(false)
   const [highlighted, setHighlighted] = useState(0)
-  const { suggestions } = useNomenclatureSearch(inputText)
+  const { suggestions, isStale } = useNomenclatureSearch(inputText)
   const wrapperRef = useRef<HTMLDivElement>(null)
 
   const handleInput = (text: string) => {
@@ -133,7 +138,13 @@ export default function NomenclatureAutocomplete({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!open || suggestions.length === 0) return
+    if (!open) return
+    // Enter must neither pick from the previous list nor submit the form
+    if (e.key === "Enter" && isStale) {
+      e.preventDefault()
+      return
+    }
+    if (suggestions.length === 0) return
     if (e.key === "ArrowDown") {
       e.preventDefault()
       setHighlighted((h) => Math.min(h + 1, suggestions.length - 1))
@@ -172,13 +183,17 @@ export default function NomenclatureAutocomplete({
           </ClearButton>
         )}
         {open && suggestions.length > 0 && (
-          <SuggestionsBox role="listbox">
+          <SuggestionsBox role="listbox" data-stale={isStale} aria-busy={isStale}>
             {suggestions.map((s, i) => (
               <SuggestionItem
                 key={s.code}
                 role="option"
                 data-highlighted={i === highlighted ? "true" : "false"}
-                onMouseDown={() => handleSelect(s.code, s.description)}
+                onMouseDown={(e) => {
+                  // Keeps the focus, so the list stays open until it is up to date
+                  if (isStale) e.preventDefault()
+                  else handleSelect(s.code, s.description)
+                }}
               >
                 <SuggestionCode>{s.code}</SuggestionCode>
                 <SuggestionDescription title={s.description}>{s.description}</SuggestionDescription>
