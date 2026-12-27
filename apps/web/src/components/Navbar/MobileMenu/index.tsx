@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { useEffect, useId, useRef, useState } from "react"
 import { tools } from "@/components/Navbar/NavLinks/tools"
 import {
-  Badge,
   CloseButton,
   Sheet,
   SheetBody,
@@ -108,18 +107,10 @@ export default function MobileMenu() {
           <TileGrid role="list">
             {tools.map((tool) => (
               <Tile key={tool.name}>
-                {tool.slug ? (
-                  <Link href={tool.slug} onClick={close}>
-                    {tool.icon}
-                    <span>{tool.shortName}</span>
-                  </Link>
-                ) : (
-                  <button type="button" aria-disabled="true">
-                    {tool.icon}
-                    <span>{tool.shortName}</span>
-                    <Badge>Bientôt</Badge>
-                  </button>
-                )}
+                <Link href={tool.slug} onClick={close}>
+                  {tool.icon}
+                  <span>{tool.shortName}</span>
+                </Link>
               </Tile>
             ))}
           </TileGrid>
