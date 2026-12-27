@@ -36,15 +36,9 @@ export async function POST(request: Request) {
       return Response.json({ error: "Missing required fields" }, { status: 400 })
     }
 
-    const parsed = TaxSimulatorFormSchema.parse(raw)
-    const name = parsed.query.trim()
-
-    // Same bounds as the API validator
-    if (name.length < 2 || name.length > 200) {
-      return Response.json(
-        { error: "Le nom du produit doit contenir entre 2 et 200 caractères" },
-        { status: 400 },
-      )
+    const { data: parsed, error } = TaxSimulatorFormSchema.safeParse(raw)
+    if (error) {
+      return Response.json({ error: error.issues[0].message }, { status: 400 })
     }
 
     if (!(await isValidCaptcha(parsed["cf-turnstile-response"]))) {
@@ -56,7 +50,7 @@ export async function POST(request: Request) {
 
     const res = await apiClient.api.resolveProductTaxes({
       body: {
-        name,
+        name: parsed.query,
         origin: parsed.origin,
         territory: parsed.territory,
       },
