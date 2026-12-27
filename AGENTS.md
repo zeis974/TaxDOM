@@ -13,7 +13,7 @@ pnpm --filter @taxdom/api test
 node ace test --files tests/unit/cloudflare.spec.ts  # from apps/api; or `unit` / `functional`, `--tests "<title>"`
 
 # From apps/api
-node ace db:migrate               # apply the pending migrations
+node ace db:migrate               # apply pending migrations; needs an empty or already migrated database
 node ace rita:sync [--chapter N]  # import HS nomenclatures from the committed XML in tools/data/rita/xml
 ```
 
