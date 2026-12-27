@@ -69,3 +69,24 @@ test.group("Public products resolve rate limit", (group) => {
     throttled.assertHeader("x-ratelimit-remaining", "0")
   })
 })
+
+test.group("Public products resolve validation", (group) => {
+  group.each.setup(() => truncateDatabase())
+
+  const invalidBodies = [
+    { title: "a url instead of a name", input: { url: "https://www.fnac.com/Riz/a1234567/w-4" } },
+    { title: "a one character name", input: { name: "a" } },
+  ]
+
+  test("rejects {title}")
+    .with(invalidBodies)
+    .run(async ({ client }, { input }) => {
+      const response = await client
+        .post("/v1/public/products/resolve")
+        .header("X-Api-Key", API_KEY)
+        .json({ ...input, origin: ORIGIN, territory: TERRITORY })
+
+      response.assertStatus(422)
+      response.assertBodyContains({ error: { code: "VALIDATION_ERROR" } })
+    })
+})
