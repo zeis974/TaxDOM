@@ -10,12 +10,6 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(url.fileURLToPath(new URL(".", import.meta.url)), "../../"),
   typedRoutes: true,
   transpilePackages: ["@taxdom/ui", "@taxdom/types"],
-  images: {
-    remotePatterns: [
-      new URL("https://r2.taxdom.re/images/**"),
-      new URL("https://lh3.googleusercontent.com/**"),
-    ],
-  },
 }
 
 export default nextConfig
