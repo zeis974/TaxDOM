@@ -36,7 +36,7 @@ export async function migrateDatabase() {
   assertTestDatabase()
 
   await db.execute(sql`DROP SCHEMA IF EXISTS drizzle CASCADE`)
-  await db.execute(sql`DROP SCHEMA public CASCADE`)
+  await db.execute(sql`DROP SCHEMA IF EXISTS public CASCADE`)
   await db.execute(sql`CREATE SCHEMA public`)
   await migrate(db, { migrationsFolder: app.makePath("database/migrations") })
 }
