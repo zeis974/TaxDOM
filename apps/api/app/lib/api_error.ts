@@ -6,7 +6,6 @@ export type ErrorCode =
   | "NOT_FOUND"
   | "CONFLICT"
   | "INTERNAL_ERROR"
-  | "UNSUPPORTED_MERCHANT"
 
 export type ApiErrorPayload = {
   success: false
