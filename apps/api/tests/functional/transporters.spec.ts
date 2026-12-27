@@ -46,4 +46,34 @@ test.group("Admin transporters conflicts", (group) => {
 
     response.assertStatus(200)
   })
+
+  test("accepts disabling a transporter whose name is already duplicated", async ({ client }) => {
+    const [first] = await db
+      .insert(transporters)
+      .values([{ transporterName: "COLISSIMO" }, { transporterName: "COLISSIMO" }])
+      .returning()
+    const session = await createAdminSession()
+
+    const response = await client
+      .patch(`/v1/admin/transporters/${first.transporterID}`)
+      .header("Cookie", session)
+      .json({ transporterName: "COLISSIMO", available: false })
+
+    response.assertStatus(200)
+    response.assertBodyContains({ transporter: { available: false } })
+  })
+
+  test("returns 404 when renaming an unknown transporter to an existing name", async ({
+    client,
+  }) => {
+    await seedTransporters()
+    const session = await createAdminSession()
+
+    const response = await client
+      .patch("/v1/admin/transporters/00000000-0000-7000-8000-000000000000")
+      .header("Cookie", session)
+      .json({ transporterName: "CHRONOPOST" })
+
+    response.assertStatus(404)
+  })
 })

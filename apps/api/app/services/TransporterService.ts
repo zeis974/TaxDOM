@@ -1,5 +1,5 @@
 import type { Transporter } from "@taxdom/types"
-import { and, count, eq, ne } from "drizzle-orm"
+import { count, eq } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
@@ -94,15 +94,23 @@ export class TransporterService {
 
     if (input.transporterName) {
       const name = input.transporterName.toUpperCase()
-      const duplicate = await this.db.query.transporters.findFirst({
-        where: and(
-          eq(transporters.transporterName, name),
-          ne(transporters.transporterID, transporterId),
-        ),
+      const current = await this.db.query.transporters.findFirst({
+        where: eq(transporters.transporterID, transporterId),
       })
 
-      if (duplicate) {
-        throw new ConflictError("Un transporteur avec ce nom existe déjà")
+      if (!current) {
+        throw new NotFoundError("Transporteur introuvable")
+      }
+
+      // The dashboard always resends the name: rows that already share one must stay editable
+      if (name !== current.transporterName.toUpperCase()) {
+        const duplicate = await this.db.query.transporters.findFirst({
+          where: eq(transporters.transporterName, name),
+        })
+
+        if (duplicate) {
+          throw new ConflictError("Un transporteur avec ce nom existe déjà")
+        }
       }
 
       updateData.transporterName = name
