@@ -1,4 +1,5 @@
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import { categories, origins, products, taxes, territories } from "#database/schema"
@@ -13,6 +14,10 @@ async function seedCatalogue() {
     .values({ categoryName: "ELECTRONIQUE", taxID: tax.taxID })
     .returning()
   const [origin] = await db.insert(origins).values({ originName: "FRANCE", isEU: true }).returning()
+  await db.insert(origins).values([
+    { originName: "GRÈCE", isEU: true },
+    { originName: "CHINE", isEU: false },
+  ])
   const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
 
   await db.insert(products).values([
@@ -194,6 +199,52 @@ test.group("Parcel calculation", (group) => {
     assert.equal(nonEuResponse.body().carrierFee, 0)
   })
 
+  test("charges the Colissimo fee for an accented or unaccented EU origin", async ({
+    client,
+    assert,
+  }) => {
+    await seedCatalogue()
+
+    for (const origin of ["Grèce", "Grece"]) {
+      const response = await client
+        .post("/v1/public/simulator/parcel")
+        .header("X-Api-Key", API_KEY)
+        .json(
+          parcelPayload({
+            customer: "Non",
+            deliveryPrice: 5,
+            origin,
+            price: 35,
+            transporter: "COLISSIMO",
+          }),
+        )
+
+      response.assertStatus(200)
+      assert.equal(response.body().carrierFee, 5)
+    }
+  })
+
+  test("treats an origin absent from the catalogue as non-EU", async ({ client, assert }) => {
+    await seedCatalogue()
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({
+          customer: "Oui",
+          deliveryPrice: 5,
+          origin: "ATLANTIDE",
+          price: 41,
+          transporter: "COLISSIMO",
+        }),
+      )
+
+    response.assertStatus(200)
+    assert.equal(response.body().carrierFee, 0)
+    assert.equal(response.body().taxesInfo.applicable, "yes")
+  })
+
   test("charges 10 € of Chronopost fee for a private customer under 100 €", async ({
     client,
     assert,
@@ -256,8 +307,32 @@ test.group("Parcel calculation", (group) => {
     assert.equal(response.body().carrierFee, 21)
   })
 
+  test("follows the catalogue EU flag over the country name", async ({ client, assert }) => {
+    await seedCatalogue()
+    await db.update(origins).set({ isEU: true }).where(eq(origins.originName, "CHINE"))
+    await db.update(origins).set({ isEU: false }).where(eq(origins.originName, "FRANCE"))
+
+    const simulate = async (origin: string, customer: "Oui" | "Non", price: number) => {
+      const response = await client
+        .post("/v1/public/simulator/parcel")
+        .header("X-Api-Key", API_KEY)
+        .json(
+          parcelPayload({ customer, deliveryPrice: 5, origin, price, transporter: "COLISSIMO" }),
+        )
+      response.assertStatus(200)
+      return response.body()
+    }
+
+    assert.equal((await simulate("CHINE", "Non", 35)).carrierFee, 5)
+    assert.equal((await simulate("FRANCE", "Non", 35)).carrierFee, 0)
+    assert.equal((await simulate("CHINE", "Oui", 100)).taxesInfo.applicable, "no")
+    assert.equal((await simulate("FRANCE", "Oui", 100)).taxesInfo.applicable, "yes")
+  })
+
   const franchiseCases = [
     { sender: "an EU individual", customer: "Oui", origin: "FRANCE", threshold: 400 },
+    { sender: "an accented EU individual", customer: "Oui", origin: "GRÈCE", threshold: 400 },
+    { sender: "an unaccented EU individual", customer: "Oui", origin: "Grece", threshold: 400 },
     { sender: "a non-EU individual", customer: "Oui", origin: "CHINE", threshold: 45 },
     { sender: "an EU business", customer: "Non", origin: "FRANCE", threshold: 22 },
     { sender: "a non-EU business", customer: "Non", origin: "CHINE", threshold: 22 },
@@ -283,6 +358,42 @@ test.group("Parcel calculation", (group) => {
       assert.deepEqual(await applicability(threshold - 4), { applicable: "yes", privateCustomer })
     })
   }
+
+  test("taxes a name shared by several products at its first category's rates", async ({
+    client,
+    assert,
+  }) => {
+    await seedCatalogue()
+    const [product] = await db
+      .select()
+      .from(products)
+      .where(eq(products.productName, "ROUTEUR WIFI / BOX INTERNET"))
+      .limit(1)
+    const [tax] = await db
+      .insert(taxes)
+      .values({ tva: "20.00", om: "20.00", omr: "20.00" })
+      .returning()
+    const [category] = await db
+      .insert(categories)
+      .values({ categoryName: "ALIMENTATION", taxID: tax.taxID })
+      .returning()
+    await db.insert(products).values({
+      productName: "ROUTEUR WIFI / BOX INTERNET",
+      categoryID: category.categoryID,
+      originID: product.originID,
+      territoryID: product.territoryID,
+    })
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 0, price: 100, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(200)
+    assert.deepEqual(response.body().amounts, { om: 20, omr: 20, tva: 20 })
+  })
 
   test("reports a business Chronopost parcel as possibly taxed", async ({ client, assert }) => {
     await seedCatalogue()

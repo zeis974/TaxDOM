@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs"
-import { eq, sql } from "drizzle-orm"
+import { and, eq, notInArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
@@ -58,35 +58,48 @@ export class RitaSyncService {
         return { chapter, rowsImported: 0 }
       }
 
-      for (let i = 0; i < rows.length; i += BATCH_SIZE) {
-        const batch = rows.slice(i, i + BATCH_SIZE)
-        await this.db
-          .insert(customsNomenclatures)
-          .values(
-            batch.map((r) => ({
-              code: r.code,
-              parentCode: r.parentCode,
-              description: r.description,
-              alinea: r.alinea,
-              type: r.type,
-              chapter: r.chapter,
-              validAt: r.validAt,
-              updatedAt: new Date(),
-            })),
-          )
-          .onConflictDoUpdate({
-            target: customsNomenclatures.code,
-            set: {
-              parentCode: sql`excluded.parent_code`,
-              description: sql`excluded.description`,
-              alinea: sql`excluded.alinea`,
-              type: sql`excluded.type`,
-              chapter: sql`excluded.chapter`,
-              validAt: sql`excluded.valid_at`,
-              updatedAt: sql`excluded.updated_at`,
-            },
-          })
-      }
+      await this.db.transaction(async (tx) => {
+        for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+          const batch = rows.slice(i, i + BATCH_SIZE)
+          await tx
+            .insert(customsNomenclatures)
+            .values(
+              batch.map((r) => ({
+                code: r.code,
+                parentCode: r.parentCode,
+                description: r.description,
+                alinea: r.alinea,
+                type: r.type,
+                chapter: r.chapter,
+                validAt: r.validAt,
+                updatedAt: new Date(),
+              })),
+            )
+            .onConflictDoUpdate({
+              target: customsNomenclatures.code,
+              set: {
+                parentCode: sql`excluded.parent_code`,
+                description: sql`excluded.description`,
+                alinea: sql`excluded.alinea`,
+                type: sql`excluded.type`,
+                chapter: sql`excluded.chapter`,
+                validAt: sql`excluded.valid_at`,
+                updatedAt: sql`excluded.updated_at`,
+              },
+            })
+        }
+
+        // An upsert alone keeps the codes the XML no longer holds
+        await tx.delete(customsNomenclatures).where(
+          and(
+            eq(customsNomenclatures.chapter, chapter),
+            notInArray(
+              customsNomenclatures.code,
+              rows.map((r) => r.code),
+            ),
+          ),
+        )
+      })
 
       await this.db
         .update(ritaSyncRuns)
