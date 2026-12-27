@@ -41,11 +41,21 @@ export async function POST(request: Request) {
     }
 
     const parsed = TaxSimulatorFormSchema.parse(raw)
+    const name = parsed.query.trim()
+
+    // Same bounds as the API validator
+    if (name.length < 2 || name.length > 200) {
+      return Response.json(
+        { error: "Le nom du produit doit contenir entre 2 et 200 caractères" },
+        { status: 400 },
+      )
+    }
+
     await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
 
     const res = await apiClient.api.resolveProductTaxes({
       body: {
-        name: parsed.query.trim(),
+        name,
         origin: parsed.origin,
         territory: parsed.territory,
       },
