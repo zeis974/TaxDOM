@@ -25,15 +25,6 @@ async function validateTurnstileCaptcha(token: string) {
   return result
 }
 
-function looksLikeUrl(value: string): boolean {
-  try {
-    const url = new URL(value)
-    return url.protocol === "http:" || url.protocol === "https:"
-  } catch {
-    return false
-  }
-}
-
 export async function POST(request: Request) {
   try {
     const formData = await request.formData()
@@ -52,12 +43,9 @@ export async function POST(request: Request) {
     const parsed = TaxSimulatorFormSchema.parse(raw)
     await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
 
-    const value = parsed.query.trim()
-    const isUrl = looksLikeUrl(value)
-
     const res = await apiClient.api.resolveProductTaxes({
       body: {
-        ...(isUrl ? { url: value } : { name: value }),
+        name: parsed.query.trim(),
         origin: parsed.origin,
         territory: parsed.territory,
       },

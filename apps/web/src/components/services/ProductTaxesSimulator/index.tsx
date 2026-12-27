@@ -81,7 +81,7 @@ export default function TaxSimulatorService() {
       setCandidates([])
       setResult(null)
       toast.warning("Produit non reconnu", {
-        description: "Essayez un autre nom de produit ou un lien marchand.",
+        description: "Essayez un autre nom de produit.",
       })
     },
     onError: (error) => {

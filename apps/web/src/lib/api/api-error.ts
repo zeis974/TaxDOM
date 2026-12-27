@@ -15,13 +15,6 @@ export function apiErrorResponse(e: unknown, route: string, error: string) {
     )
   }
 
-  if (status === 422) {
-    return Response.json(
-      { error: "Site non compatible", code: "UNSUPPORTED_MERCHANT" },
-      { status: 422 },
-    )
-  }
-
   console.error(`[${route}] API call failed (status ${status ?? "none"}): ${(e as Error).message}`)
   return Response.json({ error }, { status: 500 })
 }
