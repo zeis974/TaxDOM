@@ -114,14 +114,19 @@ export default function NomenclatureAutocomplete({
   const id = useId()
   const [inputText, setInputText] = useState(value)
   const [open, setOpen] = useState(false)
-  const [highlighted, setHighlighted] = useState(0)
+  const [highlightedCode, setHighlightedCode] = useState("")
   const { suggestions, isStale } = useNomenclatureSearch(inputText)
+  // The highlight follows its code, and falls back to the first row once it is gone
+  const highlighted = Math.max(
+    suggestions.findIndex((s) => s.code === highlightedCode),
+    0,
+  )
   const wrapperRef = useRef<HTMLDivElement>(null)
 
   const handleInput = (text: string) => {
     setInputText(text)
     setOpen(true)
-    setHighlighted(0)
+    setHighlightedCode("")
   }
 
   const handleSelect = (code: string, description: string) => {
@@ -147,10 +152,10 @@ export default function NomenclatureAutocomplete({
     if (suggestions.length === 0) return
     if (e.key === "ArrowDown") {
       e.preventDefault()
-      setHighlighted((h) => Math.min(h + 1, suggestions.length - 1))
+      setHighlightedCode(suggestions[Math.min(highlighted + 1, suggestions.length - 1)].code)
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
-      setHighlighted((h) => Math.max(h - 1, 0))
+      setHighlightedCode(suggestions[Math.max(highlighted - 1, 0)].code)
     } else if (e.key === "Enter") {
       e.preventDefault()
       const item = suggestions[highlighted]
