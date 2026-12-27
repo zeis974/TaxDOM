@@ -62,18 +62,6 @@ export const Tools = styled("div", {
   },
 })
 
-export const GroupLabel = styled("p", {
-  base: {
-    marginTop: "{spacing.s12}",
-    padding: "{spacing.xs} {spacing.s12}",
-    color: "{colors.textMuted}",
-    fontSize: "{fontSizes.label-md}",
-    fontWeight: "600",
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-  },
-})
-
 export const List = styled("ul", {
   base: {
     display: "flex",
@@ -85,7 +73,7 @@ export const List = styled("ul", {
 
 export const ToolRow = styled("li", {
   base: {
-    "& > a, & > button": {
+    "& > a": {
       display: "grid",
       gridTemplateColumns: "auto 1fr auto",
       alignItems: "center",
@@ -106,16 +94,7 @@ export const ToolRow = styled("li", {
         outlineOffset: "-2px",
       },
     },
-    // Upcoming tools: muted name and desaturated icon
-    "& > button": {
-      cursor: "default",
-      color: "{colors.textMuted}",
-      "& > span:first-child": {
-        filter: "grayscale(1)",
-        opacity: "0.5",
-      },
-    },
-    '&[data-active="true"] > a, &[data-active="true"] > button': {
+    '&[data-active="true"] > a': {
       background: "{colors.elevated}",
     },
     '&[data-active="true"] > a > span:last-child': {
@@ -125,7 +104,6 @@ export const ToolRow = styled("li", {
   },
 })
 
-// Spans only: the upcoming rows are buttons, which accept phrasing content alone
 export const ToolIcon = styled("span", {
   base: {
     display: "grid",
@@ -173,7 +151,8 @@ export const Preview = styled("div", {
   base: {
     position: "relative",
     display: "grid",
-    minHeight: "calc({spacing.xl} * 11.25)",
+    // Illustration scene (10 xl) plus the name and a three-line description above it
+    minHeight: "calc({spacing.xl} * 14.5)",
     overflow: "hidden",
     borderRadius: "{radii.lg}",
     background: "{colors.elevated}",
@@ -186,15 +165,6 @@ export const PreviewContent = styled(m.div, {
     flexDirection: "column",
     gap: "{spacing.sm}",
     padding: "{spacing.lg}",
-  },
-})
-
-export const PreviewHeader = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: "{spacing.md}",
   },
 })
 
@@ -211,17 +181,5 @@ export const PreviewDescription = styled("p", {
     color: "{colors.textMuted}",
     fontSize: "{fontSizes.body-sm}",
     lineHeight: "1.5",
-  },
-})
-
-export const Badge = styled("span", {
-  base: {
-    flexShrink: "0",
-    padding: "{spacing.xs} {spacing.sm}",
-    borderRadius: "{radii.full}",
-    background: "{colors.infoBg}",
-    color: "{colors.infoFg}",
-    fontSize: "{fontSizes.label-md}",
-    fontWeight: "600",
   },
 })
