@@ -6,6 +6,7 @@ import { v7 as uuidv7 } from "uuid"
 import type * as schema from "#database/schema"
 import { origins, products } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
+import { isForeignKeyViolation, isUniqueViolation } from "#lib/pg_error"
 import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
@@ -117,14 +118,6 @@ export class OriginService {
     const trimmedName = input.originName.trim().toUpperCase()
     const resolvedAvailable = input.available ?? true
 
-    const existingOrigin = await this.db.query.origins.findFirst({
-      where: (origins, { eq }) => eq(origins.originName, trimmedName),
-    })
-
-    if (existingOrigin) {
-      throw new ConflictError("Une origine avec ce nom existe déjà")
-    }
-
     const originID = uuidv7()
     const [newOrigin] = await this.db
       .insert(origins)
@@ -135,6 +128,12 @@ export class OriginService {
         isEU: input.isEU,
       })
       .returning()
+      .catch((err) => {
+        if (isUniqueViolation(err)) {
+          throw new ConflictError("Une origine avec ce nom existe déjà")
+        }
+        throw err
+      })
 
     return {
       originID: newOrigin.originID,
@@ -166,6 +165,12 @@ export class OriginService {
       .set(updateData)
       .where(eq(origins.originID, originId))
       .returning()
+      .catch((err) => {
+        if (isUniqueViolation(err)) {
+          throw new ConflictError("Une origine avec ce nom existe déjà")
+        }
+        throw err
+      })
 
     if (!updated) {
       throw new NotFoundError("Origine introuvable")
@@ -192,7 +197,7 @@ export class OriginService {
         throw new NotFoundError("Origine introuvable")
       }
     } catch (err) {
-      if (err && typeof err === "object" && "code" in err && err.code === "23503") {
+      if (isForeignKeyViolation(err)) {
         throw new ConflictError(
           "Impossible de supprimer l'origine car elle est utilisée par des produits",
         )
