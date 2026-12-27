@@ -92,7 +92,6 @@ export function OverviewSkeleton() {
         </LeftColumn>
         <RightColumn>
           <TopItemsSkeleton />
-          <TopItemsSkeleton />
         </RightColumn>
       </ContentGrid>
     </Container>

@@ -4,7 +4,6 @@ interface RecentProduct {
   productID: string
   productName: string
   category: { categoryName: string }
-  origin: { originName: string }
   createdAt: string
 }
 
@@ -39,8 +38,6 @@ export default function RecentActivity({ products }: RecentActivityProps) {
               <h3>{product.productName}</h3>
               <div className="meta">
                 <span className="category">{product.category.categoryName}</span>
-                <span className="separator">•</span>
-                <span className="origin">{product.origin.originName}</span>
               </div>
             </div>
             <span className="date">
