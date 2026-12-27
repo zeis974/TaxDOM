@@ -80,6 +80,9 @@ export const products = pgTable(
     index("products_originID_idx").on(table.originID),
     index("products_territoryID_idx").on(table.territoryID),
     index("products_nomenclatureCode_idx").on(table.nomenclatureCode),
+    index("products_productName_idx").on(table.productName),
+    index("products_upperName_idx").on(sql`upper(${table.productName})`),
+    index("products_productName_trgm_idx").using("gin", table.productName.op("gin_trgm_ops")),
   ],
 )
 
@@ -167,6 +170,11 @@ export const customsNomenclatures = pgTable(
   (table) => [
     index("customs_nomenclatures_parentCode_idx").on(table.parentCode),
     index("customs_nomenclatures_chapter_idx").on(table.chapter),
+    index("customs_nomenclatures_code_trgm_idx").using("gin", table.code.op("gin_trgm_ops")),
+    index("customs_nomenclatures_description_trgm_idx").using(
+      "gin",
+      table.description.op("gin_trgm_ops"),
+    ),
   ],
 )
 
