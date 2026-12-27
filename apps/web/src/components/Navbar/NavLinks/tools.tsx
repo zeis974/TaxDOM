@@ -8,7 +8,6 @@ export type Tool = {
   name: string
   // Tile label in the mobile menu
   shortName: string
-  summary: string
   description: string
   icon: JSX.Element
   slug: Route
@@ -22,9 +21,8 @@ export const tools: Tool[] = [
   {
     name: "Rechercher les taux",
     shortName: "Taux",
-    summary: "Les taxes applicables à un produit",
     description:
-      "Trouve l'octroi de mer, l'OMR et la TVA applicables à un produit selon son origine.",
+      "Trouvez l'octroi de mer, l'OMR et la TVA applicables à un produit dans votre DOM.",
     icon: (
       <ToolAccent>
         <RatesToolIcon />
@@ -36,8 +34,7 @@ export const tools: Tool[] = [
   {
     name: "Simuler le coût d'un colis",
     shortName: "Colis",
-    summary: "Les taxes et frais d'un envoi",
-    description: "Estime les taxes et frais à payer sur un colis de plusieurs produits.",
+    description: "Estimez les taxes et frais à payer sur un colis d'un ou plusieurs articles.",
     icon: (
       <ToolAccent data-variant="orange">
         <ParcelToolIcon />

@@ -1,15 +1,11 @@
 import * as m from "motion/react-m"
 import { styled } from "@/panda/jsx"
 
-// Text is set explicitly so `currentColor` stays the tool accent for bars, dots and swatches.
-// Anchored to the bottom so the card never moves when the description wraps differently.
+// Text is set explicitly so `currentColor` stays the tool accent for the bars and the caret.
 export const Scene = styled(m.div, {
   base: {
     position: "absolute",
-    left: "{spacing.lg}",
-    right: "0",
-    bottom: "0",
-    height: "calc({spacing.xl} * 10)",
+    inset: "{spacing.md} 0 0 {spacing.lg}",
     pointerEvents: "none",
     // Chips reset `color` to the foreground, so the accent is also kept in a variable
     "--scene-accent": "{colors.primary}",
@@ -52,7 +48,7 @@ export const BackCard = styled(m.div, {
 export const Card = styled(m.div, {
   base: {
     position: "absolute",
-    top: "{spacing.xl}",
+    top: "{spacing.md}",
     left: "0",
     display: "flex",
     flexDirection: "column",

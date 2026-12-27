@@ -9,13 +9,11 @@ import {
   Panel,
   Preview,
   PreviewContent,
-  PreviewDescription,
-  PreviewName,
   ToolArrow,
+  ToolDescription,
   ToolIcon,
   ToolName,
   ToolRow,
-  ToolSummary,
   Tools,
   ToolText,
 } from "./MegaMenu.styled"
@@ -52,7 +50,7 @@ export default function MegaMenu({ id, close }: Props) {
                 <ToolIcon>{tool.icon}</ToolIcon>
                 <ToolText>
                   <ToolName>{tool.name}</ToolName>
-                  <ToolSummary>{tool.summary}</ToolSummary>
+                  <ToolDescription>{tool.description}</ToolDescription>
                 </ToolText>
                 <ToolArrow>
                   <ArrowRightIcon />
@@ -71,8 +69,6 @@ export default function MegaMenu({ id, close }: Props) {
             exit={{ opacity: 0, transition: { duration: 0.08, ease: easeIn } }}
             transition={{ duration: 0.2, ease: easeOut }}
           >
-            <PreviewName>{active.name}</PreviewName>
-            <PreviewDescription>{active.description}</PreviewDescription>
             <Illustration
               kind={active.visual.kind}
               title={active.visual.title}

@@ -130,10 +130,11 @@ export const ToolName = styled("span", {
   },
 })
 
-export const ToolSummary = styled("span", {
+export const ToolDescription = styled("span", {
   base: {
     color: "{colors.textMuted}",
     fontSize: "{fontSizes.body-sm}",
+    lineHeight: "1.5",
   },
 })
 
@@ -150,9 +151,7 @@ export const ToolArrow = styled("span", {
 export const Preview = styled("div", {
   base: {
     position: "relative",
-    display: "grid",
-    // Illustration scene (10 xl) plus the name and a three-line description above it
-    minHeight: "calc({spacing.xl} * 14.5)",
+    minHeight: "calc({spacing.xl} * 8)",
     overflow: "hidden",
     borderRadius: "{radii.lg}",
     background: "{colors.elevated}",
@@ -161,25 +160,7 @@ export const Preview = styled("div", {
 
 export const PreviewContent = styled(m.div, {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "{spacing.sm}",
-    padding: "{spacing.lg}",
-  },
-})
-
-export const PreviewName = styled("p", {
-  base: {
-    fontSize: "{fontSizes.headline-md}",
-    fontWeight: "700",
-  },
-})
-
-export const PreviewDescription = styled("p", {
-  base: {
-    maxWidth: "32ch",
-    color: "{colors.textMuted}",
-    fontSize: "{fontSizes.body-sm}",
-    lineHeight: "1.5",
+    position: "absolute",
+    inset: "0",
   },
 })
