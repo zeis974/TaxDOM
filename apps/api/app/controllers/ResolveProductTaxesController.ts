@@ -49,7 +49,8 @@ export default class ResolveProductTaxesController {
       } catch (err) {
         if (!(err instanceof NotFoundError)) throw err
         logger.info(
-          "[RESOLVE] no rates for product '%s' (%s/%s), falling back to category",
+          "[RESOLVE] %s: product '%s' (%s/%s), falling back to category",
+          err.message,
           exact.productName,
           payload.origin,
           payload.territory,
