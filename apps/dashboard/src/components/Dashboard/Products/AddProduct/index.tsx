@@ -32,7 +32,7 @@ export default function AddProduct() {
 
   const createMutation = useMutation(
     api.products.store.mutationOptions(
-      crudHandlers(queryClient, api.products.index.pathKey(), {
+      crudHandlers(queryClient, api.products.pathKey(), {
         success: "Produit créé avec succès",
         error: "Erreur lors de la création",
         onSuccess: () => handleClose(),

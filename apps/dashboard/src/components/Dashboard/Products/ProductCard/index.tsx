@@ -122,7 +122,7 @@ export default function ProductCard({ product, editable = false }: Props) {
 
   const updateMutation = useMutation(
     api.products.update.mutationOptions(
-      crudHandlers(queryClient, api.products.index.pathKey(), {
+      crudHandlers(queryClient, api.products.pathKey(), {
         success: "Produit mis à jour",
         error: "Erreur lors de la mise à jour",
         onSuccess: drawer.closeDrawer,
@@ -132,7 +132,7 @@ export default function ProductCard({ product, editable = false }: Props) {
 
   const deleteMutation = useMutation(
     api.products.destroy.mutationOptions(
-      crudHandlers(queryClient, api.products.index.pathKey(), {
+      crudHandlers(queryClient, api.products.pathKey(), {
         success: "Produit supprimé",
         error: "Erreur lors de la suppression",
         onSuccess: drawer.closeDrawer,
