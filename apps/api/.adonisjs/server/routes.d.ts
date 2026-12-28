@@ -8,7 +8,6 @@ export type ScannedRoutes = {
     'search_products': { paramsTuple?: []; params?: {} }
     'get_product_taxes': { paramsTuple?: []; params?: {} }
     'resolve_product_taxes': { paramsTuple?: []; params?: {} }
-    'scrape_product_url': { paramsTuple?: []; params?: {} }
     'calculate_parcel': { paramsTuple?: []; params?: {} }
     'get_templates': { paramsTuple?: []; params?: {} }
     'territories.list': { paramsTuple?: []; params?: {} }
@@ -131,7 +130,6 @@ export type ScannedRoutes = {
   POST: {
     'get_product_taxes': { paramsTuple?: []; params?: {} }
     'resolve_product_taxes': { paramsTuple?: []; params?: {} }
-    'scrape_product_url': { paramsTuple?: []; params?: {} }
     'calculate_parcel': { paramsTuple?: []; params?: {} }
     'categories.store': { paramsTuple?: []; params?: {} }
     'customs_nomenclatures.trigger_sync': { paramsTuple?: []; params?: {} }

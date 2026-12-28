@@ -6,7 +6,7 @@ import { clientIpHeaders } from "@/lib/api/client-ip"
 const verifyEndpoint = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 const secret = process.env.NEXT_TURNSTILE_SECRET_KEY as string
 
-async function validateTurnstileCaptcha(token: string) {
+async function isValidCaptcha(token: string) {
   const response = await fetch(verifyEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -18,20 +18,7 @@ async function validateTurnstileCaptcha(token: string) {
   }
 
   const result = await response.json()
-  if (!result.success) {
-    throw new Error("Invalid captcha")
-  }
-
-  return result
-}
-
-function looksLikeUrl(value: string): boolean {
-  try {
-    const url = new URL(value)
-    return url.protocol === "http:" || url.protocol === "https:"
-  } catch {
-    return false
-  }
+  return Boolean(result.success)
 }
 
 export async function POST(request: Request) {
@@ -49,15 +36,21 @@ export async function POST(request: Request) {
       return Response.json({ error: "Missing required fields" }, { status: 400 })
     }
 
-    const parsed = TaxSimulatorFormSchema.parse(raw)
-    await validateTurnstileCaptcha(parsed["cf-turnstile-response"])
+    const { data: parsed, error } = TaxSimulatorFormSchema.safeParse(raw)
+    if (error) {
+      return Response.json({ error: error.issues[0].message }, { status: 400 })
+    }
 
-    const value = parsed.query.trim()
-    const isUrl = looksLikeUrl(value)
+    if (!(await isValidCaptcha(parsed["cf-turnstile-response"]))) {
+      return Response.json(
+        { error: "Captcha invalide ou expiré, veuillez réessayer" },
+        { status: 400 },
+      )
+    }
 
     const res = await apiClient.api.resolveProductTaxes({
       body: {
-        ...(isUrl ? { url: value } : { name: value }),
+        name: parsed.query,
         origin: parsed.origin,
         territory: parsed.territory,
       },

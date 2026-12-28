@@ -161,7 +161,7 @@ export const CloseButton = styled("button", {
 export const TileGrid = styled("ul", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
+    gridTemplateColumns: "repeat(2, 1fr)",
     gap: "{spacing.sm}",
     listStyle: "none",
   },
@@ -169,7 +169,7 @@ export const TileGrid = styled("ul", {
 
 export const Tile = styled("li", {
   base: {
-    "& > a, & > button": {
+    "& > a": {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
@@ -199,27 +199,5 @@ export const Tile = styled("li", {
         outlineOffset: "-2px",
       },
     },
-    // Upcoming tools
-    "& > button": {
-      cursor: "default",
-      color: "{colors.textMuted}",
-      "& > svg": {
-        filter: "grayscale(1)",
-        opacity: "0.5",
-      },
-      "&:active": {
-        background: "none",
-      },
-    },
-  },
-})
-
-export const Badge = styled("span", {
-  base: {
-    padding: "0 {spacing.sm}",
-    borderRadius: "{radii.full}",
-    background: "{colors.infoBg}",
-    color: "{colors.infoFg}",
-    fontSize: "{fontSizes.label-md}",
   },
 })

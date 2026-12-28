@@ -1,4 +1,4 @@
-import { MotionConfig, useReducedMotion, type Variants } from "motion/react"
+import { MotionConfig, type Variants } from "motion/react"
 import * as m from "motion/react-m"
 import type { JSX } from "react"
 import { useTypewriter } from "@/hooks/useTypewriter"
@@ -7,50 +7,24 @@ import {
   Bar,
   Card,
   Caret,
-  Chart,
-  ChartRow,
   Chip,
   Chips,
-  Column,
-  Columns,
   Divider,
-  Dot,
   Field,
   Header,
   Item,
   Label,
-  Line,
-  Pillar,
-  Route,
   Row,
   Scene,
   Thumb,
-  Tile,
-  Tiles,
-  Traveler,
 } from "./Illustration.styled"
 
-export type IllustrationKind =
-  | "rates"
-  | "parcel"
-  | "compare"
-  | "origins"
-  | "territories"
-  | "categories"
+export type IllustrationKind = "rates" | "parcel"
 
 const accents: Record<IllustrationKind, string> = {
   rates: "blue",
   parcel: "orange",
-  compare: "violet",
-  origins: "green",
-  territories: "cyan",
-  categories: "pink",
 }
-
-const compared = [
-  { label: "Produit A", heights: ["md", "lg", "sm"] },
-  { label: "Produit B", heights: ["sm", "md", "md"] },
-]
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -75,11 +49,6 @@ const growX: Variants = {
   show: (delay = 0) => ({ scaleX: 1, transition: { delay, duration: 0.6, ease } }),
 }
 
-const growY: Variants = {
-  hidden: { scaleY: 0 },
-  show: (delay = 0) => ({ scaleY: 1, transition: { delay, duration: 0.55, ease } }),
-}
-
 const pop: Variants = {
   hidden: { opacity: 0, scale: 0.6 },
   show: (delay = 0) => ({
@@ -95,8 +64,6 @@ function Typed({ text, delay }: { text: string; delay: number }) {
 
 // Mock screens only: they never show figures, so nothing reads as a real rate
 function Body({ kind }: { kind: IllustrationKind }) {
-  const reduce = useReducedMotion()
-
   switch (kind) {
     case "rates":
       return (
@@ -165,92 +132,6 @@ function Body({ kind }: { kind: IllustrationKind }) {
             />
           </Row>
         </>
-      )
-    case "compare":
-      return (
-        <Columns>
-          {compared.map((product, i) => (
-            <Column key={product.label} variants={rise} custom={0.2 + i * 0.12}>
-              <Label data-weight="bold">{product.label}</Label>
-              <Chart>
-                {product.heights.map((h, j) => (
-                  <Pillar
-                    // biome-ignore lint/suspicious/noArrayIndexKey: static decorative bars
-                    key={j}
-                    data-h={h}
-                    data-tone={i === 0 ? "accent" : undefined}
-                    variants={growY}
-                    custom={0.45 + j * 0.1 + i * 0.15}
-                  />
-                ))}
-              </Chart>
-              <Bar data-w={i === 0 ? "md" : "sm"} variants={growX} custom={0.9 + i * 0.1} />
-            </Column>
-          ))}
-        </Columns>
-      )
-    case "origins":
-      return [
-        ["Chine", "La Réunion"],
-        ["France", "Guadeloupe"],
-        ["Brésil", "Guyane"],
-        ["Inde", "Mayotte"],
-        ["Italie", "Martinique"],
-      ].map(([from, to], i) => (
-        <Route key={from} variants={enter} custom={0.2 + i * 0.08}>
-          <Dot data-tone="neutral" />
-          <Label data-tone="muted">{from}</Label>
-          <Line variants={growX} custom={0.35 + i * 0.08}>
-            {!reduce && (
-              <Traveler
-                initial={{ left: "0%", opacity: 0 }}
-                animate={{ left: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
-                transition={{
-                  duration: 1.6,
-                  ease: "easeInOut",
-                  delay: 1 + i * 0.35,
-                  repeat: Number.POSITIVE_INFINITY,
-                  repeatDelay: 1.2,
-                }}
-              />
-            )}
-          </Line>
-          <Label data-weight="bold">{to}</Label>
-          <Dot variants={pop} custom={0.8 + i * 0.08} />
-        </Route>
-      ))
-    case "territories":
-      return ["Guadeloupe", "Martinique", "Guyane", "La Réunion", "Mayotte"].map((label, i) => (
-        <ChartRow key={label} variants={enter} custom={0.2 + i * 0.07}>
-          <Label>{label}</Label>
-          <Bar
-            data-tone="accent"
-            data-w={["xl", "md", "xl", "md", "sm"][i]}
-            variants={growX}
-            custom={0.35 + i * 0.07}
-          />
-        </ChartRow>
-      ))
-    case "categories":
-      return (
-        <Tiles>
-          {[
-            "Électronique",
-            "Textile",
-            "Alimentaire",
-            "Beauté",
-            "Maison",
-            "Jouets",
-            "Sport",
-            "Auto",
-            "Jardin",
-          ].map((label, i) => (
-            // Diagonal wave: tiles appear row + column order
-            <Tile key={label} variants={pop} custom={0.2 + (Math.floor(i / 3) + (i % 3)) * 0.07}>
-              <Label>{label}</Label>
-            </Tile>
-          ))}
-        </Tiles>
       )
   }
 }
