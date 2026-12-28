@@ -60,19 +60,6 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ResolveProductTaxesController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
-  'scrape_product_url': {
-    methods: ["POST"]
-    pattern: '/v1/public/products/scrape'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#validators/ScrapeProductUrlValidator').ScrapeProductUrlValidator)>>
-      paramsTuple: []
-      params: {}
-      query: ExtractQuery<InferInput<(typeof import('#validators/ScrapeProductUrlValidator').ScrapeProductUrlValidator)>>
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ScrapeProductUrlController').default['handle']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ScrapeProductUrlController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ScrapeProductUrlController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
-    }
-  }
   'calculate_parcel': {
     methods: ["POST"]
     pattern: '/v1/public/simulator/parcel'

@@ -4,6 +4,7 @@ import { useOutsideClick } from "@taxdom/ui/hooks"
 import type React from "react"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
+import { SearchError } from "@/components/Forms/NomenclatureAutocomplete/NomenclatureAutocomplete.styled"
 import { useNomenclatureSearch } from "@/hooks/useNomenclatureSearch"
 import { token } from "@/panda/tokens"
 import { Route } from "@/routes/_dashboard-layout/customs-tree"
@@ -154,6 +155,8 @@ type Suggestion = { code: string; description: string; chapter: number }
 interface SuggestionDropdownProps {
   anchorRef: React.RefObject<HTMLDivElement | null>
   suggestions: Suggestion[]
+  isStale: boolean
+  hasFailed: boolean
   onSelect: (code: string, chapter: number) => void
   onClose: () => void
 }
@@ -161,6 +164,8 @@ interface SuggestionDropdownProps {
 function SuggestionDropdown({
   anchorRef,
   suggestions,
+  isStale,
+  hasFailed,
   onSelect,
   onClose,
 }: SuggestionDropdownProps) {
@@ -186,12 +191,20 @@ function SuggestionDropdown({
   // The dropdown is rendered inside the search wrapper, so anchorRef covers it too.
   useOutsideClick(anchorRef, onClose)
 
-  if (suggestions.length === 0) return null
+  if (suggestions.length === 0 && !hasFailed) return null
 
   return (
-    <SuggestionList style={style}>
+    <SuggestionList style={style} aria-busy={isStale}>
+      {suggestions.length === 0 ? (
+        <SearchError role="alert">La recherche a échoué</SearchError>
+      ) : null}
       {suggestions.map((s) => (
-        <SuggestionItem key={s.code} type="button" onClick={() => onSelect(s.code, s.chapter)}>
+        <SuggestionItem
+          key={s.code}
+          type="button"
+          disabled={isStale}
+          onClick={() => onSelect(s.code, s.chapter)}
+        >
           <SuggestionCode>{formatHsCode(s.code)}</SuggestionCode>
           <SuggestionDescription title={s.description}>{s.description}</SuggestionDescription>
         </SuggestionItem>
@@ -212,7 +225,11 @@ export default function CustomsTree() {
     queryClient.invalidateQueries({ queryKey: ["customs-nomenclatures"] }),
   )
 
-  const { suggestions: codeSuggestions } = useNomenclatureSearch(codeSearch)
+  const {
+    suggestions: codeSuggestions,
+    isStale: isCodeSearchStale,
+    hasFailed: hasCodeSearchFailed,
+  } = useNomenclatureSearch(codeSearch)
 
   const { data: chapters = [], isLoading: chaptersLoading } = useQuery<ChapterSummary[]>({
     queryKey: ["customs-nomenclatures", "chapters"],
@@ -441,6 +458,8 @@ export default function CustomsTree() {
                     <SuggestionDropdown
                       anchorRef={searchAnchorRef}
                       suggestions={codeSuggestions}
+                      isStale={isCodeSearchStale}
+                      hasFailed={hasCodeSearchFailed}
                       onSelect={handleCodeSuggestionSelect}
                       onClose={() => setCodeSearch("")}
                     />

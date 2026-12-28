@@ -3,6 +3,7 @@ import { InputContainer } from "@/components/Forms/Input/Input.styled"
 import { useNomenclatureSearch } from "@/hooks/useNomenclatureSearch"
 import { styled } from "@/panda/jsx"
 import { token } from "@/panda/tokens"
+import { SearchError } from "./NomenclatureAutocomplete.styled"
 
 const Wrapper = styled("div", {
   base: {
@@ -26,6 +27,11 @@ const SuggestionsBox = styled("ul", {
     listStyle: "none",
     padding: "{spacing.xs}",
     margin: "0",
+    // Only the rows are dimmed: a translucent box would show the form behind it
+    '&[data-stale="true"] > li': {
+      opacity: "0.5",
+      cursor: "default",
+    },
   },
 })
 
@@ -109,37 +115,69 @@ export default function NomenclatureAutocomplete({
   const id = useId()
   const [inputText, setInputText] = useState(value)
   const [open, setOpen] = useState(false)
-  const [highlighted, setHighlighted] = useState(0)
-  const { suggestions } = useNomenclatureSearch(inputText)
+  const [highlightedCode, setHighlightedCode] = useState("")
+  const { suggestions, isStale, hasFailed } = useNomenclatureSearch(inputText)
+  // The highlight follows its code, and falls back to the first row once it is gone
+  const highlighted = Math.max(
+    suggestions.findIndex((s) => s.code === highlightedCode),
+    0,
+  )
   const wrapperRef = useRef<HTMLDivElement>(null)
+  // The text matching the code the parent holds. A ref, as picking a row blurs the input
+  // before the next render
+  const selectedText = useRef(value)
 
   const handleInput = (text: string) => {
     setInputText(text)
     setOpen(true)
-    setHighlighted(0)
+    setHighlightedCode("")
+    // Emptying the field removes the code
+    if (!text) {
+      selectedText.current = ""
+      onClear?.()
+      onChange("", "")
+    }
   }
 
   const handleSelect = (code: string, description: string) => {
-    setInputText(`[${code}] ${description}`)
+    selectedText.current = `[${code}] ${description}`
+    setInputText(selectedText.current)
     onChange(code, description)
     setOpen(false)
   }
 
   const handleClear = () => {
+    selectedText.current = ""
     setInputText("")
     onClear?.()
     onChange("", "")
     setOpen(false)
   }
 
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    // Switching window also blurs the input, which keeps the focus: the search stays
+    if (document.activeElement !== e.currentTarget) setInputText(selectedText.current)
+    setTimeout(() => setOpen(false), 200)
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!open || suggestions.length === 0) return
+    // Without a row to pick, Enter must not submit the form with a text that was not picked
+    if (e.key === "Enter" && inputText !== selectedText.current) {
+      if (!open || suggestions.length === 0) e.preventDefault()
+    }
+    if (!open) return
+    // Enter must neither pick from the previous list nor submit the form
+    if (e.key === "Enter" && isStale) {
+      e.preventDefault()
+      return
+    }
+    if (suggestions.length === 0) return
     if (e.key === "ArrowDown") {
       e.preventDefault()
-      setHighlighted((h) => Math.min(h + 1, suggestions.length - 1))
+      setHighlightedCode(suggestions[Math.min(highlighted + 1, suggestions.length - 1)].code)
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
-      setHighlighted((h) => Math.max(h - 1, 0))
+      setHighlightedCode(suggestions[Math.max(highlighted - 1, 0)].code)
     } else if (e.key === "Enter") {
       e.preventDefault()
       const item = suggestions[highlighted]
@@ -162,7 +200,7 @@ export default function NomenclatureAutocomplete({
           disabled={disabled}
           onChange={(e) => handleInput(e.target.value)}
           onFocus={() => inputText.length >= 2 && setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 200)}
+          onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           style={{ paddingRight: inputText ? "28px" : undefined }}
         />
@@ -172,13 +210,17 @@ export default function NomenclatureAutocomplete({
           </ClearButton>
         )}
         {open && suggestions.length > 0 && (
-          <SuggestionsBox role="listbox">
+          <SuggestionsBox role="listbox" data-stale={isStale} aria-busy={isStale}>
             {suggestions.map((s, i) => (
               <SuggestionItem
                 key={s.code}
                 role="option"
                 data-highlighted={i === highlighted ? "true" : "false"}
-                onMouseDown={() => handleSelect(s.code, s.description)}
+                onMouseDown={(e) => {
+                  // Keeps the focus, so the list stays open until it is up to date
+                  if (isStale) e.preventDefault()
+                  else handleSelect(s.code, s.description)
+                }}
               >
                 <SuggestionCode>{s.code}</SuggestionCode>
                 <SuggestionDescription title={s.description}>{s.description}</SuggestionDescription>
@@ -186,6 +228,11 @@ export default function NomenclatureAutocomplete({
             ))}
           </SuggestionsBox>
         )}
+        {open && hasFailed && suggestions.length === 0 ? (
+          <SuggestionsBox as="div">
+            <SearchError role="alert">La recherche a échoué</SearchError>
+          </SuggestionsBox>
+        ) : null}
       </Wrapper>
       {hint && (
         <span style={{ fontSize: "11px", color: token("colors.textMuted"), marginTop: "4px" }}>

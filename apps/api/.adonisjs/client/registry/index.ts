@@ -32,12 +32,6 @@ const routes = {
     tokens: [[0,"v1"],[0,"public"],[0,"products"],[0,"resolve"]],
     types: placeholder as Registry['resolve_product_taxes']['types'],
   },
-  'scrape_product_url': {
-    methods: ["POST"],
-    pattern: '/v1/public/products/scrape',
-    tokens: [[0,"v1"],[0,"public"],[0,"products"],[0,"scrape"]],
-    types: placeholder as Registry['scrape_product_url']['types'],
-  },
   'calculate_parcel': {
     methods: ["POST"],
     pattern: '/v1/public/simulator/parcel',

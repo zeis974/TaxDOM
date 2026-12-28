@@ -1,5 +1,6 @@
 import type { SelectOption } from "@taxdom/types"
 import { TuyauHTTPError } from "@tuyau/core/client"
+import { NAME_LENGTH_MESSAGE } from "@/components/services/ProductTaxesSimulator/types"
 import { apiClient } from "../api/api-client"
 
 // Visitors have a daily search quota: never send the same query twice
@@ -9,6 +10,9 @@ export async function searchProducts(query: string): Promise<SelectOption[]> {
   const key = query.trim().toLowerCase()
   const cached = cache.get(key)
   if (cached) return cached
+
+  // The API would reject it: say why instead of reporting an outage or no result
+  if (key.length < 2 || key.length > 200) throw new Error(NAME_LENGTH_MESSAGE)
 
   try {
     const res = await apiClient.api.searchProducts({

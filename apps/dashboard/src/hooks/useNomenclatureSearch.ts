@@ -16,7 +16,7 @@ export function useNomenclatureSearch(query: string, minLength = 2) {
   const isSearchable = [query, debouncedQuery].every((q) => q.trim().length >= minLength)
   const q = isSearchable ? debouncedQuery.trim() : ""
 
-  const { data, isFetching } = useQuery(
+  const { data, isError, isFetching, isPlaceholderData } = useQuery(
     api.customsNomenclatures.search.queryOptions(
       { query: { q } },
       {
@@ -34,5 +34,11 @@ export function useNomenclatureSearch(query: string, minLength = 2) {
 
   const suggestions: NomenclatureSuggestion[] = data?.data ?? []
 
-  return { suggestions, isLoading: isFetching }
+  // Whether the suggestions may belong to another term than the one typed.
+  const isStale = query.trim() !== debouncedQuery.trim() || isPlaceholderData
+
+  // A failure of the term being replaced says nothing about the one typed.
+  const hasFailed = isError && !isStale
+
+  return { suggestions, isLoading: isFetching, isStale, hasFailed }
 }

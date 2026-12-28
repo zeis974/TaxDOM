@@ -8,15 +8,15 @@ import type {
 } from "@taxdom/types"
 
 import { db } from "#config/database"
-import { BadRequestError, NotFoundError } from "#exceptions/ServiceErrors"
+import { NotFoundError } from "#exceptions/ServiceErrors"
 import { GetProductTaxesService } from "#services/GetProductTaxesService"
 // Value import (not `import type`): @inject() needs the runtime class for DI metadata.
 import { ResolveProductCategoryService } from "#services/ResolveProductCategoryService"
 import { ResolveProductTaxesValidator } from "#validators/ResolveProductTaxesValidator"
 
 /**
- * Unified entry point for the product-tax simulator: accepts a free-text name
- * OR a merchant URL, resolves it to a curated category (catalogue name search),
+ * Unified entry point for the product-tax simulator: accepts a free-text name,
+ * resolves it to a curated category (catalogue name search),
  * and returns the taxes directly when the resolution is confident. When several
  * categories match, each candidate is returned WITH its taxes precomputed, so
  * the user can pick client-side without a second request (and second captcha).
@@ -28,12 +28,8 @@ export default class ResolveProductTaxesController {
   async handle({ request }: HttpContext) {
     const payload = await request.validateUsing(ResolveProductTaxesValidator)
 
-    if (!payload.name && !payload.url) {
-      throw new BadRequestError("Renseignez un nom de produit ou une URL")
-    }
-
     const taxesService = new GetProductTaxesService(db)
-    const resolution = await this.resolver.resolve({ query: payload.name, url: payload.url })
+    const resolution = await this.resolver.resolve(payload.name)
 
     // Exact product hit → product path first (honours per-product overrides),
     // falling back to the category rate if the product is not available.

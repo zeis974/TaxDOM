@@ -12,7 +12,6 @@ export const controllers = {
   Origins: () => import('#controllers/OriginsController'),
   Products: () => import('#controllers/ProductsController'),
   ResolveProductTaxes: () => import('#controllers/ResolveProductTaxesController'),
-  ScrapeProductUrl: () => import('#controllers/ScrapeProductUrlController'),
   SearchProducts: () => import('#controllers/SearchProductsController'),
   Territories: () => import('#controllers/TerritoriesController'),
   TransporterRules: () => import('#controllers/TransporterRulesController'),
