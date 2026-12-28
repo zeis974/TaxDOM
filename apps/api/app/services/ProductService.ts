@@ -1,10 +1,10 @@
 import type { Product } from "@taxdom/types"
-import { count, eq, type InferSelectModel, ilike, sql } from "drizzle-orm"
+import { count, desc, eq, type InferSelectModel, ilike, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
 import type * as schema from "#database/schema"
-import { categories, origins, products, templateProducts, territories } from "#database/schema"
+import { categories, products, templateProducts } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
 import { normalizeName } from "#lib/normalize_name"
 import { invalidateTaxesCache } from "#services/GetProductTaxesService"
@@ -18,20 +18,12 @@ const productRelations = {
       tax: { columns: { taxID: true, tva: true, om: true, omr: true } },
     },
   },
-  origin: {
-    columns: { originID: true, originName: true, isEU: true },
-  },
-  territory: {
-    columns: { territoryID: true, territoryName: true },
-  },
 } as const
 
 type ProductQueryResult = InferSelectModel<typeof products> & {
   category: Pick<InferSelectModel<typeof categories>, "categoryID" | "categoryName"> & {
     tax: { taxID: string; tva: string; om: string; omr: string }
   }
-  origin: Pick<InferSelectModel<typeof origins>, "originID" | "originName" | "isEU">
-  territory: Pick<InferSelectModel<typeof territories>, "territoryID" | "territoryName">
 }
 
 function toDecimalNumber(value: unknown): number {
@@ -50,15 +42,6 @@ function mapProduct(row: ProductQueryResult): Product {
       categoryID: row.category.categoryID,
       categoryName: row.category.categoryName,
     },
-    origin: {
-      originID: row.origin.originID,
-      originName: row.origin.originName,
-      isEU: row.origin.isEU,
-    },
-    territory: {
-      territoryID: row.territory.territoryID,
-      territoryName: row.territory.territoryName,
-    },
     tax: {
       taxID: row.category.tax.taxID,
       tva: toDecimalNumber(row.category.tax.tva),
@@ -74,8 +57,6 @@ function mapProduct(row: ProductQueryResult): Product {
 export type CreateProductInput = {
   productName: string
   categoryID: string
-  originID: string
-  territoryID: string
   nomenclatureCode?: string | null
 }
 
@@ -111,17 +92,6 @@ export type PaginatedProductsResult = {
   page: number
   limit: number
   totalPages: number
-}
-
-type ValidatedRelations = {
-  categoryID: string
-  categoryName: string
-  categoryNomenclatureCode: string | null
-  originID: string
-  originName: string
-  isEU: boolean
-  territoryID: string
-  territoryName: string
 }
 
 function validateNomenclatureHierarchy(
@@ -190,14 +160,10 @@ export class ProductService {
    * @param limit - Number of products to retrieve (default: 5).
    */
   async findRecent(limit = 5): Promise<{ recent_products: RecentProductResult[] }> {
-    const recentProductRelations = {
-      category: { columns: { categoryName: true } },
-    } as const
-
     const recentProducts = await this.db.query.products.findMany({
       orderBy: (products, { desc }) => [desc(products.createdAt)],
       limit,
-      with: recentProductRelations,
+      with: { category: { columns: { categoryName: true } } },
     })
 
     return {
@@ -211,7 +177,7 @@ export class ProductService {
   }
 
   /**
-   * Get the distribution of products by category, including category ID, name and product count for each category.
+   * Get the distribution of products by category, largest category first.
    * @returns Object containing the distribution array.
    */
   async findDistributionByCategory(): Promise<{
@@ -226,6 +192,7 @@ export class ProductService {
       .from(products)
       .innerJoin(categories, eq(products.categoryID, categories.categoryID))
       .groupBy(categories.categoryID, categories.categoryName)
+      .orderBy(desc(count()), categories.categoryName)
 
     return { distribution: dist }
   }
@@ -281,14 +248,13 @@ export class ProductService {
   }
 
   /**
-   * Creates a new product after validating relations and deriving the applicable tax.
+   * Creates a new product after validating its category.
    * @param input - Product creation payload.
    * @returns The newly created product.
    * @throws ConflictError if a product with the same name already exists.
-   * @throws BadRequestError if any relation is invalid.
+   * @throws BadRequestError if the category does not exist.
    */
   async create(input: CreateProductInput): Promise<Product> {
-    const { categoryID, originID, territoryID } = input
     const trimmedName = validateProductName(input.productName)
 
     const productData = await this.db.transaction(async (tx) => {
@@ -299,10 +265,10 @@ export class ProductService {
         throw new ConflictError("A product with this name already exists")
       }
 
-      const validated = await this.validateRelations(tx, categoryID, originID, territoryID)
+      const category = await this.findCategory(tx, input.categoryID)
 
       if (input.nomenclatureCode) {
-        validateNomenclatureHierarchy(input.nomenclatureCode, validated.categoryNomenclatureCode)
+        validateNomenclatureHierarchy(input.nomenclatureCode, category.nomenclatureCode)
       }
 
       const productID = uuidv7()
@@ -310,9 +276,7 @@ export class ProductService {
       await tx.insert(products).values({
         productID,
         productName: trimmedName,
-        categoryID: validated.categoryID,
-        originID: validated.originID,
-        territoryID: validated.territoryID,
+        categoryID: category.categoryID,
         nomenclatureCode: input.nomenclatureCode ?? null,
       })
 
@@ -333,16 +297,15 @@ export class ProductService {
   }
 
   /**
-   * Updates an existing product after checking for name conflicts and validating relations.
+   * Updates an existing product after checking for name conflicts and validating its category.
    * @param productId - The product UUID to update.
    * @param input - Product update payload.
    * @returns The updated product.
    * @throws NotFoundError if the product does not exist.
    * @throws ConflictError if another product already uses the same name.
-   * @throws BadRequestError if any relation is invalid.
+   * @throws BadRequestError if the category does not exist.
    */
   async update(productId: string, input: UpdateProductInput): Promise<Product> {
-    const { categoryID, originID, territoryID } = input
     const trimmedName = validateProductName(input.productName)
 
     const productData = await this.db.transaction(async (tx) => {
@@ -360,19 +323,17 @@ export class ProductService {
         throw new ConflictError("A product with this name already exists")
       }
 
-      const validated = await this.validateRelations(tx, categoryID, originID, territoryID)
+      const category = await this.findCategory(tx, input.categoryID)
 
       if (input.nomenclatureCode) {
-        validateNomenclatureHierarchy(input.nomenclatureCode, validated.categoryNomenclatureCode)
+        validateNomenclatureHierarchy(input.nomenclatureCode, category.nomenclatureCode)
       }
 
       await tx
         .update(products)
         .set({
           productName: trimmedName,
-          categoryID: validated.categoryID,
-          originID: validated.originID,
-          territoryID: validated.territoryID,
+          categoryID: category.categoryID,
           // Omitted means unchanged: the dashboard edit form never sends the code
           ...(input.nomenclatureCode !== undefined && {
             nomenclatureCode: input.nomenclatureCode ?? null,
@@ -432,49 +393,18 @@ export class ProductService {
   }
 
   /**
-   * Validates that the given category, origin and territory exist.
-   * @param tx - Drizzle transaction context
-   * @param categoryID - Category UUID.
-   * @param originID - Origin UUID.
-   * @param territoryID - Territory UUID.
-   * @returns Validated relation data.
-   * @throws BadRequestError if any relation is missing.
+   * Loads the category a product is about to be linked to.
+   * @throws BadRequestError if the category does not exist.
    */
-  private async validateRelations(
-    tx: DB,
-    categoryID: string,
-    originID: string,
-    territoryID: string,
-  ): Promise<ValidatedRelations> {
-    const existingCategory = await tx.query.categories.findFirst({
+  private async findCategory(tx: DB, categoryID: string) {
+    const category = await tx.query.categories.findFirst({
       where: eq(categories.categoryID, categoryID),
     })
 
-    if (!existingCategory) {
+    if (!category) {
       throw new BadRequestError("The specified category does not exist")
     }
 
-    const [existingOrigin, existingTerritory] = await Promise.all([
-      tx.query.origins.findFirst({ where: eq(origins.originID, originID) }),
-      tx.query.territories.findFirst({ where: eq(territories.territoryID, territoryID) }),
-    ])
-
-    if (!existingOrigin) {
-      throw new BadRequestError("The specified origin does not exist")
-    }
-    if (!existingTerritory) {
-      throw new BadRequestError("The specified territory does not exist")
-    }
-
-    return {
-      categoryID: existingCategory.categoryID,
-      categoryName: existingCategory.categoryName,
-      categoryNomenclatureCode: existingCategory.nomenclatureCode ?? null,
-      originID: existingOrigin.originID,
-      originName: existingOrigin.originName,
-      isEU: existingOrigin.isEU,
-      territoryID: existingTerritory.territoryID,
-      territoryName: existingTerritory.territoryName,
-    }
+    return category
   }
 }

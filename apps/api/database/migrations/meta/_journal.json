@@ -15,6 +15,13 @@
       "when": 1798265661969,
       "tag": "0001_search_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798352547305,
+      "tag": "0002_detach_products_from_origins",
+      "breakpoints": true
     }
   ]
 }

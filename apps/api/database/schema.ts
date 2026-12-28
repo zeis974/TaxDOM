@@ -62,12 +62,6 @@ export const products = pgTable(
     categoryID: uuid("category_id")
       .notNull()
       .references(() => categories.categoryID, { onDelete: "restrict", onUpdate: "cascade" }),
-    originID: uuid("origin_id")
-      .notNull()
-      .references(() => origins.originID, { onDelete: "restrict", onUpdate: "cascade" }),
-    territoryID: uuid("territory_id")
-      .notNull()
-      .references(() => territories.territoryID, { onDelete: "restrict", onUpdate: "cascade" }),
     available: boolean("available").notNull().default(true),
     nomenclatureCode: varchar("nomenclature_code", { length: 10 }),
     createdAt: timestamp("created_at", { mode: "date" }).defaultNow(),
@@ -77,8 +71,6 @@ export const products = pgTable(
   },
   (table) => [
     index("products_categoryID_idx").on(table.categoryID),
-    index("products_originID_idx").on(table.originID),
-    index("products_territoryID_idx").on(table.territoryID),
     index("products_nomenclatureCode_idx").on(table.nomenclatureCode),
     index("products_productName_idx").on(table.productName),
     index("products_upperName_idx").on(sql`upper(${table.productName})`),
@@ -112,30 +104,14 @@ export const CategoriesRelations = relations(categories, ({ one, many }) => ({
   products: many(products),
 }))
 
-export const OriginsRelations = relations(origins, ({ many }) => ({
-  products: many(products),
-}))
-
 export const TaxesRelations = relations(taxes, ({ many }) => ({
   categories: many(categories),
-}))
-
-export const TerritoriesRelations = relations(territories, ({ many }) => ({
-  products: many(products),
 }))
 
 export const ProductsRelations = relations(products, ({ one, many }) => ({
   category: one(categories, {
     fields: [products.categoryID],
     references: [categories.categoryID],
-  }),
-  origin: one(origins, {
-    fields: [products.originID],
-    references: [origins.originID],
-  }),
-  territory: one(territories, {
-    fields: [products.territoryID],
-    references: [territories.territoryID],
   }),
   templateProducts: many(templateProducts),
 }))

@@ -24,20 +24,12 @@ async function seedCatalogue() {
     .insert(categories)
     .values({ categoryName: "Riz et céréales", taxID: tax.taxID })
     .returning({ categoryID: categories.categoryID })
-  const [origin] = await db
-    .insert(origins)
-    .values({ originName: ORIGIN })
-    .returning({ originID: origins.originID })
-  const [territory] = await db
-    .insert(territories)
-    .values({ territoryName: TERRITORY })
-    .returning({ territoryID: territories.territoryID })
+  await db.insert(origins).values({ originName: ORIGIN })
+  await db.insert(territories).values({ territoryName: TERRITORY })
 
   await db.insert(products).values({
     productName: PRODUCT_NAME,
     categoryID: category.categoryID,
-    originID: origin.originID,
-    territoryID: territory.territoryID,
   })
 }
 

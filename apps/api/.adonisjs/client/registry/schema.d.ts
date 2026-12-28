@@ -307,19 +307,6 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/OriginsController').default['count']>>>
     }
   }
-  'origins.top': {
-    methods: ["GET","HEAD"]
-    pattern: '/v1/admin/origins/top'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/OriginsController').default['top']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/OriginsController').default['top']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/OriginsController').default['top']>>>
-    }
-  }
   'origins.index': {
     methods: ["GET","HEAD"]
     pattern: '/v1/admin/origins'
@@ -500,19 +487,6 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/TerritoriesController').default['count']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/TerritoriesController').default['count']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/TerritoriesController').default['count']>>>
-    }
-  }
-  'territories.top': {
-    methods: ["GET","HEAD"]
-    pattern: '/v1/admin/territories/top'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/TerritoriesController').default['top']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/TerritoriesController').default['top']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/TerritoriesController').default['top']>>>
     }
   }
   'territories.index': {

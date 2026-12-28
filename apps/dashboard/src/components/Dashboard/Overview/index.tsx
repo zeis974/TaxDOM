@@ -14,36 +14,24 @@ interface RecentProduct {
   productID: string
   productName: string
   category: { categoryName: string }
-  origin: { originName: string }
   createdAt: string
 }
 
-interface TopOrigin {
-  originID: string
-  originName: string
-  productsCount: number
-  isEU: boolean
-}
-
-interface TopTerritory {
-  territoryID: string
-  territoryName: string
-  productsCount: number
+interface CategoryCount {
+  categoryID: string
+  categoryName: string
+  count: number
 }
 
 interface OverviewProps {
   stats: DashboardStats
   recentProducts: RecentProduct[]
-  topOrigins: TopOrigin[]
-  topTerritories: TopTerritory[]
+  distribution: CategoryCount[]
 }
 
-export default function Overview({
-  stats,
-  recentProducts,
-  topOrigins,
-  topTerritories,
-}: OverviewProps) {
+const TOP_CATEGORIES = 5
+
+export default function Overview({ stats, recentProducts, distribution }: OverviewProps) {
   return (
     <Container>
       <StatsGrid>
@@ -57,8 +45,16 @@ export default function Overview({
           <RecentActivity products={recentProducts} />
         </LeftColumn>
         <RightColumn>
-          <TopItems type="origins" items={topOrigins} />
-          <TopItems type="territories" items={topTerritories} />
+          <TopItems
+            title="Top Catégories"
+            items={distribution
+              .slice(0, TOP_CATEGORIES)
+              .map(({ categoryID, categoryName, count }) => ({
+                id: categoryID,
+                name: categoryName,
+                productsCount: count,
+              }))}
+          />
         </RightColumn>
       </ContentGrid>
     </Container>

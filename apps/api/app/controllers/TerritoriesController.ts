@@ -18,11 +18,7 @@ export default class TerritoriesController {
   }
 
   async index() {
-    return await this.territoryService.findAllWithProductCount()
-  }
-
-  async top() {
-    return await this.territoryService.findTopByProductCount()
+    return await this.territoryService.findAll()
   }
 
   async show({ params }: HttpContext) {

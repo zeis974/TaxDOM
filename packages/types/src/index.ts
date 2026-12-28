@@ -92,15 +92,6 @@ export type Product = {
     categoryID: string
     categoryName: string
   }
-  origin: {
-    originID: string
-    originName: string
-    isEU: boolean
-  }
-  territory: {
-    territoryID: string
-    territoryName: string
-  }
   tax: {
     taxID: string
     tva: number

@@ -13,25 +13,21 @@ async function seedCatalogue() {
     .insert(categories)
     .values({ categoryName: "ELECTRONIQUE", taxID: tax.taxID })
     .returning()
-  const [origin] = await db.insert(origins).values({ originName: "FRANCE", isEU: true }).returning()
   await db.insert(origins).values([
+    { originName: "FRANCE", isEU: true },
     { originName: "GRÈCE", isEU: true },
     { originName: "CHINE", isEU: false },
   ])
-  const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
+  await db.insert(territories).values({ territoryName: "REUNION" })
 
   await db.insert(products).values([
     {
       productName: "ROUTEUR WIFI / BOX INTERNET",
       categoryID: category.categoryID,
-      originID: origin.originID,
-      territoryID: territory.territoryID,
     },
     {
       productName: "TÉLÉPHONE MOBILE SIMPLE (FEATURE PHONE)",
       categoryID: category.categoryID,
-      originID: origin.originID,
-      territoryID: territory.territoryID,
     },
   ])
 }
@@ -364,11 +360,6 @@ test.group("Parcel calculation", (group) => {
     assert,
   }) => {
     await seedCatalogue()
-    const [product] = await db
-      .select()
-      .from(products)
-      .where(eq(products.productName, "ROUTEUR WIFI / BOX INTERNET"))
-      .limit(1)
     const [tax] = await db
       .insert(taxes)
       .values({ tva: "20.00", om: "20.00", omr: "20.00" })
@@ -380,8 +371,6 @@ test.group("Parcel calculation", (group) => {
     await db.insert(products).values({
       productName: "ROUTEUR WIFI / BOX INTERNET",
       categoryID: category.categoryID,
-      originID: product.originID,
-      territoryID: product.territoryID,
     })
 
     const response = await client
@@ -393,6 +382,33 @@ test.group("Parcel calculation", (group) => {
 
     response.assertStatus(200)
     assert.deepEqual(response.body().amounts, { om: 20, omr: 20, tva: 20 })
+  })
+
+  test("answers a product lookup with the same row as the simulator for a shared name", async ({
+    client,
+    assert,
+  }) => {
+    await seedCatalogue()
+    const [tax] = await db
+      .insert(taxes)
+      .values({ tva: "20.00", om: "20.00", omr: "20.00" })
+      .returning()
+    const [category] = await db
+      .insert(categories)
+      .values({ categoryName: "ALIMENTATION", taxID: tax.taxID })
+      .returning()
+    await db.insert(products).values({
+      productName: "ROUTEUR WIFI / BOX INTERNET",
+      categoryID: category.categoryID,
+    })
+
+    const response = await client
+      .post("/v1/public/products/taxes")
+      .header("X-Api-Key", API_KEY)
+      .json({ product: "ROUTEUR WIFI / BOX INTERNET", origin: "FRANCE", territory: "REUNION" })
+
+    response.assertStatus(200)
+    assert.containsSubset(response.body().taxes, { om: 20, omr: 20, tva: 20 })
   })
 
   test("reports a business Chronopost parcel as possibly taxed", async ({ client, assert }) => {

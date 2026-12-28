@@ -1,12 +1,12 @@
 import type { Origin } from "@taxdom/types"
-import { asc, count, desc, eq, sql } from "drizzle-orm"
+import { count, eq } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
 import type * as schema from "#database/schema"
-import { origins, products } from "#database/schema"
+import { origins } from "#database/schema"
 import { BadRequestError, ConflictError, NotFoundError } from "#exceptions/ServiceErrors"
-import { isForeignKeyViolation, isUniqueViolation } from "#lib/pg_error"
+import { isUniqueViolation } from "#lib/pg_error"
 import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 
 type DB = NodePgDatabase<typeof schema>
@@ -18,10 +18,6 @@ export type OriginCountResult = {
 export type OriginPublicResult = {
   name: string
   isEU: boolean
-}
-
-export type OriginWithProductCount = Origin & {
-  productsCount: number
 }
 
 export type CreateOriginInput = {
@@ -60,58 +56,17 @@ export class OriginService {
     }))
   }
 
-  async findAllWithProductCount(): Promise<OriginWithProductCount[]> {
-    const productsCountExpr = sql<number>`count(${products.productID})`.as("productsCount")
-
-    const rows = await this.db
-      .select({
-        originID: origins.originID,
-        name: origins.originName,
-        available: origins.available,
-        isEU: origins.isEU,
-        productsCount: productsCountExpr,
-      })
-      .from(origins)
-      .leftJoin(products, eq(products.originID, origins.originID))
-      .groupBy(origins.originID, origins.originName, origins.available, origins.isEU)
-      .orderBy(asc(origins.originName))
+  async findAll(): Promise<Origin[]> {
+    const rows = await this.db.query.origins.findMany({
+      orderBy: (origins, { asc }) => [asc(origins.originName)],
+    })
 
     return rows.map((row) => ({
       originID: row.originID,
-      name: row.name,
+      name: row.originName,
       available: row.available,
       isEU: row.isEU,
-      productsCount: Number(row.productsCount ?? 0),
     }))
-  }
-
-  async findTopByProductCount(): Promise<{ top_origins: OriginWithProductCount[] }> {
-    const productsCountExpr = sql<number>`count(${products.productID})`.as("productsCount")
-
-    const rows = await this.db
-      .select({
-        originID: origins.originID,
-        originName: origins.originName,
-        isEU: origins.isEU,
-        productsCount: productsCountExpr,
-      })
-      .from(origins)
-      .leftJoin(products, eq(products.originID, origins.originID))
-      .where(eq(origins.available, true))
-      .groupBy(origins.originID, origins.originName, origins.isEU)
-      .having(sql`count(${products.productID}) > 0`)
-      .orderBy(desc(sql`count(${products.productID})`))
-      .limit(5)
-
-    return {
-      top_origins: rows.map((row) => ({
-        originID: row.originID,
-        name: row.originName,
-        available: true,
-        isEU: row.isEU,
-        productsCount: Number(row.productsCount ?? 0),
-      })),
-    }
   }
 
   async create(input: CreateOriginInput): Promise<Origin> {
@@ -187,22 +142,13 @@ export class OriginService {
   }
 
   async delete(originId: string): Promise<void> {
-    try {
-      const [deleted] = await this.db
-        .delete(origins)
-        .where(eq(origins.originID, originId))
-        .returning()
+    const [deleted] = await this.db
+      .delete(origins)
+      .where(eq(origins.originID, originId))
+      .returning()
 
-      if (!deleted) {
-        throw new NotFoundError("Origine introuvable")
-      }
-    } catch (err) {
-      if (isForeignKeyViolation(err)) {
-        throw new ConflictError(
-          "Impossible de supprimer l'origine car elle est utilisée par des produits",
-        )
-      }
-      throw err
+    if (!deleted) {
+      throw new NotFoundError("Origine introuvable")
     }
 
     await invalidateTaxesCache()
