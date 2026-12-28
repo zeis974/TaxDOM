@@ -1,7 +1,7 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
 import logger from "@adonisjs/core/services/logger"
-import { desc, eq, isNotNull } from "drizzle-orm"
+import { and, desc, eq, isNotNull, isNull } from "drizzle-orm"
 import { v7 as uuidv7 } from "uuid"
 import { db } from "#config/database"
 import { ritaSyncRuns } from "#database/schema"
@@ -18,9 +18,10 @@ let activeSyncStreams = 0
 // douane.gouv.fr site — restrict it to once per day.
 const SYNC_COOLDOWN_MS = 24 * 60 * 60 * 1000
 
+// Only full syncs start the cooldown: each chapter also writes its own run
 async function findLastOkRun() {
   return db.query.ritaSyncRuns.findFirst({
-    where: eq(ritaSyncRuns.status, "ok"),
+    where: and(eq(ritaSyncRuns.status, "ok"), isNull(ritaSyncRuns.chapter)),
     orderBy: [desc(ritaSyncRuns.finishedAt)],
   })
 }
@@ -243,16 +244,25 @@ async function runFullSync(masterRunId: string): Promise<void> {
   try {
     // syncAllChapters already accumulates the imported rows; just feed progress
     // back to the master run instead of re-querying each chapter (no N+1).
-    const { totalImported } = await service.syncAllChapters(async (chapter) => {
+    const { totalImported, failedChapters } = await service.syncAllChapters(async (chapter) => {
+      // Not awaited by the service: a late write must not reopen a finished run
       await db
         .update(ritaSyncRuns)
         .set({ chapter, status: "running" })
-        .where(eq(ritaSyncRuns.id, masterRunId))
+        .where(and(eq(ritaSyncRuns.id, masterRunId), isNull(ritaSyncRuns.finishedAt)))
+        .catch((error) => logger.error("RITA sync progress update failed: %O", error))
     })
 
     await db
       .update(ritaSyncRuns)
-      .set({ finishedAt: new Date(), status: "ok", rowsImported: totalImported })
+      .set({
+        chapter: null,
+        finishedAt: new Date(),
+        status: failedChapters.length > 0 ? "error" : "ok",
+        rowsImported: totalImported,
+        errorMessage:
+          failedChapters.length > 0 ? `Failed chapters: ${failedChapters.join(", ")}` : null,
+      })
       .where(eq(ritaSyncRuns.id, masterRunId))
     // Nomenclature search runs on plain SQL against this table — no reindex needed.
   } catch (error) {

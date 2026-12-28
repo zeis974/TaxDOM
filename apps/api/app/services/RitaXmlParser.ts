@@ -12,8 +12,7 @@ export type NomenclatureRow = {
   validAt: string
 }
 
-const DATA_DIR =
-  process.env.RITA_LOCAL_DATA_PATH ?? resolve(process.cwd(), "../../tools/data/rita/xml")
+const DEFAULT_DATA_DIR = resolve(process.cwd(), "../../tools/data/rita/xml")
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -23,7 +22,8 @@ const parser = new XMLParser({
 })
 
 export function xmlPathForChapter(chapter: number): string {
-  return resolve(DATA_DIR, `chapter_${String(chapter).padStart(2, "0")}.xml`)
+  const directory = process.env.RITA_LOCAL_DATA_PATH ?? DEFAULT_DATA_DIR
+  return resolve(directory, `chapter_${String(chapter).padStart(2, "0")}.xml`)
 }
 
 export function parseChapterXml(xmlPath: string, chapter: number): NomenclatureRow[] {
