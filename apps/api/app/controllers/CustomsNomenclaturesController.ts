@@ -245,10 +245,12 @@ async function runFullSync(masterRunId: string): Promise<void> {
     // syncAllChapters already accumulates the imported rows; just feed progress
     // back to the master run instead of re-querying each chapter (no N+1).
     const { totalImported, failedChapters } = await service.syncAllChapters(async (chapter) => {
+      // Not awaited by the service: a late write must not reopen a finished run
       await db
         .update(ritaSyncRuns)
         .set({ chapter, status: "running" })
-        .where(eq(ritaSyncRuns.id, masterRunId))
+        .where(and(eq(ritaSyncRuns.id, masterRunId), isNull(ritaSyncRuns.finishedAt)))
+        .catch((error) => logger.error("RITA sync progress update failed: %O", error))
     })
 
     await db
