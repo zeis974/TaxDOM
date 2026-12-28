@@ -4,26 +4,9 @@ import { db } from "#config/database"
 import { origins } from "#database/schema"
 import { createAdminSession } from "#tests/helpers/auth"
 import { truncateDatabase } from "#tests/helpers/database"
-import { seedProduct } from "#tests/helpers/products"
 
 test.group("Admin origins conflicts", (group) => {
   group.each.setup(() => truncateDatabase())
-
-  test("returns 409 when deleting an origin used by a product", async ({ client, assert }) => {
-    const { originID } = await seedProduct()
-    const session = await createAdminSession()
-
-    const response = await client.delete(`/v1/admin/origins/${originID}`).header("Cookie", session)
-
-    response.assertStatus(409)
-    response.assertBodyContains({
-      error: {
-        code: "CONFLICT",
-        message: "Impossible de supprimer l'origine car elle est utilisée par des produits",
-      },
-    })
-    assert.lengthOf(await db.select().from(origins), 1)
-  })
 
   test("returns 409 when creating an origin with an existing name", async ({ client, assert }) => {
     await db.insert(origins).values({ originName: "CHINE" })

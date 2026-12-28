@@ -17,21 +17,13 @@ interface RecentProduct {
   productID: string
   productName: string
   category: { categoryName: string }
-  origin: { originName: string }
   createdAt: string
 }
 
-interface TopOrigin {
-  originID: string
-  originName: string
-  productsCount: number
-  isEU: boolean
-}
-
-interface TopTerritory {
-  territoryID: string
-  territoryName: string
-  productsCount: number
+interface CategoryCount {
+  categoryID: string
+  categoryName: string
+  count: number
 }
 
 export const Route = createFileRoute("/_dashboard-layout/")({
@@ -52,9 +44,8 @@ export const Route = createFileRoute("/_dashboard-layout/")({
     void queryClient.prefetchQuery(
       api.products.recent.queryOptions({}, { staleTime: 1000 * 60 * 5 }),
     )
-    void queryClient.prefetchQuery(api.origins.top.queryOptions({}, { staleTime: 1000 * 60 * 60 }))
     void queryClient.prefetchQuery(
-      api.territories.top.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
+      api.products.distribution.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
     )
   },
   errorComponent: ErrorComponent,
@@ -76,8 +67,7 @@ function OverviewContent() {
     { data: originsCount },
     { data: territoriesCount },
     { data: recentProductsRaw },
-    { data: topOriginsRaw },
-    { data: topTerritoriesRaw },
+    { data: distributionRaw },
   ] = useSuspenseQueries({
     queries: [
       api.products.count.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
@@ -85,8 +75,7 @@ function OverviewContent() {
       api.origins.count.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
       api.territories.count.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
       api.products.recent.queryOptions({}, { staleTime: 1000 * 60 * 5 }),
-      api.origins.top.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
-      api.territories.top.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
+      api.products.distribution.queryOptions({}, { staleTime: 1000 * 60 * 60 }),
     ],
   })
 
@@ -103,14 +92,12 @@ function OverviewContent() {
         productID: string
         productName: string
         categoryName?: string
-        originName?: string
         createdAt?: string | Date | null
       }>)
   const recentProducts: RecentProduct[] = recentProductsArray.map((p) => ({
     productID: p.productID,
     productName: p.productName,
     category: { categoryName: p.categoryName ?? "" },
-    origin: { originName: p.originName ?? "" },
     createdAt:
       typeof p.createdAt === "string"
         ? p.createdAt
@@ -119,24 +106,11 @@ function OverviewContent() {
           : "",
   }))
 
-  const topOrigins = (
-    Array.isArray(topOriginsRaw)
-      ? topOriginsRaw
-      : ((topOriginsRaw as Record<string, unknown>)?.top_origins ?? [])
-  ) as TopOrigin[]
+  const distribution = (
+    Array.isArray(distributionRaw)
+      ? distributionRaw
+      : ((distributionRaw as Record<string, unknown>)?.distribution ?? [])
+  ) as CategoryCount[]
 
-  const topTerritories = (
-    Array.isArray(topTerritoriesRaw)
-      ? topTerritoriesRaw
-      : ((topTerritoriesRaw as Record<string, unknown>)?.top_territories ?? [])
-  ) as TopTerritory[]
-
-  return (
-    <Overview
-      stats={stats}
-      recentProducts={recentProducts}
-      topOrigins={topOrigins}
-      topTerritories={topTerritories}
-    />
-  )
+  return <Overview stats={stats} recentProducts={recentProducts} distribution={distribution} />
 }

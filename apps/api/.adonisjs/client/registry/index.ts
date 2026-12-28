@@ -32,12 +32,6 @@ const routes = {
     tokens: [[0,"v1"],[0,"public"],[0,"products"],[0,"resolve"]],
     types: placeholder as Registry['resolve_product_taxes']['types'],
   },
-  'scrape_product_url': {
-    methods: ["POST"],
-    pattern: '/v1/public/products/scrape',
-    tokens: [[0,"v1"],[0,"public"],[0,"products"],[0,"scrape"]],
-    types: placeholder as Registry['scrape_product_url']['types'],
-  },
   'calculate_parcel': {
     methods: ["POST"],
     pattern: '/v1/public/simulator/parcel',
@@ -152,12 +146,6 @@ const routes = {
     tokens: [[0,"v1"],[0,"admin"],[0,"origins"],[0,"count"]],
     types: placeholder as Registry['origins.count']['types'],
   },
-  'origins.top': {
-    methods: ["GET","HEAD"],
-    pattern: '/v1/admin/origins/top',
-    tokens: [[0,"v1"],[0,"admin"],[0,"origins"],[0,"top"]],
-    types: placeholder as Registry['origins.top']['types'],
-  },
   'origins.index': {
     methods: ["GET","HEAD"],
     pattern: '/v1/admin/origins',
@@ -241,12 +229,6 @@ const routes = {
     pattern: '/v1/admin/territories/count',
     tokens: [[0,"v1"],[0,"admin"],[0,"territories"],[0,"count"]],
     types: placeholder as Registry['territories.count']['types'],
-  },
-  'territories.top': {
-    methods: ["GET","HEAD"],
-    pattern: '/v1/admin/territories/top',
-    tokens: [[0,"v1"],[0,"admin"],[0,"territories"],[0,"top"]],
-    types: placeholder as Registry['territories.top']['types'],
   },
   'territories.index': {
     methods: ["GET","HEAD"],

@@ -11,14 +11,12 @@ async function seedCategoryWithProduct() {
     .insert(categories)
     .values({ categoryName: "ELECTRONIQUE", taxID: tax.taxID })
     .returning()
-  const [origin] = await db.insert(origins).values({ originName: "FRANCE", isEU: true }).returning()
-  const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
+  await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+  await db.insert(territories).values({ territoryName: "REUNION" })
 
   await db.insert(products).values({
     productName: "ROUTEUR WIFI",
     categoryID: category.categoryID,
-    originID: origin.originID,
-    territoryID: territory.territoryID,
   })
 
   return category
@@ -83,6 +81,18 @@ test.group("Admin origins", (group) => {
 
 test.group("Admin products", (group) => {
   group.each.setup(() => truncateDatabase())
+
+  test("lists recent products with their category name", async ({ client, assert }) => {
+    await seedCategoryWithProduct()
+    const session = await createAdminSession()
+
+    const response = await client.get("/v1/admin/products/recent").header("Cookie", session)
+
+    response.assertStatus(200)
+    const [recent] = response.body().recent_products
+    assert.equal(recent.productName, "ROUTEUR WIFI")
+    assert.equal(recent.categoryName, "ELECTRONIQUE")
+  })
 
   test("rejects an invalid page instead of paginating with NaN", async ({ client }) => {
     const session = await createAdminSession()

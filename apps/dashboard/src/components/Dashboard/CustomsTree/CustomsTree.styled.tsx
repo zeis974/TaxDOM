@@ -526,6 +526,10 @@ export const SuggestionItem = styled("button", {
     "&:hover": {
       background: "{colors.elevated}",
     },
+    "&:disabled": {
+      opacity: "0.5",
+      cursor: "default",
+    },
   },
 })
 

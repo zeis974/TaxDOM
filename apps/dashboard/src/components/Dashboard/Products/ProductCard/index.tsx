@@ -21,7 +21,6 @@ import {
   EntityDrawer,
   EntityDrawerActions,
   HeaderActionButton,
-  StatusBadge,
   TimelineConnector,
   TimelineContainer,
   TimelineContent,
@@ -73,22 +72,6 @@ const TagIcon = () => (
   </svg>
 )
 
-const GlobeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-    <circle cx="12" cy="12" r="10" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-  </svg>
-)
-
-const MapIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-    <line x1="9" y1="3" x2="9" y2="18" />
-    <line x1="15" y1="6" x2="15" y2="21" />
-  </svg>
-)
-
 const HashIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
     <line x1="4" y1="9" x2="20" y2="9" />
@@ -134,14 +117,12 @@ export default function ProductCard({ product, editable = false }: Props) {
   const inputId = useId()
   const [productName, setProductName] = useState(product.productName)
   const [categoryID, setCategoryID] = useState(product.category.categoryID)
-  const [originID, setOriginID] = useState(product.origin.originID)
-  const [territoryID, setTerritoryID] = useState(product.territory.territoryID)
 
   const queryClient = useQueryClient()
 
   const updateMutation = useMutation(
     api.products.update.mutationOptions(
-      crudHandlers(queryClient, api.products.index.pathKey(), {
+      crudHandlers(queryClient, api.products.pathKey(), {
         success: "Produit mis à jour",
         error: "Erreur lors de la mise à jour",
         onSuccess: drawer.closeDrawer,
@@ -151,7 +132,7 @@ export default function ProductCard({ product, editable = false }: Props) {
 
   const deleteMutation = useMutation(
     api.products.destroy.mutationOptions(
-      crudHandlers(queryClient, api.products.index.pathKey(), {
+      crudHandlers(queryClient, api.products.pathKey(), {
         success: "Produit supprimé",
         error: "Erreur lors de la suppression",
         onSuccess: drawer.closeDrawer,
@@ -160,15 +141,13 @@ export default function ProductCard({ product, editable = false }: Props) {
   )
 
   const isFormValid = useMemo(
-    () => Boolean(productName.trim() && categoryID && originID && territoryID),
-    [productName, categoryID, originID, territoryID],
+    () => Boolean(productName.trim() && categoryID),
+    [productName, categoryID],
   )
 
   const resetForm = () => {
     setProductName(product.productName)
     setCategoryID(product.category.categoryID)
-    setOriginID(product.origin.originID)
-    setTerritoryID(product.territory.territoryID)
   }
 
   const handleCardClick = () => {
@@ -196,7 +175,7 @@ export default function ProductCard({ product, editable = false }: Props) {
     if (!isFormValid) return
     updateMutation.mutate({
       params: { id: product.productID },
-      body: { productName: productName.trim(), categoryID, originID, territoryID },
+      body: { productName: productName.trim(), categoryID },
     })
   }
 
@@ -216,9 +195,7 @@ export default function ProductCard({ product, editable = false }: Props) {
         onClick={editable ? handleCardClick : undefined}
         badges={<Badge data-type="category">{product.category.categoryName}</Badge>}
       >
-        <CardInfo>
-          {product.origin.originName} • {product.territory.territoryName}
-        </CardInfo>
+        <CardInfo>Code SH : {product.nomenclatureCode ?? "non renseigné"}</CardInfo>
       </EntityCard>
 
       {editable && (
@@ -239,12 +216,8 @@ export default function ProductCard({ product, editable = false }: Props) {
               <DetailMeta icon={<TagIcon />} label="Catégorie">
                 {product.category.categoryName}
               </DetailMeta>
-              <DetailMeta icon={<GlobeIcon />} label="Origine">
-                {product.origin.originName}
-                {product.origin.isEU && <StatusBadge active>UE</StatusBadge>}
-              </DetailMeta>
-              <DetailMeta icon={<MapIcon />} label="Territoire">
-                {product.territory.territoryName}
+              <DetailMeta icon={<HashIcon />} label="Code SH">
+                {product.nomenclatureCode ?? "Non renseigné"}
               </DetailMeta>
               <DetailMeta icon={<HashIcon />} label="ID">
                 {product.productID}
@@ -349,41 +322,6 @@ export default function ProductCard({ product, editable = false }: Props) {
                   {formOptions?.categories.map((c) => (
                     <option key={c.value} value={c.value ?? c.name}>
                       {c.name}
-                    </option>
-                  ))}
-                </DetailValueSelect>
-              </DetailRow>
-
-              <DetailRow>
-                <DetailLabel>
-                  <DetailIcon>
-                    <GlobeIcon />
-                  </DetailIcon>
-                  Origine
-                </DetailLabel>
-                <DetailValueSelect value={originID} onChange={(e) => setOriginID(e.target.value)}>
-                  {formOptions?.origins.map((o) => (
-                    <option key={o.value} value={o.value ?? o.name}>
-                      {o.name}
-                    </option>
-                  ))}
-                </DetailValueSelect>
-              </DetailRow>
-
-              <DetailRow>
-                <DetailLabel>
-                  <DetailIcon>
-                    <MapIcon />
-                  </DetailIcon>
-                  Territoire
-                </DetailLabel>
-                <DetailValueSelect
-                  value={territoryID}
-                  onChange={(e) => setTerritoryID(e.target.value)}
-                >
-                  {formOptions?.territories.map((t) => (
-                    <option key={t.value} value={t.value ?? t.name}>
-                      {t.name}
                     </option>
                   ))}
                 </DetailValueSelect>

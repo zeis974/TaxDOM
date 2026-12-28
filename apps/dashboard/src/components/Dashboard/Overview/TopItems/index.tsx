@@ -1,27 +1,12 @@
 import { Container, Header, List, ListItem, NoData } from "./TopItems.styled"
 
-interface TopOrigin {
-  originID: string
-  originName: string
-  productsCount: number
-  isEU: boolean
-}
-
-interface TopTerritory {
-  territoryID: string
-  territoryName: string
-  productsCount: number
-}
-
 interface TopItemsProps {
-  type: "origins" | "territories"
-  items: TopOrigin[] | TopTerritory[]
+  title: string
+  items: { id: string; name: string; productsCount: number }[]
 }
 
-export default function TopItems({ type, items }: TopItemsProps) {
-  const title = type === "origins" ? "Top Origines" : "Top Territoires"
-
-  if (!items || items.length === 0) {
+export default function TopItems({ title, items }: TopItemsProps) {
+  if (items.length === 0) {
     return (
       <Container>
         <Header>
@@ -39,30 +24,16 @@ export default function TopItems({ type, items }: TopItemsProps) {
         <span>{items.length} éléments</span>
       </Header>
       <List>
-        {items.map((item, index) => {
-          const name =
-            type === "origins"
-              ? (item as TopOrigin).originName
-              : (item as TopTerritory).territoryName
-          const count = item.productsCount
-
-          return (
-            <ListItem
-              key={
-                type === "origins"
-                  ? (item as TopOrigin).originID
-                  : (item as TopTerritory).territoryID
-              }
-            >
-              <div className="rank">{index + 1}</div>
-              <div className="info">
-                <span className="name">{name}</span>
-                <span className="count">{count} produits</span>
-              </div>
-              <div className="value">{count}</div>
-            </ListItem>
-          )
-        })}
+        {items.map((item, index) => (
+          <ListItem key={item.id}>
+            <div className="rank">{index + 1}</div>
+            <div className="info">
+              <span className="name">{item.name}</span>
+              <span className="count">{item.productsCount} produits</span>
+            </div>
+            <div className="value">{item.productsCount}</div>
+          </ListItem>
+        ))}
       </List>
     </Container>
   )

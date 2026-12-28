@@ -23,12 +23,10 @@ async function seedCatalogue() {
     .insert(categories)
     .values({ categoryName: "Téléphonie", taxID: tax.taxID, nomenclatureCode: BOARD })
     .returning()
-  const [origin] = await db.insert(origins).values({ originName: "CHINE" }).returning()
-  const [territory] = await db.insert(territories).values({ territoryName: "REUNION" }).returning()
+  await db.insert(origins).values({ originName: "CHINE" })
+  await db.insert(territories).values({ territoryName: "REUNION" })
   const relations = {
     categoryID: category.categoryID,
-    originID: origin.originID,
-    territoryID: territory.territoryID,
   }
   await db.insert(products).values([
     { ...relations, productName: "CARTE MÈRE", nomenclatureCode: BOARD },
@@ -80,12 +78,21 @@ test.group("Catalogue categories", (group) => {
     assert.equal(product.nomenclatureCode, "8473308000")
   })
 
-  test("prices a product without a row for the territory at its own code", async ({ client }) => {
+  test("prices one product row at each territory's rates, whatever the origin", async ({
+    client,
+    assert,
+  }) => {
     await seedCatalogue()
     await db.insert(territories).values({ territoryName: "GUADELOUPE" })
-    const rate = (measureType: string, attachPrefix: string, rawRate: string) => ({
+    await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+    const rate = (
+      measureType: string,
+      territory: string,
+      attachPrefix: string,
+      rawRate: string,
+    ) => ({
       measureID: `${measureType}-${attachPrefix}`,
-      territory: measureType === "TVA" ? "MGPRE" : "GUADE",
+      territory,
       domain: "OCTROIMER",
       measureType,
       attachPrefix,
@@ -95,19 +102,36 @@ test.group("Catalogue categories", (group) => {
     await db
       .insert(customsDutyRates)
       .values([
-        rate("OEA", BOARD, "4 %"),
-        rate("ORA", BOARD, "2 %"),
-        rate("OEA", CPU, "9 %"),
-        rate("ORA", CPU, "1 %"),
-        rate("TVA", "8", "8.5 %"),
+        rate("OEA", "GUADE", BOARD, "4 %"),
+        rate("ORA", "GUADE", BOARD, "2 %"),
+        rate("OEA", "GUADE", CPU, "9 %"),
+        rate("ORA", "GUADE", CPU, "1 %"),
+        rate("OEA", "REUNI", CPU, "6.5 %"),
+        rate("ORA", "REUNI", CPU, "2.5 %"),
+        rate("TVA", "MGPRE", "8", "8.5 %"),
       ])
+    const expected = {
+      GUADELOUPE: { om: 9, omr: 1, tva: 8.5 },
+      REUNION: { om: 6.5, omr: 2.5, tva: 8.5 },
+    }
 
-    const response = await client
-      .post("/v1/public/products/resolve")
-      .header("X-Api-Key", "test-api-key")
-      .json({ name: "PROCESSEUR (CPU)", origin: "CHINE", territory: "GUADELOUPE" })
+    for (const [territory, taxes] of Object.entries(expected)) {
+      for (const origin of ["CHINE", "FRANCE"]) {
+        const direct = await client
+          .post("/v1/public/products/taxes")
+          .header("X-Api-Key", "test-api-key")
+          .json({ product: "PROCESSEUR (CPU)", origin, territory })
+        direct.assertStatus(200)
+        assert.deepEqual(direct.body().taxes, taxes)
 
-    response.assertStatus(200)
-    response.assertBodyContains({ taxes: { om: 9, omr: 1, tva: 8.5 } })
+        const resolved = await client
+          .post("/v1/public/products/resolve")
+          .header("X-Api-Key", "test-api-key")
+          .json({ name: "PROCESSEUR (CPU)", origin, territory })
+        resolved.assertStatus(200)
+        assert.equal(resolved.body().resolvedLabel, "PROCESSEUR (CPU)")
+        assert.deepEqual(resolved.body().taxes, taxes)
+      }
+    }
   })
 })

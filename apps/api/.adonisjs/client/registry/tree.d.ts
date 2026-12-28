@@ -5,7 +5,6 @@ export interface ApiDefinition {
   origins: {
     list: typeof routes['origins.list']
     count: typeof routes['origins.count']
-    top: typeof routes['origins.top']
     index: typeof routes['origins.index']
     store: typeof routes['origins.store']
     show: typeof routes['origins.show']
@@ -15,13 +14,11 @@ export interface ApiDefinition {
   searchProducts: typeof routes['search_products']
   getProductTaxes: typeof routes['get_product_taxes']
   resolveProductTaxes: typeof routes['resolve_product_taxes']
-  scrapeProductUrl: typeof routes['scrape_product_url']
   calculateParcel: typeof routes['calculate_parcel']
   getTemplates: typeof routes['get_templates']
   territories: {
     list: typeof routes['territories.list']
     count: typeof routes['territories.count']
-    top: typeof routes['territories.top']
     index: typeof routes['territories.index']
     store: typeof routes['territories.store']
     show: typeof routes['territories.show']

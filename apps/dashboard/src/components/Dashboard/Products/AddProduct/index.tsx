@@ -10,15 +10,11 @@ import { api } from "@/lib/api"
 type TouchedFields = {
   name: boolean
   category: boolean
-  origin: boolean
-  territory: boolean
 }
 
 const INITIAL_TOUCHED: TouchedFields = {
   name: false,
   category: false,
-  origin: false,
-  territory: false,
 }
 
 export default function AddProduct() {
@@ -27,12 +23,8 @@ export default function AddProduct() {
   const formId = useId()
   const inputId = useId()
   const categoryId = useId()
-  const originId = useId()
-  const territoryId = useId()
   const [productName, setProductName] = useState("")
   const [categoryID, setCategoryID] = useState("")
-  const [originID, setOriginID] = useState("")
-  const [territoryID, setTerritoryID] = useState("")
   const [nomenclatureCode, setNomenclatureCode] = useState("")
   const [touched, setTouched] = useState<TouchedFields>(INITIAL_TOUCHED)
 
@@ -40,7 +32,7 @@ export default function AddProduct() {
 
   const createMutation = useMutation(
     api.products.store.mutationOptions(
-      crudHandlers(queryClient, api.products.index.pathKey(), {
+      crudHandlers(queryClient, api.products.pathKey(), {
         success: "Produit créé avec succès",
         error: "Erreur lors de la création",
         onSuccess: () => handleClose(),
@@ -48,13 +40,11 @@ export default function AddProduct() {
     ),
   )
 
-  const isFormValid = Boolean(productName.trim() && categoryID && originID && territoryID)
+  const isFormValid = Boolean(productName.trim() && categoryID)
 
   const resetForm = () => {
     setProductName("")
     setCategoryID("")
-    setOriginID("")
-    setTerritoryID("")
     setNomenclatureCode("")
     setTouched(INITIAL_TOUCHED)
   }
@@ -75,8 +65,6 @@ export default function AddProduct() {
       body: {
         productName: productName.trim(),
         categoryID,
-        originID,
-        territoryID,
         ...(nomenclatureCode ? { nomenclatureCode } : {}),
       },
     })
@@ -95,12 +83,6 @@ export default function AddProduct() {
 
   const handleCategoryChange = useCallback((val: string) => setCategoryID(val), [])
   const handleCategoryBlur = useCallback(() => setTouched((t) => ({ ...t, category: true })), [])
-
-  const handleOriginChange = useCallback((val: string) => setOriginID(val), [])
-  const handleOriginBlur = useCallback(() => setTouched((t) => ({ ...t, origin: true })), [])
-
-  const handleTerritoryChange = useCallback((val: string) => setTerritoryID(val), [])
-  const handleTerritoryBlur = useCallback(() => setTouched((t) => ({ ...t, territory: true })), [])
 
   const handleNomenclatureChange = useCallback((code: string) => setNomenclatureCode(code), [])
   const handleNomenclatureClear = useCallback(() => setNomenclatureCode(""), [])
@@ -154,28 +136,6 @@ export default function AddProduct() {
           onBlur={handleCategoryBlur}
           disabled={isLoading}
           errors={touched.category && !categoryID ? ["Requis"] : []}
-        />
-        <BaseSelect
-          id={originId}
-          label="Origine"
-          placeholder="Sélectionner une origine"
-          options={formOptions?.origins ?? []}
-          value={originID}
-          onChange={handleOriginChange}
-          onBlur={handleOriginBlur}
-          disabled={isLoading}
-          errors={touched.origin && !originID ? ["Requis"] : []}
-        />
-        <BaseSelect
-          id={territoryId}
-          label="Territoire"
-          placeholder="Sélectionner un territoire"
-          options={formOptions?.territories ?? []}
-          value={territoryID}
-          onChange={handleTerritoryChange}
-          onBlur={handleTerritoryBlur}
-          disabled={isLoading}
-          errors={touched.territory && !territoryID ? ["Requis"] : []}
         />
       </FormGrid>
     </AddEntityDrawer>

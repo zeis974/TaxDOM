@@ -1,17 +1,11 @@
 import logger from "@adonisjs/core/services/logger"
 
 import { db } from "#config/database"
-import { BadRequestError, UnsupportedMerchantError } from "#exceptions/ServiceErrors"
-import { extractProductFromUrl } from "#services/MerchantUrlParser"
+import { BadRequestError } from "#exceptions/ServiceErrors"
 import { ProductService } from "#services/ProductService"
 
 const SEARCH_LIMIT = 10
 const MAX_CANDIDATES = 5
-
-export type ResolveCategoryInput = {
-  query?: string
-  url?: string
-}
 
 export type ExactProduct = {
   productName: string
@@ -32,22 +26,12 @@ export type ResolveCategoryResult = {
 }
 
 /**
- * Turns a free-text product name OR a merchant URL into curated category
- * candidates via a name search over the product catalogue. When a URL is given,
- * the product name is parsed directly from the URL slug (no scraping) —
- * unsupported hosts raise `UnsupportedMerchantError`.
+ * Turns a free-text product name into curated category candidates via a name
+ * search over the product catalogue.
  */
 export class ResolveProductCategoryService {
-  async resolve(input: ResolveCategoryInput): Promise<ResolveCategoryResult> {
-    let query = input.query?.trim() ?? ""
-
-    if (input.url) {
-      const extracted = extractProductFromUrl(input.url)
-      if (!extracted) {
-        throw new UnsupportedMerchantError()
-      }
-      query = extracted.productName
-    }
+  async resolve(name: string): Promise<ResolveCategoryResult> {
+    const query = name.trim()
 
     if (query.length < 2) {
       throw new BadRequestError("Requête trop courte")
