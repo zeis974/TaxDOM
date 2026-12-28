@@ -91,6 +91,8 @@ export class GetProductTaxesService {
       .where(
         and(sql`upper(${products.productName}) = ${productName}`, eq(products.available, true)),
       )
+      // Names are not unique: pick the same row as the parcel simulator.
+      .orderBy(categories.categoryName, products.productID)
       .limit(1)
 
     if (!row) {
