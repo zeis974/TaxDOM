@@ -1,14 +1,10 @@
 import {
-  CategoriesToolIcon,
   ChevronIcon,
-  CompareToolIcon,
   HomeIcon,
   LogoutIcon,
   MagicIcon,
-  OriginsToolIcon,
   ParcelToolIcon,
   RatesToolIcon,
-  TerritoriesToolIcon,
   TransporterIcon,
 } from "@taxdom/ui/icons"
 import AddIcon from "./AddIcon"
@@ -27,10 +23,8 @@ import TaxDOMLogo from "./TaxDOMLogo"
 export {
   AddIcon,
   ArrowRightIcon,
-  CategoriesToolIcon,
   ChevronIcon,
   CloseIcon,
-  CompareToolIcon,
   DownloadIcon,
   HomeIcon,
   InfoIcon,
@@ -40,12 +34,10 @@ export {
   LogoutIcon,
   MagicIcon,
   NoFaceIcon,
-  OriginsToolIcon,
   ParcelToolIcon,
   RatesToolIcon,
   SettingIcon,
   ShareIcon,
   TaxDOMLogo,
-  TerritoriesToolIcon,
   TransporterIcon,
 }

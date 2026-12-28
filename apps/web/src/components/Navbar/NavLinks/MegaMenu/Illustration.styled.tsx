@@ -1,33 +1,17 @@
 import * as m from "motion/react-m"
 import { styled } from "@/panda/jsx"
 
-// Text is set explicitly so `currentColor` stays the tool accent for bars, dots and swatches.
-// Anchored to the bottom so the card never moves when the description wraps differently.
+// Text is set explicitly so `currentColor` stays the tool accent for the bars and the caret.
 export const Scene = styled(m.div, {
   base: {
     position: "absolute",
-    left: "{spacing.lg}",
-    right: "0",
-    bottom: "0",
-    height: "calc({spacing.xl} * 10)",
+    inset: "{spacing.md} 0 0 {spacing.lg}",
     pointerEvents: "none",
     // Chips reset `color` to the foreground, so the accent is also kept in a variable
     "--scene-accent": "{colors.primary}",
     color: "var(--scene-accent)",
     '&[data-variant="orange"]': {
       "--scene-accent": "{colors.accentOrange}",
-    },
-    '&[data-variant="violet"]': {
-      "--scene-accent": "{colors.accentViolet}",
-    },
-    '&[data-variant="green"]': {
-      "--scene-accent": "{colors.accentGreen}",
-    },
-    '&[data-variant="cyan"]': {
-      "--scene-accent": "{colors.accentCyan}",
-    },
-    '&[data-variant="pink"]': {
-      "--scene-accent": "{colors.accentPink}",
     },
     // Accent glow behind the cards
     "&::before": {
@@ -64,7 +48,7 @@ export const BackCard = styled(m.div, {
 export const Card = styled(m.div, {
   base: {
     position: "absolute",
-    top: "{spacing.xl}",
+    top: "{spacing.md}",
     left: "0",
     display: "flex",
     flexDirection: "column",
@@ -163,17 +147,6 @@ export const Row = styled(m.div, {
   },
 })
 
-// Label column of fixed width so the bars line up like a chart
-export const ChartRow = styled(m.div, {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "calc({spacing.xl} * 3) 1fr",
-    alignItems: "center",
-    gap: "{spacing.s12}",
-    minHeight: "{spacing.s20}",
-  },
-})
-
 export const Field = styled(m.div, {
   base: {
     display: "flex",
@@ -251,129 +224,5 @@ export const Divider = styled(m.hr, {
   base: {
     border: "none",
     borderTop: "1px dashed color-mix(in srgb, {colors.border} 50%, transparent)",
-  },
-})
-
-export const Columns = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(2, 1fr)",
-    gap: "{spacing.s12}",
-  },
-})
-
-export const Column = styled(m.div, {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "{spacing.s12}",
-    padding: "{spacing.s12}",
-    borderRadius: "{radii.md}",
-    background: "{colors.elevated}",
-  },
-})
-
-export const Chart = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "{spacing.xs}",
-    height: "calc({spacing.xl} * 3)",
-    borderBottom: "1px solid color-mix(in srgb, {colors.border} 40%, transparent)",
-  },
-})
-
-export const Pillar = styled(m.span, {
-  base: {
-    flex: "1",
-    height: "{spacing.md}",
-    borderRadius: "{radii.sm} {radii.sm} 0 0",
-    transformOrigin: "bottom",
-    background: "color-mix(in srgb, {colors.textMuted} 30%, transparent)",
-    '&[data-tone="accent"]': {
-      background: "currentColor",
-    },
-    '&[data-h="sm"]': {
-      height: "{spacing.xl}",
-    },
-    '&[data-h="md"]': {
-      height: "calc({spacing.xl} * 2)",
-    },
-    '&[data-h="lg"]': {
-      height: "calc({spacing.xl} * 2 + {spacing.md})",
-    },
-  },
-})
-
-export const Route = styled(m.div, {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "{spacing.sm}",
-    minHeight: "{spacing.s20}",
-  },
-})
-
-export const Dot = styled(m.span, {
-  base: {
-    flexShrink: "0",
-    width: "{spacing.sm}",
-    height: "{spacing.sm}",
-    borderRadius: "{radii.full}",
-    background: "currentColor",
-    '&[data-tone="neutral"]': {
-      background: "{colors.textMuted}",
-    },
-  },
-})
-
-export const Line = styled(m.span, {
-  base: {
-    position: "relative",
-    flex: "1",
-    transformOrigin: "left",
-    borderTop: "2px dashed color-mix(in srgb, currentColor 50%, transparent)",
-  },
-})
-
-// Parcel travelling along a route
-export const Traveler = styled(m.span, {
-  base: {
-    position: "absolute",
-    top: "calc({spacing.xs} * -1 - 1px)",
-    width: "{spacing.sm}",
-    height: "{spacing.sm}",
-    marginLeft: "calc({spacing.xs} * -1)",
-    borderRadius: "{radii.full}",
-    background: "currentColor",
-    boxShadow: "0 0 0 {spacing.xs} color-mix(in srgb, currentColor 25%, transparent)",
-  },
-})
-
-export const Tiles = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
-    gap: "{spacing.sm}",
-  },
-})
-
-export const Tile = styled(m.div, {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "{spacing.sm}",
-    padding: "{spacing.sm}",
-    border: "1px solid color-mix(in srgb, currentColor 30%, transparent)",
-    borderRadius: "{radii.md}",
-    background: "color-mix(in srgb, currentColor 10%, {colors.background})",
-    // Decorative glyph
-    "&::before": {
-      content: '""',
-      width: "{spacing.md}",
-      height: "{spacing.md}",
-      borderRadius: "{radii.sm}",
-      background: "currentColor",
-    },
   },
 })
