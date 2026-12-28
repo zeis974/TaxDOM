@@ -123,27 +123,48 @@ export default function NomenclatureAutocomplete({
     0,
   )
   const wrapperRef = useRef<HTMLDivElement>(null)
+  // The text matching the code the parent holds. A ref, as picking a row blurs the input
+  // before the next render
+  const selectedText = useRef(value)
 
   const handleInput = (text: string) => {
     setInputText(text)
     setOpen(true)
     setHighlightedCode("")
+    // Emptying the field removes the code
+    if (!text) {
+      selectedText.current = ""
+      onClear?.()
+      onChange("", "")
+    }
   }
 
   const handleSelect = (code: string, description: string) => {
-    setInputText(`[${code}] ${description}`)
+    selectedText.current = `[${code}] ${description}`
+    setInputText(selectedText.current)
     onChange(code, description)
     setOpen(false)
   }
 
   const handleClear = () => {
+    selectedText.current = ""
     setInputText("")
     onClear?.()
     onChange("", "")
     setOpen(false)
   }
 
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    // Switching window also blurs the input, which keeps the focus: the search stays
+    if (document.activeElement !== e.currentTarget) setInputText(selectedText.current)
+    setTimeout(() => setOpen(false), 200)
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    // Without a row to pick, Enter must not submit the form with a text that was not picked
+    if (e.key === "Enter" && inputText !== selectedText.current) {
+      if (!open || suggestions.length === 0) e.preventDefault()
+    }
     if (!open) return
     // Enter must neither pick from the previous list nor submit the form
     if (e.key === "Enter" && isStale) {
@@ -179,7 +200,7 @@ export default function NomenclatureAutocomplete({
           disabled={disabled}
           onChange={(e) => handleInput(e.target.value)}
           onFocus={() => inputText.length >= 2 && setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 200)}
+          onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           style={{ paddingRight: inputText ? "28px" : undefined }}
         />
