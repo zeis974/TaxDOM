@@ -1,7 +1,7 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
 import logger from "@adonisjs/core/services/logger"
-import { desc, eq, isNotNull } from "drizzle-orm"
+import { and, desc, eq, isNotNull, isNull } from "drizzle-orm"
 import { v7 as uuidv7 } from "uuid"
 import { db } from "#config/database"
 import { ritaSyncRuns } from "#database/schema"
@@ -18,9 +18,10 @@ let activeSyncStreams = 0
 // douane.gouv.fr site — restrict it to once per day.
 const SYNC_COOLDOWN_MS = 24 * 60 * 60 * 1000
 
+// Only full syncs start the cooldown: each chapter also writes its own run
 async function findLastOkRun() {
   return db.query.ritaSyncRuns.findFirst({
-    where: eq(ritaSyncRuns.status, "ok"),
+    where: and(eq(ritaSyncRuns.status, "ok"), isNull(ritaSyncRuns.chapter)),
     orderBy: [desc(ritaSyncRuns.finishedAt)],
   })
 }
@@ -253,6 +254,7 @@ async function runFullSync(masterRunId: string): Promise<void> {
     await db
       .update(ritaSyncRuns)
       .set({
+        chapter: null,
         finishedAt: new Date(),
         status: failedChapters.length > 0 ? "error" : "ok",
         rowsImported: totalImported,
