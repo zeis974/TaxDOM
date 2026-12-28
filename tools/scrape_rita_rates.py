@@ -101,7 +101,10 @@ def parse_rows(html: str, crawled_at: str) -> list[dict]:
         # RITA prints "(85)" / "(Chap 85)" only when the measure attaches ABOVE the
         # displayed code; no label means it attaches to that exact code.
         labels = [text_of(s) for s in nomenclature.css("span") if text_of(s).startswith("(")]
-        attach = ATTACH_RE.search(labels[0]).group(1) if labels else None
+        label = ATTACH_RE.search(labels[0]) if labels else None
+        if labels and not label:
+            raise ValueError(f"Unknown attach label {labels[0]!r}")
+        attach = label.group(1) if label else None
         display_code = "".join(text_of(code_spans[0]).split())
 
         raw_rate = text_of(tds[7])
