@@ -2,11 +2,12 @@
 """Parser check against a real (trimmed) RITA result page: python tools/tests/test_scrape_rita_rates.py"""
 
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from scrape_rita_rates import attach_prefix, parse_rows
+from scrape_rita_rates import attach_prefix, listed_codes, parse_rows
 
 FIXTURE = Path(__file__).parent / "fixture_rates.html"
 
@@ -60,6 +61,19 @@ def main() -> None:
         pass
     else:
         raise AssertionError("an unreadable attach level must fail loudly")
+
+    with tempfile.TemporaryDirectory() as directory:
+        codes = Path(directory) / "codes.txt"
+        codes.write_text("\ufeff8517 13 00 00\n\n6911100090\n", encoding="utf-8")
+        assert listed_codes(codes) == ["8517130000", "6911100090"]
+        for invalid in ("", "8517,6911100090", "8517130000 6911100090"):
+            codes.write_text(invalid, encoding="utf-8")
+            try:
+                listed_codes(codes)
+            except SystemExit:
+                pass
+            else:
+                raise AssertionError(f"{invalid!r} must be rejected")
 
     print("ok")
 
