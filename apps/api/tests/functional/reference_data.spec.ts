@@ -1,6 +1,8 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { gunzipSync } from "node:zlib"
+import app from "@adonisjs/core/services/app"
 import { test } from "@japa/runner"
 
 import { db } from "#config/database"
@@ -28,18 +30,24 @@ test.group("Reference data", (group) => {
     assert.equal(await db.$count(origins), 1)
   }).timeout(60_000)
 
-  test("an export can be loaded back unchanged", async ({ assert, cleanup }) => {
+  test("the committed files survive an export and a reload", async ({ assert, cleanup }) => {
     const directory = mkdtempSync(join(tmpdir(), "reference-"))
     cleanup(() => rmSync(directory, { recursive: true }))
-    await new ReferenceDataService(db).seed()
-    const before = await db.select().from(origins).orderBy(origins.originName)
+    const committed = app.makePath("database/seeds/reference")
+    const seeded = await new ReferenceDataService(db).seed()
 
     const service = new ReferenceDataService(db, directory)
     await service.export()
-    await truncateDatabase()
-    await service.seed()
 
-    assert.deepEqual(await db.select().from(origins).orderBy(origins.originName), before)
+    for (const table of Object.keys(seeded)) {
+      const file = `${table}.jsonl.gz`
+      const exported = gunzipSync(readFileSync(join(directory, file)))
+      // Not `deepEqual`: a failure would print more than 100,000 lines
+      assert.isTrue(exported.equals(gunzipSync(readFileSync(join(committed, file)))), file)
+    }
+
+    await truncateDatabase()
+    assert.deepEqual(await service.seed(), seeded)
   }).timeout(60_000)
 
   test("an export with an empty table writes nothing", async ({ assert, cleanup }) => {
