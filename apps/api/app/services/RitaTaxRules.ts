@@ -57,6 +57,17 @@ function parseRate(rate: string): number | null {
   return match ? Number(match[1].replace(",", ".")) : null
 }
 
+/**
+ * Code to price a product with: its own, or the full code of its category. A shorter category
+ * code is a prefix that classifies products, so it prices none of them.
+ */
+export function pricingCode(
+  productCode: string | null | undefined,
+  categoryCode: string | null,
+): string | null {
+  return productCode ?? (categoryCode?.length === 10 ? categoryCode : null)
+}
+
 /** Every prefix a measure can attach to for `code`, from "" (all codes) to the code itself. */
 export function attachPrefixesOf(code: string): string[] {
   return Array.from({ length: code.length + 1 }, (_, i) => code.slice(0, i))

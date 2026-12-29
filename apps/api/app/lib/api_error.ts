@@ -4,6 +4,7 @@ export type ErrorCode =
   | "UNAUTHORIZED"
   | "FORBIDDEN"
   | "NOT_FOUND"
+  | "RATES_UNAVAILABLE"
   | "CONFLICT"
   | "INTERNAL_ERROR"
 

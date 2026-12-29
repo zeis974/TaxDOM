@@ -10,6 +10,7 @@ import {
   Rate,
   Rates,
   ResetButton,
+  Unavailable,
 } from "./CategoryCandidates.styled"
 
 interface CategoryCandidatesProps {
@@ -43,22 +44,31 @@ export default function CategoryCandidates({
       </Header>
       <List>
         {candidates.map((candidate) => (
-          <Card key={candidate.categoryID} type="button" onClick={() => onSelect(candidate)}>
+          <Card
+            key={candidate.categoryID}
+            type="button"
+            disabled={!candidate.taxes}
+            onClick={() => onSelect(candidate)}
+          >
             <strong>{candidate.categoryName}</strong>
-            <Rates>
-              <Rate>
-                <span>{candidate.taxes.tva} %</span>
-                <span>TVA</span>
-              </Rate>
-              <Rate>
-                <span>{candidate.taxes.om} %</span>
-                <span>OM</span>
-              </Rate>
-              <Rate>
-                <span>{candidate.taxes.omr} %</span>
-                <span>OMR</span>
-              </Rate>
-            </Rates>
+            {candidate.taxes ? (
+              <Rates>
+                <Rate>
+                  <span>{candidate.taxes.tva} %</span>
+                  <span>TVA</span>
+                </Rate>
+                <Rate>
+                  <span>{candidate.taxes.om} %</span>
+                  <span>OM</span>
+                </Rate>
+                <Rate>
+                  <span>{candidate.taxes.omr} %</span>
+                  <span>OMR</span>
+                </Rate>
+              </Rates>
+            ) : (
+              <Unavailable>Taux non disponibles pour ce DOM</Unavailable>
+            )}
           </Card>
         ))}
       </List>

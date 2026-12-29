@@ -18,6 +18,13 @@ export class NotFoundError extends ApplicationException {
   }
 }
 
+/** The product is known, but RITA lacks one of its rates in the territory. */
+export class RatesUnavailableError extends ApplicationException {
+  constructor(message = "Les taux de ce produit ne sont pas disponibles pour ce DOM") {
+    super(message, 404, "RATES_UNAVAILABLE")
+  }
+}
+
 export class InternalServerError extends ApplicationException {
   constructor(message: string) {
     super(message, 500, "INTERNAL_ERROR")

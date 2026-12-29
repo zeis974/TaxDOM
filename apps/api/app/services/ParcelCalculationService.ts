@@ -1,12 +1,13 @@
 import type { ParcelSimulatorResult } from "@taxdom/types"
-import { eq, inArray, sql } from "drizzle-orm"
+import { and, eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import { categories, origins, products as productsTable, taxes } from "#database/schema"
-import { NotFoundError } from "#exceptions/ServiceErrors"
+import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { normalizeCountryName } from "#lib/normalize_name"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
+import { pricingCode } from "#services/RitaTaxRules"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -112,8 +113,18 @@ export class ParcelCalculationService {
       .from(productsTable)
       .innerJoin(categories, eq(productsTable.categoryID, categories.categoryID))
       .innerJoin(taxes, eq(categories.taxID, taxes.taxID))
-      .where(inArray(sql`upper(${productsTable.productName})`, productNames))
-      .orderBy(sql`upper(${productsTable.productName})`, categories.categoryName)
+      .where(
+        and(
+          inArray(sql`upper(${productsTable.productName})`, productNames),
+          eq(productsTable.available, true),
+        ),
+      )
+      // Names are not unique: pick the same row as the product simulator.
+      .orderBy(
+        sql`upper(${productsTable.productName})`,
+        categories.categoryName,
+        productsTable.productID,
+      )
 
     const resolvedNames = new Set(productResults.map((result) => result.productName))
     const missingNames = productNames.filter((name) => !resolvedNames.has(name))
@@ -129,10 +140,12 @@ export class ParcelCalculationService {
       if (!firstResults.has(result.productName)) firstResults.set(result.productName, result)
     }
     const resolvedByCode = new Map<string, Promise<ResolvedTaxes | null>>()
+    // Coded products RITA has no rate for: the category's rates would be a guess
+    const unpriced: string[] = []
     const ratesByName = new Map<string, ResolvedTaxes>(
       await Promise.all(
         [...firstResults.values()].map(async (result): Promise<[string, ResolvedTaxes]> => {
-          const code = result.productCode ?? result.categoryCode
+          const code = pricingCode(result.productCode, result.categoryCode)
           let pending: Promise<ResolvedTaxes | null> | undefined
           if (code) {
             pending = resolvedByCode.get(code)
@@ -142,6 +155,7 @@ export class ParcelCalculationService {
             }
           }
           const resolved = pending ? await pending : null
+          if (code && !resolved) unpriced.push(result.productName)
           return [
             result.productName,
             resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
@@ -149,6 +163,12 @@ export class ParcelCalculationService {
         }),
       ),
     )
+
+    if (unpriced.length > 0) {
+      throw new RatesUnavailableError(
+        `Taux non disponibles pour ce DOM : ${unpriced.sort().join(", ")}`,
+      )
+    }
 
     // Each product is taxed at its own rates; delivery is spread pro rata to value,
     // since it is part of the customs value of every item in the parcel.

@@ -129,7 +129,8 @@ export type NomenclatureTaxesResult = ProductTaxesSimulatorResult & {
 export type ResolvedCategoryCandidate = {
   categoryID: string
   categoryName: string
-  taxes: {
+  /** Missing when the rates are not available in the territory. */
+  taxes?: {
     tva: number
     om: number
     omr: number
@@ -139,7 +140,8 @@ export type ResolvedCategoryCandidate = {
 export type ResolveProductTaxesResult = {
   query: string
   resolvedLabel?: string
-  // Set when the input resolves to a single product/category.
+  // Set when the input resolves to a single product. `resolvedLabel` without it means the
+  // product is known but its rates are not available in the territory.
   taxes?: {
     tva: number
     om: number
