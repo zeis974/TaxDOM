@@ -60,8 +60,13 @@ export class ResolveProductCategoryService {
 
     const exactHit = findExactHit(hits, query)
     const best = exactHit ?? hits[0]
-    // Product names are not unique: a namesake is not a competing answer
-    const runnerUp = hits.find((hit) => hit.productName !== best?.productName)
+    // Product names are not unique: a namesake is only the same answer when it has the same rate
+    const runnerUp = hits.find(
+      (hit) =>
+        hit.productName !== best?.productName ||
+        hit.categoryID !== best.categoryID ||
+        hit.nomenclatureCode !== best.nomenclatureCode,
+    )
     const isConfident =
       best !== undefined &&
       (exactHit !== undefined ||

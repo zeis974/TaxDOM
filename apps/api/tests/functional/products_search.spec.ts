@@ -127,6 +127,19 @@ test.group("Product search", (group) => {
     )
   })
 
+  test("asks between namesakes of different categories", async ({ assert, client }) => {
+    await addCategory("Composants", ["CARTE GRAPHIQUE"])
+    await addCategory("Papeterie", ["CARTE GRAPHIQUE"])
+
+    const body = await resolve(client, "graphique")
+
+    assert.notProperty(body, "taxes")
+    assert.sameMembers(
+      body.candidates.map((c: { categoryName: string }) => c.categoryName),
+      ["Composants", "Papeterie"],
+    )
+  })
+
   test("recognises nothing in '{$self}'")
     .with(["robe", "machine à laver", "azerty qsdf", "%%"])
     .run(async ({ assert, client }, query) => {
