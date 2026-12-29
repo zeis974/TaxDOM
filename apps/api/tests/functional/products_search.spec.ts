@@ -1,0 +1,199 @@
+import type { ApiClient } from "@japa/api-client"
+import { test } from "@japa/runner"
+
+import { db } from "#config/database"
+import {
+  categories,
+  customsDutyRates,
+  origins,
+  products,
+  taxes,
+  territories,
+} from "#database/schema"
+import { ProductService } from "#services/ProductService"
+import { truncateDatabase } from "#tests/helpers/database"
+
+const CATALOGUE: Record<string, string[]> = {
+  Téléphonie: ["SMARTPHONE", "TÉLÉPHONE MOBILE SIMPLE"],
+  Périphériques: ["SOURIS", "CLAVIER", "ÉCRAN / MONITEUR PC"],
+  Impression: ["IMPRIMANTE (JET D'ENCRE / LASER)", "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)"],
+  Audio: ["CASQUE AUDIO (FILAIRE)", "ÉCOUTEURS SANS FIL (TWS/BLUETOOTH)"],
+  Réseau: ["ROUTEUR WIFI / BOX INTERNET"],
+  Boucherie: ["VIANDE DE BOEUF"],
+}
+
+async function seedCatalogue() {
+  const [tax] = await db
+    .insert(taxes)
+    .values({ tva: "8.50", om: "4.00", omr: "2.50" })
+    .returning({ taxID: taxes.taxID })
+  await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+  await db.insert(territories).values({ territoryName: "REUNION" })
+
+  for (const [categoryName, names] of Object.entries(CATALOGUE)) {
+    const [category] = await db
+      .insert(categories)
+      .values({ categoryName, taxID: tax.taxID })
+      .returning({ categoryID: categories.categoryID })
+    await db.insert(products).values(
+      names.map((productName) => ({
+        productName,
+        categoryID: category.categoryID,
+      })),
+    )
+  }
+}
+
+async function addCategory(categoryName: string, names: string[], nomenclatureCode?: string) {
+  const [tax] = await db.select({ taxID: taxes.taxID }).from(taxes).limit(1)
+  const [category] = await db
+    .insert(categories)
+    .values({ categoryName, taxID: tax.taxID, nomenclatureCode })
+    .returning({ categoryID: categories.categoryID })
+  if (names.length > 0) {
+    await db
+      .insert(products)
+      .values(names.map((productName) => ({ productName, categoryID: category.categoryID })))
+  }
+  return category.categoryID
+}
+
+function reunionRate(measureType: string, attachPrefix: string, rawRate: string) {
+  return {
+    measureID: `${measureType}-${attachPrefix}`,
+    territory: measureType === "TVA" ? "MGPRE" : "REUNI",
+    domain: "IMPORT",
+    measureType,
+    attachPrefix,
+    rawRate,
+    startDate: "2020-01-01",
+    crawledAt: "2026-09-01",
+  }
+}
+
+async function resolve(client: ApiClient, name: string) {
+  const response = await client
+    .post("/v1/public/products/resolve")
+    .header("X-Api-Key", "test-api-key")
+    .json({ name, origin: "FRANCE", territory: "REUNION" })
+  response.assertStatus(200)
+  return response.body()
+}
+
+test.group("Product search", (group) => {
+  group.each.setup(async () => {
+    await truncateDatabase()
+    await seedCatalogue()
+  })
+
+  test("ranks the head of the phrase above its attributes", async ({ assert }) => {
+    const hits = await new ProductService(db).searchByName("souris sans fil")
+    assert.equal(hits[0].productName, "SOURIS")
+  })
+
+  test("never returns an unavailable product", async ({ assert }) => {
+    await db.update(products).set({ available: false })
+    assert.isEmpty(await new ProductService(db).searchByName("souris"))
+  })
+
+  test("answers '{query}' with {product}")
+    .with([
+      { query: "smartphone 128 go", product: "SMARTPHONE" },
+      { query: "ecran", product: "ÉCRAN / MONITEUR PC" },
+      { query: "claviers", product: "CLAVIER" },
+      { query: "bœuf", product: "VIANDE DE BOEUF" },
+      { query: "imprimante 3d", product: "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)" },
+    ])
+    .run(async ({ assert, client }, { query, product }) => {
+      assert.equal((await resolve(client, query)).resolvedLabel, product)
+    })
+
+  test("asks instead of guessing for '{query}'")
+    .with([
+      { query: "imprimante", category: "Impression" },
+      { query: "smartfone", category: "Téléphonie" },
+      { query: "télé", category: "Téléphonie" },
+      { query: "casque moto", category: "Audio" },
+      { query: "casquette", category: "Audio" },
+      { query: "casque vr", category: "Audio" },
+      { query: "casque tv", category: "Audio" },
+    ])
+    .run(async ({ assert, client }, { query, category }) => {
+      const body = await resolve(client, query)
+      assert.notProperty(body, "taxes")
+      assert.equal(body.candidates[0].categoryName, category)
+    })
+
+  test("ignores the articles of a query", async ({ assert, client }) => {
+    const bare = await resolve(client, "souris sans fil")
+    const withArticle = await resolve(client, "une souris sans fil")
+
+    assert.equal(withArticle.candidates[0]?.categoryName, "Périphériques")
+    assert.deepEqual(withArticle.candidates, bare.candidates)
+  })
+
+  test("tells apart names that only differ by their accents", async ({ assert, client }) => {
+    await addCategory("Épicerie", ["PÂTES"])
+    await addCategory("Charcuterie", ["PÂTÉS"])
+
+    assert.equal((await resolve(client, "pâtes")).resolvedLabel, "PÂTES")
+    assert.equal((await resolve(client, "pâtés")).resolvedLabel, "PÂTÉS")
+
+    const unaccented = await resolve(client, "pates")
+    assert.notProperty(unaccented, "taxes")
+    assert.sameMembers(
+      unaccented.candidates.map((c: { categoryName: string }) => c.categoryName),
+      ["Épicerie", "Charcuterie"],
+    )
+  })
+
+  test("asks between namesakes of different categories", async ({ assert, client }) => {
+    await addCategory("Composants", ["CARTE GRAPHIQUE"])
+    await addCategory("Papeterie", ["CARTE GRAPHIQUE"])
+
+    const body = await resolve(client, "graphique")
+
+    assert.notProperty(body, "taxes")
+    assert.sameMembers(
+      body.candidates.map((c: { categoryName: string }) => c.categoryName),
+      ["Composants", "Papeterie"],
+    )
+  })
+
+  test("offers the category of the best hit first", async ({ assert, client }) => {
+    await addCategory("Mémoire", ["CARTE MÉMOIRE (MICROSD)"])
+    await addCategory("Composants", ["CARTE GRAPHIQUE", "CARTE MÈRE"])
+
+    const body = await resolve(client, "carte sd")
+
+    assert.equal(body.candidates[0].categoryName, "Mémoire")
+  })
+
+  test("prices a candidate with the code of its matched product", async ({ assert, client }) => {
+    const categoryID = await addCategory("Composants", [], "8473302000")
+    await db
+      .insert(products)
+      .values({ productName: "PROCESSEUR (CPU)", categoryID, nomenclatureCode: "8542311900" })
+    await db
+      .insert(customsDutyRates)
+      .values([
+        reunionRate("OEA", "8473302000", "4 %"),
+        reunionRate("ORA", "8473302000", "2 %"),
+        reunionRate("OEA", "8542311900", "6.5 %"),
+        reunionRate("ORA", "8542311900", "2.5 %"),
+        reunionRate("TVA", "8", "8.5 %"),
+      ])
+
+    const body = await resolve(client, "processeur intel")
+
+    assert.deepEqual(body.candidates[0].taxes, { om: 6.5, omr: 2.5, tva: 8.5 })
+  })
+
+  test("recognises nothing in '{$self}'")
+    .with(["robe", "machine à laver", "azerty qsdf", "%%"])
+    .run(async ({ assert, client }, query) => {
+      const body = await resolve(client, query)
+      assert.notProperty(body, "taxes")
+      assert.isEmpty(body.candidates)
+    })
+})

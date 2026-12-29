@@ -1,14 +1,8 @@
 import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
-import logger from "@adonisjs/core/services/logger"
-import type {
-  ProductTaxesSimulatorResult,
-  ResolvedCategoryCandidate,
-  ResolveProductTaxesResult,
-} from "@taxdom/types"
+import type { ResolvedCategoryCandidate, ResolveProductTaxesResult } from "@taxdom/types"
 
 import { db } from "#config/database"
-import { NotFoundError } from "#exceptions/ServiceErrors"
 import { GetProductTaxesService } from "#services/GetProductTaxesService"
 // Value import (not `import type`): @inject() needs the runtime class for DI metadata.
 import { ResolveProductCategoryService } from "#services/ResolveProductCategoryService"
@@ -17,8 +11,8 @@ import { ResolveProductTaxesValidator } from "#validators/ResolveProductTaxesVal
 /**
  * Unified entry point for the product-tax simulator: accepts a free-text name,
  * resolves it to a curated category (catalogue name search),
- * and returns the taxes directly when the resolution is confident. When several
- * categories match, each candidate is returned WITH its taxes precomputed, so
+ * and returns the taxes directly when the resolution is confident. Otherwise
+ * each candidate category is returned WITH its taxes precomputed, so
  * the user can pick client-side without a second request (and second captcha).
  */
 @inject()
@@ -31,52 +25,14 @@ export default class ResolveProductTaxesController {
     const taxesService = new GetProductTaxesService(db)
     const resolution = await this.resolver.resolve(payload.name)
 
-    // Exact product hit → product path first (honours per-product overrides),
-    // falling back to the category rate if the product is not available.
-    if (resolution.exactProduct) {
-      const exact = resolution.exactProduct
-      let taxes: ProductTaxesSimulatorResult
-      try {
-        taxes = await taxesService.getTaxesForProduct({
-          product: exact.productName,
-          origin: payload.origin,
-          territory: payload.territory,
-        })
-      } catch (err) {
-        if (!(err instanceof NotFoundError)) throw err
-        logger.info(
-          "[RESOLVE] %s: product '%s' (%s/%s), falling back to category",
-          err.message,
-          exact.productName,
-          payload.origin,
-          payload.territory,
-        )
-        taxes = await taxesService.getTaxesForCategory({
-          categoryID: exact.categoryID,
-          nomenclatureCode: exact.nomenclatureCode,
-          label: exact.categoryName,
-          origin: payload.origin,
-          territory: payload.territory,
-        })
-      }
-
-      return {
-        query: resolution.query,
-        resolvedLabel: taxes.product,
-        taxes: taxes.taxes,
-        candidates: [],
-      } satisfies ResolveProductTaxesResult
-    }
-
-    // Single confident category → compute it directly.
-    if (resolution.candidates.length === 1) {
-      const only = resolution.candidates[0]
-      const taxes = await taxesService.getTaxesForCategory({
-        categoryID: only.categoryID,
-        label: only.categoryName,
+    if (resolution.product) {
+      const { product } = resolution
+      const taxes = await taxesService.getTaxesForProduct({
+        product: product.productName,
         origin: payload.origin,
         territory: payload.territory,
       })
+
       return {
         query: resolution.query,
         resolvedLabel: taxes.product,
@@ -85,12 +41,13 @@ export default class ResolveProductTaxesController {
       } satisfies ResolveProductTaxesResult
     }
 
-    // Several categories → precompute taxes for each so the user can pick
+    // No confident match → precompute the taxes of each category so the user can pick
     // client-side. Empty array means nothing was recognised.
     const candidates: ResolvedCategoryCandidate[] = await Promise.all(
       resolution.candidates.map(async (candidate) => {
         const taxes = await taxesService.getTaxesForCategory({
           categoryID: candidate.categoryID,
+          nomenclatureCode: candidate.nomenclatureCode,
           label: candidate.categoryName,
           origin: payload.origin,
           territory: payload.territory,

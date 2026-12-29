@@ -29,8 +29,17 @@ export default function CategoryCandidates({
     <Container>
       <Header>
         <span>TaxDOM</span>
-        <h2>Plusieurs catégories correspondent</h2>
-        <p>Choisissez la catégorie qui décrit le mieux «&nbsp;{query}&nbsp;».</p>
+        {candidates.length > 1 ? (
+          <>
+            <h2>Plusieurs catégories correspondent</h2>
+            <p>Choisissez la catégorie qui décrit le mieux «&nbsp;{query}&nbsp;».</p>
+          </>
+        ) : (
+          <>
+            <h2>Est-ce la bonne catégorie ?</h2>
+            <p>Confirmez-la si elle décrit bien «&nbsp;{query}&nbsp;».</p>
+          </>
+        )}
       </Header>
       <List>
         {candidates.map((candidate) => (
