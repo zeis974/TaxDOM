@@ -63,12 +63,11 @@ export const Card = styled("button", {
       fontWeight: "600",
       color: "{colors.foreground}",
     },
-    "&:hover": {
+    "&:hover:not(:disabled)": {
       borderColor: "color-mix(in srgb, {colors.primary} 12%, transparent)",
     },
     "&:disabled": {
       cursor: "default",
-      borderColor: "{colors.border}",
     },
   },
 })
