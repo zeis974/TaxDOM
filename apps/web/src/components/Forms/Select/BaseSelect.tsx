@@ -323,10 +323,13 @@ export default function BaseSelect({
     (option) => (option.value ?? option.name) === value,
   )
 
+  // A search suggestion may only resemble the typed text: Enter must not swap them unasked
+  const defaultIndex = isSearchMode ? -1 : 0
+
   const openListbox = useCallback(() => {
     setIsOpen(true)
-    setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0)
-  }, [selectedIndex])
+    setActiveIndex(selectedIndex >= 0 ? selectedIndex : defaultIndex)
+  }, [selectedIndex, defaultIndex])
 
   const closeListbox = useCallback(() => {
     setIsOpen(false)
@@ -366,7 +369,7 @@ export default function BaseSelect({
     const newValue = e.target.value
     setInputValue(newValue)
     if (!isOpen) openListbox()
-    setActiveIndex(0)
+    setActiveIndex(defaultIndex)
     if (isSearchMode) {
       onChange(newValue)
     }
