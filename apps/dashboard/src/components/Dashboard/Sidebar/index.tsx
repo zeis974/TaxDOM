@@ -1,108 +1,89 @@
-import { Link, useLocation, useNavigate } from "@tanstack/react-router"
 import { useState } from "react"
-import {
-  CategoriesIcon,
-  CustomsTreeIcon,
-  HomeIcon,
-  LogoutIcon,
-  OriginsIcon,
-  ProductsIcon,
-  TerritoriesIcon,
-  TransporterIcon,
-} from "@/components/Icons"
-import { authClient } from "@/lib/auth-client"
-import {
-  Avatar,
-  Container,
-  List,
-  Logo,
-  LogoutButton,
-  UserContainer,
-  UserContentWrapper,
-  UserEmail,
-  UserInfo,
-  UserName,
-} from "./Sidebar.styled"
+import { Drawer } from "vaul"
+import { MenuIcon, SidebarIcon } from "@/components/Icons"
+import IconButton from "@/components/ui/IconButton"
+import { type SidebarPart, storeClosedParts } from "@/lib/sidebar"
+import Navigation from "./Navigation"
+import { Aside, Header, Logo, MenuContent, Overlay, Panel, TopBar } from "./Sidebar.styled"
+import UserMenu, { type SidebarUser } from "./UserMenu"
 
 interface SidebarProps {
-  user: {
-    email: string
-    image?: string | null
-    name?: string | null
-  }
+  user: SidebarUser
+  defaultClosedParts: SidebarPart[]
 }
 
-function getInitials(name?: string | null, email?: string) {
-  if (name?.trim()) {
-    const [first = "", second = ""] = name.trim().split(/\s+/)
-    return (first[0] ?? "") + (second[0] ?? "")
-  }
-  return (email?.[0] ?? "?").toUpperCase()
+/** The menu of the user closes first: the drawer waits for the next Escape. */
+function closeUserMenuFirst(event: KeyboardEvent) {
+  const menu = document.querySelector<HTMLElement>(":popover-open")
+  if (!menu) return
+  event.preventDefault()
+  menu.hidePopover()
 }
 
-const navItems = [
-  { to: "/", icon: <HomeIcon />, label: "Accueil" },
-  { to: "/products", icon: <ProductsIcon />, label: "Produits" },
-  { to: "/categories", icon: <CategoriesIcon />, label: "Catégories" },
-  { to: "/origins", icon: <OriginsIcon />, label: "Origines" },
-  { to: "/territories", icon: <TerritoriesIcon />, label: "Territoires" },
-  { to: "/transporters", icon: <TransporterIcon />, label: "Transporteurs" },
-  { to: "/customs-tree", icon: <CustomsTreeIcon />, label: "Nomenclatures SH" },
-]
+export default function Sidebar({ user, defaultClosedParts }: SidebarProps) {
+  const [closedParts, setClosedParts] = useState(defaultClosedParts)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-export default function Sidebar({ user }: SidebarProps) {
-  const navigate = useNavigate()
-  const location = useLocation()
-  const [isPending, setIsPending] = useState(false)
+  const isCollapsed = closedParts.includes("collapsed")
 
-  const handleLogout = async () => {
-    setIsPending(true)
-    await authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          navigate({ to: "/login" })
-        },
-      },
-    })
-    setIsPending(false)
+  const setClosed = (part: SidebarPart, isClosed: boolean) => {
+    // A section also says it is open when it first shows
+    if (closedParts.includes(part) === isClosed) return
+    const next = closedParts.filter((other) => other !== part)
+    if (isClosed) next.push(part)
+    setClosedParts(next)
+    storeClosedParts(next)
   }
 
   return (
-    <Container>
-      <div>
+    <>
+      <Aside data-collapsed={isCollapsed}>
+        <Panel>
+          <Header>
+            {/* First, to stay under the pointer whatever the width */}
+            <IconButton
+              label={isCollapsed ? "Déplier le menu" : "Réduire le menu"}
+              onClick={() => setClosed("collapsed", !isCollapsed)}
+            >
+              <SidebarIcon />
+            </IconButton>
+            <Logo>TaxDOM</Logo>
+          </Header>
+          <Navigation closedParts={closedParts} onFold={setClosed} />
+          <UserMenu user={user} />
+        </Panel>
+      </Aside>
+      <TopBar>
         <Logo>TaxDOM</Logo>
-        <List>
-          {navItems.map((item) => {
-            const isActive = location.pathname === item.to
-            return (
-              <li key={item.to} data-active={isActive}>
-                <Link to={item.to} aria-current={isActive ? "page" : undefined}>
-                  {item.icon}
-                  {item.label}
-                </Link>
-              </li>
-            )
-          })}
-        </List>
-      </div>
-      <UserContainer>
-        <UserContentWrapper>
-          <Avatar>
-            {user.image ? (
-              <img src={user.image} alt="Avatar" width={40} height={40} />
-            ) : (
-              <span aria-hidden="true">{getInitials(user.name, user.email)}</span>
-            )}
-          </Avatar>
-          <UserInfo>
-            <UserName>{user.name}</UserName>
-            <UserEmail>{user.email}</UserEmail>
-          </UserInfo>
-        </UserContentWrapper>
-        <LogoutButton onClick={handleLogout} disabled={isPending} title="Déconnexion">
-          <LogoutIcon />
-        </LogoutButton>
-      </UserContainer>
-    </Container>
+        <Drawer.Root open={isMenuOpen} onOpenChange={setIsMenuOpen} direction="left">
+          <Drawer.Trigger asChild>
+            <IconButton label="Ouvrir le menu">
+              <MenuIcon />
+            </IconButton>
+          </Drawer.Trigger>
+          <Drawer.Portal>
+            <Overlay />
+            <MenuContent
+              aria-describedby={undefined}
+              aria-label="Menu"
+              onEscapeKeyDown={closeUserMenuFirst}
+            >
+              <Drawer.Title hidden>Menu</Drawer.Title>
+              <Panel>
+                <Header>
+                  <Logo>TaxDOM</Logo>
+                </Header>
+                <Navigation
+                  closedParts={closedParts}
+                  onFold={setClosed}
+                  onNavigate={() => setIsMenuOpen(false)}
+                />
+                <UserMenu user={user} />
+              </Panel>
+            </MenuContent>
+          </Drawer.Portal>
+        </Drawer.Root>
+      </TopBar>
+    </>
   )
 }
