@@ -47,6 +47,7 @@ export default class ResolveProductTaxesController {
       resolution.candidates.map(async (candidate) => {
         const taxes = await taxesService.getTaxesForCategory({
           categoryID: candidate.categoryID,
+          nomenclatureCode: candidate.nomenclatureCode,
           label: candidate.categoryName,
           origin: payload.origin,
           territory: payload.territory,

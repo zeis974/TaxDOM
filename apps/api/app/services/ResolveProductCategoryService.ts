@@ -22,6 +22,8 @@ export type MatchedProduct = {
 export type CategoryMatch = {
   categoryID: string
   categoryName: string
+  /** Code shared by every matched product of the category, to price it with. */
+  nomenclatureCode: string | null
 }
 
 export type ResolveCategoryResult = {
@@ -88,8 +90,13 @@ export class ResolveProductCategoryService {
 
     // Hits come best first, so does the first hit of each category
     const byCategory = new Map<string, CategoryMatch>()
-    for (const { categoryID, categoryName } of hits) {
-      if (!byCategory.has(categoryID)) byCategory.set(categoryID, { categoryID, categoryName })
+    for (const { categoryID, categoryName, nomenclatureCode } of hits) {
+      const match = byCategory.get(categoryID)
+      if (!match) {
+        byCategory.set(categoryID, { categoryID, categoryName, nomenclatureCode })
+      } else if (match.nomenclatureCode !== nomenclatureCode) {
+        match.nomenclatureCode = null
+      }
     }
     const candidates = [...byCategory.values()].slice(0, MAX_CANDIDATES)
 

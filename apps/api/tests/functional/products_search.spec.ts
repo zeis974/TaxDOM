@@ -2,7 +2,14 @@ import type { ApiClient } from "@japa/api-client"
 import { test } from "@japa/runner"
 
 import { db } from "#config/database"
-import { categories, origins, products, taxes, territories } from "#database/schema"
+import {
+  categories,
+  customsDutyRates,
+  origins,
+  products,
+  taxes,
+  territories,
+} from "#database/schema"
 import { ProductService } from "#services/ProductService"
 import { truncateDatabase } from "#tests/helpers/database"
 
@@ -49,6 +56,19 @@ async function addCategory(categoryName: string, names: string[], nomenclatureCo
       .values(names.map((productName) => ({ productName, categoryID: category.categoryID })))
   }
   return category.categoryID
+}
+
+function reunionRate(measureType: string, attachPrefix: string, rawRate: string) {
+  return {
+    measureID: `${measureType}-${attachPrefix}`,
+    territory: measureType === "TVA" ? "MGPRE" : "REUNI",
+    domain: "IMPORT",
+    measureType,
+    attachPrefix,
+    rawRate,
+    startDate: "2020-01-01",
+    crawledAt: "2026-09-01",
+  }
 }
 
 async function resolve(client: ApiClient, name: string) {
@@ -147,6 +167,26 @@ test.group("Product search", (group) => {
     const body = await resolve(client, "carte sd")
 
     assert.equal(body.candidates[0].categoryName, "Mémoire")
+  })
+
+  test("prices a candidate with the code of its matched product", async ({ assert, client }) => {
+    const categoryID = await addCategory("Composants", [], "8473302000")
+    await db
+      .insert(products)
+      .values({ productName: "PROCESSEUR (CPU)", categoryID, nomenclatureCode: "8542311900" })
+    await db
+      .insert(customsDutyRates)
+      .values([
+        reunionRate("OEA", "8473302000", "4 %"),
+        reunionRate("ORA", "8473302000", "2 %"),
+        reunionRate("OEA", "8542311900", "6.5 %"),
+        reunionRate("ORA", "8542311900", "2.5 %"),
+        reunionRate("TVA", "8", "8.5 %"),
+      ])
+
+    const body = await resolve(client, "processeur intel")
+
+    assert.deepEqual(body.candidates[0].taxes, { om: 6.5, omr: 2.5, tva: 8.5 })
   })
 
   test("recognises nothing in '{$self}'")
