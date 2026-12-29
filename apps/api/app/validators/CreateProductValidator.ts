@@ -3,7 +3,7 @@ import vine from "@vinejs/vine"
 const nomenclatureCodeRule = vine
   .string()
   .trim()
-  .regex(/^\d{2,10}$/)
+  .regex(/^\d{10}$/)
   .optional()
 
 export const CreateProductValidator = vine.create(
