@@ -29,6 +29,13 @@
       "when": 1798514613103,
       "tag": "0003_unaccent_extension",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798562290042,
+      "tag": "0004_product_aliases",
+      "breakpoints": true
     }
   ]
 }
