@@ -1,0 +1,98 @@
+import type { ApiClient } from "@japa/api-client"
+import { test } from "@japa/runner"
+
+import { db } from "#config/database"
+import { categories, origins, products, taxes, territories } from "#database/schema"
+import { ProductService } from "#services/ProductService"
+import { truncateDatabase } from "#tests/helpers/database"
+
+const CATALOGUE: Record<string, string[]> = {
+  Téléphonie: ["SMARTPHONE", "TÉLÉPHONE MOBILE SIMPLE"],
+  Périphériques: ["SOURIS", "CLAVIER", "ÉCRAN / MONITEUR PC"],
+  Impression: ["IMPRIMANTE (JET D'ENCRE / LASER)", "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)"],
+  Audio: ["CASQUE AUDIO (FILAIRE)", "ÉCOUTEURS SANS FIL (TWS/BLUETOOTH)"],
+  Réseau: ["ROUTEUR WIFI / BOX INTERNET"],
+  Boucherie: ["VIANDE DE BOEUF"],
+}
+
+async function seedCatalogue() {
+  const [tax] = await db
+    .insert(taxes)
+    .values({ tva: "8.50", om: "4.00", omr: "2.50" })
+    .returning({ taxID: taxes.taxID })
+  await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+  await db.insert(territories).values({ territoryName: "REUNION" })
+
+  for (const [categoryName, names] of Object.entries(CATALOGUE)) {
+    const [category] = await db
+      .insert(categories)
+      .values({ categoryName, taxID: tax.taxID })
+      .returning({ categoryID: categories.categoryID })
+    await db.insert(products).values(
+      names.map((productName) => ({
+        productName,
+        categoryID: category.categoryID,
+      })),
+    )
+  }
+}
+
+async function resolve(client: ApiClient, name: string) {
+  const response = await client
+    .post("/v1/public/products/resolve")
+    .header("X-Api-Key", "test-api-key")
+    .json({ name, origin: "FRANCE", territory: "REUNION" })
+  response.assertStatus(200)
+  return response.body()
+}
+
+test.group("Product search", (group) => {
+  group.each.setup(async () => {
+    await truncateDatabase()
+    await seedCatalogue()
+  })
+
+  test("ranks the head of the phrase above its attributes", async ({ assert }) => {
+    const hits = await new ProductService(db).searchByName("souris sans fil")
+    assert.equal(hits[0].productName, "SOURIS")
+  })
+
+  test("never returns an unavailable product", async ({ assert }) => {
+    await db.update(products).set({ available: false })
+    assert.isEmpty(await new ProductService(db).searchByName("souris"))
+  })
+
+  test("answers '{query}' with {product}")
+    .with([
+      { query: "smartphone 128 go", product: "SMARTPHONE" },
+      { query: "ecran", product: "ÉCRAN / MONITEUR PC" },
+      { query: "claviers", product: "CLAVIER" },
+      { query: "bœuf", product: "VIANDE DE BOEUF" },
+      { query: "imprimante 3d", product: "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)" },
+    ])
+    .run(async ({ assert, client }, { query, product }) => {
+      assert.equal((await resolve(client, query)).resolvedLabel, product)
+    })
+
+  test("asks instead of guessing for '{query}'")
+    .with([
+      { query: "imprimante", category: "Impression" },
+      { query: "smartfone", category: "Téléphonie" },
+      { query: "télé", category: "Téléphonie" },
+      { query: "casque moto", category: "Audio" },
+      { query: "casquette", category: "Audio" },
+    ])
+    .run(async ({ assert, client }, { query, category }) => {
+      const body = await resolve(client, query)
+      assert.notProperty(body, "taxes")
+      assert.equal(body.candidates[0].categoryName, category)
+    })
+
+  test("recognises nothing in '{$self}'")
+    .with(["robe", "machine à laver", "azerty qsdf", "%%"])
+    .run(async ({ assert, client }, query) => {
+      const body = await resolve(client, query)
+      assert.notProperty(body, "taxes")
+      assert.isEmpty(body.candidates)
+    })
+})
