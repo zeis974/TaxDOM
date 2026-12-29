@@ -17,12 +17,13 @@ import {
 type DB = NodePgDatabase<typeof schema>
 
 /** The tables the simulator needs besides the catalogue, with the order that keeps exports stable. */
+// `collate "C"` so that the order does not depend on the collation of the database
 const TABLES = [
-  { table: origins, orderBy: "origin_name" },
-  { table: territories, orderBy: "territory_name" },
-  { table: transporters, orderBy: "transporter_name" },
-  { table: customsNomenclatures, orderBy: "code" },
-  { table: customsDutyRates, orderBy: "measure_id, territory" },
+  { table: origins, orderBy: 'origin_name collate "C"' },
+  { table: territories, orderBy: 'territory_name collate "C"' },
+  { table: transporters, orderBy: 'transporter_name collate "C", transporter_id' },
+  { table: customsNomenclatures, orderBy: 'code collate "C"' },
+  { table: customsDutyRates, orderBy: 'measure_id collate "C", territory collate "C"' },
 ]
 
 const BATCH_SIZE = 5000
