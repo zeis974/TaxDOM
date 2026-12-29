@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs"
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "@japa/runner"
@@ -41,4 +41,19 @@ test.group("Reference data", (group) => {
 
     assert.deepEqual(await db.select().from(origins).orderBy(origins.originName), before)
   }).timeout(60_000)
+
+  test("an export with an empty table writes nothing", async ({ assert, cleanup }) => {
+    const directory = mkdtempSync(join(tmpdir(), "reference-"))
+    cleanup(() => rmSync(directory, { recursive: true }))
+    writeFileSync(join(directory, "origins.jsonl.gz"), "previous export")
+    await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+
+    await assert.rejects(
+      () => new ReferenceDataService(db, directory).export(),
+      /territories, transporters, customs_nomenclatures, customs_duty_rates/,
+    )
+
+    assert.deepEqual(readdirSync(directory), ["origins.jsonl.gz"])
+    assert.equal(readFileSync(join(directory, "origins.jsonl.gz"), "utf8"), "previous export")
+  })
 })

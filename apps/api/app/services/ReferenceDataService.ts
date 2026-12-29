@@ -34,19 +34,30 @@ export class ReferenceDataService {
     private directory = app.makePath("database/seeds/reference"),
   ) {}
 
-  /** Writes every reference table to its file. Returns the row counts by table. */
+  /**
+   * Writes every reference table to its file. Returns the row counts by table. Writes nothing
+   * if a table is empty, so that the committed data is not replaced by an empty file.
+   */
   async export(): Promise<Record<string, number>> {
-    mkdirSync(this.directory, { recursive: true })
-
-    const counts: Record<string, number> = {}
+    const exports: { name: string; lines: string[] }[] = []
     for (const { table, orderBy } of TABLES) {
-      const name = getTableName(table)
       // `updated_at` would change every line of an export whose data did not
       const { rows } = await this.db.execute<{ line: string }>(
         sql`select (to_jsonb(row) - 'updated_at')::text as line from ${table} row order by ${sql.raw(orderBy)}`,
       )
-      writeFileSync(this.fileOf(name), gzipSync(rows.map(({ line }) => line).join("\n")))
-      counts[name] = rows.length
+      exports.push({ name: getTableName(table), lines: rows.map(({ line }) => line) })
+    }
+
+    const empty = exports.filter(({ lines }) => lines.length === 0).map(({ name }) => name)
+    if (empty.length > 0) {
+      throw new Error(`Export annulé, tables vides : ${empty.join(", ")}`)
+    }
+
+    mkdirSync(this.directory, { recursive: true })
+    const counts: Record<string, number> = {}
+    for (const { name, lines } of exports) {
+      writeFileSync(this.fileOf(name), gzipSync(lines.join("\n")))
+      counts[name] = lines.length
     }
     return counts
   }
@@ -67,8 +78,6 @@ export class ReferenceDataService {
         const lines = gunzipSync(readFileSync(this.fileOf(name)))
           .toString()
           .split("\n")
-          // An export of an empty table is an empty file
-          .filter(Boolean)
         for (let i = 0; i < lines.length; i += BATCH_SIZE) {
           const batch = `[${lines.slice(i, i + BATCH_SIZE).join(",")}]`
           await tx.execute(
