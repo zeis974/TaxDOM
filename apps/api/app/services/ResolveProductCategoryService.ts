@@ -2,7 +2,7 @@ import logger from "@adonisjs/core/services/logger"
 
 import { db } from "#config/database"
 import { BadRequestError } from "#exceptions/ServiceErrors"
-import { ProductService } from "#services/ProductService"
+import { type ProductSearchHit, ProductService } from "#services/ProductService"
 
 const SEARCH_LIMIT = 10
 const MAX_CANDIDATES = 5
@@ -32,6 +32,16 @@ export type ResolveCategoryResult = {
   candidates: CategoryMatch[]
 }
 
+/** The hit naming the query. Accents only count when two names differ by nothing else. */
+function findExactHit(hits: ProductSearchHit[], query: string): ProductSearchHit | undefined {
+  const typed = query.normalize("NFC").toLowerCase()
+  const literal = hits.find((hit) => hit.productName.normalize("NFC").toLowerCase() === typed)
+  if (literal) return literal
+
+  const folded = hits.filter((hit) => hit.exact)
+  return new Set(folded.map((hit) => hit.productName)).size === 1 ? folded[0] : undefined
+}
+
 /**
  * Turns a free-text product name into curated category candidates via a ranked
  * search over the product catalogue.
@@ -48,12 +58,14 @@ export class ResolveProductCategoryService {
       (hit) => hit.score >= HIT_SCORE_FLOOR,
     )
 
-    const best = hits.find((hit) => hit.exact) ?? hits[0]
+    const exactHit = findExactHit(hits, query)
+    const best = exactHit ?? hits[0]
     // Product names are not unique: a namesake is not a competing answer
     const runnerUp = hits.find((hit) => hit.productName !== best?.productName)
     const isConfident =
       best !== undefined &&
-      (best.exact || (best.complete && best.score - (runnerUp?.score ?? 0) >= AUTO_RESOLVE_MARGIN))
+      (exactHit !== undefined ||
+        (best.complete && best.score - (runnerUp?.score ?? 0) >= AUTO_RESOLVE_MARGIN))
 
     if (isConfident) {
       logger.info("[RESOLVE] query='%s' product='%s' score=%s", query, best.productName, best.score)

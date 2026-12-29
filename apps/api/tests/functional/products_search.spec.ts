@@ -37,6 +37,20 @@ async function seedCatalogue() {
   }
 }
 
+async function addCategory(categoryName: string, names: string[], nomenclatureCode?: string) {
+  const [tax] = await db.select({ taxID: taxes.taxID }).from(taxes).limit(1)
+  const [category] = await db
+    .insert(categories)
+    .values({ categoryName, taxID: tax.taxID, nomenclatureCode })
+    .returning({ categoryID: categories.categoryID })
+  if (names.length > 0) {
+    await db
+      .insert(products)
+      .values(names.map((productName) => ({ productName, categoryID: category.categoryID })))
+  }
+  return category.categoryID
+}
+
 async function resolve(client: ApiClient, name: string) {
   const response = await client
     .post("/v1/public/products/resolve")
@@ -96,6 +110,21 @@ test.group("Product search", (group) => {
 
     assert.equal(withArticle.candidates[0]?.categoryName, "Périphériques")
     assert.deepEqual(withArticle.candidates, bare.candidates)
+  })
+
+  test("tells apart names that only differ by their accents", async ({ assert, client }) => {
+    await addCategory("Épicerie", ["PÂTES"])
+    await addCategory("Charcuterie", ["PÂTÉS"])
+
+    assert.equal((await resolve(client, "pâtes")).resolvedLabel, "PÂTES")
+    assert.equal((await resolve(client, "pâtés")).resolvedLabel, "PÂTÉS")
+
+    const unaccented = await resolve(client, "pates")
+    assert.notProperty(unaccented, "taxes")
+    assert.sameMembers(
+      unaccented.candidates.map((c: { categoryName: string }) => c.categoryName),
+      ["Épicerie", "Charcuterie"],
+    )
   })
 
   test("recognises nothing in '{$self}'")
