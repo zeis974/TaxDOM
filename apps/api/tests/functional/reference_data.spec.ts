@@ -1,0 +1,67 @@
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { gunzipSync } from "node:zlib"
+import app from "@adonisjs/core/services/app"
+import { test } from "@japa/runner"
+
+import { db } from "#config/database"
+import { customsDutyRates, customsNomenclatures, origins } from "#database/schema"
+import { ReferenceDataService } from "#services/ReferenceDataService"
+import { truncateDatabase } from "#tests/helpers/database"
+
+test.group("Reference data", (group) => {
+  group.each.setup(() => truncateDatabase())
+
+  test("the committed files fill an empty database", async ({ assert }) => {
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.isAbove(filled.customs_duty_rates ?? 0, 100_000)
+    assert.equal(await db.$count(customsDutyRates), filled.customs_duty_rates)
+    assert.equal(await db.$count(customsNomenclatures), filled.customs_nomenclatures)
+  }).timeout(60_000)
+
+  test("a table that already holds rows is left alone", async ({ assert }) => {
+    await db.insert(origins).values({ originName: "PAYS MODIFIÉ", isEU: true })
+
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.isNull(filled.origins)
+    assert.equal(await db.$count(origins), 1)
+  }).timeout(60_000)
+
+  test("the committed files survive an export and a reload", async ({ assert, cleanup }) => {
+    const directory = mkdtempSync(join(tmpdir(), "reference-"))
+    cleanup(() => rmSync(directory, { recursive: true }))
+    const committed = app.makePath("database/seeds/reference")
+    const seeded = await new ReferenceDataService(db).seed()
+
+    const service = new ReferenceDataService(db, directory)
+    await service.export()
+
+    for (const table of Object.keys(seeded)) {
+      const file = `${table}.jsonl.gz`
+      const exported = gunzipSync(readFileSync(join(directory, file)))
+      // Not `deepEqual`: a failure would print more than 100,000 lines
+      assert.isTrue(exported.equals(gunzipSync(readFileSync(join(committed, file)))), file)
+    }
+
+    await truncateDatabase()
+    assert.deepEqual(await service.seed(), seeded)
+  }).timeout(60_000)
+
+  test("an export with an empty table writes nothing", async ({ assert, cleanup }) => {
+    const directory = mkdtempSync(join(tmpdir(), "reference-"))
+    cleanup(() => rmSync(directory, { recursive: true }))
+    writeFileSync(join(directory, "origins.jsonl.gz"), "previous export")
+    await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+
+    await assert.rejects(
+      () => new ReferenceDataService(db, directory).export(),
+      /territories, transporters, customs_nomenclatures, customs_duty_rates/,
+    )
+
+    assert.deepEqual(readdirSync(directory), ["origins.jsonl.gz"])
+    assert.equal(readFileSync(join(directory, "origins.jsonl.gz"), "utf8"), "previous export")
+  })
+})

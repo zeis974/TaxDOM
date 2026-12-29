@@ -1,0 +1,97 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { resolve } from "node:path"
+import { gunzipSync, gzipSync } from "node:zlib"
+import app from "@adonisjs/core/services/app"
+import { getTableName, sql } from "drizzle-orm"
+import type { NodePgDatabase } from "drizzle-orm/node-postgres"
+
+import type * as schema from "#database/schema"
+import {
+  customsDutyRates,
+  customsNomenclatures,
+  origins,
+  territories,
+  transporters,
+} from "#database/schema"
+
+type DB = NodePgDatabase<typeof schema>
+
+/** The tables the simulator needs besides the catalogue, with the order that keeps exports stable. */
+// `collate "C"` so that the order does not depend on the collation of the database
+const TABLES = [
+  { table: origins, orderBy: 'origin_name collate "C"' },
+  { table: territories, orderBy: 'territory_name collate "C"' },
+  { table: transporters, orderBy: 'transporter_name collate "C", transporter_id' },
+  { table: customsNomenclatures, orderBy: 'code collate "C"' },
+  { table: customsDutyRates, orderBy: 'measure_id collate "C", territory collate "C"' },
+]
+
+const BATCH_SIZE = 5000
+
+/** Moves the reference data between a database and the files committed in `database/seeds`. */
+export class ReferenceDataService {
+  constructor(
+    private db: DB,
+    private directory = app.makePath("database/seeds/reference"),
+  ) {}
+
+  /**
+   * Writes every reference table to its file. Returns the row counts by table. Writes nothing
+   * if a table is empty, so that the committed data is not replaced by an empty file.
+   */
+  async export(): Promise<Record<string, number>> {
+    const exports: { name: string; lines: string[] }[] = []
+    for (const { table, orderBy } of TABLES) {
+      // `updated_at` would change every line of an export whose data did not
+      const { rows } = await this.db.execute<{ line: string }>(
+        sql`select (to_jsonb(row) - 'updated_at')::text as line from ${table} row order by ${sql.raw(orderBy)}`,
+      )
+      exports.push({ name: getTableName(table), lines: rows.map(({ line }) => line) })
+    }
+
+    const empty = exports.filter(({ lines }) => lines.length === 0).map(({ name }) => name)
+    if (empty.length > 0) {
+      throw new Error(`Export annulé, tables vides : ${empty.join(", ")}`)
+    }
+
+    mkdirSync(this.directory, { recursive: true })
+    const counts: Record<string, number> = {}
+    for (const { name, lines } of exports) {
+      writeFileSync(this.fileOf(name), gzipSync(lines.join("\n")))
+      counts[name] = lines.length
+    }
+    return counts
+  }
+
+  /**
+   * Fills the empty tables and leaves the others alone: once the app runs, the dashboard is
+   * where data changes. Returns the rows inserted by table, null when skipped.
+   */
+  async seed(): Promise<Record<string, number | null>> {
+    return this.db.transaction(async (tx) => {
+      const counts: Record<string, number | null> = {}
+      for (const { table } of TABLES) {
+        const name = getTableName(table)
+        if ((await tx.$count(table)) > 0) {
+          counts[name] = null
+          continue
+        }
+        const lines = gunzipSync(readFileSync(this.fileOf(name)))
+          .toString()
+          .split("\n")
+        for (let i = 0; i < lines.length; i += BATCH_SIZE) {
+          const batch = `[${lines.slice(i, i + BATCH_SIZE).join(",")}]`
+          await tx.execute(
+            sql`insert into ${table} select * from jsonb_populate_recordset(null::${table}, ${batch}::jsonb)`,
+          )
+        }
+        counts[name] = lines.length
+      }
+      return counts
+    })
+  }
+
+  private fileOf(table: string): string {
+    return resolve(this.directory, `${table}.jsonl.gz`)
+  }
+}

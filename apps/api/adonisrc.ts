@@ -100,7 +100,7 @@ export default defineConfig({
   |
   */
   metaFiles: [
-    { pattern: "database/seeds/*.json", reloadServer: false },
+    { pattern: "database/seeds/**/*.{json,gz}", reloadServer: false },
     { pattern: "database/migrations/**/*.{sql,json}", reloadServer: false },
   ],
 
