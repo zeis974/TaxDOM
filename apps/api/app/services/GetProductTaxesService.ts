@@ -6,14 +6,14 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import { categories, origins, products, taxes, territories } from "#database/schema"
-import { NotFoundError } from "#exceptions/ServiceErrors"
+import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
 type DB = NodePgDatabase<typeof schema>
 
 const CACHE_TTL_SECONDS = 3600
 // Bumped when the resolution changes so stale results are not served for an hour.
-const CACHE_VERSION = "v4"
+const CACHE_VERSION = "v5"
 
 const CACHE_KEY_PREFIXES = ["product_taxes:", "category_taxes:"] as const
 
@@ -149,21 +149,23 @@ export class GetProductTaxesService {
   }
 
   /**
-   * RITA rates of `code` in the territory, falling back to the category's `taxes`
-   * row when there is no code or RITA lacks one of the three rates.
+   * RITA rates of `code` in the territory. The category's `taxes` row only stands in when there
+   * is no code: for a coded product it would pass off a guess as the official rate.
    */
   private async resolveTaxes(
     code: string | null,
     territoryName: string,
     fallback: { tva: string; om: string; omr: string },
   ): Promise<ResolvedTaxes> {
-    const resolved = code
-      ? await new RitaTaxResolverService(this.db).resolve(code, territoryName)
-      : null
+    if (!code) {
+      return { tva: Number(fallback.tva), om: Number(fallback.om), omr: Number(fallback.omr) }
+    }
+
+    const resolved = await new RitaTaxResolverService(this.db).resolve(code, territoryName)
     if (resolved) return resolved
 
-    logger.warn("[RITA TAX MISS] code=%s territory=%s, using category taxes", code, territoryName)
-    return { tva: Number(fallback.tva), om: Number(fallback.om), omr: Number(fallback.omr) }
+    logger.warn("[RITA TAX MISS] code=%s territory=%s", code, territoryName)
+    throw new RatesUnavailableError()
   }
 
   /**
