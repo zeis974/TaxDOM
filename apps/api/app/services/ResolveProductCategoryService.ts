@@ -86,30 +86,12 @@ export class ResolveProductCategoryService {
       }
     }
 
-    // Rank categories by how often they appear in the search hits,
-    // keeping the best (lowest) hit position as the tie-breaker.
-    const byCategory = new Map<
-      string,
-      { categoryID: string; categoryName: string; count: number; bestRank: number }
-    >()
-    hits.forEach((hit, rank) => {
-      const existing = byCategory.get(hit.categoryID)
-      if (existing) {
-        existing.count += 1
-      } else {
-        byCategory.set(hit.categoryID, {
-          categoryID: hit.categoryID,
-          categoryName: hit.categoryName,
-          count: 1,
-          bestRank: rank,
-        })
-      }
-    })
-
-    const candidates: CategoryMatch[] = [...byCategory.values()]
-      .sort((a, b) => b.count - a.count || a.bestRank - b.bestRank)
-      .slice(0, MAX_CANDIDATES)
-      .map(({ categoryID, categoryName }) => ({ categoryID, categoryName }))
+    // Hits come best first, so does the first hit of each category
+    const byCategory = new Map<string, CategoryMatch>()
+    for (const { categoryID, categoryName } of hits) {
+      if (!byCategory.has(categoryID)) byCategory.set(categoryID, { categoryID, categoryName })
+    }
+    const candidates = [...byCategory.values()].slice(0, MAX_CANDIDATES)
 
     logger.info("[RESOLVE] query='%s' hits=%d categories=%d", query, hits.length, candidates.length)
 

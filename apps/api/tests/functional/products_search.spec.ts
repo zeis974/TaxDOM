@@ -140,6 +140,15 @@ test.group("Product search", (group) => {
     )
   })
 
+  test("offers the category of the best hit first", async ({ assert, client }) => {
+    await addCategory("Mémoire", ["CARTE MÉMOIRE (MICROSD)"])
+    await addCategory("Composants", ["CARTE GRAPHIQUE", "CARTE MÈRE"])
+
+    const body = await resolve(client, "carte sd")
+
+    assert.equal(body.candidates[0].categoryName, "Mémoire")
+  })
+
   test("recognises nothing in '{$self}'")
     .with(["robe", "machine à laver", "azerty qsdf", "%%"])
     .run(async ({ assert, client }, query) => {
