@@ -81,6 +81,8 @@ test.group("Product search", (group) => {
       { query: "télé", category: "Téléphonie" },
       { query: "casque moto", category: "Audio" },
       { query: "casquette", category: "Audio" },
+      { query: "casque vr", category: "Audio" },
+      { query: "casque tv", category: "Audio" },
     ])
     .run(async ({ assert, client }, { query, category }) => {
       const body = await resolve(client, query)

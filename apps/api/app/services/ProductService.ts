@@ -149,10 +149,15 @@ const STOP_WORDS = new Set(
   "au aux avec ce cette de des du en et la le les ma mes mon ou pour un une".split(" "),
 )
 
+/** A number or a unit ("15", "128go") does not tell two products apart. */
+const MEASURE_TOKEN = /^(?:\d+|\d*(?:cm|gb|go|kg|ml|mm|mo|tb|to))$/
+
 type QueryToken = {
   token: string
   weight: number
   ordinal: number
+  /** Whether a product has to match it to be answered without asking. */
+  required: boolean
 }
 
 /**
@@ -175,6 +180,7 @@ function tokenizeQuery(query: string): QueryToken[] {
         token,
         weight: (token.length < SHORT_TOKEN_LENGTH ? SHORT_TOKEN_WEIGHT : 1) / (ordinal + 1),
         ordinal,
+        required: !MEASURE_TOKEN.test(token),
       }))
   )
 }
@@ -207,11 +213,11 @@ export class ProductService {
     const tokenValues = sql.join(
       tokens.map(
         (token) =>
-          sql`(${token.token}::text, ${String(token.weight)}::numeric, ${token.ordinal}::int)`,
+          sql`(${token.token}::text, ${String(token.weight)}::numeric, ${token.ordinal}::int, ${token.required}::boolean)`,
       ),
       sql`, `,
     )
-    const tokenSource = sql`(values ${tokenValues}) as t(token, weight, ordinal)`
+    const tokenSource = sql`(values ${tokenValues}) as t(token, weight, ordinal, required)`
     const normalizedName = sql`unaccent(lower(${products.productName}))`
     const normalizedQuery = sql`unaccent(lower(${query}))`
 
@@ -269,7 +275,7 @@ export class ProductService {
         exact: sql<boolean>`${normalizedName} = ${normalizedQuery}`,
         complete: sql<boolean>`coalesce((
           select bool_and(${wordMatch} >= ${SURE_WORD_SCORE}::float8) from ${tokenSource}
-          where length(t.token) >= ${SHORT_TOKEN_LENGTH} and t.token !~ '^[0-9]+$'
+          where t.required
         ), false)`,
       })
       .from(products)
