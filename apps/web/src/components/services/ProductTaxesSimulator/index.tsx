@@ -80,6 +80,14 @@ export default function TaxSimulatorService() {
 
       setCandidates([])
       setResult(null)
+
+      if (data.resolvedLabel) {
+        toast.warning("Taux non disponibles", {
+          description: `Nous n'avons pas les taux de « ${data.resolvedLabel} » pour ce DOM.`,
+        })
+        return
+      }
+
       toast.warning("Produit non reconnu", {
         description: "Essayez un autre nom de produit.",
       })
@@ -114,6 +122,7 @@ export default function TaxSimulatorService() {
   }
 
   function handleSelectCandidate(candidate: ResolvedCategoryCandidate) {
+    if (!candidate.taxes) return
     setResult({ product: candidate.categoryName, taxes: candidate.taxes })
     setCandidates([])
   }

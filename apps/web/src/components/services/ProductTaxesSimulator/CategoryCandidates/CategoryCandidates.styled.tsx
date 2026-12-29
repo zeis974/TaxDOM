@@ -66,6 +66,18 @@ export const Card = styled("button", {
     "&:hover": {
       borderColor: "color-mix(in srgb, {colors.primary} 12%, transparent)",
     },
+    "&:disabled": {
+      cursor: "default",
+      borderColor: "{colors.border}",
+    },
+  },
+})
+
+export const Unavailable = styled("span", {
+  base: {
+    fontSize: "{fontSizes.label-md}",
+    color: "{colors.textMuted}",
+    textAlign: "right",
   },
 })
 
