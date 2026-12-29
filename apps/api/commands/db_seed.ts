@@ -17,8 +17,10 @@ export default class DbSeed extends BaseCommand {
     await invalidateTaxesCache()
 
     for (const [table, rows] of Object.entries(filled)) {
-      this.logger.info(rows === null ? `${table} : déjà remplie` : `${table} : ${rows} lignes`)
+      this.logger.info(
+        rows === null ? `${table} : déjà remplie, non modifiée` : `${table} : ${rows} lignes`,
+      )
     }
-    this.logger.success("Données de référence en place")
+    this.logger.success("Remplissage terminé")
   }
 }
