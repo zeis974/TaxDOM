@@ -1,4 +1,5 @@
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import {
@@ -116,6 +117,28 @@ test.group("Parcel simulator", (group) => {
 
     response.assertStatus(200)
     response.assertBodyContains({ dutyPrice: 100, totalTaxes: 4 + 3 + 9 })
+  })
+
+  test("names the products it has no rate for", async ({ client }) => {
+    await db
+      .update(products)
+      .set({ nomenclatureCode: "6109100010" })
+      .where(eq(products.productName, "SANS CODE"))
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", "test-api-key")
+      .json(
+        parcel([
+          { name: "SMARTPHONE", price: 200 },
+          { name: "SANS CODE", price: 10 },
+        ]),
+      )
+
+    response.assertStatus(404)
+    response.assertBodyContains({
+      error: { code: "RATES_UNAVAILABLE", message: "Taux non disponibles pour ce DOM : SANS CODE" },
+    })
   })
 
   test("rejects a parcel holding an unknown product", async ({ client }) => {

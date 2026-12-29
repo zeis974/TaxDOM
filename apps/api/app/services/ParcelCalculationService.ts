@@ -4,7 +4,7 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import { categories, origins, products as productsTable, taxes } from "#database/schema"
-import { NotFoundError } from "#exceptions/ServiceErrors"
+import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { normalizeCountryName } from "#lib/normalize_name"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 
@@ -129,6 +129,8 @@ export class ParcelCalculationService {
       if (!firstResults.has(result.productName)) firstResults.set(result.productName, result)
     }
     const resolvedByCode = new Map<string, Promise<ResolvedTaxes | null>>()
+    // Coded products RITA has no rate for: the category's rates would be a guess
+    const unpriced: string[] = []
     const ratesByName = new Map<string, ResolvedTaxes>(
       await Promise.all(
         [...firstResults.values()].map(async (result): Promise<[string, ResolvedTaxes]> => {
@@ -142,6 +144,7 @@ export class ParcelCalculationService {
             }
           }
           const resolved = pending ? await pending : null
+          if (code && !resolved) unpriced.push(result.productName)
           return [
             result.productName,
             resolved ?? { tva: Number(result.tva), om: Number(result.om), omr: Number(result.omr) },
@@ -149,6 +152,12 @@ export class ParcelCalculationService {
         }),
       ),
     )
+
+    if (unpriced.length > 0) {
+      throw new RatesUnavailableError(
+        `Taux non disponibles pour ce DOM : ${unpriced.sort().join(", ")}`,
+      )
+    }
 
     // Each product is taxed at its own rates; delivery is spread pro rata to value,
     // since it is part of the customs value of every item in the parcel.
