@@ -7,6 +7,7 @@ import { categories, origins, products as productsTable, taxes } from "#database
 import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { normalizeCountryName } from "#lib/normalize_name"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
+import { pricingCode } from "#services/RitaTaxRules"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -134,7 +135,7 @@ export class ParcelCalculationService {
     const ratesByName = new Map<string, ResolvedTaxes>(
       await Promise.all(
         [...firstResults.values()].map(async (result): Promise<[string, ResolvedTaxes]> => {
-          const code = result.productCode ?? result.categoryCode
+          const code = pricingCode(result.productCode, result.categoryCode)
           let pending: Promise<ResolvedTaxes | null> | undefined
           if (code) {
             pending = resolvedByCode.get(code)

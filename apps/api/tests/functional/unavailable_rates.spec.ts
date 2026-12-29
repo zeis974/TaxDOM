@@ -1,5 +1,6 @@
 import type { ApiClient } from "@japa/api-client"
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import {
@@ -97,6 +98,43 @@ test.group("Unavailable rates", (group) => {
       .post("/v1/public/products/taxes")
       .header("X-Api-Key", "test-api-key")
       .json({ product: "CHARGEUR DE CASQUE", origin: "FRANCE", territory: "REUNION" })
+
+    response.assertStatus(404)
+    response.assertBodyContains({ error: { code: "RATES_UNAVAILABLE" } })
+  })
+
+  test("keeps the category rates when the category only has a code prefix", async ({
+    assert,
+    client,
+  }) => {
+    await db
+      .update(categories)
+      .set({ nomenclatureCode: "8517" })
+      .where(eq(categories.categoryName, "Divers"))
+
+    const product = await resolve(client, "bougie parfumée")
+    assert.deepEqual(product.taxes, { om: 8, omr: 8, tva: 8 })
+
+    const [{ categoryID }] = await db
+      .select({ categoryID: categories.categoryID })
+      .from(categories)
+      .where(eq(categories.categoryName, "Divers"))
+    await db.insert(products).values({ productName: "BOUGIE CHAUFFE-PLAT", categoryID })
+
+    const candidates = await resolve(client, "bougie")
+    assert.deepEqual(candidates.candidates[0].taxes, { om: 8, omr: 8, tva: 8 })
+  })
+
+  test("refuses to price a product whose category code has no rate", async ({ client }) => {
+    await db
+      .update(categories)
+      .set({ nomenclatureCode: UNPRICED })
+      .where(eq(categories.categoryName, "Divers"))
+
+    const response = await client
+      .post("/v1/public/products/taxes")
+      .header("X-Api-Key", "test-api-key")
+      .json({ product: "BOUGIE PARFUMÉE", origin: "FRANCE", territory: "REUNION" })
 
     response.assertStatus(404)
     response.assertBodyContains({ error: { code: "RATES_UNAVAILABLE" } })

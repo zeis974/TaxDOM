@@ -8,6 +8,7 @@ import type * as schema from "#database/schema"
 import { categories, origins, products, taxes, territories } from "#database/schema"
 import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
+import { pricingCode } from "#services/RitaTaxRules"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -115,7 +116,11 @@ export class GetProductTaxesService {
 
     const result: ProductTaxesSimulatorResult = {
       product: productName,
-      taxes: await this.resolveTaxes(row.productCode ?? row.categoryCode, territoryName, row),
+      taxes: await this.resolveTaxes(
+        pricingCode(row.productCode, row.categoryCode),
+        territoryName,
+        row,
+      ),
     }
 
     try {
@@ -211,7 +216,7 @@ export class GetProductTaxesService {
     const result: ProductTaxesSimulatorResult = {
       product: input.label,
       taxes: await this.resolveTaxes(
-        input.nomenclatureCode ?? row.categoryCode,
+        pricingCode(input.nomenclatureCode, row.categoryCode),
         territoryName,
         row,
       ),
