@@ -1,0 +1,44 @@
+import { mkdtempSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { test } from "@japa/runner"
+
+import { db } from "#config/database"
+import { customsDutyRates, customsNomenclatures, origins } from "#database/schema"
+import { ReferenceDataService } from "#services/ReferenceDataService"
+import { truncateDatabase } from "#tests/helpers/database"
+
+test.group("Reference data", (group) => {
+  group.each.setup(() => truncateDatabase())
+
+  test("the committed files fill an empty database", async ({ assert }) => {
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.isAbove(filled.customs_duty_rates ?? 0, 100_000)
+    assert.equal(await db.$count(customsDutyRates), filled.customs_duty_rates)
+    assert.equal(await db.$count(customsNomenclatures), filled.customs_nomenclatures)
+  }).timeout(60_000)
+
+  test("a table that already holds rows is left alone", async ({ assert }) => {
+    await db.insert(origins).values({ originName: "PAYS MODIFIÉ", isEU: true })
+
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.isNull(filled.origins)
+    assert.equal(await db.$count(origins), 1)
+  }).timeout(60_000)
+
+  test("an export can be loaded back unchanged", async ({ assert, cleanup }) => {
+    const directory = mkdtempSync(join(tmpdir(), "reference-"))
+    cleanup(() => rmSync(directory, { recursive: true }))
+    await new ReferenceDataService(db).seed()
+    const before = await db.select().from(origins).orderBy(origins.originName)
+
+    const service = new ReferenceDataService(db, directory)
+    await service.export()
+    await truncateDatabase()
+    await service.seed()
+
+    assert.deepEqual(await db.select().from(origins).orderBy(origins.originName), before)
+  }).timeout(60_000)
+})
