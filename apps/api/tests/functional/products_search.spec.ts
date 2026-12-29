@@ -88,6 +88,14 @@ test.group("Product search", (group) => {
       assert.equal(body.candidates[0].categoryName, category)
     })
 
+  test("ignores the articles of a query", async ({ assert, client }) => {
+    const bare = await resolve(client, "souris sans fil")
+    const withArticle = await resolve(client, "une souris sans fil")
+
+    assert.equal(withArticle.candidates[0]?.categoryName, "Périphériques")
+    assert.deepEqual(withArticle.candidates, bare.candidates)
+  })
+
   test("recognises nothing in '{$self}'")
     .with(["robe", "machine à laver", "azerty qsdf", "%%"])
     .run(async ({ assert, client }, query) => {

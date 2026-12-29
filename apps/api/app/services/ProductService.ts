@@ -144,6 +144,11 @@ const MIN_FUZZY_TOKEN_LENGTH = 3
 const SHORT_TOKEN_LENGTH = 3
 const SHORT_TOKEN_WEIGHT = 0.5
 
+/** Articles and prepositions: they must not weigh as the head of the phrase. */
+const STOP_WORDS = new Set(
+  "au aux avec ce cette de des du en et la le les ma mes mon ou pour un une".split(" "),
+)
+
 type QueryToken = {
   token: string
   weight: number
@@ -165,7 +170,7 @@ function tokenizeQuery(query: string): QueryToken[] {
       .replace(/œ/g, "oe")
       .replace(/æ/g, "ae")
       .split(/[^a-z0-9]+/)
-      .filter((token) => token.length >= MIN_TOKEN_LENGTH)
+      .filter((token) => token.length >= MIN_TOKEN_LENGTH && !STOP_WORDS.has(token))
       .map((token, ordinal) => ({
         token,
         weight: (token.length < SHORT_TOKEN_LENGTH ? SHORT_TOKEN_WEIGHT : 1) / (ordinal + 1),
