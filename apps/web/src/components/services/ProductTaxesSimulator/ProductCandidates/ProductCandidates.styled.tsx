@@ -58,11 +58,6 @@ export const Card = styled("button", {
     background: "{colors.background}",
     cursor: "pointer",
     transition: "border-color 0.15s ease",
-    "& > strong": {
-      fontSize: "0.98rem",
-      fontWeight: "600",
-      color: "{colors.foreground}",
-    },
     "&:hover:not(:disabled)": {
       borderColor: "color-mix(in srgb, {colors.primary} 12%, transparent)",
     },
@@ -80,9 +75,28 @@ export const Unavailable = styled("span", {
   },
 })
 
+export const Label = styled("span", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "{spacing.xs}",
+    minWidth: "0",
+    "& > strong": {
+      fontSize: "0.98rem",
+      fontWeight: "600",
+      color: "{colors.foreground}",
+    },
+    "& > small": {
+      fontSize: "{fontSizes.label-md}",
+      color: "{colors.textMuted}",
+    },
+  },
+})
+
 export const Rates = styled("div", {
   base: {
     display: "flex",
+    flexShrink: "0",
     gap: "10px",
   },
 })

@@ -174,9 +174,9 @@ export class GetProductTaxesService {
   }
 
   /**
-   * Resolves taxes from a category rather than a product row, through the given
-   * product code or the category's representative one. Origin only gates
-   * availability. Used by the unified resolver when the input maps to a category.
+   * Resolves taxes through a category, with the given product code or the category's
+   * representative one. Origin only gates availability. Used by the unified resolver,
+   * which has already picked the product row.
    */
   async getTaxesForCategory(input: CategoryTaxesInput): Promise<ProductTaxesSimulatorResult> {
     const originName = input.origin.toUpperCase()

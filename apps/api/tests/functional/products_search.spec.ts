@@ -1,5 +1,6 @@
 import type { ApiClient } from "@japa/api-client"
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import {
@@ -13,6 +14,13 @@ import {
 import { ProductService } from "#services/ProductService"
 import { truncateDatabase } from "#tests/helpers/database"
 
+const ALIASES: Record<string, string[]> = {
+  SMARTPHONE: ["iphone", "téléphone portable", "portable"],
+  "ORDINATEUR PORTABLE": ["portable", "pc"],
+  "CÂBLE USB": ["câble iphone"],
+  JOUET: ["voiture télécommandée"],
+}
+
 const CATALOGUE: Record<string, string[]> = {
   Téléphonie: ["SMARTPHONE", "TÉLÉPHONE MOBILE SIMPLE"],
   Périphériques: ["SOURIS", "CLAVIER", "ÉCRAN / MONITEUR PC"],
@@ -20,6 +28,9 @@ const CATALOGUE: Record<string, string[]> = {
   Audio: ["CASQUE AUDIO (FILAIRE)", "ÉCOUTEURS SANS FIL (TWS/BLUETOOTH)"],
   Réseau: ["ROUTEUR WIFI / BOX INTERNET"],
   Boucherie: ["VIANDE DE BOEUF"],
+  Ordinateurs: ["ORDINATEUR PORTABLE"],
+  Jouets: ["JOUET"],
+  Câbles: ["CÂBLE USB"],
 }
 
 async function seedCatalogue() {
@@ -38,6 +49,7 @@ async function seedCatalogue() {
     await db.insert(products).values(
       names.map((productName) => ({
         productName,
+        aliases: ALIASES[productName] ?? [],
         categoryID: category.categoryID,
       })),
     )
@@ -103,6 +115,8 @@ test.group("Product search", (group) => {
       { query: "claviers", product: "CLAVIER" },
       { query: "bœuf", product: "VIANDE DE BOEUF" },
       { query: "imprimante 3d", product: "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)" },
+      { query: "iphone 15", product: "SMARTPHONE" },
+      { query: "pc", product: "ORDINATEUR PORTABLE" },
     ])
     .run(async ({ assert, client }, { query, product }) => {
       assert.equal((await resolve(client, query)).resolvedLabel, product)
@@ -117,6 +131,8 @@ test.group("Product search", (group) => {
       { query: "casquette", category: "Audio" },
       { query: "casque vr", category: "Audio" },
       { query: "casque tv", category: "Audio" },
+      { query: "iphonne", category: "Téléphonie" },
+      { query: "télécommande tv", category: "Jouets" },
     ])
     .run(async ({ assert, client }, { query, category }) => {
       const body = await resolve(client, query)
@@ -187,6 +203,35 @@ test.group("Product search", (group) => {
     const body = await resolve(client, "processeur intel")
 
     assert.deepEqual(body.candidates[0].taxes, { om: 6.5, omr: 2.5, tva: 8.5 })
+  })
+
+  test("asks which product when several share an alias", async ({ assert, client }) => {
+    const body = await resolve(client, "portable")
+
+    assert.notProperty(body, "taxes")
+    assert.sameMembers(
+      body.candidates.map((c: { label: string }) => c.label),
+      ["SMARTPHONE", "ORDINATEUR PORTABLE"],
+    )
+  })
+
+  test("prefers a product's own name to the alias of another", async ({ assert, client }) => {
+    await db
+      .update(products)
+      .set({ aliases: ["souris"] })
+      .where(eq(products.productName, "CLAVIER"))
+
+    assert.equal((await resolve(client, "souris")).resolvedLabel, "SOURIS")
+  })
+
+  test("finds a product by the start of an alias", async ({ assert, client }) => {
+    const response = await client
+      .get("/v1/public/products/search")
+      .header("X-Api-Key", "test-api-key")
+      .qs({ name: "ipho" })
+
+    response.assertStatus(200)
+    assert.deepEqual(response.body().data[0], { name: "SMARTPHONE" })
   })
 
   test("recognises nothing in '{$self}'")

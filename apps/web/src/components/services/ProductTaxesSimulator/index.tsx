@@ -5,7 +5,7 @@ import { useSelector } from "@tanstack/react-form"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import type {
   ProductTaxesSimulatorResult,
-  ResolvedCategoryCandidate,
+  ResolvedCandidate,
   ResolveProductTaxesResult,
 } from "@taxdom/types"
 import { useMemo, useRef, useState } from "react"
@@ -14,7 +14,7 @@ import { toast } from "sonner"
 import { taxFormOpts, useAppForm } from "@/hooks/form"
 import { originQueryOptions } from "@/lib/queries/origins"
 import { territoryQueryOptions } from "@/lib/queries/territories"
-import CategoryCandidates from "./CategoryCandidates"
+import ProductCandidates from "./ProductCandidates"
 import { Section } from "./ProductTaxesSimulator.styled"
 import TaxSimulatorForm from "./ProductTaxesSimulatorForm"
 import ProductTaxesSimulatorOverlay from "./ProductTaxesSimulatorOverlay"
@@ -23,7 +23,7 @@ import type { TaxSimulatorFormLabel } from "./types"
 export default function TaxSimulatorService() {
   const [focusInput, setFocusInput] = useState<TaxSimulatorFormLabel | null>(null)
   const [result, setResult] = useState<ProductTaxesSimulatorResult | null>(null)
-  const [candidates, setCandidates] = useState<ResolvedCategoryCandidate[]>([])
+  const [candidates, setCandidates] = useState<ResolvedCandidate[]>([])
   const [query, setQuery] = useState("")
   const turnstileRef = useRef<TurnstileInstance>(null)
 
@@ -121,9 +121,9 @@ export default function TaxSimulatorService() {
     setQuery("")
   }
 
-  function handleSelectCandidate(candidate: ResolvedCategoryCandidate) {
+  function handleSelectCandidate(candidate: ResolvedCandidate) {
     if (!candidate.taxes) return
-    setResult({ product: candidate.categoryName, taxes: candidate.taxes })
+    setResult({ product: candidate.label, taxes: candidate.taxes })
     setCandidates([])
   }
 
@@ -139,7 +139,7 @@ export default function TaxSimulatorService() {
         hasResult={hasResult}
       />
       {hasCandidates ? (
-        <CategoryCandidates
+        <ProductCandidates
           query={query}
           candidates={candidates}
           onSelect={handleSelectCandidate}

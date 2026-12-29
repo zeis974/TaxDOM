@@ -126,8 +126,10 @@ export type NomenclatureTaxesResult = ProductTaxesSimulatorResult & {
   taxesAvailable: boolean
 }
 
-export type ResolvedCategoryCandidate = {
-  categoryID: string
+/** A product of the catalogue to choose from. */
+export type ResolvedCandidate = {
+  productID: string
+  label: string
   categoryName: string
   /** Missing when the rates are not available in the territory. */
   taxes?: {
@@ -147,9 +149,9 @@ export type ResolveProductTaxesResult = {
     om: number
     omr: number
   }
-  // Set when the input maps to several categories; each carries its own taxes
-  // so the user can pick client-side without another round-trip.
-  candidates: ResolvedCategoryCandidate[]
+  // Set when several products match; each carries its own taxes so the user can
+  // pick client-side without another round-trip.
+  candidates: ResolvedCandidate[]
 }
 
 export type ParcelSimulatorResult = {
