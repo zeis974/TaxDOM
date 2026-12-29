@@ -14,6 +14,7 @@ node ace test --files tests/unit/cloudflare.spec.ts  # from apps/api; or `unit` 
 
 # From apps/api
 node ace db:migrate               # apply pending migrations; needs an empty or already migrated database
+node ace db:seed                  # fill the empty tables from the committed reference data
 node ace rita:sync [--chapter N]  # import HS nomenclatures from the committed XML in tools/data/rita/xml
 ```
 
@@ -24,6 +25,7 @@ Only commands with a non-obvious prerequisite or side effect belong here; the re
 - **`@taxdom/ui` is a Panda CSS preset plus shared icons (`@taxdom/ui/icons`) and hooks (`@taxdom/ui/hooks`), not a full component library.** Apps consume `baseConfig` from `@taxdom/ui/preset` (it sets `presets: [taxdomPreset]` and `importMap: "@/panda"`); an app config only adds `globalCss` or overrides `hash` (blog), never the preset itself.
 - **`styled-system/` is gitignored** in every frontend. `panda codegen` runs on `pnpm prepare`; if imports from `@/panda` fail, run `pnpm install` or `pnpm prepare` in the app.
 - **Drizzle migrations are committed** (`apps/api/database/migrations`). After changing `schema.ts`, run `drizzle-kit generate` from `apps/api` and commit the result: the API suite builds its database from the migrations. `drizzle-kit push` skips them and drops every table and column missing from the current branch's schema: don't run it on a database you want to keep.
+- **Reference data is committed too** (`apps/api/database/seeds`). `db:seed` only fills empty tables, so it never overwrites dashboard edits. After importing new rates, run `db:export` and commit the files.
 - **`database/auth-schema.ts` is auto-generated** by Better Auth CLI. The `db:generate` script runs both `drizzle-kit generate` and `auth generate`. Never edit it by hand.
 - **AdonisJS auto-generates `.adonisjs/`** (server indexes + Tuyau client registry) via `init` hooks in `adonisrc.ts`. Do not edit these files. Route files reference controllers through `#generated/controllers`, so run `node ace codegen` after adding a controller or changing a route.
 - **Dashboard is TanStack Start, not a plain SPA.** The `tanstackStart()` Vite plugin generates `routeTree.gen.ts`; route files go in `apps/dashboard/src/routes/`. `pnpm build` emits a Nitro server in `.output/`, served by `pnpm start`. `getRouter()` in `src/router.tsx` builds a fresh `QueryClient` per request, exposes it as router context and wires `@tanstack/react-router-ssr-query`, so data prefetched in route loaders is dehydrated to the client; the `QueryClientProvider` lives in `__root.tsx`.
