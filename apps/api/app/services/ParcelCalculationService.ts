@@ -1,5 +1,5 @@
 import type { ParcelSimulatorResult } from "@taxdom/types"
-import { eq, inArray, sql } from "drizzle-orm"
+import { and, eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
@@ -113,8 +113,18 @@ export class ParcelCalculationService {
       .from(productsTable)
       .innerJoin(categories, eq(productsTable.categoryID, categories.categoryID))
       .innerJoin(taxes, eq(categories.taxID, taxes.taxID))
-      .where(inArray(sql`upper(${productsTable.productName})`, productNames))
-      .orderBy(sql`upper(${productsTable.productName})`, categories.categoryName)
+      .where(
+        and(
+          inArray(sql`upper(${productsTable.productName})`, productNames),
+          eq(productsTable.available, true),
+        ),
+      )
+      // Names are not unique: pick the same row as the product simulator.
+      .orderBy(
+        sql`upper(${productsTable.productName})`,
+        categories.categoryName,
+        productsTable.productID,
+      )
 
     const resolvedNames = new Set(productResults.map((result) => result.productName))
     const missingNames = productNames.filter((name) => !resolvedNames.has(name))

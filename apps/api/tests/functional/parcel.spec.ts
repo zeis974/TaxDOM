@@ -153,6 +153,41 @@ test.group("Parcel simulator", (group) => {
     response.assertBodyContains({ totalTaxes: 30, taxes: { om: 8, omr: 8, tva: 8 } })
   })
 
+  test("ignores a disabled namesake", async ({ client }) => {
+    const [tax] = await db.select().from(taxes)
+    // Sorts before "Informatique", so it would win without the availability filter
+    const [category] = await db
+      .insert(categories)
+      .values({ categoryName: "Accessoires", taxID: tax.taxID })
+      .returning()
+    await db.insert(products).values({
+      productName: "SMARTPHONE",
+      categoryID: category.categoryID,
+      nomenclatureCode: "6109100010",
+      available: false,
+    })
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", "test-api-key")
+      .json(parcel([{ name: "SMARTPHONE", price: 100 }], 0))
+
+    response.assertStatus(200)
+    response.assertBodyContains({ totalTaxes: 4 + 3 + 9 })
+  })
+
+  test("rejects a parcel holding a disabled product", async ({ client }) => {
+    await db.update(products).set({ available: false }).where(eq(products.productName, "SANS CODE"))
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", "test-api-key")
+      .json(parcel([{ name: "SANS CODE", price: 100 }]))
+
+    response.assertStatus(404)
+    response.assertBodyContains({ error: { code: "NOT_FOUND" } })
+  })
+
   test("rejects a parcel holding an unknown product", async ({ client }) => {
     const response = await client
       .post("/v1/public/simulator/parcel")
