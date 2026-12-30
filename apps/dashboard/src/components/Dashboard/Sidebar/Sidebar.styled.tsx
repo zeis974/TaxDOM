@@ -144,8 +144,13 @@ export const Label = styled("span", {
       // Out of the scrolling area, which would cut it
       position: "fixed",
       positionAnchor: "--entry",
-      top: "anchor(center)",
-      left: "calc(anchor(right) + {spacing.md})",
+      // Past the sidebar and level with the icon, for the browsers without anchor positioning
+      left: "calc({spacing.xl} * 3)",
+      "@supports (anchor-name: --entry)": {
+        top: "anchor(center)",
+        left: "calc(anchor(right) + {spacing.md})",
+        translate: "0 -50%",
+      },
       zIndex: "30",
       padding: "{spacing.xs} {spacing.sm}",
       fontSize: "{fontSizes.label-md}",
@@ -155,7 +160,6 @@ export const Label = styled("span", {
       border: "1px solid color-mix(in srgb, {colors.border} 30%, transparent)",
       borderRadius: "{radii.md}",
       boxShadow: "0 4px 12px -4px {colors.shadow}",
-      translate: "0 -50%",
       opacity: "1",
       pointerEvents: "none",
       transition: "none",

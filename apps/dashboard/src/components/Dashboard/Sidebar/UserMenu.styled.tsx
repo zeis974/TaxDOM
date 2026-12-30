@@ -94,9 +94,15 @@ export const Menu = styled("div", {
     position: "fixed",
     positionAnchor: "--account",
     inset: "auto",
-    bottom: "calc(anchor(top) + {spacing.sm})",
-    left: "anchor(left)",
-    width: "anchor-size(width)",
+    // In the corner of the account, for the browsers without anchor positioning
+    bottom: "calc({spacing.xl} * 2 + {spacing.md})",
+    left: "{spacing.lg}",
+    width: "calc({spacing.xl} * 7)",
+    "@supports (anchor-name: --account)": {
+      bottom: "calc(anchor(top) + {spacing.sm})",
+      left: "anchor(left)",
+      width: "anchor-size(width)",
+    },
     margin: "0",
     padding: "{spacing.s12}",
     fontFamily: "{fonts.nativeFont}",
@@ -118,9 +124,13 @@ export const Menu = styled("div", {
       display: "none",
     },
     '[data-collapsed="true"] &': {
-      bottom: "anchor(bottom)",
-      left: "calc(anchor(right) + {spacing.lg})",
-      width: "calc({spacing.xl} * 7)",
+      bottom: "{spacing.lg}",
+      left: "calc({spacing.xl} * 3)",
+      "@supports (anchor-name: --account)": {
+        bottom: "anchor(bottom)",
+        left: "calc(anchor(right) + {spacing.lg})",
+        width: "calc({spacing.xl} * 7)",
+      },
       "& > :first-child": {
         display: "flex",
       },
