@@ -224,6 +224,18 @@ test.group("Product search", (group) => {
     assert.equal((await resolve(client, "souris")).resolvedLabel, "SOURIS")
   })
 
+  test("does not put together words of different labels", async ({ assert, client }) => {
+    await addCategory("Image", ["TÉLÉVISEUR"])
+    await db
+      .update(products)
+      .set({ aliases: ["télé", "support mural"] })
+      .where(eq(products.productName, "TÉLÉVISEUR"))
+
+    const body = await resolve(client, "support télé")
+
+    assert.notProperty(body, "taxes")
+  })
+
   test("finds a product by the start of an alias", async ({ assert, client }) => {
     const response = await client
       .get("/v1/public/products/search")

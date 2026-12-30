@@ -226,7 +226,6 @@ export class ProductService {
     )
     const tokenSource = sql`(values ${tokenValues}) as t(token, weight, ordinal, required)`
     const label = sql`label.name`
-    const allLabels = sql`unaccent(lower(${products.productName} || ' ' || array_to_string(${products.aliases}, ' ')))`
     const normalizedQuery = sql`unaccent(lower(${query}))`
     const genericQuery = sql`unaccent(lower(${query.replace(MODEL_OR_SIZE, "").trim()}))`
 
@@ -277,9 +276,14 @@ export class ProductService {
       + ${WEIGHT_HEAD}::float8 * ${headMatch}::float8
     )`
     const named = sql`unaccent(lower(${products.productName})) = ${normalizedQuery}`
+    // Judged on one label: words taken from several of them name nothing
+    const complete = sql`coalesce((
+      select bool_and(${wordMatch(label)} >= ${SURE_WORD_SCORE}::float8) from ${tokenSource}
+      where t.required
+    ), false)`
     const bestLabel = sql`(
       select ${score} as score, ${exact} as exact,
-        similarity(${normalizedQuery}, ${label}) as closeness
+        similarity(${normalizedQuery}, ${label}) as closeness, ${complete} as complete
       from (
         select unaccent(lower(raw)) as name
         from unnest(array_prepend(${products.productName}::text, ${products.aliases})) as raw
@@ -300,10 +304,7 @@ export class ProductService {
           score: sql<number>`round(best.score::numeric, 4)::float8`,
           named: sql<boolean>`${named}`,
           exact: sql<boolean>`best.exact`,
-          complete: sql<boolean>`coalesce((
-          select bool_and(${wordMatch(allLabels)} >= ${SURE_WORD_SCORE}::float8) from ${tokenSource}
-          where t.required
-        ), false)`,
+          complete: sql<boolean>`best.complete`,
         })
         .from(products)
         .innerJoin(categories, eq(products.categoryID, categories.categoryID))
