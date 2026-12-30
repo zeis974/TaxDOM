@@ -4,6 +4,7 @@ export type Theme = (typeof THEMES)[number]
 
 const COOKIE = "theme"
 const ONE_YEAR = 60 * 60 * 24 * 365
+const SITE_DOMAIN = "taxdom.re"
 
 /**
  * Applies the stored choice, or the one of the system. It runs inline before the first paint, so it
@@ -32,7 +33,10 @@ export function readTheme(): Theme {
 
 /** Shares its cookie with the public site, down to the domain. */
 export function storeTheme(theme: Theme) {
-  const domain = import.meta.env.PROD ? "; domain=taxdom.re" : ""
+  // Served from anywhere else, the browser would refuse the whole cookie
+  const { hostname } = location
+  const isOnSite = hostname === SITE_DOMAIN || hostname.endsWith(`.${SITE_DOMAIN}`)
+  const domain = isOnSite ? `; domain=${SITE_DOMAIN}` : ""
   // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is missing from Firefox
   document.cookie = `${COOKIE}=${theme}; path=/; max-age=${ONE_YEAR}; SameSite=Lax${domain}`
   refreshTheme()
