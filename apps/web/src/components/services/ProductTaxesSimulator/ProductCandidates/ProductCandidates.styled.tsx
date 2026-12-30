@@ -64,6 +64,10 @@ export const Card = styled("button", {
     "&:disabled": {
       cursor: "default",
     },
+    "@media (width < 768px)": {
+      flexDirection: "column",
+      alignItems: "stretch",
+    },
   },
 })
 
@@ -86,9 +90,13 @@ export const Label = styled("span", {
       fontWeight: "600",
       color: "{colors.foreground}",
     },
+    // An official heading can run over several lines
     "& > small": {
       fontSize: "{fontSizes.label-md}",
       color: "{colors.textMuted}",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
     },
   },
 })

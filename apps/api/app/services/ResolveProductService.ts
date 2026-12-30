@@ -5,7 +5,7 @@ import { BadRequestError } from "#exceptions/ServiceErrors"
 import { type ProductSearchHit, ProductService } from "#services/ProductService"
 
 const SEARCH_LIMIT = 10
-const MAX_CANDIDATES = 5
+export const MAX_CANDIDATES = 5
 
 // A hit below the floor is noise. One is resolved without asking only when it covers the whole
 // query and is clearly ahead: each product has its own HS code, so a wrong guess shows a wrong rate.
@@ -20,6 +20,8 @@ export type ResolveProductResult = {
   product?: ProductSearchHit
   /** Products to choose from otherwise, best first. Empty when nothing matched. */
   candidates: ProductSearchHit[]
+  /** False when no product holds every word of the query: the candidates are only a guess. */
+  isRecognised: boolean
 }
 
 /** Product names are not unique: namesakes are only one answer when they share their rates. */
@@ -76,12 +78,12 @@ export class ResolveProductService {
 
     if (isConfident) {
       logger.info("[RESOLVE] query='%s' product='%s' score=%s", query, best.productName, best.score)
-      return { query, product: best, candidates: [] }
+      return { query, product: best, candidates: [], isRecognised: true }
     }
 
     const candidates = choices.slice(0, MAX_CANDIDATES)
     logger.info("[RESOLVE] query='%s' hits=%d candidates=%d", query, hits.length, candidates.length)
 
-    return { query, candidates }
+    return { query, candidates, isRecognised: choices.some((hit) => hit.exact || hit.complete) }
   }
 }

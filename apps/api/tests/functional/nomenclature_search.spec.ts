@@ -1,0 +1,162 @@
+import type { ApiClient } from "@japa/api-client"
+import { test } from "@japa/runner"
+
+import { db } from "#config/database"
+import {
+  categories,
+  customsDutyRates,
+  customsNomenclatures,
+  origins,
+  products,
+  taxes,
+  territories,
+} from "#database/schema"
+import { truncateDatabase } from "#tests/helpers/database"
+
+type Line = [code: string, parentCode: string | null, alinea: number, type: number, text: string]
+
+const LINES: Line[] = [
+  ["9600000000", null, 0, 0, "Ouvrages divers"],
+  ["9603000000", "9600000000", 0, 0, "Balais et brosses, à l'exclusion des peignes"],
+  ["9603290000", "9603000000", 1, 0, "autres"],
+  ["9603293000", "9603290000", 2, 1, "Brosses à cheveux"],
+  ["9615000000", "9600000000", 0, 0, "Peignes à coiffer du n$o 9615"],
+  ["9615110000", "9615000000", 1, 1, "en plastique"],
+  ["9615190000", "9615000000", 1, 1, "autres"],
+  ["9617000000", "9600000000", 0, 0, "Bouteilles isolantes"],
+  ["9617100000", "9617000000", 1, 1, "Bouteilles isolantes en verre"],
+  ["9617900000", "9617000000", 1, 1, "autres"],
+  // Listed without its parent, so "de verre" says nothing on its own
+  ["9618009000", "9600000000", 2, 1, "mannequins de verre"],
+]
+
+/** OM rate of each declarable code: the bottles differ, the combs do not. */
+const OM: Record<string, string> = {
+  "9603293000": "4 %",
+  "9615110000": "7 %",
+  "9615190000": "7 %",
+  "9617100000": "10 %",
+  "9617900000": "20 %",
+  "9618009000": "4 %",
+}
+
+async function seed() {
+  await db.insert(origins).values({ originName: "FRANCE", isEU: true })
+  await db.insert(territories).values({ territoryName: "REUNION" })
+  const [tax] = await db.insert(taxes).values({ tva: "8", om: "8", omr: "8" }).returning()
+  const [category] = await db
+    .insert(categories)
+    .values({ categoryName: "HYGIÈNE", taxID: tax.taxID })
+    .returning()
+  await db
+    .insert(products)
+    .values({ productName: "BROSSE À DENTS", categoryID: category.categoryID })
+  await db.insert(customsNomenclatures).values(
+    LINES.map(([code, parentCode, alinea, type, description]) => ({
+      code,
+      parentCode,
+      alinea,
+      type,
+      description,
+      chapter: 96,
+      validAt: "2026-01-01",
+    })),
+  )
+  const rate = (measureType: string, territory: string, attachPrefix: string, rawRate: string) => ({
+    measureID: `${measureType}-${attachPrefix}`,
+    territory,
+    domain: "OCTROIMER",
+    measureType,
+    attachPrefix,
+    rawRate,
+    crawledAt: "2026-09-01",
+  })
+  await db
+    .insert(customsDutyRates)
+    .values([
+      rate("TVA", "MGPRE", "96", "8.5 %"),
+      rate("ORA", "REUNI", "96", "2.5 %"),
+      ...Object.entries(OM).map(([code, om]) => rate("OEA", "REUNI", code, om)),
+    ])
+}
+
+async function candidatesFor(client: ApiClient, name: string) {
+  const response = await client
+    .post("/v1/public/products/resolve")
+    .header("X-Api-Key", "test-api-key")
+    .json({ name, origin: "FRANCE", territory: "REUNION" })
+  response.assertStatus(200)
+  return response.body().candidates
+}
+
+test.group("Nomenclature fallback", (group) => {
+  group.each.setup(async () => {
+    await truncateDatabase()
+    await seed()
+  })
+
+  test("offers the official line before a product that only shares a word", async ({
+    assert,
+    client,
+  }) => {
+    const candidates = await candidatesFor(client, "brosse à cheveux")
+
+    assert.deepEqual(candidates[0], {
+      source: "nomenclature",
+      nomenclatureCode: "9603293000",
+      label: "Brosses à cheveux",
+      heading: "Balais et brosses, à l'exclusion des peignes",
+      taxes: { tva: 8.5, om: 4, omr: 2.5 },
+    })
+    assert.equal(candidates[1].label, "BROSSE À DENTS")
+  })
+
+  test("skips a heading that excludes the product, and offers one whose codes share a rate", async ({
+    assert,
+    client,
+  }) => {
+    const candidates = await candidatesFor(client, "peigne")
+
+    assert.lengthOf(candidates, 1)
+    assert.equal(candidates[0].label, "Peignes à coiffer du n° 9615")
+    assert.equal(candidates[0].taxes.om, 7)
+  })
+
+  test("narrows down to a line with a single rate when the heading has several", async ({
+    assert,
+    client,
+  }) => {
+    const candidates = await candidatesFor(client, "bouteille isolante")
+    assert.deepEqual(
+      candidates.map((c: { nomenclatureCode: string }) => c.nomenclatureCode),
+      ["9617100000"],
+    )
+  })
+
+  test("leaves the nomenclature out when a product holds every word", async ({
+    assert,
+    client,
+  }) => {
+    await db.update(products).set({ productName: "BROSSE À CHEVEUX EN BOIS" })
+
+    const candidates = await candidatesFor(client, "brosse cheveux bois")
+
+    assert.notInclude(
+      candidates.map((c: { source: string }) => c.source),
+      "nomenclature",
+    )
+  })
+
+  test("does not offer a line whose codes have different rates", async ({ assert, client }) => {
+    const candidates = await candidatesFor(client, "bouteilles")
+
+    assert.notInclude(
+      candidates.map((c: { nomenclatureCode: string }) => c.nomenclatureCode),
+      "9617000000",
+    )
+  })
+
+  test("never offers a line listed without its parent", async ({ assert, client }) => {
+    assert.isEmpty(await candidatesFor(client, "mannequin"))
+  })
+})
