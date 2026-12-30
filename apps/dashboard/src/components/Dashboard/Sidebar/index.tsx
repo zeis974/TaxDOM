@@ -49,7 +49,7 @@ export default function Sidebar({ user, defaultClosedParts }: SidebarProps) {
             </IconButton>
             <Logo>TaxDOM</Logo>
           </Header>
-          <Navigation closedParts={closedParts} onFold={setClosed} />
+          <Navigation closedParts={closedParts} onFold={setClosed} isCollapsed={isCollapsed} />
           <UserMenu user={user} />
         </Panel>
       </Aside>

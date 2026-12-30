@@ -37,17 +37,27 @@ interface NavigationProps {
   closedParts: SidebarPart[]
   onFold: (section: SidebarPart, isFolded: boolean) => void
   onNavigate?: () => void
+  /** Reduced to its icons: every section is open, whatever the user folded. */
+  isCollapsed?: boolean
 }
 
-export default function Navigation({ closedParts, onFold, onNavigate }: NavigationProps) {
+export default function Navigation({
+  closedParts,
+  onFold,
+  onNavigate,
+  isCollapsed = false,
+}: NavigationProps) {
   return (
     <Nav aria-label="Menu principal">
       <NavList items={mainItems} onNavigate={onNavigate} />
       {navGroups.map(({ id, label, items }) => (
         <Group
           key={id}
-          open={!closedParts.includes(id)}
-          onToggle={(e) => onFold(id, !e.currentTarget.open)}
+          open={isCollapsed || !closedParts.includes(id)}
+          // Opened by the reduced sidebar, a section keeps the state the user left it in
+          onToggle={(e) => {
+            if (!isCollapsed) onFold(id, !e.currentTarget.open)
+          }}
         >
           <summary>
             <ChevronDownIcon />

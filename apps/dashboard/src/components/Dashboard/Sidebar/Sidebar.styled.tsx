@@ -247,9 +247,6 @@ export const Group = styled("details", {
         insetInline: "{spacing.s12}",
         borderTop: "1px solid color-mix(in srgb, {colors.border} 50%, transparent)",
       },
-      "&::details-content": {
-        contentVisibility: "visible",
-      },
     },
   },
 })
