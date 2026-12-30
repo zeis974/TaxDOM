@@ -3,6 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools"
+import type { PointerEvent } from "react"
 import { Toaster } from "sonner"
 import { useTheme } from "@/hooks/useTheme"
 import appCss from "@/index.css?url"
@@ -36,6 +37,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   ),
 })
 
+/** An open drawer would take a click on a toast for one outside of it, and close. */
+const hideFromDrawers = (e: PointerEvent) => e.nativeEvent.stopImmediatePropagation()
+
 function RootDocument() {
   const { queryClient } = Route.useRouteContext()
   const { resolvedTheme } = useTheme()
@@ -51,15 +55,17 @@ function RootDocument() {
         <LazyMotionProvider>
           <QueryClientProvider client={queryClient}>
             <Outlet />
-            <Toaster
-              theme={resolvedTheme}
-              // Out of the way of the buttons at the bottom of the drawers
-              position="top-center"
-              richColors
-              closeButton
-              // An open drawer disables pointer events on <body>, and clicks would go through toasts
-              style={{ pointerEvents: "auto" }}
-            />
+            <div onPointerDown={hideFromDrawers}>
+              <Toaster
+                theme={resolvedTheme}
+                // Out of the way of the buttons at the bottom of the drawers
+                position="top-center"
+                richColors
+                closeButton
+                // An open drawer disables pointer events on <body>, and clicks would go through toasts
+                style={{ pointerEvents: "auto" }}
+              />
+            </div>
             {import.meta.env.DEV && (
               <>
                 {/* Between the account of the sidebar and the buttons of a drawer */}
