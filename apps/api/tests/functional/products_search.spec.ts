@@ -236,6 +236,18 @@ test.group("Product search", (group) => {
     assert.notProperty(body, "taxes")
   })
 
+  test("offers the product named by the reference it ignored", async ({ assert, client }) => {
+    await addCategory("Éclairage", ["AMPOULE", "AMPOULE LED E27"])
+
+    const body = await resolve(client, "ampoule e27")
+
+    assert.notProperty(body, "taxes")
+    assert.includeMembers(
+      body.candidates.map((c: { label: string }) => c.label),
+      ["AMPOULE", "AMPOULE LED E27"],
+    )
+  })
+
   test("finds a product by the start of an alias", async ({ assert, client }) => {
     const response = await client
       .get("/v1/public/products/search")
