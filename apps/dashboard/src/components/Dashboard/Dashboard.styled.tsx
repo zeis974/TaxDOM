@@ -21,9 +21,12 @@ export const Content = styled("div", {
     minHeight: "0",
     overflowY: "auto",
     // The left side leaves room for the focus rings, cut by the scrolling area
-    padding: "{spacing.s12} {spacing.lg} 0 {spacing.xs}",
+    padding: "0 {spacing.lg} 0 {spacing.xs}",
+    // A margin, not a padding: a stuck page header would let the list show through above it
+    marginTop: "{spacing.s12}",
     "@media (width < 1024px)": {
-      padding: "{spacing.xs} {spacing.md} 0",
+      padding: "0 {spacing.md}",
+      marginTop: "{spacing.xs}",
     },
   },
 })
