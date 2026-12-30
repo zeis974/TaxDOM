@@ -7,7 +7,7 @@ import { invalidateTaxesCache } from "#services/GetProductTaxesService"
 export default class CatalogueCategories extends BaseCommand {
   static commandName = "catalogue:categories"
   static description =
-    "Range les produits du catalogue par catégorie et leur attribue un code de nomenclature"
+    "Crée ou met à jour les produits du catalogue : catégorie, code de nomenclature et synonymes"
 
   // The booted app provides the Redis client holding the cached rates
   static options: CommandOptions = { startApp: true }
@@ -20,14 +20,11 @@ export default class CatalogueCategories extends BaseCommand {
       await invalidateTaxesCache()
 
       this.logger.success(
-        `${result.productsUpdated} produits classés, ` +
+        `${result.productsCreated} produits créés, ${result.productsUpdated} mis à jour, ` +
           `${result.categoriesCreated.length} catégories créées`,
       )
       for (const name of result.categoriesCreated) {
         this.logger.info(`  + ${name}`)
-      }
-      for (const name of result.unmatchedProducts) {
-        this.logger.warning(`  produit absent du catalogue : ${name}`)
       }
     } catch (error) {
       this.logger.error(error instanceof Error ? error.message : String(error))

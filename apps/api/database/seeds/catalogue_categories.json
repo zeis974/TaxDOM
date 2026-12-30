@@ -3,131 +3,1618 @@
     "categoryName": "Téléphonie",
     "nomenclatureCode": "8517130000",
     "products": {
-      "SMARTPHONE": "8517130000",
-      "TÉLÉPHONE MOBILE SIMPLE (FEATURE PHONE)": "8517140000"
+      "SMARTPHONE": {
+        "code": "8517130000",
+        "aliases": [
+          "iphone",
+          "samsung",
+          "samsung galaxy",
+          "téléphone",
+          "téléphone portable",
+          "portable",
+          "xiaomi",
+          "redmi",
+          "google pixel",
+          "huawei",
+          "android"
+        ]
+      },
+      "TÉLÉPHONE MOBILE SIMPLE (FEATURE PHONE)": {
+        "code": "8517140000",
+        "aliases": ["téléphone", "téléphone à touches", "nokia"]
+      },
+      "COQUE DE TÉLÉPHONE": {
+        "code": "3926909790",
+        "aliases": ["coque", "étui", "coque iphone", "coque samsung", "coque silicone"]
+      }
     }
   },
   {
     "categoryName": "Objets connectés et réseau",
     "nomenclatureCode": "8517620000",
     "products": {
-      "ENCEINTE CONNECTÉE (SMART SPEAKER)": "8517620000",
-      "MONTRE CONNECTÉE (SMARTWATCH)": "8517620000",
-      "BRACELET CONNECTÉ (FITNESS TRACKER)": "8517620000",
-      "ROUTEUR WIFI / BOX INTERNET": "8517620000",
-      "MODEM": "8517620000",
-      "SWITCH RÉSEAU": "8517620000",
-      "RÉPÉTEUR / POINT D'ACCÈS WIFI": "8517620000"
+      "ENCEINTE CONNECTÉE (SMART SPEAKER)": {
+        "code": "8517620000",
+        "aliases": ["alexa", "echo dot", "google home", "homepod", "assistant vocal"]
+      },
+      "MONTRE CONNECTÉE (SMARTWATCH)": {
+        "code": "8517620000",
+        "aliases": ["apple watch", "galaxy watch", "garmin", "montre gps"]
+      },
+      "BRACELET CONNECTÉ (FITNESS TRACKER)": {
+        "code": "8517620000",
+        "aliases": ["fitbit", "mi band", "montre sport"]
+      },
+      "ROUTEUR WIFI / BOX INTERNET": {
+        "code": "8517620000",
+        "aliases": ["routeur", "wifi", "box internet"]
+      },
+      "MODEM": {
+        "code": "8517620000",
+        "aliases": ["clé 4g", "modem 4g"]
+      },
+      "SWITCH RÉSEAU": {
+        "code": "8517620000",
+        "aliases": ["switch ethernet", "commutateur"]
+      },
+      "RÉPÉTEUR / POINT D'ACCÈS WIFI": {
+        "code": "8517620000",
+        "aliases": ["répéteur wifi", "amplificateur wifi", "cpl"]
+      }
     }
   },
   {
     "categoryName": "Ordinateurs et tablettes",
     "nomenclatureCode": "8471300000",
     "products": {
-      "ORDINATEUR PORTABLE (LAPTOP)": "8471300000",
-      "TABLETTE TACTILE": "8471300000",
-      "ORDINATEUR DE BUREAU (UNITÉ CENTRALE / TOUR)": "8471500000",
-      "PC TOUT-EN-UN (ALL-IN-ONE)": "8471410000",
-      "SERVEUR": "8471500000"
+      "ORDINATEUR PORTABLE (LAPTOP)": {
+        "code": "8471300000",
+        "aliases": [
+          "pc portable",
+          "macbook",
+          "chromebook",
+          "notebook",
+          "ordinateur",
+          "pc",
+          "portable",
+          "pc gamer"
+        ]
+      },
+      "TABLETTE TACTILE": {
+        "code": "8471300000",
+        "aliases": ["ipad", "galaxy tab", "samsung", "tablette"]
+      },
+      "LISEUSE": {
+        "code": "8543709099",
+        "aliases": ["kindle", "liseuse électronique", "kobo"]
+      },
+      "ORDINATEUR DE BUREAU (UNITÉ CENTRALE / TOUR)": {
+        "code": "8471500000",
+        "aliases": ["pc fixe", "ordinateur", "pc", "pc gamer", "unité centrale", "mac mini"]
+      },
+      "PC TOUT-EN-UN (ALL-IN-ONE)": {
+        "code": "8471410000",
+        "aliases": ["imac", "ordinateur tout en un"]
+      },
+      "SERVEUR": {
+        "code": "8471500000"
+      }
     }
   },
   {
     "categoryName": "Composants informatiques",
     "nomenclatureCode": "8473302000",
     "products": {
-      "CARTE MÈRE": "8473302000",
-      "BARRETTE MÉMOIRE RAM": "8473302000",
-      "CARTE GRAPHIQUE (GPU)": "8473302000",
-      "PROCESSEUR (CPU)": "8542311900",
-      "BOÎTIER D'ORDINATEUR (CASE)": "8473308000"
+      "CARTE MÈRE": {
+        "code": "8473302000"
+      },
+      "BARRETTE MÉMOIRE RAM": {
+        "code": "8473302000",
+        "aliases": ["mémoire vive", "ddr4", "ddr5", "ram"]
+      },
+      "CARTE GRAPHIQUE (GPU)": {
+        "code": "8473302000",
+        "aliases": ["geforce", "nvidia", "rtx", "radeon"]
+      },
+      "PROCESSEUR (CPU)": {
+        "code": "8542311900",
+        "aliases": ["ryzen", "intel core"]
+      },
+      "BOÎTIER D'ORDINATEUR (CASE)": {
+        "code": "8473308000",
+        "aliases": ["boîtier pc"]
+      }
     }
   },
   {
     "categoryName": "Stockage",
     "nomenclatureCode": "8471705000",
     "products": {
-      "DISQUE DUR INTERNE (HDD)": "8471705000",
-      "DISQUE DUR EXTERNE": "8471705000",
-      "SSD INTERNE (M.2 / 2,5″)": "8471709800",
-      "SSD EXTERNE": "8471709800",
-      "NAS (STOCKAGE EN RÉSEAU)": "8471705000"
+      "DISQUE DUR INTERNE (HDD)": {
+        "code": "8471705000",
+        "aliases": ["disque dur"]
+      },
+      "DISQUE DUR EXTERNE": {
+        "code": "8471705000",
+        "aliases": ["disque dur", "disque dur portable"]
+      },
+      "SSD INTERNE (M.2 / 2,5″)": {
+        "code": "8471709800",
+        "aliases": ["ssd", "disque ssd", "ssd nvme"]
+      },
+      "SSD EXTERNE": {
+        "code": "8471709800",
+        "aliases": ["ssd", "disque ssd"]
+      },
+      "NAS (STOCKAGE EN RÉSEAU)": {
+        "code": "8471705000",
+        "aliases": ["synology"]
+      }
     }
   },
   {
     "categoryName": "Cartes mémoire et clés USB",
     "nomenclatureCode": "8523511000",
     "products": {
-      "CLÉ USB": "8523511000",
-      "CARTE MÉMOIRE (MICROSD)": "8523511000"
+      "CLÉ USB": {
+        "code": "8523511000"
+      },
+      "CARTE MÉMOIRE (MICROSD)": {
+        "code": "8523511000",
+        "aliases": ["carte sd", "micro sd"]
+      }
     }
   },
   {
     "categoryName": "Périphériques",
     "nomenclatureCode": "8471607000",
     "products": {
-      "CLAVIER": "8471606000",
-      "SOURIS": "8471607000",
-      "SCANNER (DOCUMENTS)": "8471607000",
-      "STATION D'ACCUEIL / HUB USB": "8471800000"
+      "CLAVIER": {
+        "code": "8471606000",
+        "aliases": ["clavier gamer", "clavier sans fil"]
+      },
+      "SOURIS": {
+        "code": "8471607000",
+        "aliases": ["souris gamer", "souris sans fil"]
+      },
+      "SCANNER (DOCUMENTS)": {
+        "code": "8471607000"
+      },
+      "STATION D'ACCUEIL / HUB USB": {
+        "code": "8471800000",
+        "aliases": ["hub usb", "dock usb"]
+      }
     }
   },
   {
     "categoryName": "Impression",
     "nomenclatureCode": "8443321000",
     "products": {
-      "IMPRIMANTE (JET D'ENCRE / LASER)": "8443321000",
-      "IMPRIMANTE MULTIFONCTION": "8443310000",
-      "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)": "8485200000"
+      "IMPRIMANTE (JET D'ENCRE / LASER)": {
+        "code": "8443321000",
+        "aliases": ["imprimante", "imprimante laser", "imprimante jet d'encre"]
+      },
+      "IMPRIMANTE MULTIFONCTION": {
+        "code": "8443310000",
+        "aliases": ["imprimante", "imprimante scanner", "photocopieur"]
+      },
+      "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)": {
+        "code": "8485200000"
+      },
+      "CARTOUCHE D'ENCRE / TONER": {
+        "code": "8443999000",
+        "aliases": ["cartouche imprimante", "cartouche d'encre", "toner", "encre imprimante"]
+      }
     }
   },
   {
     "categoryName": "Audio",
     "nomenclatureCode": "8518300090",
     "products": {
-      "CASQUE AUDIO (FILAIRE)": "8518300090",
-      "ÉCOUTEURS SANS FIL (TWS/BLUETOOTH)": "8518300090",
-      "MICROPHONE": "8518100090",
-      "ENCEINTE / HAUT-PARLEUR": "8518220090"
+      "CASQUE AUDIO (FILAIRE)": {
+        "code": "8518300090",
+        "aliases": ["casque bluetooth", "casque sans fil", "casque gamer", "écouteurs filaires"]
+      },
+      "ÉCOUTEURS SANS FIL (TWS/BLUETOOTH)": {
+        "code": "8518300090",
+        "aliases": ["airpods", "écouteurs", "écouteurs bluetooth", "galaxy buds"]
+      },
+      "MICROPHONE": {
+        "code": "8518100090",
+        "aliases": ["micro", "microphone"]
+      },
+      "ENCEINTE / HAUT-PARLEUR": {
+        "code": "8518220090",
+        "aliases": ["enceinte bluetooth", "haut-parleur", "jbl", "barre de son", "baffle"]
+      },
+      "PLATINE VINYLE": {
+        "code": "8519300000",
+        "aliases": ["tourne-disque"]
+      }
     }
   },
   {
     "categoryName": "Écrans et vidéoprojecteurs",
     "nomenclatureCode": "8528529100",
     "products": {
-      "ÉCRAN / MONITEUR PC": "8528529100",
-      "VIDÉOPROJECTEUR": "8528620000"
+      "ÉCRAN / MONITEUR PC": {
+        "code": "8528529100",
+        "aliases": ["écran ordinateur", "écran pc", "moniteur"]
+      },
+      "VIDÉOPROJECTEUR": {
+        "code": "8528620000",
+        "aliases": ["projecteur", "rétroprojecteur"]
+      }
+    }
+  },
+  {
+    "categoryName": "Téléviseurs",
+    "nomenclatureCode": "8528724000",
+    "products": {
+      "TÉLÉVISEUR": {
+        "code": "8528724000",
+        "aliases": [
+          "tv",
+          "télé",
+          "télévision",
+          "smart tv",
+          "samsung",
+          "écran plat",
+          "tv led",
+          "tv oled"
+        ]
+      }
     }
   },
   {
     "categoryName": "Photo et vidéo",
     "nomenclatureCode": "8525890000",
     "products": {
-      "APPAREIL PHOTO NUMÉRIQUE": "8525890000",
-      "CAMÉRA D'ACTION (GOPRO)": "8525890000",
-      "CAMÉRA DE SURVEILLANCE (CCTV)": "8525890000",
-      "WEBCAM": "8525890000"
+      "APPAREIL PHOTO NUMÉRIQUE": {
+        "code": "8525890000",
+        "aliases": ["appareil photo", "reflex", "canon eos", "appareil photo hybride"]
+      },
+      "CAMÉRA D'ACTION (GOPRO)": {
+        "code": "8525890000",
+        "aliases": ["gopro", "caméra", "dashcam", "caméscope"]
+      },
+      "CAMÉRA DE SURVEILLANCE (CCTV)": {
+        "code": "8525890000",
+        "aliases": ["caméra", "caméra ip", "caméra wifi"]
+      },
+      "WEBCAM": {
+        "code": "8525890000"
+      },
+      "DRONE": {
+        "code": "8806221000",
+        "aliases": ["dji", "drone caméra"]
+      },
+      "JUMELLES": {
+        "code": "9005100000"
+      },
+      "TÉLESCOPE": {
+        "code": "9005800000",
+        "aliases": ["lunette astronomique", "longue-vue"]
+      }
     }
   },
   {
     "categoryName": "Chargeurs et câbles",
     "nomenclatureCode": "8504409590",
     "products": {
-      "CHARGEUR / ADAPTATEUR SECTEUR USB": "8504409590",
-      "CÂBLE USB / HDMI / ETHERNET": "8544429090"
+      "CHARGEUR / ADAPTATEUR SECTEUR USB": {
+        "code": "8504409590",
+        "aliases": [
+          "chargeur",
+          "chargeur iphone",
+          "chargeur téléphone",
+          "chargeur pc",
+          "chargeur sans fil",
+          "adaptateur secteur"
+        ]
+      },
+      "CÂBLE USB / HDMI / ETHERNET": {
+        "code": "8544429090",
+        "aliases": ["câble", "câble usb", "câble hdmi", "câble iphone"]
+      }
     }
   },
   {
     "categoryName": "Batteries",
     "nomenclatureCode": "8507600090",
     "products": {
-      "BATTERIE EXTERNE (POWER BANK)": "8507600090"
+      "BATTERIE EXTERNE (POWER BANK)": {
+        "code": "8507600090",
+        "aliases": ["powerbank", "batterie portable", "batterie"]
+      }
     }
   },
   {
     "categoryName": "Jeux vidéo",
     "nomenclatureCode": "9504500000",
     "products": {
-      "CONSOLE DE JEUX VIDÉO": "9504500000"
+      "CONSOLE DE JEUX VIDÉO": {
+        "code": "9504500000",
+        "aliases": [
+          "ps5",
+          "ps4",
+          "playstation",
+          "xbox",
+          "nintendo switch",
+          "console",
+          "manette",
+          "console de jeux"
+        ]
+      }
+    }
+  },
+  {
+    "categoryName": "Vêtements",
+    "nomenclatureCode": "6109100010",
+    "products": {
+      "T-SHIRT": {
+        "code": "6109100010",
+        "aliases": ["tee-shirt", "tshirt", "débardeur", "maillot de corps", "maillot de foot"]
+      },
+      "POLO": {
+        "code": "6105100000"
+      },
+      "CHEMISE": {
+        "code": "6205200090",
+        "aliases": ["chemisette"]
+      },
+      "CHEMISIER": {
+        "code": "6206400000",
+        "aliases": ["blouse", "chemisier femme"]
+      },
+      "PULL": {
+        "code": "6110309100",
+        "aliases": [
+          "pullover",
+          "sweat",
+          "sweat à capuche",
+          "hoodie",
+          "gilet",
+          "cardigan",
+          "sweatshirt"
+        ]
+      },
+      "JEAN": {
+        "code": "6203423100",
+        "aliases": ["jeans", "levis", "pantalon en jean"]
+      },
+      "PANTALON": {
+        "code": "6203423500",
+        "aliases": ["chino", "pantalon homme", "pantalon femme"]
+      },
+      "SHORT": {
+        "code": "6203429000",
+        "aliases": ["bermuda"]
+      },
+      "LEGGING": {
+        "code": "6104630000",
+        "aliases": ["legging de sport"]
+      },
+      "JOGGING / SURVÊTEMENT": {
+        "code": "6112120000",
+        "aliases": ["jogging", "survêtement", "bas de jogging"]
+      },
+      "ROBE": {
+        "code": "6204430000",
+        "aliases": ["robe de soirée", "robe d'été", "robe longue", "robe femme"]
+      },
+      "JUPE": {
+        "code": "6204530090"
+      },
+      "COSTUME": {
+        "code": "6203120000",
+        "aliases": ["costume homme", "smoking"]
+      },
+      "VESTE": {
+        "code": "6203339000",
+        "aliases": ["blazer", "veste de costume", "veste homme", "veste femme"]
+      },
+      "MANTEAU / BLOUSON": {
+        "code": "6201401019",
+        "aliases": [
+          "manteau",
+          "blouson",
+          "doudoune",
+          "parka",
+          "anorak",
+          "coupe-vent",
+          "imperméable"
+        ]
+      },
+      "PYJAMA": {
+        "code": "6108320000",
+        "aliases": ["nuisette", "chemise de nuit"]
+      },
+      "CULOTTE, SLIP OU BOXER": {
+        "code": "6108210000",
+        "aliases": ["sous-vêtement", "culotte", "boxer", "caleçon", "slip", "string"]
+      },
+      "SOUTIEN-GORGE": {
+        "code": "6212109000",
+        "aliases": ["brassière", "lingerie", "bustier"]
+      },
+      "CHAUSSETTES": {
+        "code": "6115950000",
+        "aliases": ["socquettes"]
+      },
+      "COLLANTS": {
+        "code": "6115210000",
+        "aliases": ["collant", "bas"]
+      },
+      "MAILLOT DE BAIN": {
+        "code": "6112419000",
+        "aliases": ["bikini", "short de bain"]
+      },
+      "VÊTEMENTS BÉBÉ": {
+        "code": "6111209000",
+        "aliases": [
+          "body bébé",
+          "grenouillère",
+          "layette",
+          "pyjama bébé",
+          "gigoteuse",
+          "turbulette"
+        ]
+      }
+    }
+  },
+  {
+    "categoryName": "Chaussures",
+    "nomenclatureCode": "6404110000",
+    "products": {
+      "CHAUSSURES": {
+        "code": "6403993600",
+        "aliases": [
+          "chaussure",
+          "chaussures de ville",
+          "mocassins",
+          "chaussures homme",
+          "chaussures femme",
+          "escarpins",
+          "chaussures enfant"
+        ]
+      },
+      "BASKETS": {
+        "code": "6404110000",
+        "aliases": [
+          "sneakers",
+          "chaussures de sport",
+          "chaussures de running",
+          "nike",
+          "adidas",
+          "puma",
+          "tennis",
+          "chaussures nike"
+        ]
+      },
+      "BOTTES": {
+        "code": "6403919800",
+        "aliases": ["bottines", "boots", "botte"]
+      },
+      "SANDALES": {
+        "code": "6402999800",
+        "aliases": ["tongs", "claquettes", "nu-pieds"]
+      },
+      "CHAUSSONS": {
+        "code": "6404191000",
+        "aliases": ["pantoufles", "chausson"]
+      }
+    }
+  },
+  {
+    "categoryName": "Accessoires de mode",
+    "nomenclatureCode": "6117100000",
+    "products": {
+      "CASQUETTE": {
+        "code": "6505003000",
+        "aliases": ["casquette new era"]
+      },
+      "BONNET / CHAPEAU": {
+        "code": "6505009090",
+        "aliases": ["bonnet", "chapeau", "bob"]
+      },
+      "ÉCHARPE": {
+        "code": "6117100000",
+        "aliases": ["foulard", "châle"]
+      },
+      "GANTS": {
+        "code": "6116930000",
+        "aliases": ["moufles"]
+      },
+      "CRAVATE": {
+        "code": "6215200090",
+        "aliases": ["noeud papillon"]
+      },
+      "CEINTURE EN CUIR": {
+        "code": "4203300090",
+        "aliases": ["ceinture"]
+      },
+      "CEINTURE EN TISSU": {
+        "code": "6217100090",
+        "aliases": ["ceinture"]
+      },
+      "CEINTURE EN SIMILICUIR OU PLASTIQUE": {
+        "code": "3926200000",
+        "aliases": ["ceinture"]
+      },
+      "PARAPLUIE": {
+        "code": "6601910000"
+      }
+    }
+  },
+  {
+    "categoryName": "Maroquinerie et bagages",
+    "nomenclatureCode": "4202221000",
+    "products": {
+      "SAC À MAIN": {
+        "code": "4202221000",
+        "aliases": ["pochette", "sac bandoulière", "sac femme"]
+      },
+      "SAC À DOS": {
+        "code": "4202929190",
+        "aliases": ["cartable", "eastpak", "sac de sport", "sac de voyage", "sac à dos scolaire"]
+      },
+      "PORTEFEUILLE": {
+        "code": "4202310090",
+        "aliases": ["porte-monnaie", "porte-cartes"]
+      },
+      "VALISE EN PLASTIQUE OU EN TOILE": {
+        "code": "4202125000",
+        "aliases": [
+          "valise",
+          "bagage",
+          "bagage cabine",
+          "valise cabine",
+          "valise rigide",
+          "samsonite"
+        ]
+      },
+      "VALISE EN CUIR OU EN MÉTAL": {
+        "code": "4202111090",
+        "aliases": ["valise", "bagage"]
+      }
+    }
+  },
+  {
+    "categoryName": "Lunettes",
+    "nomenclatureCode": "9004109100",
+    "products": {
+      "LUNETTES DE SOLEIL": {
+        "code": "9004109100",
+        "aliases": ["ray-ban", "lunettes ray-ban"]
+      },
+      "LUNETTES DE SOLEIL CORRECTRICES": {
+        "code": "9004101000"
+      },
+      "LUNETTES DE VUE": {
+        "code": "9004901000",
+        "aliases": ["lunettes correctrices", "lunettes de lecture"]
+      }
+    }
+  },
+  {
+    "categoryName": "Montres et bijoux",
+    "nomenclatureCode": "9102110000",
+    "products": {
+      "MONTRE": {
+        "code": "9102110000",
+        "aliases": ["casio", "seiko", "montre homme", "montre femme"]
+      },
+      "BIJOU EN OR": {
+        "code": "7113190000",
+        "aliases": [
+          "bague en or",
+          "collier en or",
+          "bracelet en or",
+          "alliance",
+          "boucles d'oreilles en or",
+          "chaîne en or",
+          "bague",
+          "collier",
+          "bracelet",
+          "bijou",
+          "boucles d'oreilles"
+        ]
+      },
+      "BIJOU EN ARGENT": {
+        "code": "7113110000",
+        "aliases": [
+          "bague en argent",
+          "collier en argent",
+          "bracelet en argent",
+          "pandora",
+          "bague",
+          "collier",
+          "bracelet",
+          "bijou",
+          "boucles d'oreilles"
+        ]
+      },
+      "BIJOU FANTAISIE": {
+        "code": "7117190090",
+        "aliases": [
+          "bague fantaisie",
+          "collier fantaisie",
+          "bague",
+          "collier",
+          "bracelet",
+          "bijou",
+          "boucles d'oreilles"
+        ]
+      }
+    }
+  },
+  {
+    "categoryName": "Sièges",
+    "nomenclatureCode": "9401610000",
+    "products": {
+      "CANAPÉ": {
+        "code": "9401610000",
+        "aliases": [
+          "fauteuil",
+          "sofa",
+          "canapé d'angle",
+          "canapé-lit",
+          "clic-clac",
+          "canapé convertible",
+          "pouf"
+        ]
+      },
+      "CHAISE": {
+        "code": "9401690000",
+        "aliases": ["tabouret", "banc", "chaises"]
+      },
+      "CHAISE DE BUREAU": {
+        "code": "9401390000",
+        "aliases": ["fauteuil de bureau", "chaise gamer", "fauteuil gamer", "siège de bureau"]
+      },
+      "CHAISE HAUTE BÉBÉ": {
+        "code": "9401800000",
+        "aliases": ["transat bébé", "chaise haute"]
+      },
+      "SIÈGE AUTO": {
+        "code": "9401800000",
+        "aliases": ["siège auto bébé", "rehausseur", "cosy"]
+      }
+    }
+  },
+  {
+    "categoryName": "Literie",
+    "nomenclatureCode": "9404291000",
+    "products": {
+      "MATELAS EN MOUSSE": {
+        "code": "9404219000",
+        "aliases": ["matelas", "matelas mémoire de forme"]
+      },
+      "MATELAS EN LATEX": {
+        "code": "9404211000",
+        "aliases": ["matelas"]
+      },
+      "MATELAS À RESSORTS": {
+        "code": "9404291000",
+        "aliases": ["matelas"]
+      },
+      "SOMMIER": {
+        "code": "9404100000"
+      },
+      "COUETTE": {
+        "code": "9404409000",
+        "aliases": ["édredon", "couvre-lit"]
+      },
+      "OREILLER": {
+        "code": "9404909000",
+        "aliases": ["coussin", "traversin"]
+      },
+      "SAC DE COUCHAGE": {
+        "code": "9404300000",
+        "aliases": ["duvet"]
+      }
+    }
+  },
+  {
+    "categoryName": "Meubles",
+    "nomenclatureCode": "9403601000",
+    "products": {
+      "TABLE": {
+        "code": "9403601000",
+        "aliases": ["table basse", "table à manger", "table de salon"]
+      },
+      "MEUBLE DE SALON OU DE SÉJOUR EN BOIS": {
+        "code": "9403601000",
+        "aliases": [
+          "meuble",
+          "meuble tv",
+          "étagère",
+          "bibliothèque",
+          "buffet",
+          "étagère en bois",
+          "vaisselier"
+        ]
+      },
+      "MEUBLE DE CHAMBRE EN BOIS": {
+        "code": "9403500000",
+        "aliases": [
+          "meuble",
+          "armoire",
+          "commode",
+          "table de chevet",
+          "dressing",
+          "lit bébé",
+          "lit en bois",
+          "lit"
+        ]
+      },
+      "LIT EN MÉTAL": {
+        "code": "9403202000",
+        "aliases": ["lit", "lit superposé"]
+      },
+      "BUREAU": {
+        "code": "9403301100",
+        "aliases": ["table de bureau", "bureau en bois"]
+      },
+      "MEUBLE DE CUISINE": {
+        "code": "9403401090",
+        "aliases": ["meuble", "élément de cuisine"]
+      },
+      "MEUBLE EN PLASTIQUE": {
+        "code": "9403700000",
+        "aliases": ["meuble", "salon de jardin", "table de jardin"]
+      }
+    }
+  },
+  {
+    "categoryName": "Luminaires et ampoules",
+    "nomenclatureCode": "9405219090",
+    "products": {
+      "LAMPE": {
+        "code": "9405219090",
+        "aliases": ["lampe de chevet", "lampadaire", "lampe de bureau", "lampe led"]
+      },
+      "PLAFONNIER / LUSTRE": {
+        "code": "9405119090",
+        "aliases": ["lustre", "suspension", "plafonnier", "applique", "luminaire"]
+      },
+      "GUIRLANDE LUMINEUSE": {
+        "code": "9405310000",
+        "aliases": ["guirlande", "guirlande led"]
+      },
+      "AMPOULE LED": {
+        "code": "8539520000",
+        "aliases": ["ampoule", "ampoule connectée"]
+      },
+      "AMPOULE HALOGÈNE": {
+        "code": "8539219890",
+        "aliases": ["ampoule"]
+      }
+    }
+  },
+  {
+    "categoryName": "Textile de maison",
+    "nomenclatureCode": "6302310000",
+    "products": {
+      "TAPIS": {
+        "code": "5702420000",
+        "aliases": ["tapis de salon", "tapis berbère", "moquette", "descente de lit"]
+      },
+      "RIDEAUX": {
+        "code": "6303929090",
+        "aliases": ["rideau", "voilage", "store"]
+      },
+      "LINGE DE LIT EN COTON": {
+        "code": "6302310000",
+        "aliases": [
+          "drap",
+          "draps",
+          "housse de couette",
+          "taie d'oreiller",
+          "parure de lit",
+          "drap housse"
+        ]
+      },
+      "LINGE DE LIT EN POLYESTER UNI": {
+        "code": "6302329000",
+        "aliases": [
+          "drap",
+          "draps",
+          "housse de couette",
+          "taie d'oreiller",
+          "parure de lit",
+          "drap housse"
+        ]
+      },
+      "SERVIETTE DE BAIN": {
+        "code": "6302600090",
+        "aliases": ["drap de bain", "serviette de toilette", "serviette de plage", "torchon éponge"]
+      },
+      "NAPPE": {
+        "code": "6302539000"
+      },
+      "COUVERTURE": {
+        "code": "6301409099",
+        "aliases": ["plaid"]
+      }
+    }
+  },
+  {
+    "categoryName": "Cuisine et décoration",
+    "nomenclatureCode": "7323930090",
+    "products": {
+      "VAISSELLE EN PORCELAINE": {
+        "code": "6911100090",
+        "aliases": [
+          "assiette",
+          "assiettes",
+          "bol",
+          "tasse",
+          "mug",
+          "vaisselle",
+          "service de table",
+          "assiette en porcelaine",
+          "tasse en porcelaine"
+        ]
+      },
+      "VAISSELLE EN FAÏENCE OU EN GRÈS": {
+        "code": "6912002510",
+        "aliases": [
+          "assiette",
+          "assiettes",
+          "bol",
+          "tasse",
+          "mug",
+          "vaisselle",
+          "service de table",
+          "vaisselle en céramique",
+          "assiette en faïence",
+          "assiette en grès",
+          "tasse en grès"
+        ]
+      },
+      "VAISSELLE OU BOÎTE EN PLASTIQUE": {
+        "code": "3924100090",
+        "aliases": ["tupperware", "boîte de conservation", "assiette en plastique", "lunch box"]
+      },
+      "VERRE À BOIRE": {
+        "code": "7013379900",
+        "aliases": ["verres", "verre à eau", "verre à vin"]
+      },
+      "VERRE À BOIRE EN VERRE TREMPÉ": {
+        "code": "7013371000",
+        "aliases": ["verres", "duralex"]
+      },
+      "CASSEROLE OU POÊLE EN INOX, ACIER OU FONTE": {
+        "code": "7323930090",
+        "aliases": [
+          "casserole",
+          "poêle",
+          "marmite",
+          "faitout",
+          "cocotte",
+          "batterie de cuisine",
+          "poêle à frire"
+        ]
+      },
+      "CASSEROLE OU POÊLE EN ALUMINIUM": {
+        "code": "7615103000",
+        "aliases": [
+          "casserole",
+          "poêle",
+          "marmite",
+          "faitout",
+          "batterie de cuisine",
+          "tefal",
+          "poêle à frire",
+          "poêle antiadhésive"
+        ]
+      },
+      "COUTEAU DE CUISINE": {
+        "code": "8211920000",
+        "aliases": ["couteau", "couteau japonais"]
+      },
+      "COUVERTS": {
+        "code": "8215201000",
+        "aliases": ["fourchette", "cuillère", "ménagère"]
+      },
+      "GOURDE / BOUTEILLE ISOTHERME": {
+        "code": "9617000000",
+        "aliases": ["thermos", "gourde", "stanley"]
+      },
+      "MIROIR ENCADRÉ": {
+        "code": "7009920000",
+        "aliases": ["miroir"]
+      },
+      "MIROIR SANS CADRE": {
+        "code": "7009910090",
+        "aliases": ["miroir"]
+      },
+      "CADRE PHOTO": {
+        "code": "4414900000",
+        "aliases": ["cadre"]
+      },
+      "BOUGIE": {
+        "code": "3406000000",
+        "aliases": ["bougie parfumée", "yankee candle"]
+      },
+      "HORLOGE MURALE": {
+        "code": "9105210000",
+        "aliases": ["horloge", "pendule"]
+      },
+      "RÉVEIL": {
+        "code": "9105110000",
+        "aliases": ["radio-réveil"]
+      }
+    }
+  },
+  {
+    "categoryName": "Gros électroménager",
+    "nomenclatureCode": "8450111100",
+    "products": {
+      "LAVE-LINGE": {
+        "code": "8450111100",
+        "aliases": ["machine à laver", "lave-linge séchant"]
+      },
+      "SÈCHE-LINGE": {
+        "code": "8451210000"
+      },
+      "LAVE-VAISSELLE": {
+        "code": "8422110000"
+      },
+      "RÉFRIGÉRATEUR": {
+        "code": "8418108099",
+        "aliases": ["frigo", "frigidaire", "réfrigérateur congélateur", "mini frigo"]
+      },
+      "CONGÉLATEUR": {
+        "code": "8418302099"
+      },
+      "CLIMATISEUR SPLIT": {
+        "code": "8415109010",
+        "aliases": [
+          "climatiseur",
+          "clim",
+          "climatisation",
+          "clim réversible",
+          "climatiseur réversible"
+        ]
+      },
+      "CLIMATISEUR MONOBLOC OU MOBILE": {
+        "code": "8415820091",
+        "aliases": ["climatiseur", "clim", "climatisation", "climatiseur mobile"]
+      },
+      "FOUR": {
+        "code": "8516608000",
+        "aliases": ["four encastrable", "four électrique"]
+      },
+      "PLAQUE DE CUISSON": {
+        "code": "8516605000",
+        "aliases": ["plaque à induction", "plaque vitrocéramique"]
+      },
+      "CUISINIÈRE": {
+        "code": "8516601000",
+        "aliases": ["cuisinière électrique"]
+      },
+      "GAZINIÈRE": {
+        "code": "7321111000",
+        "aliases": ["cuisinière à gaz", "cuisinière"]
+      },
+      "HOTTE": {
+        "code": "8414600000",
+        "aliases": ["hotte aspirante"]
+      },
+      "CHAUFFE-EAU ÉLECTRIQUE": {
+        "code": "8516108090",
+        "aliases": ["chauffe-eau", "ballon d'eau chaude", "cumulus"]
+      },
+      "RADIATEUR ÉLECTRIQUE": {
+        "code": "8516295000",
+        "aliases": ["radiateur", "chauffage", "convecteur"]
+      }
+    }
+  },
+  {
+    "categoryName": "Petit électroménager",
+    "nomenclatureCode": "8516710000",
+    "products": {
+      "ASPIRATEUR": {
+        "code": "8508110000",
+        "aliases": ["aspirateur robot", "robot aspirateur", "dyson", "aspirateur balai", "roomba"]
+      },
+      "VENTILATEUR": {
+        "code": "8414510090",
+        "aliases": ["ventilateur de plafond", "brasseur d'air"]
+      },
+      "CAFETIÈRE": {
+        "code": "8516710000",
+        "aliases": ["machine à café", "nespresso", "expresso", "senseo", "dolce gusto"]
+      },
+      "BOUILLOIRE": {
+        "code": "8516797090"
+      },
+      "GRILLE-PAIN": {
+        "code": "8516720000",
+        "aliases": ["toaster"]
+      },
+      "MICRO-ONDES": {
+        "code": "8516500000",
+        "aliases": ["four micro-ondes"]
+      },
+      "FRITEUSE": {
+        "code": "8516792000",
+        "aliases": ["air fryer", "airfryer", "friteuse sans huile"]
+      },
+      "BARBECUE ÉLECTRIQUE / PLANCHA": {
+        "code": "8516607000",
+        "aliases": ["plancha", "grill", "appareil à raclette", "barbecue"]
+      },
+      "BARBECUE": {
+        "code": "7321190000",
+        "aliases": ["barbecue à charbon", "barbecue à gaz", "weber"]
+      },
+      "ROBOT DE CUISINE": {
+        "code": "8509400000",
+        "aliases": [
+          "thermomix",
+          "blender",
+          "mixeur",
+          "robot pâtissier",
+          "kitchenaid",
+          "extracteur de jus",
+          "robot multifonction",
+          "cookeo"
+        ]
+      },
+      "FER À REPASSER": {
+        "code": "8516400000",
+        "aliases": ["centrale vapeur", "défroisseur"]
+      },
+      "MACHINE À COUDRE": {
+        "code": "8452101100",
+        "aliases": ["surjeteuse"]
+      },
+      "BALANCE DE CUISINE": {
+        "code": "8423101000",
+        "aliases": ["balance"]
+      },
+      "PÈSE-PERSONNE": {
+        "code": "8423109000",
+        "aliases": ["balance", "balance connectée"]
+      }
+    }
+  },
+  {
+    "categoryName": "Coiffure et rasage électriques",
+    "nomenclatureCode": "8516310000",
+    "products": {
+      "SÈCHE-CHEVEUX": {
+        "code": "8516310000",
+        "aliases": ["dyson supersonic"]
+      },
+      "LISSEUR / FER À BOUCLER": {
+        "code": "8516320000",
+        "aliases": ["lisseur", "fer à lisser", "fer à boucler", "steampod", "dyson airwrap"]
+      },
+      "RASOIR ÉLECTRIQUE": {
+        "code": "8510100000",
+        "aliases": ["rasoir"]
+      },
+      "TONDEUSE À CHEVEUX OU À BARBE": {
+        "code": "8510200000",
+        "aliases": ["tondeuse", "tondeuse à barbe", "tondeuse à cheveux"]
+      },
+      "ÉPILATEUR": {
+        "code": "8510300000",
+        "aliases": ["épilateur électrique"]
+      },
+      "BROSSE À DENTS ÉLECTRIQUE": {
+        "code": "8509800000",
+        "aliases": ["oral-b", "sonicare"]
+      }
+    }
+  },
+  {
+    "categoryName": "Pièces auto",
+    "nomenclatureCode": "8708309190",
+    "products": {
+      "PNEU": {
+        "code": "4011100000",
+        "aliases": ["pneu voiture", "pneumatique", "michelin"]
+      },
+      "PNEU MOTO": {
+        "code": "4011400000"
+      },
+      "PNEU VÉLO": {
+        "code": "4011500000"
+      },
+      "JANTE": {
+        "code": "8708705050",
+        "aliases": ["jantes", "jante alu", "jantes alu"]
+      },
+      "PLAQUETTES DE FREIN": {
+        "code": "8708309190",
+        "aliases": ["plaquette", "disque de frein", "étrier de frein"]
+      },
+      "AMORTISSEUR": {
+        "code": "8708803590",
+        "aliases": ["suspension voiture"]
+      },
+      "POT D'ÉCHAPPEMENT": {
+        "code": "8708923500",
+        "aliases": ["échappement", "silencieux"]
+      },
+      "PARE-CHOCS": {
+        "code": "8708109090"
+      },
+      "BATTERIE DE VOITURE": {
+        "code": "8507102090",
+        "aliases": ["batterie", "batterie auto", "batterie moto"]
+      },
+      "FILTRE À HUILE": {
+        "code": "8421230090",
+        "aliases": ["filtre à carburant", "filtre à gasoil"]
+      },
+      "FILTRE À AIR": {
+        "code": "8421310090"
+      },
+      "BOUGIE D'ALLUMAGE": {
+        "code": "8511100090"
+      },
+      "HUILE MOTEUR": {
+        "code": "2710198190",
+        "aliases": ["huile de moteur", "castrol"]
+      },
+      "ESSUIE-GLACE": {
+        "code": "8512400090",
+        "aliases": ["balais d'essuie-glace"]
+      },
+      "PHARE DE VOITURE": {
+        "code": "8512200090",
+        "aliases": ["phare", "feu arrière"]
+      },
+      "RÉTROVISEUR": {
+        "code": "7009100090"
+      },
+      "AUTORADIO": {
+        "code": "8527213000",
+        "aliases": ["poste voiture"]
+      },
+      "GPS": {
+        "code": "8526912000",
+        "aliases": ["tomtom", "gps voiture"]
+      }
+    }
+  },
+  {
+    "categoryName": "Deux-roues",
+    "nomenclatureCode": "8711201000",
+    "products": {
+      "CASQUE DE MOTO": {
+        "code": "6506101000",
+        "aliases": ["casque de vélo", "casque de scooter", "casque intégral"]
+      },
+      "SCOOTER 50 CM³": {
+        "code": "8711100000",
+        "aliases": ["scooter", "cyclomoteur", "mobylette"]
+      },
+      "SCOOTER DE PLUS DE 50 CM³": {
+        "code": "8711201000",
+        "aliases": ["scooter", "scooter 125", "maxi scooter"]
+      },
+      "MOTO JUSQU'À 125 CM³": {
+        "code": "8711209200",
+        "aliases": ["moto", "moto 125"]
+      },
+      "MOTO DE 250 À 500 CM³": {
+        "code": "8711309000",
+        "aliases": ["moto"]
+      },
+      "MOTO DE 500 À 800 CM³": {
+        "code": "8711400000",
+        "aliases": ["moto"]
+      },
+      "MOTO DE PLUS DE 800 CM³": {
+        "code": "8711500000",
+        "aliases": ["moto", "harley davidson"]
+      },
+      "TROTTINETTE ÉLECTRIQUE": {
+        "code": "8711609090",
+        "aliases": ["trottinette"]
+      },
+      "SCOOTER ÉLECTRIQUE": {
+        "code": "8711609090",
+        "aliases": ["moto électrique"]
+      },
+      "VÉLO ÉLECTRIQUE": {
+        "code": "8711601000",
+        "aliases": ["vae"]
+      },
+      "VÉLO": {
+        "code": "8712003090",
+        "aliases": ["vtt", "vélo de route", "bicyclette", "bmx", "vélo enfant"]
+      }
+    }
+  },
+  {
+    "categoryName": "Sport",
+    "nomenclatureCode": "9506919000",
+    "products": {
+      "TAPIS DE COURSE": {
+        "code": "9506911000",
+        "aliases": ["vélo d'appartement", "rameur", "vélo elliptique"]
+      },
+      "HALTÈRES": {
+        "code": "9506919000",
+        "aliases": ["haltère", "musculation", "kettlebell", "banc de musculation", "tapis de yoga"]
+      },
+      "TRAMPOLINE": {
+        "code": "9506919000"
+      },
+      "BALLON": {
+        "code": "9506620000",
+        "aliases": ["ballon de foot", "ballon de basket", "ballon de rugby"]
+      },
+      "RAQUETTE": {
+        "code": "9506510000",
+        "aliases": ["raquette de tennis"]
+      },
+      "SKATEBOARD": {
+        "code": "9506999000",
+        "aliases": ["skate"]
+      },
+      "PISCINE GONFLABLE": {
+        "code": "9506999000",
+        "aliases": ["piscine", "piscine hors sol"]
+      },
+      "PLANCHE DE SURF OU PADDLE": {
+        "code": "9506290000",
+        "aliases": ["surf", "paddle", "palmes", "kitesurf"]
+      },
+      "TENTE": {
+        "code": "6306220000",
+        "aliases": ["tente de camping", "tente quechua"]
+      },
+      "CANNE À PÊCHE": {
+        "code": "9507100000"
+      },
+      "MOULINET DE PÊCHE": {
+        "code": "9507300000",
+        "aliases": ["moulinet"]
+      }
+    }
+  },
+  {
+    "categoryName": "Musique",
+    "nomenclatureCode": "9202903000",
+    "products": {
+      "GUITARE": {
+        "code": "9202903000",
+        "aliases": ["guitare acoustique", "guitare classique", "ukulélé"]
+      },
+      "GUITARE ÉLECTRIQUE": {
+        "code": "9207901000",
+        "aliases": ["guitare basse"]
+      },
+      "VIOLON": {
+        "code": "9202101000"
+      },
+      "PIANO NUMÉRIQUE": {
+        "code": "9207103000",
+        "aliases": ["piano"]
+      },
+      "SYNTHÉTISEUR": {
+        "code": "9207105000",
+        "aliases": ["clavier maître"]
+      },
+      "BATTERIE (INSTRUMENT)": {
+        "code": "9206000000",
+        "aliases": ["batterie", "percussions", "djembé", "tambour"]
+      }
+    }
+  },
+  {
+    "categoryName": "Jeux et jouets",
+    "nomenclatureCode": "9503007500",
+    "products": {
+      "JOUET": {
+        "code": "9503007500",
+        "aliases": ["jouets", "petite voiture", "voiture télécommandée"]
+      },
+      "JEU DE CONSTRUCTION": {
+        "code": "9503003500",
+        "aliases": ["lego", "playmobil", "duplo"]
+      },
+      "POUPÉE": {
+        "code": "9503002190",
+        "aliases": ["barbie", "poupon"]
+      },
+      "PELUCHE": {
+        "code": "9503004100",
+        "aliases": ["doudou", "nounours"]
+      },
+      "PUZZLE": {
+        "code": "9503006900"
+      },
+      "TROTTINETTE ENFANT": {
+        "code": "9503001000",
+        "aliases": ["trottinette", "tricycle", "draisienne"]
+      },
+      "JEU DE SOCIÉTÉ": {
+        "code": "9504908000",
+        "aliases": ["jeu de plateau", "monopoly"]
+      },
+      "JEU DE CARTES": {
+        "code": "9504400000",
+        "aliases": ["cartes à jouer"]
+      }
+    }
+  },
+  {
+    "categoryName": "Livres et papeterie",
+    "nomenclatureCode": "4901990000",
+    "products": {
+      "LIVRE": {
+        "code": "4901990000",
+        "aliases": ["roman", "bande dessinée", "manga", "bd"]
+      },
+      "CAHIER": {
+        "code": "4820200000"
+      },
+      "STYLO": {
+        "code": "9608109900",
+        "aliases": ["stylo bille"]
+      }
+    }
+  },
+  {
+    "categoryName": "Beauté et parfums",
+    "nomenclatureCode": "3304990000",
+    "products": {
+      "PARFUM": {
+        "code": "3303001000",
+        "aliases": ["eau de parfum", "eau de toilette", "eau de cologne"]
+      },
+      "CRÈME POUR LE VISAGE OU LE CORPS": {
+        "code": "3304990000",
+        "aliases": [
+          "crème visage",
+          "crème hydratante",
+          "crème solaire",
+          "sérum visage",
+          "lait corporel",
+          "crème"
+        ]
+      },
+      "MAQUILLAGE": {
+        "code": "3304990000",
+        "aliases": ["fond de teint", "rouge à lèvres", "mascara", "palette de maquillage", "gloss"]
+      },
+      "VERNIS À ONGLES": {
+        "code": "3304300000",
+        "aliases": ["vernis", "faux ongles"]
+      },
+      "PERRUQUE": {
+        "code": "6704110000",
+        "aliases": ["tissage", "extensions", "mèches", "extensions de cheveux", "lace wig"]
+      }
+    }
+  },
+  {
+    "categoryName": "Hygiène",
+    "nomenclatureCode": "3305100000",
+    "products": {
+      "SHAMPOING": {
+        "code": "3305100000",
+        "aliases": ["shampooing"]
+      },
+      "APRÈS-SHAMPOING / SOIN CAPILLAIRE": {
+        "code": "3305900000",
+        "aliases": [
+          "masque cheveux",
+          "gel cheveux",
+          "coloration",
+          "huile cheveux",
+          "après-shampoing"
+        ]
+      },
+      "GEL DOUCHE": {
+        "code": "3401300000"
+      },
+      "SAVON": {
+        "code": "3401110000",
+        "aliases": ["savon de marseille"]
+      },
+      "DÉODORANT": {
+        "code": "3307200000"
+      },
+      "DENTIFRICE": {
+        "code": "3306100000"
+      },
+      "BROSSE À DENTS": {
+        "code": "9603210000"
+      },
+      "COUCHES": {
+        "code": "9619008100",
+        "aliases": ["couche bébé", "pampers", "couches bébé"]
+      },
+      "SERVIETTES HYGIÉNIQUES": {
+        "code": "9619007100",
+        "aliases": ["protège-slip"]
+      },
+      "TAMPONS HYGIÉNIQUES": {
+        "code": "9619007500",
+        "aliases": ["tampon"]
+      },
+      "LESSIVE": {
+        "code": "3402509000",
+        "aliases": ["produit vaisselle", "liquide vaisselle"]
+      }
+    }
+  },
+  {
+    "categoryName": "Puériculture",
+    "nomenclatureCode": "8715001000",
+    "products": {
+      "POUSSETTE": {
+        "code": "8715001000",
+        "aliases": ["landau", "yoyo"]
+      },
+      "BIBERON": {
+        "code": "3924900090",
+        "aliases": ["biberon en plastique"]
+      }
+    }
+  },
+  {
+    "categoryName": "Bricolage et jardin",
+    "nomenclatureCode": "8467211000",
+    "products": {
+      "PERCEUSE / VISSEUSE": {
+        "code": "8467211000",
+        "aliases": ["perceuse", "visseuse", "perceuse visseuse", "perforateur", "makita"]
+      },
+      "SCIE CIRCULAIRE": {
+        "code": "8467223000",
+        "aliases": ["scie"]
+      },
+      "SCIE SAUTEUSE": {
+        "code": "8467229000",
+        "aliases": ["scie"]
+      },
+      "TRONÇONNEUSE": {
+        "code": "8467810000",
+        "aliases": ["tronçonneuse thermique", "stihl"]
+      },
+      "MEULEUSE": {
+        "code": "8467295100",
+        "aliases": ["disqueuse"]
+      },
+      "PONCEUSE": {
+        "code": "8467295300"
+      },
+      "TONDEUSE À GAZON": {
+        "code": "8433115900",
+        "aliases": ["tondeuse", "tondeuse thermique"]
+      },
+      "ROBOT TONDEUSE": {
+        "code": "8433111010",
+        "aliases": ["tondeuse"]
+      },
+      "DÉBROUSSAILLEUSE": {
+        "code": "8467890000",
+        "aliases": ["coupe-bordure"]
+      },
+      "TAILLE-HAIE": {
+        "code": "8467298000"
+      },
+      "NETTOYEUR HAUTE PRESSION": {
+        "code": "8424300800",
+        "aliases": ["karcher"]
+      },
+      "GROUPE ÉLECTROGÈNE": {
+        "code": "8502202090",
+        "aliases": ["générateur électrique"]
+      },
+      "PANNEAU SOLAIRE": {
+        "code": "8541430000",
+        "aliases": ["panneau photovoltaïque"]
+      },
+      "MARTEAU": {
+        "code": "8205200000",
+        "aliases": ["masse"]
+      },
+      "TOURNEVIS": {
+        "code": "8205400000"
+      },
+      "CAISSE À OUTILS GARNIE": {
+        "code": "8206000000",
+        "aliases": ["coffret à outils", "mallette à outils"]
+      },
+      "ÉCHELLE EN ALUMINIUM": {
+        "code": "7616999099",
+        "aliases": ["échelle", "escabeau"]
+      },
+      "ÉCHELLE EN ACIER": {
+        "code": "7326903000",
+        "aliases": ["échelle", "escabeau"]
+      },
+      "CADENAS": {
+        "code": "8301100000",
+        "aliases": ["antivol"]
+      },
+      "SERRURE": {
+        "code": "8301401100"
+      },
+      "ROBINET": {
+        "code": "8481801190",
+        "aliases": ["mitigeur", "robinetterie"]
+      },
+      "CARRELAGE": {
+        "code": "6907210000",
+        "aliases": ["carreaux"]
+      },
+      "PEINTURE À L'EAU": {
+        "code": "3209100000",
+        "aliases": ["peinture", "peinture murale", "peinture acrylique"]
+      }
+    }
+  },
+  {
+    "categoryName": "Alimentation",
+    "nomenclatureCode": "0901210000",
+    "products": {
+      "CAFÉ TORRÉFIÉ": {
+        "code": "0901210000",
+        "aliases": ["café", "café en grains", "café moulu", "dosettes de café", "capsules de café"]
+      },
+      "CAFÉ VERT (NON TORRÉFIÉ)": {
+        "code": "0901110000"
+      },
+      "THÉ VERT": {
+        "code": "0902100000",
+        "aliases": ["thé"]
+      },
+      "THÉ NOIR": {
+        "code": "0902300000",
+        "aliases": ["thé"]
+      },
+      "CHOCOLAT EN TABLETTE": {
+        "code": "1806329000",
+        "aliases": ["chocolat", "tablette de chocolat"]
+      },
+      "BONBONS AU CHOCOLAT": {
+        "code": "1806901900",
+        "aliases": ["chocolat", "chocolats", "boîte de chocolats", "ferrero rocher"]
+      },
+      "PÂTE À TARTINER": {
+        "code": "1806906099",
+        "aliases": ["nutella"]
+      },
+      "PÂTES": {
+        "code": "1902191090",
+        "aliases": ["spaghetti", "macaroni"]
+      },
+      "MIEL": {
+        "code": "0409000090"
+      },
+      "COMPLÉMENT ALIMENTAIRE SANS SUCRE NI AMIDON (GÉLULES)": {
+        "code": "2106909285",
+        "aliases": ["complément alimentaire", "vitamines"]
+      },
+      "COMPLÉMENT ALIMENTAIRE SUCRÉ (POUDRE, GOMMES)": {
+        "code": "2106909849",
+        "aliases": ["complément alimentaire", "vitamines", "whey", "protéine en poudre"]
+      },
+      "CROQUETTES POUR ANIMAUX": {
+        "code": "2309103100",
+        "aliases": [
+          "croquettes chien",
+          "croquettes chat",
+          "pâtée pour chat",
+          "nourriture pour chien"
+        ]
+      }
     }
   }
 ]

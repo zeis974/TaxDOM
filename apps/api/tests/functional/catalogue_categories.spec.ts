@@ -1,4 +1,5 @@
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import {
@@ -38,7 +39,9 @@ async function seedCatalogue() {
 test.group("Catalogue categories", (group) => {
   group.each.setup(() => truncateDatabase())
 
-  test("reuses a category whatever its casing", async ({ assert }) => {
+  test("reuses categories and products whatever their casing, and creates the missing ones", async ({
+    assert,
+  }) => {
     await seedCatalogue()
     await db.insert(customsNomenclatures).values({
       code: BOARD,
@@ -52,17 +55,32 @@ test.group("Catalogue categories", (group) => {
     const entry = {
       categoryName: "Téléphonie",
       nomenclatureCode: BOARD,
-      products: { "CARTE MÈRE": BOARD },
+      products: { "Carte mère": { code: BOARD, aliases: ["motherboard"] }, RAM: { code: BOARD } },
     }
 
-    await service.apply([entry])
-    const result = await service.apply([entry])
+    const first = await service.apply([entry])
+    const second = await service.apply([entry])
 
-    assert.isEmpty(result.categoriesCreated)
+    assert.deepEqual(first, { categoriesCreated: [], productsCreated: 1, productsUpdated: 1 })
+    assert.deepEqual(second, { categoriesCreated: [], productsCreated: 0, productsUpdated: 2 })
     const rows = await db.select().from(categories)
     assert.deepEqual(
       rows.map((row) => row.categoryName),
       ["TÉLÉPHONIE"],
+    )
+    const board = await db.query.products.findFirst({
+      where: eq(products.productName, "CARTE MÈRE"),
+    })
+    assert.deepEqual(board?.aliases, ["motherboard"])
+  })
+
+  test("refuses a code that cannot be declared", async ({ assert }) => {
+    await assert.rejects(
+      () =>
+        new CatalogueCategoriesService(db).apply([
+          { categoryName: "Audio", nomenclatureCode: BOARD, products: {} },
+        ]),
+      /non déclarables : 8473302000/,
     )
   })
 
