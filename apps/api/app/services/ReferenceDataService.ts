@@ -10,9 +10,15 @@ import {
   customsDutyRates,
   customsNomenclatures,
   origins,
+  products,
+  taxes,
   territories,
   transporters,
 } from "#database/schema"
+import {
+  CatalogueCategoriesService,
+  type CatalogueCategory,
+} from "#services/CatalogueCategoriesService"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -21,6 +27,8 @@ type DB = NodePgDatabase<typeof schema>
 const TABLES = [
   { table: origins, orderBy: 'origin_name collate "C"' },
   { table: territories, orderBy: 'territory_name collate "C"' },
+  // Placeholder rates of the categories, only read for a product without customs code
+  { table: taxes, orderBy: "tax_id" },
   { table: transporters, orderBy: 'transporter_name collate "C", transporter_id' },
   { table: customsNomenclatures, orderBy: 'code collate "C"' },
   { table: customsDutyRates, orderBy: 'measure_id collate "C", territory collate "C"' },
@@ -64,11 +72,11 @@ export class ReferenceDataService {
   }
 
   /**
-   * Fills the empty tables and leaves the others alone: once the app runs, the dashboard is
-   * where data changes. Returns the rows inserted by table, null when skipped.
+   * Fills the empty tables, catalogue included, and leaves the others alone: once the app runs,
+   * the dashboard is where data changes. Returns the rows inserted by table, null when skipped.
    */
-  async seed(): Promise<Record<string, number | null>> {
-    return this.db.transaction(async (tx) => {
+  async seed(catalogue?: CatalogueCategory[]): Promise<Record<string, number | null>> {
+    const filled = await this.db.transaction(async (tx) => {
       const counts: Record<string, number | null> = {}
       for (const { table } of TABLES) {
         const name = getTableName(table)
@@ -89,6 +97,11 @@ export class ReferenceDataService {
       }
       return counts
     })
+
+    if ((await this.db.$count(products)) > 0) return { ...filled, products: null }
+    const service = new CatalogueCategoriesService(this.db)
+    const { productsCreated } = await service.apply(catalogue ?? service.readSeed())
+    return { ...filled, products: productsCreated }
   }
 
   private fileOf(table: string): string {

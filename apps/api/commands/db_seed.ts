@@ -7,7 +7,7 @@ import { ReferenceDataService } from "#services/ReferenceDataService"
 export default class DbSeed extends BaseCommand {
   static commandName = "db:seed"
   static description =
-    "Remplit les tables vides : provenances, DOM, transporteurs, nomenclature, taux"
+    "Remplit les tables vides : provenances, DOM, transporteurs, nomenclature, taux, catalogue"
 
   // The booted app provides the Redis client holding the cached rates
   static options: CommandOptions = { startApp: true }

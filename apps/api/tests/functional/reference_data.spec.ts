@@ -6,19 +6,21 @@ import app from "@adonisjs/core/services/app"
 import { test } from "@japa/runner"
 
 import { db } from "#config/database"
-import { customsDutyRates, customsNomenclatures, origins } from "#database/schema"
+import { customsDutyRates, customsNomenclatures, origins, products } from "#database/schema"
 import { ReferenceDataService } from "#services/ReferenceDataService"
 import { truncateDatabase } from "#tests/helpers/database"
 
 test.group("Reference data", (group) => {
   group.each.setup(() => truncateDatabase())
 
-  test("the committed files fill an empty database", async ({ assert }) => {
+  test("the committed files fill an empty database, catalogue included", async ({ assert }) => {
     const filled = await new ReferenceDataService(db).seed()
 
     assert.isAbove(filled.customs_duty_rates ?? 0, 100_000)
     assert.equal(await db.$count(customsDutyRates), filled.customs_duty_rates)
     assert.equal(await db.$count(customsNomenclatures), filled.customs_nomenclatures)
+    assert.isAbove(await db.$count(products), 0)
+    assert.equal(await db.$count(products), filled.products)
   }).timeout(60_000)
 
   test("a table that already holds rows is left alone", async ({ assert }) => {
@@ -39,7 +41,8 @@ test.group("Reference data", (group) => {
     const service = new ReferenceDataService(db, directory)
     await service.export()
 
-    for (const table of Object.keys(seeded)) {
+    // The catalogue has its own file, which an export does not write
+    for (const table of Object.keys(seeded).filter((name) => name !== "products")) {
       const file = `${table}.jsonl.gz`
       const exported = gunzipSync(readFileSync(join(directory, file)))
       // Not `deepEqual`: a failure would print more than 100,000 lines
@@ -58,7 +61,7 @@ test.group("Reference data", (group) => {
 
     await assert.rejects(
       () => new ReferenceDataService(db, directory).export(),
-      /territories, transporters, customs_nomenclatures, customs_duty_rates/,
+      /territories, taxes, transporters, customs_nomenclatures, customs_duty_rates/,
     )
 
     assert.deepEqual(readdirSync(directory), ["origins.jsonl.gz"])
