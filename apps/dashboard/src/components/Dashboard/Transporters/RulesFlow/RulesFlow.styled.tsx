@@ -282,6 +282,8 @@ export const FlowErrorState = styled("div", {
 export const PageBody = styled("main", {
   base: {
     flex: "1",
+    display: "flex",
+    minHeight: "0",
     overflow: "hidden",
   },
 })

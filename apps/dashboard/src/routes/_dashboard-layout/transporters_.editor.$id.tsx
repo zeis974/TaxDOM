@@ -5,7 +5,9 @@ import RulesFlowEditor from "@/components/Dashboard/Transporters/RulesFlow/Rules
 import { FlowEditorSkeleton } from "@/components/Dashboard/Transporters/RulesFlow/Skeletons"
 import { api, client } from "@/lib/api"
 
-export const Route = createFileRoute("/_dashboard-layout/transporters/editor/$id")({
+export const Route = createFileRoute("/_dashboard-layout/transporters_/editor/$id")({
+  // The canvas reads the document: only its data is loaded on the server
+  ssr: "data-only",
   pendingComponent: FlowEditorSkeleton,
   pendingMs: 0,
   loader: async ({ context, params }) => {
