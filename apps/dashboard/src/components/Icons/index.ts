@@ -5,16 +5,10 @@ import {
   OriginsIcon,
   ProductsIcon,
   TerritoriesIcon,
-  TransporterIcon,
 } from "@taxdom/ui/icons"
 
 export { CustomsTreeIcon } from "./CustomsTreeIcon"
-export {
-  CategoriesIcon,
-  HomeIcon,
-  LogoutIcon,
-  OriginsIcon,
-  ProductsIcon,
-  TerritoriesIcon,
-  TransporterIcon,
-}
+export { MenuIcon } from "./MenuIcon"
+export { SidebarIcon } from "./SidebarIcon"
+export { TransporterIcon } from "./TransporterIcon"
+export { CategoriesIcon, HomeIcon, LogoutIcon, OriginsIcon, ProductsIcon, TerritoriesIcon }
