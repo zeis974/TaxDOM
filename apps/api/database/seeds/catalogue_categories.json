@@ -221,7 +221,7 @@
       },
       "MICROPHONE": {
         "code": "8518100090",
-        "aliases": ["micro", "microphone"]
+        "aliases": ["micro"]
       },
       "ENCEINTE / HAUT-PARLEUR": {
         "code": "8518220090",
