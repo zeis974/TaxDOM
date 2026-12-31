@@ -1,6 +1,6 @@
 # Catalogue : ce qu'il reste à relire
 
-Le catalogue compte 294 produits, dans `apps/api/database/seeds/catalogue_categories.json`. Chaque
+Le catalogue compte 297 produits, dans `apps/api/database/seeds/catalogue_categories.json`. Chaque
 code existe dans la nomenclature et a un taux RITA dans les 5 DOM. Les codes ont été choisis par un
 agent : personne ne les a encore relus. Quand un produit existe en plusieurs matières au même taux,
 un seul code le représente.

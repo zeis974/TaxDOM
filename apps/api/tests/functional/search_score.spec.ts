@@ -50,6 +50,11 @@ test.group("Search score", (group) => {
     .with([
       { query: "cuisinière", codes: ["7321111000", "8516601000"] },
       { query: "barbecue", codes: ["7321190000", "8516607000"] },
+      {
+        query: "moto",
+        codes: ["8711209200", "8711209800", "8711309000", "8711400000", "8711500000"],
+      },
+      { query: "maxi scooter", codes: ["8711201000", "8711309000", "8711400000"] },
     ])
     .run(async ({ assert }, { query, codes }) => {
       const catalogue = await seedRealCatalogue()

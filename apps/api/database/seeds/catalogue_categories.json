@@ -1198,13 +1198,25 @@
         "code": "8711100000",
         "aliases": ["scooter", "cyclomoteur", "mobylette"]
       },
-      "SCOOTER DE PLUS DE 50 CM³": {
+      "SCOOTER DE 50 À 250 CM³": {
         "code": "8711201000",
         "aliases": ["scooter", "scooter 125", "maxi scooter"]
+      },
+      "SCOOTER DE 250 À 500 CM³": {
+        "code": "8711309000",
+        "aliases": ["scooter", "maxi scooter"]
+      },
+      "SCOOTER DE 500 À 800 CM³": {
+        "code": "8711400000",
+        "aliases": ["scooter", "maxi scooter"]
       },
       "MOTO JUSQU'À 125 CM³": {
         "code": "8711209200",
         "aliases": ["moto", "moto 125"]
+      },
+      "MOTO DE 125 À 250 CM³": {
+        "code": "8711209800",
+        "aliases": ["moto"]
       },
       "MOTO DE 250 À 500 CM³": {
         "code": "8711309000",
