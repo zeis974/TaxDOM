@@ -12,13 +12,17 @@ export const Route = createFileRoute("/_dashboard-layout/transporters_/editor/$i
   ssr: "data-only",
   pendingComponent: FlowEditorSkeleton,
   pendingMs: 0,
+  // The editor copies the flow into local state on mount: a flow cached by the
+  // router would reopen as it was before the last save.
+  gcTime: 0,
   loader: async ({ context, params }) => {
     const { id } = params
 
     try {
       const [transporter, rules] = await Promise.all([
         context.queryClient.ensureQueryData(api.transporters.show.queryOptions({ params: { id } })),
-        context.queryClient.ensureQueryData(
+        // Unlike ensureQueryData, fetchQuery refetches a flow invalidated by a save.
+        context.queryClient.fetchQuery(
           api.transporterRules.show.queryOptions({ params: { transporterId: id } }),
         ),
       ])
