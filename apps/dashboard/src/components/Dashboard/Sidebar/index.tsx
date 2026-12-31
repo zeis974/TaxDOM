@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Drawer } from "vaul"
 import { MenuIcon, SidebarIcon } from "@/components/Icons"
 import IconButton from "@/components/ui/IconButton"
+import { useMediaMatch } from "@/hooks/useMediaMatch"
 import { type SidebarPart, storeClosedParts } from "@/lib/sidebar"
 import Navigation from "./Navigation"
 import { Aside, Header, Logo, MenuContent, Overlay, Panel, TopBar } from "./Sidebar.styled"
@@ -11,6 +12,9 @@ interface SidebarProps {
   user: SidebarUser
   defaultClosedParts: SidebarPart[]
 }
+
+/** From this width the sidebar takes the place of the top bar and its drawer. */
+const DESKTOP = "(width >= 1024px)"
 
 /** The menu of the user closes first: the drawer waits for the next Escape. */
 function closeUserMenuFirst(event: KeyboardEvent) {
@@ -25,6 +29,8 @@ export default function Sidebar({ user, defaultClosedParts }: SidebarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const isCollapsed = closedParts.includes("collapsed")
+  // The drawer is portalled out of the top bar: hiding the bar would leave it open
+  useMediaMatch(DESKTOP, () => setIsMenuOpen(false))
 
   const setClosed = (part: SidebarPart, isClosed: boolean) => {
     // A section also says it is open when it first shows
