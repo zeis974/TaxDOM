@@ -1,4 +1,4 @@
-import type { ParcelSimulatorResult } from "@taxdom/types"
+import type { ParcelSimulatorResult, TaxSettings } from "@taxdom/types"
 import { and, eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
@@ -8,15 +8,9 @@ import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { normalizeCountryName } from "#lib/normalize_name"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 import { pricingCode } from "#services/RitaTaxRules"
+import { TaxSettingsService } from "#services/TaxSettingsService"
 
 type DB = NodePgDatabase<typeof schema>
-
-// As of April 1, 2023, the "franchise threshold" was raised to 400 euros
-const FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS = 400
-const FRANCHISE_THRESHOLD_CUSTOMER = 22
-// Parcels sent from outside the EU keep the 45 euro gift franchise.
-// https://www.douane.gouv.fr/fiche/recevoir-un-colis-envoye-par-un-particulier
-const FRANCHISE_THRESHOLD_FROM_THIRD_COUNTRY = 45
 
 // COLISSIMO
 const COLISSIMO_CARRIER_FEE = 5
@@ -57,19 +51,19 @@ export class ParcelCalculationService {
     dutyPrice,
     isBetweenIndividuals,
     isEU,
+    settings,
     transporter,
   }: {
     dutyPrice: number
     isBetweenIndividuals: boolean
     isEU: boolean
+    settings: TaxSettings
     transporter: string
   }): "yes" | "no" | "maybe" {
-    const franchiseThreshold = isEU
-      ? FRANCHISE_THRESHOLD_BETWEEN_INDIVIDUALS
-      : FRANCHISE_THRESHOLD_FROM_THIRD_COUNTRY
+    const giftExemption = isEU ? settings.euGiftExemption : settings.nonEuGiftExemption
 
-    const privateThresholdExceeded = dutyPrice > franchiseThreshold
-    const customerThresholdExceeded = dutyPrice > FRANCHISE_THRESHOLD_CUSTOMER
+    const privateThresholdExceeded = dutyPrice > giftExemption
+    const customerThresholdExceeded = dutyPrice > settings.purchaseExemption
 
     const isPrivateApplicable = privateThresholdExceeded && isBetweenIndividuals
     const isCustomerApplicable = customerThresholdExceeded && !isBetweenIndividuals
@@ -97,6 +91,7 @@ export class ParcelCalculationService {
       dutyPrice,
       isBetweenIndividuals,
       isEU,
+      settings: await new TaxSettingsService(this.db).load(),
       transporter,
     })
 

@@ -11,6 +11,7 @@ import {
   territories,
 } from "#database/schema"
 import { truncateDatabase } from "#tests/helpers/database"
+import { seedTaxRules } from "#tests/helpers/tax_rules"
 
 function rate(
   measureType: string,
@@ -76,6 +77,7 @@ test.group("Parcel simulator", (group) => {
   group.each.setup(async () => {
     await truncateDatabase()
     await seedCatalogue()
+    await seedTaxRules()
   })
 
   test("taxes each product at its own RITA rates", async ({ client }) => {
