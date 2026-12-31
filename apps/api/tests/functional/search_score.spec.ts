@@ -76,6 +76,16 @@ test.group("Search score", (group) => {
       )
     })
 
+  test("does not answer {$self}, only part of a longer name")
+    .with(["vin", "lait", "pain", "porte", "chien", "faux ongles"])
+    .run(async ({ assert }, query) => {
+      await seedRealCatalogue()
+
+      const { product } = await new ResolveProductService().resolve(query)
+
+      assert.isUndefined(product)
+    })
+
   test("prices {query} under its own tariff heading")
     .with([
       { query: "radio-réveil", heading: "8527" },

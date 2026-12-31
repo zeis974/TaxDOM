@@ -8,7 +8,8 @@ const SEARCH_LIMIT = 10
 export const MAX_CANDIDATES = 5
 
 // A hit below the floor is noise. One is resolved without asking only when it covers the whole
-// query and is clearly ahead: each product has its own HS code, so a wrong guess shows a wrong rate.
+// query, the query covers one of its names and it is clearly ahead: each product has its own HS
+// code, so a wrong guess shows a wrong rate.
 const HIT_SCORE_FLOOR = 0.35
 const AUTO_RESOLVE_MARGIN = 0.15
 /** A product far behind the best one only shares a stray word with the query. */
@@ -77,7 +78,7 @@ export class ResolveProductService {
       best !== undefined &&
       (isExact
         ? choices.length === 1
-        : best.complete && best.score - (runnerUp?.score ?? 0) >= AUTO_RESOLVE_MARGIN)
+        : best.complete && best.whole && best.score - (runnerUp?.score ?? 0) >= AUTO_RESOLVE_MARGIN)
 
     if (isConfident) {
       logger.info("[RESOLVE] query='%s' product='%s' score=%s", query, best.productName, best.score)
