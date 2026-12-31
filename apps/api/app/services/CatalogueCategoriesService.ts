@@ -4,7 +4,7 @@ import { and, eq, inArray, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
-import { categories, customsNomenclatures, products } from "#database/schema"
+import { categories, customsNomenclatures, products, taxes } from "#database/schema"
 import { normalizeName } from "#lib/normalize_name"
 
 type DB = NodePgDatabase<typeof schema>
@@ -68,7 +68,7 @@ export class CatalogueCategoriesService {
       }
 
       // Only read for a product without customs code
-      const fallback = await tx.query.taxes.findFirst()
+      const [fallback] = await tx.select().from(taxes).orderBy(taxes.taxID).limit(1)
       if (!fallback) throw new Error("La table taxes est vide : lancez db:seed")
 
       for (const entry of entries) {
@@ -77,11 +77,24 @@ export class CatalogueCategoriesService {
           where: sql`upper(${categories.categoryName}) = ${categoryName}`,
         })
         if (!category) {
+          // It keeps the tax row of the products it takes over, when there are some
+          const [current] = await tx
+            .select({ taxID: categories.taxID })
+            .from(products)
+            .innerJoin(categories, eq(products.categoryID, categories.categoryID))
+            .where(
+              inArray(
+                sql`upper(${products.productName})`,
+                Object.keys(entry.products).map(normalizeName),
+              ),
+            )
+            .orderBy(products.productName)
+            .limit(1)
           ;[category] = await tx
             .insert(categories)
             .values({
               categoryName,
-              taxID: fallback.taxID,
+              taxID: current?.taxID ?? fallback.taxID,
               nomenclatureCode: entry.nomenclatureCode,
             })
             .returning()

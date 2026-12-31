@@ -74,6 +74,35 @@ test.group("Catalogue categories", (group) => {
     assert.deepEqual(board?.aliases, ["motherboard"])
   })
 
+  test("a new category keeps the tax row of the products it takes over", async ({ assert }) => {
+    await db.insert(taxes).values({ tva: "1", om: "1", omr: "1" })
+    const relations = await seedCatalogue()
+    await db.insert(customsNomenclatures).values({
+      code: BOARD,
+      description: "Cartes",
+      alinea: 0,
+      type: 1,
+      chapter: 84,
+      validAt: "2026-01-01",
+    })
+
+    await new CatalogueCategoriesService(db).apply([
+      {
+        categoryName: "Composants",
+        nomenclatureCode: BOARD,
+        products: { "Carte mère": { code: BOARD } },
+      },
+    ])
+
+    const current = await db.query.categories.findFirst({
+      where: eq(categories.categoryID, relations.categoryID),
+    })
+    const created = await db.query.categories.findFirst({
+      where: eq(categories.categoryName, "COMPOSANTS"),
+    })
+    assert.equal(created?.taxID, current?.taxID)
+  })
+
   test("refuses a code that cannot be declared", async ({ assert }) => {
     await assert.rejects(
       () =>
