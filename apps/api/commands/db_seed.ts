@@ -13,7 +13,9 @@ export default class DbSeed extends BaseCommand {
   static options: CommandOptions = { startApp: true }
 
   async run() {
-    const filled = await new ReferenceDataService(db).seed()
+    const filled = await new ReferenceDataService(db).seed(undefined, (warning) =>
+      this.logger.warning(warning),
+    )
     await invalidateTaxesCache()
 
     for (const [table, rows] of Object.entries(filled)) {

@@ -6,7 +6,14 @@ import app from "@adonisjs/core/services/app"
 import { test } from "@japa/runner"
 
 import { db } from "#config/database"
-import { customsDutyRates, customsNomenclatures, origins, products } from "#database/schema"
+import {
+  categories,
+  customsDutyRates,
+  customsNomenclatures,
+  origins,
+  products,
+  taxes,
+} from "#database/schema"
 import { ReferenceDataService } from "#services/ReferenceDataService"
 import { truncateDatabase } from "#tests/helpers/database"
 
@@ -30,6 +37,20 @@ test.group("Reference data", (group) => {
 
     assert.isNull(filled.origins)
     assert.equal(await db.$count(origins), 1)
+  }).timeout(60_000)
+
+  test("categories edited before any product are left alone", async ({ assert }) => {
+    const [tax] = await db.insert(taxes).values({ tva: "1", om: "1", omr: "1" }).returning()
+    await db
+      .insert(categories)
+      .values({ categoryName: "AUDIO", taxID: tax.taxID, nomenclatureCode: "0000000000" })
+
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.equal(filled.products, 0)
+    const [audio] = await db.select().from(categories)
+    assert.equal(audio.nomenclatureCode, "0000000000")
+    assert.equal(await db.$count(categories), 1)
   }).timeout(60_000)
 
   test("the committed files survive an export and a reload", async ({ assert, cleanup }) => {

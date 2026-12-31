@@ -7,6 +7,7 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import {
+  categories,
   customsDutyRates,
   customsNomenclatures,
   origins,
@@ -75,7 +76,10 @@ export class ReferenceDataService {
    * Fills the empty tables, catalogue included, and leaves the others alone: once the app runs,
    * the dashboard is where data changes. Returns the rows inserted by table, null when skipped.
    */
-  async seed(catalogue?: CatalogueCategory[]): Promise<Record<string, number | null>> {
+  async seed(
+    catalogue?: CatalogueCategory[],
+    warn: (message: string) => void = () => {},
+  ): Promise<Record<string, number | null>> {
     const filled = await this.db.transaction(async (tx) => {
       const counts: Record<string, number | null> = {}
       for (const { table } of TABLES) {
@@ -99,6 +103,10 @@ export class ReferenceDataService {
     })
 
     if ((await this.db.$count(products)) > 0) return { ...filled, products: null }
+    if ((await this.db.$count(categories)) > 0) {
+      warn("Catalogue ignoré : des catégories existent déjà. Lancez catalogue:categories.")
+      return { ...filled, products: 0 }
+    }
     const service = new CatalogueCategoriesService(this.db)
     const { productsCreated } = await service.apply(catalogue ?? service.readSeed())
     return { ...filled, products: productsCreated }
