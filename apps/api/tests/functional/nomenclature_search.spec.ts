@@ -80,6 +80,32 @@ async function seed() {
     ])
 }
 
+/** Adds lines, with an octroi de mer rate for those given one. */
+async function addLines(lines: Line[], om: Record<string, string>) {
+  await db.insert(customsNomenclatures).values(
+    lines.map(([code, parentCode, alinea, type, description]) => ({
+      code,
+      parentCode,
+      alinea,
+      type,
+      description,
+      chapter: 96,
+      validAt: "2026-01-01",
+    })),
+  )
+  await db.insert(customsDutyRates).values(
+    Object.entries(om).map(([code, rawRate]) => ({
+      measureID: `OEA-${code}`,
+      territory: "REUNI",
+      domain: "OCTROIMER",
+      measureType: "OEA",
+      attachPrefix: code,
+      rawRate,
+      crawledAt: "2026-09-01",
+    })),
+  )
+}
+
 async function candidatesFor(client: ApiClient, name: string) {
   const response = await client
     .post("/v1/public/products/resolve")
@@ -158,5 +184,20 @@ test.group("Nomenclature fallback", (group) => {
 
   test("never offers a line listed without its parent", async ({ assert, client }) => {
     assert.isEmpty(await candidatesFor(client, "mannequin"))
+  })
+
+  test("offers a line that names a product under a label the import lost", async ({
+    assert,
+    client,
+  }) => {
+    await db.update(products).set({ productName: "PEIGNE" })
+    await addLines(
+      [["9603210000", "9603000000", 2, 1, "Brosses à dents, y compris les brosses à dentiers"]],
+      { "9603210000": "7 %" },
+    )
+
+    const candidates = await candidatesFor(client, "brosses à dents")
+
+    assert.equal(candidates[0].nomenclatureCode, "9603210000")
   })
 })

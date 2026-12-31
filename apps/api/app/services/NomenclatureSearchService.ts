@@ -104,7 +104,7 @@ export class NomenclatureSearchService {
 
   /**
    * Lines whose own description holds every word of the query, closest wording first.
-   * Chapters are too broad to be offered, and so are the lines RITA lists without their
+   * Chapters are too broad to be offered, and so are the qualifiers listed without their
    * parent ("de laine" straight under a heading): their wording alone is misleading.
    */
   private async findLines(query: string): Promise<NomenclatureLine[]> {
@@ -123,7 +123,9 @@ export class NomenclatureSearchService {
       join customs_nomenclatures parent on parent.code = matched.parent_code
       left join customs_nomenclatures heading
         on heading.code = rpad(left(matched.code, 4), 10, '0') and heading.code <> matched.code
-      where matched.alinea - parent.alinea <= 1 and ${vector(included)} @@ ${tsQuery}
+      -- Under a lost label, a capitalised line still names a product, "de laine" does not
+      where (matched.alinea - parent.alinea <= 1 or matched.description ~ '^[[:upper:]]')
+        and ${vector(included)} @@ ${tsQuery}
       order by ts_rank_cd(${vector(included)}, ${tsQuery}, 2) desc, matched.alinea, matched.code
       limit ${MATCH_LIMIT}
     `)
