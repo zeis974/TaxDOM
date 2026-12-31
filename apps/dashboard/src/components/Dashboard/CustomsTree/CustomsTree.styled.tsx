@@ -4,7 +4,7 @@ export const PageLayout = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "280px 1fr",
-    height: "calc(100svh - 20px)",
+    height: "100%",
     gap: "10px",
     overflow: "hidden",
     fontFamily: "{fonts.nativeFont}",
