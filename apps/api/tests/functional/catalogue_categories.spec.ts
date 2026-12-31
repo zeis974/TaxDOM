@@ -1,4 +1,5 @@
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import {
@@ -38,7 +39,9 @@ async function seedCatalogue() {
 test.group("Catalogue categories", (group) => {
   group.each.setup(() => truncateDatabase())
 
-  test("reuses a category whatever its casing", async ({ assert }) => {
+  test("reuses categories and products whatever their casing, and creates the missing ones", async ({
+    assert,
+  }) => {
     await seedCatalogue()
     await db.insert(customsNomenclatures).values({
       code: BOARD,
@@ -52,17 +55,61 @@ test.group("Catalogue categories", (group) => {
     const entry = {
       categoryName: "Téléphonie",
       nomenclatureCode: BOARD,
-      products: { "CARTE MÈRE": BOARD },
+      products: { "Carte mère": { code: BOARD, aliases: ["motherboard"] }, RAM: { code: BOARD } },
     }
 
-    await service.apply([entry])
-    const result = await service.apply([entry])
+    const first = await service.apply([entry])
+    const second = await service.apply([entry])
 
-    assert.isEmpty(result.categoriesCreated)
+    assert.deepEqual(first, { categoriesCreated: [], productsCreated: 1, productsUpdated: 1 })
+    assert.deepEqual(second, { categoriesCreated: [], productsCreated: 0, productsUpdated: 2 })
     const rows = await db.select().from(categories)
     assert.deepEqual(
       rows.map((row) => row.categoryName),
       ["TÉLÉPHONIE"],
+    )
+    const board = await db.query.products.findFirst({
+      where: eq(products.productName, "CARTE MÈRE"),
+    })
+    assert.deepEqual(board?.aliases, ["motherboard"])
+  })
+
+  test("a new category keeps the tax row of the products it takes over", async ({ assert }) => {
+    await db.insert(taxes).values({ tva: "1", om: "1", omr: "1" })
+    const relations = await seedCatalogue()
+    await db.insert(customsNomenclatures).values({
+      code: BOARD,
+      description: "Cartes",
+      alinea: 0,
+      type: 1,
+      chapter: 84,
+      validAt: "2026-01-01",
+    })
+
+    await new CatalogueCategoriesService(db).apply([
+      {
+        categoryName: "Composants",
+        nomenclatureCode: BOARD,
+        products: { "Carte mère": { code: BOARD } },
+      },
+    ])
+
+    const current = await db.query.categories.findFirst({
+      where: eq(categories.categoryID, relations.categoryID),
+    })
+    const created = await db.query.categories.findFirst({
+      where: eq(categories.categoryName, "COMPOSANTS"),
+    })
+    assert.equal(created?.taxID, current?.taxID)
+  })
+
+  test("refuses a code that cannot be declared", async ({ assert }) => {
+    await assert.rejects(
+      () =>
+        new CatalogueCategoriesService(db).apply([
+          { categoryName: "Audio", nomenclatureCode: BOARD, products: {} },
+        ]),
+      /non déclarables : 8473302000/,
     )
   })
 

@@ -87,6 +87,8 @@ export type ProductSearchHit = {
   exact: boolean
   /** True when every meaningful word of the query is a word of the product name or aliases. */
   complete: boolean
+  /** True when the query holds every word of one name the product goes by. */
+  whole: boolean
 }
 
 export type CategoryDistributionResult = {
@@ -298,6 +300,22 @@ export class ProductService {
       ) from ${tokenSource}
       where t.required
     ), false)`
+    // The other way round from `complete`: "vin" is only part of "verre à vin". A parenthesis
+    // is a precision, and a slash separates two names.
+    const whole = sql`exists (
+      select 1
+      from unnest(array_prepend(${products.productName}::text, ${products.aliases})) as raw,
+        string_to_table(regexp_replace(raw, '\\([^)]*\\)', ' ', 'g'), '/') as segment
+      where (
+        select bool_and(exists (
+          select 1 from ${tokenSource}
+          where strict_word_similarity(word, t.token) >= ${SURE_WORD_SCORE}::float8
+            or word in (t.token || 's', t.token || 'x', regexp_replace(t.token, '[sx]$', ''))
+        ))
+        from regexp_split_to_table(unaccent(lower(segment)), '[^a-z0-9]+') as word
+        where length(word) >= ${MIN_TOKEN_LENGTH} and word not in ${[...STOP_WORDS]}
+      )
+    )`
     const bestLabel = sql`(
       select ${score} as score, ${exact} as exact,
         similarity(${normalizedQuery}, ${label}) as closeness, ${complete} as complete
@@ -322,6 +340,7 @@ export class ProductService {
           named: sql<boolean>`${named}`,
           exact: sql<boolean>`best.exact`,
           complete: sql<boolean>`best.complete`,
+          whole: sql<boolean>`${whole}`,
         })
         .from(products)
         .innerJoin(categories, eq(products.categoryID, categories.categoryID))

@@ -113,7 +113,7 @@ test.group("Product search", (group) => {
       { query: "smartphone 128 go", product: "SMARTPHONE" },
       { query: "ecran", product: "ÉCRAN / MONITEUR PC" },
       { query: "claviers", product: "CLAVIER" },
-      { query: "bœuf", product: "VIANDE DE BOEUF" },
+      { query: "viande de bœuf", product: "VIANDE DE BOEUF" },
       { query: "imprimante 3d", product: "IMPRIMANTE 3D (PLASTIQUE/RÉSINE)" },
       { query: "iphone 15", product: "SMARTPHONE" },
       { query: "pc", product: "ORDINATEUR PORTABLE" },
@@ -133,6 +133,7 @@ test.group("Product search", (group) => {
       { query: "casque tv", category: "Audio" },
       { query: "iphonne", category: "Téléphonie" },
       { query: "télécommande tv", category: "Jouets" },
+      { query: "bœuf", category: "Boucherie" },
     ])
     .run(async ({ assert, client }, { query, category }) => {
       const body = await resolve(client, query)
