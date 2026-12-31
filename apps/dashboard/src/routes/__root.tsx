@@ -3,6 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools"
+import { Toaster } from "sonner"
 import appCss from "@/index.css?url"
 import LazyMotionProvider from "@/providers/LazyMotionProvider"
 
@@ -76,6 +77,7 @@ function RootDocument() {
         <LazyMotionProvider>
           <QueryClientProvider client={queryClient}>
             <Outlet />
+            <Toaster position="top-center" richColors closeButton />
             {import.meta.env.DEV && (
               <>
                 <TanStackRouterDevtools />
