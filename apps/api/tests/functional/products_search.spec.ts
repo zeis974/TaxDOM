@@ -224,6 +224,51 @@ test.group("Product search", (group) => {
     assert.equal((await resolve(client, "souris")).resolvedLabel, "SOURIS")
   })
 
+  test("offers the product named by the reference it ignored", async ({ assert, client }) => {
+    await addCategory("Éclairage", ["AMPOULE", "AMPOULE LED E27"])
+
+    const body = await resolve(client, "ampoule e27")
+
+    assert.notProperty(body, "taxes")
+    assert.includeMembers(
+      body.candidates.map((c: { label: string }) => c.label),
+      ["AMPOULE", "AMPOULE LED E27"],
+    )
+  })
+
+  test("does not put together words of different labels", async ({ assert, client }) => {
+    await addCategory("Image", ["TÉLÉVISEUR"])
+    await db
+      .update(products)
+      .set({ aliases: ["télé", "support mural"] })
+      .where(eq(products.productName, "TÉLÉVISEUR"))
+
+    const body = await resolve(client, "support télé")
+
+    assert.notProperty(body, "taxes")
+  })
+
+  test("reads '{query}' as '{label}'")
+    .with([
+      { query: "montre 40mm noire", label: "montre noire" },
+      { query: "clé usb 3.0", label: "clé usb" },
+      { query: "montre (128 go) noire", label: "montre noire" },
+      { query: "montre noire, 40 mm.", label: "montre noire" },
+      { query: "t-shirt 40", label: "t-shirt" },
+    ])
+    .run(async ({ assert }, { query, label }) => {
+      await addCategory("Divers", ["ARTICLE"])
+      await db
+        .update(products)
+        .set({ aliases: [label] })
+        .where(eq(products.productName, "ARTICLE"))
+
+      const [best] = await new ProductService(db).searchByName(query)
+
+      assert.equal(best.productName, "ARTICLE")
+      assert.isTrue(best.exact)
+    })
+
   test("finds a product by the start of an alias", async ({ assert, client }) => {
     const response = await client
       .get("/v1/public/products/search")

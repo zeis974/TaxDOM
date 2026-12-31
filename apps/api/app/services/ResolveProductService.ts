@@ -59,7 +59,10 @@ export class ResolveProductService {
     )
 
     const exactHits = findExactHits(hits, query)
-    const matches = exactHits.length > 0 ? exactHits : hits
+    // Dropping a reference can leave the name of a product ignoring what another one does match
+    const isPartial = !exactHits.some((hit) => hit.complete) && hits.some((hit) => hit.complete)
+    const isExact = exactHits.length > 0 && !isPartial
+    const matches = isExact ? exactHits : hits
     const [best] = matches
     const choices = [
       ...new Map(
@@ -72,7 +75,7 @@ export class ResolveProductService {
     const runnerUp = best && hits.find((hit) => answerOf(hit) !== answerOf(best))
     const isConfident =
       best !== undefined &&
-      (exactHits.length > 0
+      (isExact
         ? choices.length === 1
         : best.complete && best.score - (runnerUp?.score ?? 0) >= AUTO_RESOLVE_MARGIN)
 

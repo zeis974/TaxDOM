@@ -158,6 +158,18 @@ const MODEL_OR_SIZE = /\b[a-z]?\d+\s*(cm|gb|go|kg|mm|tb|to)?\b/gi
 /** A number or a unit ("15", "128go") does not tell two products apart. */
 const MEASURE_TOKEN = /^(?:\d+|\d*(?:cm|gb|go|kg|ml|mm|mo|tb|to))$/
 
+/** Punctuation left on its own, or ending a word: "( )", "usb .", "noire,". */
+const LOOSE_PUNCTUATION = /(?<!\S)\p{P}+(?!\S)|[,.;:]+(?!\S)/gu
+
+/** The query without its models and sizes, spaced like a label. */
+function withoutReferences(query: string): string {
+  return query
+    .replace(MODEL_OR_SIZE, "")
+    .replace(LOOSE_PUNCTUATION, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
 type QueryToken = {
   token: string
   weight: number
@@ -226,9 +238,8 @@ export class ProductService {
     )
     const tokenSource = sql`(values ${tokenValues}) as t(token, weight, ordinal, required)`
     const label = sql`label.name`
-    const allLabels = sql`unaccent(lower(${products.productName} || ' ' || array_to_string(${products.aliases}, ' ')))`
     const normalizedQuery = sql`unaccent(lower(${query}))`
-    const genericQuery = sql`unaccent(lower(${query.replace(MODEL_OR_SIZE, "").trim()}))`
+    const genericQuery = sql`unaccent(lower(${withoutReferences(query)}))`
 
     // An exact word scores 1, a typo its similarity to the closest whole word.
     // `strict_word_similarity` compares whole words, so "télé" is not a "téléphone".
@@ -277,9 +288,19 @@ export class ProductService {
       + ${WEIGHT_HEAD}::float8 * ${headMatch}::float8
     )`
     const named = sql`unaccent(lower(${products.productName})) = ${normalizedQuery}`
+    // Judged on one label: words taken from several of them name nothing
+    const complete = sql`coalesce((
+      select bool_and(
+        ${wordMatch(label)} >= ${SURE_WORD_SCORE}::float8
+        -- A plural is the same word, however few trigrams "lit" and "lits" share
+        or regexp_split_to_array(${label}, '[^a-z0-9]+')
+          && array[t.token || 's', t.token || 'x', regexp_replace(t.token, '[sx]$', '')]
+      ) from ${tokenSource}
+      where t.required
+    ), false)`
     const bestLabel = sql`(
       select ${score} as score, ${exact} as exact,
-        similarity(${normalizedQuery}, ${label}) as closeness
+        similarity(${normalizedQuery}, ${label}) as closeness, ${complete} as complete
       from (
         select unaccent(lower(raw)) as name
         from unnest(array_prepend(${products.productName}::text, ${products.aliases})) as raw
@@ -300,15 +321,7 @@ export class ProductService {
           score: sql<number>`round(best.score::numeric, 4)::float8`,
           named: sql<boolean>`${named}`,
           exact: sql<boolean>`best.exact`,
-          complete: sql<boolean>`coalesce((
-          select bool_and(
-            ${wordMatch(allLabels)} >= ${SURE_WORD_SCORE}::float8
-            -- A plural is the same word, however few trigrams "lit" and "lits" share
-            or regexp_split_to_array(${allLabels}, '[^a-z0-9]+')
-              && array[t.token || 's', t.token || 'x', regexp_replace(t.token, '[sx]$', '')]
-          ) from ${tokenSource}
-          where t.required
-        ), false)`,
+          complete: sql<boolean>`best.complete`,
         })
         .from(products)
         .innerJoin(categories, eq(products.categoryID, categories.categoryID))
