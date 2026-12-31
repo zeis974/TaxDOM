@@ -46,14 +46,20 @@ export default function ProductCandidates({
       <List>
         {candidates.map((candidate) => (
           <Card
-            key={candidate.productID}
+            key={
+              candidate.source === "nomenclature" ? candidate.nomenclatureCode : candidate.productID
+            }
             type="button"
             disabled={!candidate.taxes}
             onClick={() => onSelect(candidate)}
           >
             <Label>
               <strong>{candidate.label}</strong>
-              <small>{candidate.categoryName}</small>
+              <small>
+                {candidate.source === "nomenclature"
+                  ? `Nomenclature officielle${candidate.heading ? ` · ${candidate.heading}` : ""}`
+                  : candidate.categoryName}
+              </small>
             </Label>
             {candidate.taxes ? (
               <Rates>

@@ -290,7 +290,12 @@ export class ProductService {
     const named = sql`unaccent(lower(${products.productName})) = ${normalizedQuery}`
     // Judged on one label: words taken from several of them name nothing
     const complete = sql`coalesce((
-      select bool_and(${wordMatch(label)} >= ${SURE_WORD_SCORE}::float8) from ${tokenSource}
+      select bool_and(
+        ${wordMatch(label)} >= ${SURE_WORD_SCORE}::float8
+        -- A plural is the same word, however few trigrams "lit" and "lits" share
+        or regexp_split_to_array(${label}, '[^a-z0-9]+')
+          && array[t.token || 's', t.token || 'x', regexp_replace(t.token, '[sx]$', '')]
+      ) from ${tokenSource}
       where t.required
     ), false)`
     const bestLabel = sql`(

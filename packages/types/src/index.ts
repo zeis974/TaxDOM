@@ -114,6 +114,8 @@ export type SelectOption = {
 
 export type ProductTaxesSimulatorResult = {
   product: string
+  /** Heading of an official line, whose own wording may not say which product it is. */
+  heading?: string | null
   taxes: {
     tva: number
     om: number
@@ -126,18 +128,29 @@ export type NomenclatureTaxesResult = ProductTaxesSimulatorResult & {
   taxesAvailable: boolean
 }
 
-/** A product of the catalogue to choose from. */
-export type ResolvedCandidate = {
-  productID: string
-  label: string
-  categoryName: string
-  /** Missing when the rates are not available in the territory. */
-  taxes?: {
-    tva: number
-    om: number
-    omr: number
-  }
+type CandidateRates = {
+  tva: number
+  om: number
+  omr: number
 }
+
+/** What to choose from: a product of the catalogue, or a line of the official nomenclature. */
+export type ResolvedCandidate = { label: string } & (
+  | {
+      source: "catalogue"
+      productID: string
+      categoryName: string
+      /** Missing when the rates are not available in the territory. */
+      taxes?: CandidateRates
+    }
+  | {
+      source: "nomenclature"
+      nomenclatureCode: string
+      /** Official heading the line belongs to */
+      heading: string | null
+      taxes: CandidateRates
+    }
+)
 
 export type ResolveProductTaxesResult = {
   query: string
