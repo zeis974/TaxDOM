@@ -944,8 +944,11 @@
         "aliases": ["horloge", "pendule"]
       },
       "RÉVEIL": {
-        "code": "9105110000",
-        "aliases": ["radio-réveil"]
+        "code": "9105110000"
+      },
+      "RADIO-RÉVEIL": {
+        "code": "8527920000",
+        "aliases": ["réveil radio"]
       }
     }
   },
@@ -1041,6 +1044,10 @@
         "code": "8516500000",
         "aliases": ["four micro-ondes"]
       },
+      "MULTICUISEUR": {
+        "code": "8516609000",
+        "aliases": ["cookeo", "autocuiseur électrique"]
+      },
       "FRITEUSE": {
         "code": "8516792000",
         "aliases": ["air fryer", "airfryer", "friteuse sans huile"]
@@ -1062,8 +1069,7 @@
           "robot pâtissier",
           "kitchenaid",
           "extracteur de jus",
-          "robot multifonction",
-          "cookeo"
+          "robot multifonction"
         ]
       },
       "FER À REPASSER": {

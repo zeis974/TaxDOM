@@ -68,6 +68,19 @@ test.group("Search score", (group) => {
       )
     })
 
+  test("prices {query} under its own tariff heading")
+    .with([
+      { query: "radio-réveil", heading: "8527" },
+      { query: "cookeo", heading: "8516" },
+    ])
+    .run(async ({ assert }, { query, heading }) => {
+      const catalogue = await seedRealCatalogue()
+
+      const { product } = await new ResolveProductService().resolve(query)
+
+      assert.equal(catalogue.get(product?.productName ?? "")?.slice(0, 4), heading)
+    })
+
   test("answers the reference searches without a wrong answer", async ({ assert }) => {
     const searches = readSearches()
     assert.lengthOf(searches, 100)

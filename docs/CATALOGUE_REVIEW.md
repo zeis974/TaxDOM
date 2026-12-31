@@ -1,6 +1,6 @@
 # Catalogue : ce qu'il reste à relire
 
-Le catalogue compte 297 produits, dans `apps/api/database/seeds/catalogue_categories.json`. Chaque
+Le catalogue compte 299 produits, dans `apps/api/database/seeds/catalogue_categories.json`. Chaque
 code existe dans la nomenclature et a un taux RITA dans les 5 DOM. Les codes ont été choisis par un
 agent : personne ne les a encore relus. Quand un produit existe en plusieurs matières au même taux,
 un seul code le représente.
@@ -17,6 +17,7 @@ Le classement douanier se discute, ou le taux change avec un détail que le visi
 | Lunettes de vue | 9004901000 | Verres en plastique ; en verre, l'octroi de mer de la Guadeloupe passe de 20 à 7 % |
 | Couches | 9619008100 | Taux différent selon la matière dans plusieurs DOM |
 | Pâte à tartiner | 1806906099 | Avec cacao ; sans cacao, autre position |
+| Multicuiseur (Cookeo) | 8516609000 | Un autocuiseur électrique peut aussi relever de 8516797090, au même taux dans les 5 DOM |
 | Huile moteur | 2710198190 | Contrairement à une huile synthétique (3403) |
 | Meuble en métal | aucun | RITA n'a pas de taux d'octroi de mer pour 9403208000 : seul le lit en métal est couvert |
 
