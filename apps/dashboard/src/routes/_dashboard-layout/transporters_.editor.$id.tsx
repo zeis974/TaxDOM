@@ -1,9 +1,11 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router"
 import type { TransporterFlowEdge, TransporterFlowNode } from "@taxdom/types"
+import { TuyauHTTPError } from "@tuyau/core/client"
 import { Suspense } from "react"
 import RulesFlowEditor from "@/components/Dashboard/Transporters/RulesFlow/RulesFlowEditor"
 import { FlowEditorSkeleton } from "@/components/Dashboard/Transporters/RulesFlow/Skeletons"
-import { api, client } from "@/lib/api"
+import { ErrorComponent } from "@/components/ErrorComponent"
+import { api } from "@/lib/api"
 
 export const Route = createFileRoute("/_dashboard-layout/transporters_/editor/$id")({
   // The canvas reads the document: only its data is loaded on the server
@@ -13,37 +15,29 @@ export const Route = createFileRoute("/_dashboard-layout/transporters_/editor/$i
   loader: async ({ context, params }) => {
     const { id } = params
 
-    const [transporter, flowData] = await Promise.all([
-      context.queryClient
-        .ensureQueryData(api.transporters.show.queryOptions({ params: { id } }))
-        .catch(() => null) as Promise<Record<string, string> | null>,
-      context.queryClient.ensureQueryData<{
-        nodes: TransporterFlowNode[]
-        edges: TransporterFlowEdge[]
-      }>({
-        queryKey: api.transporterRules.show.queryKey({ params: { transporterId: id } }),
-        queryFn: async () => {
-          try {
-            const result = (await client.api.transporterRules.show({
-              params: { transporterId: id },
-            })) as Record<string, unknown>
-            return {
-              nodes: (result.flowNodes ?? []) as TransporterFlowNode[],
-              edges: (result.flowEdges ?? []) as TransporterFlowEdge[],
-            }
-          } catch {
-            return { nodes: [] as TransporterFlowNode[], edges: [] as TransporterFlowEdge[] }
-          }
+    try {
+      const [transporter, rules] = await Promise.all([
+        context.queryClient.ensureQueryData(api.transporters.show.queryOptions({ params: { id } })),
+        context.queryClient.ensureQueryData(
+          api.transporterRules.show.queryOptions({ params: { transporterId: id } }),
+        ),
+      ])
+
+      return {
+        transporter,
+        flowData: {
+          nodes: ((rules as Record<string, unknown>).flowNodes ?? []) as TransporterFlowNode[],
+          edges: ((rules as Record<string, unknown>).flowEdges ?? []) as TransporterFlowEdge[],
         },
-      }),
-    ])
-
-    if (!transporter) {
-      throw notFound()
+      }
+    } catch (error) {
+      if (error instanceof TuyauHTTPError && error.status === 404) {
+        throw notFound()
+      }
+      throw error
     }
-
-    return { transporter, flowData }
   },
+  errorComponent: ErrorComponent,
   component: TransporterEditorPage,
 })
 
