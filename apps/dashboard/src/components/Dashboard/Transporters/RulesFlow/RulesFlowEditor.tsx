@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query"
+import { useBlocker } from "@tanstack/react-router"
 import type { TransporterFlowEdge, TransporterFlowNode } from "@taxdom/types"
 import {
   Background,
@@ -165,6 +166,11 @@ function RulesFlowEditorInner({
     initialNodes,
     initialEdges,
     onSave: handleSaveRules,
+  })
+
+  useBlocker({
+    shouldBlockFn: () => isDirty && !window.confirm("Quitter sans sauvegarder les modifications ?"),
+    enableBeforeUnload: () => isDirty,
   })
 
   const nodesWithOrphanStatus = useMemo(() => {
