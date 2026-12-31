@@ -105,7 +105,7 @@ export class ReferenceDataService {
     if ((await this.db.$count(products)) > 0) return { ...filled, products: null }
     if ((await this.db.$count(categories)) > 0) {
       warn("Catalogue ignoré : des catégories existent déjà. Lancez catalogue:categories.")
-      return { ...filled, products: 0 }
+      return { ...filled, products: null }
     }
     const service = new CatalogueCategoriesService(this.db)
     const entries = catalogue ?? service.readSeed()
@@ -113,9 +113,9 @@ export class ReferenceDataService {
     const missing = await service.undeclarableCodes(entries)
     if (missing.length > 0) {
       warn(
-        `Catalogue ignoré : ${missing.length} codes absents de la nomenclature. Importez-la avec rita:sync, puis lancez catalogue:categories.`,
+        `Catalogue ignoré, codes absents de la nomenclature : ${missing.join(", ")}. Importez-la avec rita:sync (ou remplacez dans le catalogue les codes qu'elle a retirés), puis lancez catalogue:categories.`,
       )
-      return { ...filled, products: 0 }
+      return { ...filled, products: null }
     }
     const { productsCreated } = await service.apply(entries)
     return { ...filled, products: productsCreated }

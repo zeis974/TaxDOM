@@ -47,7 +47,7 @@ test.group("Reference data", (group) => {
 
     const filled = await new ReferenceDataService(db).seed()
 
-    assert.equal(filled.products, 0)
+    assert.isNull(filled.products)
     const [audio] = await db.select().from(categories)
     assert.equal(audio.nomenclatureCode, "0000000000")
     assert.equal(await db.$count(categories), 1)
@@ -68,10 +68,11 @@ test.group("Reference data", (group) => {
       warnings.push(warning),
     )
 
-    assert.equal(filled.products, 0)
+    assert.isNull(filled.products)
     assert.equal(await db.$count(products), 0)
     assert.lengthOf(warnings, 1)
     assert.include(warnings[0], "rita:sync")
+    assert.include(warnings[0], "8471300000")
   }).timeout(60_000)
 
   test("the committed files survive an export and a reload", async ({ assert, cleanup }) => {
