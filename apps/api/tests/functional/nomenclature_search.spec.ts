@@ -243,4 +243,27 @@ test.group("Nomenclature fallback", (group) => {
       assert.equal(candidates[0]?.nomenclatureCode, "9625000000", query)
     }
   })
+
+  test("looks past the lines it cannot offer", async ({ assert, client }) => {
+    // Twenty better-ranked lines without rates
+    const unpriced: Line[] = Array.from({ length: 20 }, (_, index) => [
+      `96260${index + 10}000`,
+      "9626000000",
+      1,
+      1,
+      "Bonnets",
+    ])
+    await addLines(
+      [
+        ["9626000000", "9600000000", 0, 0, "Chapellerie"],
+        ...unpriced,
+        ["9626900000", "9626000000", 1, 1, "Bonnets tricotés pour enfants en bas âge"],
+      ],
+      { "9626900000": "4 %" },
+    )
+
+    const candidates = await candidatesFor(client, "bonnet")
+
+    assert.equal(candidates[0]?.nomenclatureCode, "9626900000")
+  })
 })

@@ -16,7 +16,7 @@ type NomenclatureLine = {
 }
 
 /** Lines ranked in SQL before their rates are read: enough to fill the answer after filtering. */
-const MATCH_LIMIT = 15
+const MATCH_LIMIT = 50
 
 /**
  * What a heading rules out, up to the end of the clause: "couteaux (autres que ceux du
