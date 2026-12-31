@@ -23,7 +23,8 @@ const MATCH_LIMIT = 15
  * n° 8208)" must not answer a search for what 8208 holds. Applied to unaccented text.
  */
 const EXCLUSION_CLAUSE =
-  "(a l'exclusion|a l'exception|autres? que|n'incorporant pas|non compris|sauf)[^;)]*"
+  // The elided form stops at a comma: "autres qu'à moteur, pinceaux et plumeaux" still sells brushes
+  "(a l'exclusion|a l'exception|autres? que|n'incorporant pas|non compris|sauf)[^;)]*|autres? qu'[^,;)]*"
 
 /** "8712003000" -> "87120030": codes are padded with pairs of zeros below their own level. */
 function codePrefix(code: string): string {

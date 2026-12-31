@@ -200,4 +200,17 @@ test.group("Nomenclature fallback", (group) => {
 
     assert.equal(candidates[0].nomenclatureCode, "9603210000")
   })
+
+  test("does not offer what a line excludes with an elided article", async ({ assert, client }) => {
+    await addLines(
+      [
+        ["9621000000", "9600000000", 0, 1, "Microscopes autres qu'optiques; diffractographes"],
+        ["9622000000", "9600000000", 0, 1, "Balais autres qu'à moteur, plumeaux"],
+      ],
+      { "9621000000": "7 %", "9622000000": "7 %" },
+    )
+
+    assert.isEmpty(await candidatesFor(client, "microscope optique"))
+    assert.isNotEmpty(await candidatesFor(client, "plumeau"))
+  })
 })
