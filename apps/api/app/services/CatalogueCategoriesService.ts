@@ -31,12 +31,8 @@ export class CatalogueCategoriesService {
     )
   }
 
-  /**
-   * Creates the missing categories and products, and gives each listed product its
-   * category, code and aliases. Products absent from the entries are left alone. Every
-   * code must be declarable (`type = 1`): RITA only publishes rates for those.
-   */
-  async apply(entries: CatalogueCategory[]): Promise<CatalogueResult> {
+  /** The codes of the entries that the nomenclature does not let anyone declare. */
+  async undeclarableCodes(entries: CatalogueCategory[]): Promise<string[]> {
     const codes = [
       ...new Set(
         entries.flatMap((e) => [
@@ -50,7 +46,16 @@ export class CatalogueCategoriesService {
       .from(customsNomenclatures)
       .where(and(inArray(customsNomenclatures.code, codes), eq(customsNomenclatures.type, 1)))
     const known = new Set(declarable.map((row) => row.code))
-    const invalid = codes.filter((code) => !known.has(code))
+    return codes.filter((code) => !known.has(code))
+  }
+
+  /**
+   * Creates the missing categories and products, and gives each listed product its
+   * category, code and aliases. Products absent from the entries are left alone. Every
+   * code must be declarable (`type = 1`): RITA only publishes rates for those.
+   */
+  async apply(entries: CatalogueCategory[]): Promise<CatalogueResult> {
+    const invalid = await this.undeclarableCodes(entries)
     if (invalid.length > 0) {
       throw new Error(`Codes absents ou non déclarables : ${invalid.join(", ")}`)
     }

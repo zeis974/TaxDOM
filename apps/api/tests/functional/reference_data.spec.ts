@@ -53,6 +53,27 @@ test.group("Reference data", (group) => {
     assert.equal(await db.$count(categories), 1)
   }).timeout(60_000)
 
+  test("a partial nomenclature skips the catalogue with a warning", async ({ assert }) => {
+    await db.insert(customsNomenclatures).values({
+      code: "8517130000",
+      description: "Téléphones intelligents",
+      alinea: 0,
+      type: 1,
+      chapter: 85,
+      validAt: "2026-01-01",
+    })
+    const warnings: string[] = []
+
+    const filled = await new ReferenceDataService(db).seed(undefined, (warning) =>
+      warnings.push(warning),
+    )
+
+    assert.equal(filled.products, 0)
+    assert.equal(await db.$count(products), 0)
+    assert.lengthOf(warnings, 1)
+    assert.include(warnings[0], "rita:sync")
+  }).timeout(60_000)
+
   test("the committed files survive an export and a reload", async ({ assert, cleanup }) => {
     const directory = mkdtempSync(join(tmpdir(), "reference-"))
     cleanup(() => rmSync(directory, { recursive: true }))

@@ -108,7 +108,16 @@ export class ReferenceDataService {
       return { ...filled, products: 0 }
     }
     const service = new CatalogueCategoriesService(this.db)
-    const { productsCreated } = await service.apply(catalogue ?? service.readSeed())
+    const entries = catalogue ?? service.readSeed()
+    // A nomenclature imported in part must not make the whole command fail
+    const missing = await service.undeclarableCodes(entries)
+    if (missing.length > 0) {
+      warn(
+        `Catalogue ignoré : ${missing.length} codes absents de la nomenclature. Importez-la avec rita:sync, puis lancez catalogue:categories.`,
+      )
+      return { ...filled, products: 0 }
+    }
+    const { productsCreated } = await service.apply(entries)
     return { ...filled, products: productsCreated }
   }
 
