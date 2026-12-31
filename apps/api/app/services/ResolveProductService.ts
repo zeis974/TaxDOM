@@ -20,7 +20,7 @@ export type ResolveProductResult = {
   product?: ProductSearchHit
   /** Products to choose from otherwise, best first. Empty when nothing matched. */
   candidates: ProductSearchHit[]
-  /** False when no product holds every word of the query: the candidates are only a guess. */
+  /** False when no product offered holds every word of the query: they are only a guess. */
   isRecognised: boolean
 }
 
