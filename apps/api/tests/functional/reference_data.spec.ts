@@ -104,7 +104,7 @@ test.group("Reference data", (group) => {
 
     await assert.rejects(
       () => new ReferenceDataService(db, directory).export(),
-      /territories, taxes, transporters, customs_nomenclatures, customs_duty_rates/,
+      /territories, tax_settings, taxes, transporters, customs_nomenclatures, customs_duty_rates/,
     )
 
     assert.deepEqual(readdirSync(directory), ["origins.jsonl.gz"])

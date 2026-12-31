@@ -1,3 +1,4 @@
+import type { TaxSettings } from "@taxdom/types"
 import { relations, sql } from "drizzle-orm"
 import {
   boolean,
@@ -40,6 +41,12 @@ export const taxes = pgTable("taxes", {
   tva: decimal("tva", { precision: 10, scale: 2 }).notNull(),
   om: decimal("om", { precision: 10, scale: 2 }).notNull(),
   omr: decimal("omr", { precision: 10, scale: 2 }).notNull(),
+})
+
+/** Thresholds and flat amounts set by law. The code only knows their keys. */
+export const taxSettings = pgTable("tax_settings", {
+  key: varchar("key", { length: 40 }).$type<keyof TaxSettings>().primaryKey(),
+  amount: decimal("amount", { precision: 12, scale: 2, mode: "number" }).notNull(),
 })
 
 export const territories = pgTable("territories", {

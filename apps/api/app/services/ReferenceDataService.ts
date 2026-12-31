@@ -13,6 +13,7 @@ import {
   origins,
   products,
   taxes,
+  taxSettings,
   territories,
   transporters,
 } from "#database/schema"
@@ -28,6 +29,7 @@ type DB = NodePgDatabase<typeof schema>
 const TABLES = [
   { table: origins, orderBy: 'origin_name collate "C"' },
   { table: territories, orderBy: 'territory_name collate "C"' },
+  { table: taxSettings, orderBy: 'key collate "C"' },
   // Placeholder rates of the categories, only read for a product without customs code
   { table: taxes, orderBy: "tax_id" },
   { table: transporters, orderBy: 'transporter_name collate "C", transporter_id' },

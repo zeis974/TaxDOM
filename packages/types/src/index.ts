@@ -72,6 +72,29 @@ export type TransporterWithRules = Transporter & {
   flowEdges: TransporterFlowEdge[]
 }
 
+/**
+ * Amounts in euros the taxes of a parcel depend on, set by law. They live in the database and are
+ * edited through the admin API: the code holds no default for them.
+ */
+export type TaxSettings = {
+  /** Value of goods up to which a purchase owes no VAT nor octroi de mer. */
+  purchaseExemption: number
+  /** Same for a gift between individuals sent from the EU. */
+  euGiftExemption: number
+  /** Same for a gift from outside the EU, customs duties included. */
+  nonEuGiftExemption: number
+  /** Up to this value of goods, a flat duty replaces the normal one on non-EU purchases. */
+  lowValueLimit: number
+  /** That flat duty, per category of goods. The seller or the carrier owes it, not the buyer. */
+  lowValueDuty: number
+}
+
+export type TaxSetting = {
+  key: keyof TaxSettings
+  /** Null when it was never set: nothing that depends on it can be computed until it is. */
+  amount: number | null
+}
+
 export type Category = {
   categoryID: string
   categoryName: string

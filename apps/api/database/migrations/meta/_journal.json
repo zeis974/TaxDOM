@@ -36,6 +36,13 @@
       "when": 1798562290042,
       "tag": "0004_product_aliases",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798717420192,
+      "tag": "0005_tax_settings",
+      "breakpoints": true
     }
   ]
 }

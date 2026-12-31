@@ -40,6 +40,8 @@ export type ScannedRoutes = {
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tax_settings.index': { paramsTuple?: []; params?: {} }
+    'tax_settings.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territories.count': { paramsTuple?: []; params?: {} }
     'territories.index': { paramsTuple?: []; params?: {} }
     'territories.store': { paramsTuple?: []; params?: {} }
@@ -81,6 +83,7 @@ export type ScannedRoutes = {
     'products.distribution': { paramsTuple?: []; params?: {} }
     'products.index': { paramsTuple?: []; params?: {} }
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tax_settings.index': { paramsTuple?: []; params?: {} }
     'territories.count': { paramsTuple?: []; params?: {} }
     'territories.index': { paramsTuple?: []; params?: {} }
     'territories.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -113,6 +116,7 @@ export type ScannedRoutes = {
     'products.distribution': { paramsTuple?: []; params?: {} }
     'products.index': { paramsTuple?: []; params?: {} }
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tax_settings.index': { paramsTuple?: []; params?: {} }
     'territories.count': { paramsTuple?: []; params?: {} }
     'territories.index': { paramsTuple?: []; params?: {} }
     'territories.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -139,6 +143,7 @@ export type ScannedRoutes = {
     'categories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'origins.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tax_settings.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'transporters.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
@@ -146,6 +151,7 @@ export type ScannedRoutes = {
     'categories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'origins.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'products.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tax_settings.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territories.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'transporters.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
