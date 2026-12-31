@@ -1,56 +1,66 @@
 "use client"
 
-import type { ResolvedCategoryCandidate } from "@taxdom/types"
+import type { ResolvedCandidate } from "@taxdom/types"
 
 import {
   Card,
   Container,
   Header,
+  Label,
   List,
   Rate,
   Rates,
   ResetButton,
   Unavailable,
-} from "./CategoryCandidates.styled"
+} from "./ProductCandidates.styled"
 
-interface CategoryCandidatesProps {
+interface ProductCandidatesProps {
   query: string
-  candidates: ResolvedCategoryCandidate[]
-  onSelect: (candidate: ResolvedCategoryCandidate) => void
+  candidates: ResolvedCandidate[]
+  onSelect: (candidate: ResolvedCandidate) => void
   onReset: () => void
 }
 
-export default function CategoryCandidates({
+export default function ProductCandidates({
   query,
   candidates,
   onSelect,
   onReset,
-}: CategoryCandidatesProps) {
+}: ProductCandidatesProps) {
   return (
     <Container>
       <Header>
         <span>TaxDOM</span>
         {candidates.length > 1 ? (
           <>
-            <h2>Plusieurs catégories correspondent</h2>
-            <p>Choisissez la catégorie qui décrit le mieux «&nbsp;{query}&nbsp;».</p>
+            <h2>Plusieurs produits correspondent</h2>
+            <p>Choisissez celui qui décrit le mieux «&nbsp;{query}&nbsp;».</p>
           </>
         ) : (
           <>
-            <h2>Est-ce la bonne catégorie ?</h2>
-            <p>Confirmez-la si elle décrit bien «&nbsp;{query}&nbsp;».</p>
+            <h2>Est-ce le bon produit ?</h2>
+            <p>Confirmez-le s'il décrit bien «&nbsp;{query}&nbsp;».</p>
           </>
         )}
       </Header>
       <List>
         {candidates.map((candidate) => (
           <Card
-            key={candidate.categoryID}
+            key={
+              candidate.source === "nomenclature" ? candidate.nomenclatureCode : candidate.productID
+            }
             type="button"
             disabled={!candidate.taxes}
             onClick={() => onSelect(candidate)}
           >
-            <strong>{candidate.categoryName}</strong>
+            <Label>
+              <strong>{candidate.label}</strong>
+              <small>
+                {candidate.source === "nomenclature"
+                  ? `Nomenclature officielle${candidate.heading ? ` · ${candidate.heading}` : ""}`
+                  : candidate.categoryName}
+              </small>
+            </Label>
             {candidate.taxes ? (
               <Rates>
                 <Rate>

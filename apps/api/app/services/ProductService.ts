@@ -1,5 +1,5 @@
 import type { Product } from "@taxdom/types"
-import { and, count, desc, eq, type InferSelectModel, sql } from "drizzle-orm"
+import { count, desc, eq, type InferSelectModel, type SQL, sql } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
@@ -74,6 +74,7 @@ export type RecentProductResult = {
 }
 
 export type ProductSearchHit = {
+  productID: string
   productName: string
   categoryID: string
   categoryName: string
@@ -81,8 +82,10 @@ export type ProductSearchHit = {
   /** Relevance of the hit, in [0, 1]: 1 is an exact name match. */
   score: number
   /** True when the normalized product name equals the normalized query. */
+  named: boolean
+  /** True when the name or an alias equals the query, with or without its model number. */
   exact: boolean
-  /** True when every meaningful word of the query is a word of the product name. */
+  /** True when every meaningful word of the query is a word of the product name or aliases. */
   complete: boolean
 }
 
@@ -149,8 +152,23 @@ const STOP_WORDS = new Set(
   "au aux avec ce cette de des du en et la le les ma mes mon ou pour un une".split(" "),
 )
 
+/** Model numbers and sizes: "iphone 15", "galaxy s24", "64 go". Not "3d" nor "ps5". */
+const MODEL_OR_SIZE = /\b[a-z]?\d+\s*(cm|gb|go|kg|mm|tb|to)?\b/gi
+
 /** A number or a unit ("15", "128go") does not tell two products apart. */
 const MEASURE_TOKEN = /^(?:\d+|\d*(?:cm|gb|go|kg|ml|mm|mo|tb|to))$/
+
+/** Punctuation left on its own, or ending a word: "( )", "usb .", "noire,". */
+const LOOSE_PUNCTUATION = /(?<!\S)\p{P}+(?!\S)|[,.;:]+(?!\S)/gu
+
+/** The query without its models and sizes, spaced like a label. */
+function withoutReferences(query: string): string {
+  return query
+    .replace(MODEL_OR_SIZE, "")
+    .replace(LOOSE_PUNCTUATION, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+}
 
 type QueryToken = {
   token: string
@@ -201,10 +219,11 @@ export class ProductService {
    *
    * Matching is lexical and done entirely in SQL: the query is split into
    * words, normalized with `unaccent`/`lower`, and each word is matched against
-   * the normalized product name (exact word, typo, then part of a word). A hit is scored from four terms — weighted
-   * word coverage of the query, whole-name similarity, an exact/prefix bonus and
-   * a head-of-phrase bonus — so "souris sans fil" ranks SOURIS above
-   * ÉCOUTEURS SANS FIL. Unavailable products are never returned.
+   * the labels of a product, its name and its aliases (exact word, typo, then part of a word).
+   * A label is scored from four terms — weighted word coverage of the query, whole-label
+   * similarity, an exact/prefix bonus and a head-of-phrase bonus — so "souris sans fil" ranks
+   * SOURIS above ÉCOUTEURS SANS FIL, and a product is worth its best label. Unavailable
+   * products are never returned.
    */
   async searchByName(query: string, limit = 10): Promise<ProductSearchHit[]> {
     const tokens = tokenizeQuery(query)
@@ -218,22 +237,25 @@ export class ProductService {
       sql`, `,
     )
     const tokenSource = sql`(values ${tokenValues}) as t(token, weight, ordinal, required)`
-    const normalizedName = sql`unaccent(lower(${products.productName}))`
+    const label = sql`label.name`
     const normalizedQuery = sql`unaccent(lower(${query}))`
+    const genericQuery = sql`unaccent(lower(${withoutReferences(query)}))`
 
     // An exact word scores 1, a typo its similarity to the closest whole word.
     // `strict_word_similarity` compares whole words, so "télé" is not a "téléphone".
-    const typoSimilarity = sql`strict_word_similarity(t.token, ${normalizedName})::float8`
-    const wordMatch = sql`case
-      when t.token = any (regexp_split_to_array(${normalizedName}, '[^a-z0-9]+')) then 1.0
-      when length(t.token) >= ${MIN_FUZZY_TOKEN_LENGTH}
-        and ${typoSimilarity} >= ${TYPO_SIMILARITY_FLOOR}::float8 then ${typoSimilarity}
-      else 0.0
-    end`
+    const wordMatch = (text: SQL) => {
+      const typoSimilarity = sql`strict_word_similarity(t.token, ${text})::float8`
+      return sql`case
+        when t.token = any (regexp_split_to_array(${text}, '[^a-z0-9]+')) then 1.0
+        when length(t.token) >= ${MIN_FUZZY_TOKEN_LENGTH}
+          and ${typoSimilarity} >= ${TYPO_SIMILARITY_FLOOR}::float8 then ${typoSimilarity}
+        else 0.0
+      end`
+    }
     // Part of a word is a weaker clue, needed while the visitor is still typing.
     const tokenMatch = sql`greatest(
-      ${wordMatch},
-      case when ${normalizedName} like '%' || t.token || '%' then ${PARTIAL_WORD_SCORE}::float8 else 0.0 end
+      ${wordMatch(label)},
+      case when ${label} like '%' || t.token || '%' then ${PARTIAL_WORD_SCORE}::float8 else 0.0 end
     )`
 
     // Word coverage of the query, position-weighted, plus how well its head word
@@ -251,38 +273,70 @@ export class ProductService {
       )
       from ${tokenSource}
     ), 0)`
+    const exact = sql`${label} in (${normalizedQuery}, ${genericQuery})`
     const exactBonus = sql`case
-      when ${normalizedName} = ${normalizedQuery} then 1.0
-      when position(${normalizedName} in ${normalizedQuery}) > 0
-        or position(${normalizedQuery} in ${normalizedName}) > 0 then 0.5
+      when ${exact} then 1.0
+      when position(${label} in ${normalizedQuery}) > 0
+        or position(${normalizedQuery} in ${label}) > 0 then 0.5
       else 0.0
     end`
     const score = sql`(
       ${WEIGHT_COVERAGE}::float8 * ${coverage}
       + ${WEIGHT_SIMILARITY}::float8
-        * word_similarity(${normalizedQuery}, ${normalizedName})::float8
+        * word_similarity(${normalizedQuery}, ${label})::float8
       + ${WEIGHT_EXACT}::float8 * ${exactBonus}::float8
       + ${WEIGHT_HEAD}::float8 * ${headMatch}::float8
     )`
+    const named = sql`unaccent(lower(${products.productName})) = ${normalizedQuery}`
+    // Judged on one label: words taken from several of them name nothing
+    const complete = sql`coalesce((
+      select bool_and(
+        ${wordMatch(label)} >= ${SURE_WORD_SCORE}::float8
+        -- A plural is the same word, however few trigrams "lit" and "lits" share
+        or regexp_split_to_array(${label}, '[^a-z0-9]+')
+          && array[t.token || 's', t.token || 'x', regexp_replace(t.token, '[sx]$', '')]
+      ) from ${tokenSource}
+      where t.required
+    ), false)`
+    const bestLabel = sql`(
+      select ${score} as score, ${exact} as exact,
+        similarity(${normalizedQuery}, ${label}) as closeness, ${complete} as complete
+      from (
+        select unaccent(lower(raw)) as name
+        from unnest(array_prepend(${products.productName}::text, ${products.aliases})) as raw
+      ) as label
+      where ${coverage} > 0
+      order by exact desc, score desc, closeness desc
+      limit 1
+    ) as best`
 
-    return this.db
-      .select({
-        productName: products.productName,
-        categoryID: products.categoryID,
-        categoryName: categories.categoryName,
-        nomenclatureCode: products.nomenclatureCode,
-        score: sql<number>`round(${score}::numeric, 4)::float8`,
-        exact: sql<boolean>`${normalizedName} = ${normalizedQuery}`,
-        complete: sql<boolean>`coalesce((
-          select bool_and(${wordMatch} >= ${SURE_WORD_SCORE}::float8) from ${tokenSource}
-          where t.required
-        ), false)`,
-      })
-      .from(products)
-      .innerJoin(categories, eq(products.categoryID, categories.categoryID))
-      .where(and(eq(products.available, true), sql`${coverage} > 0`))
-      .orderBy(sql`${score} desc`, products.productName)
-      .limit(limit)
+    return (
+      this.db
+        .select({
+          productID: products.productID,
+          productName: products.productName,
+          categoryID: products.categoryID,
+          categoryName: categories.categoryName,
+          nomenclatureCode: products.nomenclatureCode,
+          score: sql<number>`round(best.score::numeric, 4)::float8`,
+          named: sql<boolean>`${named}`,
+          exact: sql<boolean>`best.exact`,
+          complete: sql<boolean>`best.complete`,
+        })
+        .from(products)
+        .innerJoin(categories, eq(products.categoryID, categories.categoryID))
+        .crossJoinLateral(bestLabel)
+        .where(eq(products.available, true))
+        // On equal scores the shorter label wins: "ipho" is an "iphone" before a "câble iphone"
+        .orderBy(
+          sql`${named} desc`,
+          sql`best.exact desc`,
+          sql`best.score desc`,
+          sql`best.closeness desc`,
+          products.productName,
+        )
+        .limit(limit)
+    )
   }
 
   /**
