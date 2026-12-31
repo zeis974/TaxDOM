@@ -64,10 +64,11 @@ export function useRulesFlow({
     return `${type}-${Date.now()}-${nodeIdCounterRef.current}-${Math.random().toString(36).substring(2, 9)}`
   }, [])
 
-  const startNodes = useMemo(
-    () => (initialNodes.length > 0 ? dbNodesToFlowNodes(initialNodes) : defaultFlow.nodes),
-    [initialNodes, defaultFlow.nodes],
-  )
+  const startNodes = useMemo<Node[]>(() => {
+    const flowNodes = initialNodes.length > 0 ? dbNodesToFlowNodes(initialNodes) : defaultFlow.nodes
+    // Rules are read from the start: the Delete key must not take it away
+    return flowNodes.map((node) => ({ ...node, deletable: node.type !== "start" }))
+  }, [initialNodes, defaultFlow.nodes])
   const startEdges = useMemo(
     () => (initialEdges.length > 0 ? dbEdgesToFlowEdges(initialEdges) : defaultFlow.edges),
     [initialEdges, defaultFlow.edges],
