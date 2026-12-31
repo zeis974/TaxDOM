@@ -1,5 +1,5 @@
 import { easeOut } from "motion/react"
-import { MagicIcon, ParcelIcon, TaxIcon } from "@/components/Icons"
+import { ParcelIcon, TaxIcon } from "@/components/Icons"
 import { CardContainer, Container } from "./ChangeTools.styled"
 
 type Tools = {
@@ -7,7 +7,6 @@ type Tools = {
   description: string
   icon: React.JSX.Element
   slug: string
-  disabled?: boolean
 }
 
 const tools: Tools[] = [
@@ -22,13 +21,6 @@ const tools: Tools[] = [
     description: "Affiche le taux de taxes applicables à un colis",
     icon: <ParcelIcon />,
     slug: "/simulator",
-  },
-  {
-    name: "MagicURL",
-    description: "Un lien, un produit, une taxe",
-    icon: <MagicIcon />,
-    slug: "", // /magicURL
-    disabled: true,
   },
 ]
 
