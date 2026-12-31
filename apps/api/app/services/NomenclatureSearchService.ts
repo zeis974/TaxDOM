@@ -114,7 +114,9 @@ export class NomenclatureSearchService {
    * parent ("de laine" straight under a heading): their wording alone is misleading.
    */
   private async findLines(query: string): Promise<NomenclatureLine[]> {
-    const tsQuery = sql`plainto_tsquery('french', unaccent(lower(${query})))`
+    // Unaccented, "à" is no longer a stop word and every line would have to hold an "a"
+    const words = query.toLowerCase().replace(/(?<!\p{L})[aà](?!\p{L})/gu, " ")
+    const tsQuery = sql`plainto_tsquery('french', unaccent(${words}))`
     const vector = (text: ReturnType<typeof sql>) => sql`to_tsvector('french', ${text})`
     const description = sql`unaccent(lower(line.description))`
     const included = sql`regexp_replace(matched.text, ${EXCLUSION_CLAUSE}, '', 'g')`

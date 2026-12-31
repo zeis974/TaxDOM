@@ -232,4 +232,15 @@ test.group("Nomenclature fallback", (group) => {
       ["Parties de chaussures", "Coiffures de sécurité"],
     )
   })
+
+  test("does not require the preposition à", async ({ assert, client }) => {
+    await addLines([["9625000000", "9600000000", 0, 1, "Chaussures de ski"]], {
+      "9625000000": "4 %",
+    })
+
+    for (const query of ["chaussure à ski", "chaussure a ski"]) {
+      const candidates = await candidatesFor(client, query)
+      assert.equal(candidates[0]?.nomenclatureCode, "9625000000", query)
+    }
+  })
 })
