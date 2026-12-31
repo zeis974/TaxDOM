@@ -111,7 +111,17 @@ export function useRulesFlow({
           e.sourceHandle === connection.sourceHandle,
       )
       if (existingEdge) return
-      setEdges((eds) => addEdge({ ...connection, animated: true }, eds))
+      // An answer leads to a single node: a new link replaces the previous one
+      setEdges((eds) =>
+        addEdge(
+          { ...connection, animated: true },
+          eds.filter(
+            (e) =>
+              e.source !== connection.source ||
+              (e.sourceHandle ?? null) !== (connection.sourceHandle ?? null),
+          ),
+        ),
+      )
       setIsDirty(true)
     },
     [setEdges, edges],
