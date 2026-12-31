@@ -44,7 +44,24 @@ async function seedRealCatalogue() {
 }
 
 test.group("Search score", (group) => {
-  group.setup(() => truncateDatabase())
+  group.each.setup(() => truncateDatabase())
+
+  test("asks when the word names products taxed differently: {query}")
+    .with([
+      { query: "cuisinière", codes: ["7321111000", "8516601000"] },
+      { query: "barbecue", codes: ["7321190000", "8516607000"] },
+    ])
+    .run(async ({ assert }, { query, codes }) => {
+      const catalogue = await seedRealCatalogue()
+
+      const { product, candidates } = await new ResolveProductService().resolve(query)
+
+      assert.isUndefined(product)
+      assert.sameMembers(
+        candidates.map((candidate) => catalogue.get(candidate.productName) ?? ""),
+        codes,
+      )
+    })
 
   test("answers the reference searches without a wrong answer", async ({ assert }) => {
     const searches = readSearches()

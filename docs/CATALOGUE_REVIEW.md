@@ -36,6 +36,8 @@ La recherche pose alors une question. À relire : les libellés sont-ils clairs 
 | climatiseur | split, monobloc ou mobile |
 | ampoule | LED, halogène |
 | moto, scooter | par cylindrée |
+| cuisinière | électrique, à gaz |
+| barbecue | électrique, à charbon ou à gaz |
 | meuble | salon, chambre, cuisine, plastique |
 | chocolat | tablette, bonbons |
 | compléments alimentaires | sans sucre ni amidon, sucré |

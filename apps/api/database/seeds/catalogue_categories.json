@@ -992,9 +992,9 @@
         "code": "8516605000",
         "aliases": ["plaque à induction", "plaque vitrocéramique"]
       },
-      "CUISINIÈRE": {
+      "CUISINIÈRE ÉLECTRIQUE": {
         "code": "8516601000",
-        "aliases": ["cuisinière électrique"]
+        "aliases": ["cuisinière"]
       },
       "GAZINIÈRE": {
         "code": "7321111000",
@@ -1049,9 +1049,9 @@
         "code": "8516607000",
         "aliases": ["plancha", "grill", "appareil à raclette", "barbecue"]
       },
-      "BARBECUE": {
+      "BARBECUE À CHARBON OU À GAZ": {
         "code": "7321190000",
-        "aliases": ["barbecue à charbon", "barbecue à gaz", "weber"]
+        "aliases": ["barbecue", "barbecue à charbon", "barbecue à gaz", "weber"]
       },
       "ROBOT DE CUISINE": {
         "code": "8509400000",
