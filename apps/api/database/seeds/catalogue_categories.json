@@ -522,9 +522,13 @@
         "code": "6117100000",
         "aliases": ["foulard", "châle"]
       },
-      "GANTS": {
+      "GANTS EN TEXTILE": {
         "code": "6116930000",
-        "aliases": ["moufles"]
+        "aliases": ["gants", "moufles"]
+      },
+      "GANTS EN CUIR": {
+        "code": "4203299000",
+        "aliases": ["gants"]
       },
       "CRAVATE": {
         "code": "6215200090",
@@ -923,6 +927,14 @@
         "code": "9617000000",
         "aliases": ["thermos", "gourde", "stanley"]
       },
+      "GOURDE EN INOX": {
+        "code": "7323930090",
+        "aliases": ["gourde", "gourde inox"]
+      },
+      "GOURDE EN PLASTIQUE": {
+        "code": "3924100090",
+        "aliases": ["gourde", "gourde plastique"]
+      },
       "MIROIR ENCADRÉ": {
         "code": "7009920000",
         "aliases": ["miroir"]
@@ -931,9 +943,17 @@
         "code": "7009910090",
         "aliases": ["miroir"]
       },
-      "CADRE PHOTO": {
+      "CADRE PHOTO EN BOIS": {
         "code": "4414900000",
-        "aliases": ["cadre"]
+        "aliases": ["cadre", "cadre photo"]
+      },
+      "CADRE PHOTO EN MÉTAL": {
+        "code": "8306300000",
+        "aliases": ["cadre", "cadre photo"]
+      },
+      "CADRE PHOTO EN PLASTIQUE": {
+        "code": "3924900090",
+        "aliases": ["cadre", "cadre photo"]
       },
       "BOUGIE": {
         "code": "3406000000",
@@ -1106,6 +1126,14 @@
         "code": "8510100000",
         "aliases": ["rasoir"]
       },
+      "RASOIR JETABLE": {
+        "code": "8212101000",
+        "aliases": ["rasoir", "rasoir manuel"]
+      },
+      "RASOIR MANUEL À LAMES": {
+        "code": "8212109000",
+        "aliases": ["rasoir", "rasoir manuel", "gillette"]
+      },
       "TONDEUSE À CHEVEUX OU À BARBE": {
         "code": "8510200000",
         "aliases": ["tondeuse", "tondeuse à barbe", "tondeuse à cheveux"]
@@ -1242,7 +1270,7 @@
       },
       "SCOOTER ÉLECTRIQUE": {
         "code": "8711609090",
-        "aliases": ["moto électrique"]
+        "aliases": ["scooter", "moto électrique"]
       },
       "VÉLO ÉLECTRIQUE": {
         "code": "8711601000",
@@ -1410,7 +1438,7 @@
       },
       "VERNIS À ONGLES": {
         "code": "3304300000",
-        "aliases": ["vernis", "faux ongles"]
+        "aliases": ["vernis"]
       },
       "PERRUQUE": {
         "code": "6704110000",
