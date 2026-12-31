@@ -1286,13 +1286,20 @@
     "categoryName": "Sport",
     "nomenclatureCode": "9506919000",
     "products": {
-      "TAPIS DE COURSE": {
+      "TAPIS DE COURSE / RAMEUR / VÉLO D'APPARTEMENT": {
         "code": "9506911000",
-        "aliases": ["vélo d'appartement", "rameur", "vélo elliptique"]
+        "aliases": ["tapis de course", "vélo d'appartement", "rameur", "vélo elliptique"]
       },
-      "HALTÈRES": {
+      "HALTÈRES / MUSCULATION / TAPIS DE YOGA": {
         "code": "9506919000",
-        "aliases": ["haltère", "musculation", "kettlebell", "banc de musculation", "tapis de yoga"]
+        "aliases": [
+          "haltères",
+          "haltère",
+          "musculation",
+          "kettlebell",
+          "banc de musculation",
+          "tapis de yoga"
+        ]
       },
       "TRAMPOLINE": {
         "code": "9506919000"
@@ -1492,9 +1499,9 @@
         "code": "9619007500",
         "aliases": ["tampon"]
       },
-      "LESSIVE": {
+      "LESSIVE / LIQUIDE VAISSELLE": {
         "code": "3402509000",
-        "aliases": ["produit vaisselle", "liquide vaisselle"]
+        "aliases": ["lessive", "produit vaisselle", "liquide vaisselle"]
       }
     }
   },
