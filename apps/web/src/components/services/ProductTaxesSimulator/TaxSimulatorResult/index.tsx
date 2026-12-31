@@ -29,6 +29,7 @@ export default function TaxSimulatorResult({ result, onReset }: TaxSimulatorResu
 
   const {
     product,
+    heading,
     taxes: { tva, om, omr },
   } = result
   const total = tva + om + omr
@@ -43,6 +44,7 @@ export default function TaxSimulatorResult({ result, onReset }: TaxSimulatorResu
           <br />
           <span>{product}</span>
         </h1>
+        {heading && <p>Nomenclature officielle : {heading}</p>}
         <p>Taux de taxe pouvant être appliquées au produit</p>
         <ResetButton onClick={onReset}>Nouvelle recherche</ResetButton>
       </Content>

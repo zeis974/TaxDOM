@@ -114,6 +114,8 @@ export type SelectOption = {
 
 export type ProductTaxesSimulatorResult = {
   product: string
+  /** Heading of an official line, whose own wording may not say which product it is. */
+  heading?: string | null
   taxes: {
     tva: number
     om: number

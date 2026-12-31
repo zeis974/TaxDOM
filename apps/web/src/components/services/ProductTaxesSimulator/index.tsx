@@ -123,7 +123,11 @@ export default function TaxSimulatorService() {
 
   function handleSelectCandidate(candidate: ResolvedCandidate) {
     if (!candidate.taxes) return
-    setResult({ product: candidate.label, taxes: candidate.taxes })
+    setResult({
+      product: candidate.label,
+      heading: candidate.source === "nomenclature" ? candidate.heading : null,
+      taxes: candidate.taxes,
+    })
     setCandidates([])
   }
 
