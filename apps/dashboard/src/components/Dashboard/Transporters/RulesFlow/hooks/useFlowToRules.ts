@@ -18,12 +18,23 @@ export interface FlowValidationResult {
   warnings: string[]
 }
 
+/** Whether a path of the flow comes back to a node it went through. */
+function hasLoop(edges: Edge[], nodeId: string, path = new Set<string>()): boolean {
+  if (path.has(nodeId)) return true
+  path.add(nodeId)
+  const loops = edges.some((edge) => edge.source === nodeId && hasLoop(edges, edge.target, path))
+  path.delete(nodeId)
+  return loops
+}
+
 export function validateFlow(nodes: Node[], edges: Edge[]): FlowValidationResult {
   const errors: FlowValidationError[] = []
   const warnings: string[] = []
   const startNode = nodes.find((n) => n.type === "start")
   if (!startNode)
     errors.push({ type: "missing_start", message: "Le flow doit contenir un nœud de départ" })
+  if (startNode && hasLoop(edges, startNode.id))
+    errors.push({ type: "loop", message: "Le flow ne doit pas contenir de boucle" })
   const edgeTargets = new Set(edges.map((e) => e.target))
   const orphanedNodes = nodes.filter((n) => n.type !== "start" && !edgeTargets.has(n.id))
   for (const node of orphanedNodes)

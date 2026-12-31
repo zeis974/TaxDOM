@@ -15,6 +15,12 @@ import { getDefaultFlow } from "../defaultFlows"
 type FlowPosition = { x: number; y: number }
 type NodeType = "condition" | "fee"
 
+/** What the editor shows for an untouched node, so the rules say the same thing. */
+const DEFAULT_DATA: Record<NodeType, Record<string, unknown>> = {
+  condition: { conditionType: "eu" },
+  fee: {},
+}
+
 export function dbNodesToFlowNodes(dbNodes: TransporterFlowNode[]): Node[] {
   return dbNodes.map((node) => ({
     id: node.nodeID,
@@ -58,10 +64,11 @@ export function useRulesFlow({
     return `${type}-${Date.now()}-${nodeIdCounterRef.current}-${Math.random().toString(36).substring(2, 9)}`
   }, [])
 
-  const startNodes = useMemo(
-    () => (initialNodes.length > 0 ? dbNodesToFlowNodes(initialNodes) : defaultFlow.nodes),
-    [initialNodes, defaultFlow.nodes],
-  )
+  const startNodes = useMemo<Node[]>(() => {
+    const flowNodes = initialNodes.length > 0 ? dbNodesToFlowNodes(initialNodes) : defaultFlow.nodes
+    // Rules are read from the start: the Delete key must not take it away
+    return flowNodes.map((node) => ({ ...node, deletable: node.type !== "start" }))
+  }, [initialNodes, defaultFlow.nodes])
   const startEdges = useMemo(
     () => (initialEdges.length > 0 ? dbEdgesToFlowEdges(initialEdges) : defaultFlow.edges),
     [initialEdges, defaultFlow.edges],
@@ -105,7 +112,17 @@ export function useRulesFlow({
           e.sourceHandle === connection.sourceHandle,
       )
       if (existingEdge) return
-      setEdges((eds) => addEdge({ ...connection, animated: true }, eds))
+      // An answer leads to a single node: a new link replaces the previous one
+      setEdges((eds) =>
+        addEdge(
+          { ...connection, animated: true },
+          eds.filter(
+            (e) =>
+              e.source !== connection.source ||
+              (e.sourceHandle ?? null) !== (connection.sourceHandle ?? null),
+          ),
+        ),
+      )
       setIsDirty(true)
     },
     [setEdges, edges],
@@ -134,9 +151,9 @@ export function useRulesFlow({
   )
 
   const addNodeAtPosition = useCallback(
-    (type: NodeType, position: FlowPosition, data?: Record<string, unknown>) => {
+    (type: NodeType, position: FlowPosition) => {
       const newId = generateNodeId(type)
-      const newNode: Node = { id: newId, type, position, data: data || {} }
+      const newNode: Node = { id: newId, type, position, data: DEFAULT_DATA[type] }
       setNodes((nds) => [...nds, newNode])
       setIsDirty(true)
       return newId
@@ -176,8 +193,8 @@ export function useRulesFlow({
     if (!onSave || isSaving) return
     setIsSaving(true)
     try {
-      await onSave(nodes, edges)
-      setIsDirty(false)
+      const saved = await onSave(nodes, edges)
+      if (saved) setIsDirty(false)
     } catch (error) {
       console.error("Error saving flow:", error)
     } finally {

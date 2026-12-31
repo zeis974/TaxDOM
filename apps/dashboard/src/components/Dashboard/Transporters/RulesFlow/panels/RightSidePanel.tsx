@@ -32,7 +32,12 @@ export default function RightSidePanel({
             <PanelTitle>Inspecteur de nœud</PanelTitle>
             <CloseButton onClick={onCloseInspector}>&times;</CloseButton>
           </PanelHeader>
-          <NodeEditor node={selectedNode} onUpdate={onUpdateNode} onDelete={onDeleteNode} />
+          <NodeEditor
+            key={selectedNode.id}
+            node={selectedNode}
+            onUpdate={onUpdateNode}
+            onDelete={onDeleteNode}
+          />
         </>
       ) : (
         <>

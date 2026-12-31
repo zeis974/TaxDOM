@@ -19,7 +19,7 @@ import { Route as DashboardLayoutProductsRouteImport } from './routes/_dashboard
 import { Route as DashboardLayoutTerritoriesRouteImport } from './routes/_dashboard-layout/territories'
 import { Route as DashboardLayoutTransportersRouteImport } from './routes/_dashboard-layout/transporters'
 import { Route as LoginLayoutLoginRouteImport } from './routes/_login-layout/login'
-import { Route as DashboardLayoutTransportersEditorIdRouteImport } from './routes/_dashboard-layout/transporters/editor.$id'
+import { Route as DashboardLayoutTransportersEditorIdRouteImport } from './routes/_dashboard-layout/transporters_.editor.$id'
 
 const DashboardLayoutRoute = DashboardLayoutRouteImport.update({
   id: '/_dashboard-layout',
@@ -75,9 +75,9 @@ const LoginLayoutLoginRoute = LoginLayoutLoginRouteImport.update({
 } as any)
 const DashboardLayoutTransportersEditorIdRoute =
   DashboardLayoutTransportersEditorIdRouteImport.update({
-    id: '/editor/$id',
-    path: '/editor/$id',
-    getParentRoute: () => DashboardLayoutTransportersRoute,
+    id: '/transporters_/editor/$id',
+    path: '/transporters/editor/$id',
+    getParentRoute: () => DashboardLayoutRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -87,7 +87,7 @@ export interface FileRoutesByFullPath {
   '/origins': typeof DashboardLayoutOriginsRoute
   '/products': typeof DashboardLayoutProductsRoute
   '/territories': typeof DashboardLayoutTerritoriesRoute
-  '/transporters': typeof DashboardLayoutTransportersRouteWithChildren
+  '/transporters': typeof DashboardLayoutTransportersRoute
   '/login': typeof LoginLayoutLoginRoute
   '/transporters/editor/$id': typeof DashboardLayoutTransportersEditorIdRoute
 }
@@ -98,7 +98,7 @@ export interface FileRoutesByTo {
   '/origins': typeof DashboardLayoutOriginsRoute
   '/products': typeof DashboardLayoutProductsRoute
   '/territories': typeof DashboardLayoutTerritoriesRoute
-  '/transporters': typeof DashboardLayoutTransportersRouteWithChildren
+  '/transporters': typeof DashboardLayoutTransportersRoute
   '/login': typeof LoginLayoutLoginRoute
   '/transporters/editor/$id': typeof DashboardLayoutTransportersEditorIdRoute
 }
@@ -111,10 +111,10 @@ export interface FileRoutesById {
   '/_dashboard-layout/origins': typeof DashboardLayoutOriginsRoute
   '/_dashboard-layout/products': typeof DashboardLayoutProductsRoute
   '/_dashboard-layout/territories': typeof DashboardLayoutTerritoriesRoute
-  '/_dashboard-layout/transporters': typeof DashboardLayoutTransportersRouteWithChildren
+  '/_dashboard-layout/transporters': typeof DashboardLayoutTransportersRoute
   '/_login-layout/login': typeof LoginLayoutLoginRoute
   '/_dashboard-layout/': typeof DashboardLayoutIndexRoute
-  '/_dashboard-layout/transporters/editor/$id': typeof DashboardLayoutTransportersEditorIdRoute
+  '/_dashboard-layout/transporters_/editor/$id': typeof DashboardLayoutTransportersEditorIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,7 +151,7 @@ export interface FileRouteTypes {
     | '/_dashboard-layout/transporters'
     | '/_login-layout/login'
     | '/_dashboard-layout/'
-    | '/_dashboard-layout/transporters/editor/$id'
+    | '/_dashboard-layout/transporters_/editor/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -231,30 +231,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginLayoutLoginRouteImport
       parentRoute: typeof LoginLayoutRoute
     }
-    '/_dashboard-layout/transporters/editor/$id': {
-      id: '/_dashboard-layout/transporters/editor/$id'
-      path: '/editor/$id'
+    '/_dashboard-layout/transporters_/editor/$id': {
+      id: '/_dashboard-layout/transporters_/editor/$id'
+      path: '/transporters/editor/$id'
       fullPath: '/transporters/editor/$id'
       preLoaderRoute: typeof DashboardLayoutTransportersEditorIdRouteImport
-      parentRoute: typeof DashboardLayoutTransportersRoute
+      parentRoute: typeof DashboardLayoutRoute
     }
   }
 }
-
-interface DashboardLayoutTransportersRouteChildren {
-  DashboardLayoutTransportersEditorIdRoute: typeof DashboardLayoutTransportersEditorIdRoute
-}
-
-const DashboardLayoutTransportersRouteChildren: DashboardLayoutTransportersRouteChildren =
-  {
-    DashboardLayoutTransportersEditorIdRoute:
-      DashboardLayoutTransportersEditorIdRoute,
-  }
-
-const DashboardLayoutTransportersRouteWithChildren =
-  DashboardLayoutTransportersRoute._addFileChildren(
-    DashboardLayoutTransportersRouteChildren,
-  )
 
 interface DashboardLayoutRouteChildren {
   DashboardLayoutCategoriesRoute: typeof DashboardLayoutCategoriesRoute
@@ -262,8 +247,9 @@ interface DashboardLayoutRouteChildren {
   DashboardLayoutOriginsRoute: typeof DashboardLayoutOriginsRoute
   DashboardLayoutProductsRoute: typeof DashboardLayoutProductsRoute
   DashboardLayoutTerritoriesRoute: typeof DashboardLayoutTerritoriesRoute
-  DashboardLayoutTransportersRoute: typeof DashboardLayoutTransportersRouteWithChildren
+  DashboardLayoutTransportersRoute: typeof DashboardLayoutTransportersRoute
   DashboardLayoutIndexRoute: typeof DashboardLayoutIndexRoute
+  DashboardLayoutTransportersEditorIdRoute: typeof DashboardLayoutTransportersEditorIdRoute
 }
 
 const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
@@ -272,9 +258,10 @@ const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
   DashboardLayoutOriginsRoute: DashboardLayoutOriginsRoute,
   DashboardLayoutProductsRoute: DashboardLayoutProductsRoute,
   DashboardLayoutTerritoriesRoute: DashboardLayoutTerritoriesRoute,
-  DashboardLayoutTransportersRoute:
-    DashboardLayoutTransportersRouteWithChildren,
+  DashboardLayoutTransportersRoute: DashboardLayoutTransportersRoute,
   DashboardLayoutIndexRoute: DashboardLayoutIndexRoute,
+  DashboardLayoutTransportersEditorIdRoute:
+    DashboardLayoutTransportersEditorIdRoute,
 }
 
 const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(

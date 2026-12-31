@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query"
+import { useBlocker } from "@tanstack/react-router"
 import type { TransporterFlowEdge, TransporterFlowNode } from "@taxdom/types"
 import {
   Background,
@@ -167,6 +168,11 @@ function RulesFlowEditorInner({
     onSave: handleSaveRules,
   })
 
+  useBlocker({
+    shouldBlockFn: () => isDirty && !window.confirm("Quitter sans sauvegarder les modifications ?"),
+    enableBeforeUnload: () => isDirty,
+  })
+
   const nodesWithOrphanStatus = useMemo(() => {
     return nodes.map((node) => {
       const isOrphaned = flowStats.orphanedNodeIds.has(node.id)
@@ -185,7 +191,7 @@ function RulesFlowEditorInner({
       const type = event.dataTransfer.getData("application/reactflow/type")
       if (!type) return
       const position = screenToFlowPosition({ x: event.clientX, y: event.clientY })
-      if (type === "condition" || type === "fee") addNodeAtPosition(type, position, {})
+      if (type === "condition" || type === "fee") addNodeAtPosition(type, position)
     },
     [screenToFlowPosition, addNodeAtPosition],
   )
