@@ -84,8 +84,13 @@ export class NomenclatureSearchService {
 
       // Codes split by power or weight repeat the same wording ("tracteurs agricoles, à roues")
       const label = cleanDescription(line.description)
+      const heading = line.heading && cleanDescription(line.heading)
       const isRepeated = candidates.some(
-        (c) => c.label === label && JSON.stringify(c.taxes) === JSON.stringify(taxes),
+        (c) =>
+          c.source === "nomenclature" &&
+          c.label === label &&
+          c.heading === heading &&
+          JSON.stringify(c.taxes) === JSON.stringify(taxes),
       )
       if (isRepeated) continue
 
@@ -94,7 +99,7 @@ export class NomenclatureSearchService {
         source: "nomenclature",
         nomenclatureCode: line.code,
         label,
-        heading: line.heading && cleanDescription(line.heading),
+        heading,
         taxes,
       })
       if (candidates.length === MAX_CANDIDATES) break

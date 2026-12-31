@@ -213,4 +213,23 @@ test.group("Nomenclature fallback", (group) => {
     assert.isEmpty(await candidatesFor(client, "microscope optique"))
     assert.isNotEmpty(await candidatesFor(client, "plumeau"))
   })
+
+  test("keeps apart the same wording under two headings", async ({ assert, client }) => {
+    await addLines(
+      [
+        ["9623000000", "9600000000", 0, 0, "Parties de chaussures"],
+        ["9623100000", "9623000000", 1, 1, "En matière plastique"],
+        ["9624000000", "9600000000", 0, 0, "Coiffures de sécurité"],
+        ["9624100000", "9624000000", 1, 1, "En matière plastique"],
+      ],
+      { "9623100000": "4 %", "9624100000": "4 %" },
+    )
+
+    const candidates = await candidatesFor(client, "plastique")
+
+    assert.includeMembers(
+      candidates.map((c: { heading: string }) => c.heading),
+      ["Parties de chaussures", "Coiffures de sécurité"],
+    )
+  })
 })
