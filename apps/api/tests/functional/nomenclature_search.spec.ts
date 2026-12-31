@@ -266,4 +266,16 @@ test.group("Nomenclature fallback", (group) => {
 
     assert.equal(candidates[0]?.nomenclatureCode, "9626900000")
   })
+
+  test("recognises a product searched in the plural", async ({ assert, client }) => {
+    await db.update(products).set({ productName: "SAC À DOS" })
+    await addLines([["9627000000", "9600000000", 0, 1, "Sacs à dos"]], { "9627000000": "4 %" })
+
+    const response = await client
+      .post("/v1/public/products/resolve")
+      .header("X-Api-Key", "test-api-key")
+      .json({ name: "sacs à dos", origin: "FRANCE", territory: "REUNION" })
+
+    assert.equal(response.body().resolvedLabel, "SAC À DOS")
+  })
 })

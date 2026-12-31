@@ -301,7 +301,12 @@ export class ProductService {
           named: sql<boolean>`${named}`,
           exact: sql<boolean>`best.exact`,
           complete: sql<boolean>`coalesce((
-          select bool_and(${wordMatch(allLabels)} >= ${SURE_WORD_SCORE}::float8) from ${tokenSource}
+          select bool_and(
+            ${wordMatch(allLabels)} >= ${SURE_WORD_SCORE}::float8
+            -- A plural is the same word, however few trigrams "lit" and "lits" share
+            or regexp_split_to_array(${allLabels}, '[^a-z0-9]+')
+              && array[t.token || 's', t.token || 'x', regexp_replace(t.token, '[sx]$', '')]
+          ) from ${tokenSource}
           where t.required
         ), false)`,
         })
