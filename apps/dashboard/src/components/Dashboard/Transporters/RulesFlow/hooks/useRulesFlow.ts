@@ -176,8 +176,8 @@ export function useRulesFlow({
     if (!onSave || isSaving) return
     setIsSaving(true)
     try {
-      await onSave(nodes, edges)
-      setIsDirty(false)
+      const saved = await onSave(nodes, edges)
+      if (saved) setIsDirty(false)
     } catch (error) {
       console.error("Error saving flow:", error)
     } finally {
