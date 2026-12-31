@@ -94,9 +94,7 @@ export const Label = styled("span", {
     "& > small": {
       fontSize: "{fontSizes.label-md}",
       color: "{colors.textMuted}",
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
+      lineClamp: "3",
     },
   },
 })
