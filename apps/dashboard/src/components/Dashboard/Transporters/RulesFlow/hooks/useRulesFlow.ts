@@ -15,6 +15,12 @@ import { getDefaultFlow } from "../defaultFlows"
 type FlowPosition = { x: number; y: number }
 type NodeType = "condition" | "fee"
 
+/** What the editor shows for an untouched node, so the rules say the same thing. */
+const DEFAULT_DATA: Record<NodeType, Record<string, unknown>> = {
+  condition: { conditionType: "eu" },
+  fee: {},
+}
+
 export function dbNodesToFlowNodes(dbNodes: TransporterFlowNode[]): Node[] {
   return dbNodes.map((node) => ({
     id: node.nodeID,
@@ -134,9 +140,9 @@ export function useRulesFlow({
   )
 
   const addNodeAtPosition = useCallback(
-    (type: NodeType, position: FlowPosition, data?: Record<string, unknown>) => {
+    (type: NodeType, position: FlowPosition) => {
       const newId = generateNodeId(type)
-      const newNode: Node = { id: newId, type, position, data: data || {} }
+      const newNode: Node = { id: newId, type, position, data: DEFAULT_DATA[type] }
       setNodes((nds) => [...nds, newNode])
       setIsDirty(true)
       return newId

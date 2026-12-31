@@ -185,7 +185,7 @@ function RulesFlowEditorInner({
       const type = event.dataTransfer.getData("application/reactflow/type")
       if (!type) return
       const position = screenToFlowPosition({ x: event.clientX, y: event.clientY })
-      if (type === "condition" || type === "fee") addNodeAtPosition(type, position, {})
+      if (type === "condition" || type === "fee") addNodeAtPosition(type, position)
     },
     [screenToFlowPosition, addNodeAtPosition],
   )
