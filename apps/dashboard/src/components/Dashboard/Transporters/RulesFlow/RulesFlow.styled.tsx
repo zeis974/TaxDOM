@@ -193,7 +193,7 @@ export const HandleLabel = styled("span", {
 export const PageContainer = styled("div", {
   base: {
     width: "100%",
-    height: "100vh",
+    height: "100%",
     display: "flex",
     flexDirection: "column",
     background: "{colors.background}",
