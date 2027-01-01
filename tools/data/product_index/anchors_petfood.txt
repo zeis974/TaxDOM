@@ -1,0 +1,3 @@
+# Open Pet Food Facts category -> HS prefixes. Same format as anchors_product.txt.
+-: Incorrect product type
+2309: Dog and cat food | Dry pet food | Wet pet food | rodent food | reptile food | miscellaneous pet food | livestock feed | fish food | bird food | bird and fowl food | Rabbit food | Horse food

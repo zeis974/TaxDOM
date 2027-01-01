@@ -1,0 +1,31 @@
+# Open Beauty Facts category -> HS prefixes. Same format as anchors_product.txt.
+-: Incorrect product type | Accessories | Tablets | Hygiene | Eyes
+3306: Mouthwash | Toothpastes
+3401: Soaps | Shaving soaps
+380894: Hydro-alcoholic gels
+340130: Shower gels | Shower creams | Shower oils | Showers and baths | Cleansers | Intimate wash gels
+330730: Bubble baths | Bath salts
+9619: Tampons
+330720: Deodorants
+330710: Shaving | Pre-shave products | Aftershaves | Shaving gel | Shaving foam
+330790: Hair removal | Depilatory wax
+3304: Body | Face | Makeup | Nail products | Suncare | Petroleum jellies | Halloween cosmetics | Cleansing waters | Cleansing milks | Nail polish removers | Eye makeup remover | Nose strips | Bleaching gels | Post-epilation lotion
+330491: Body powders | Loose powders | Bronzing powders | Powder foundations
+3305: Hair | Hair conditioners | Hair care | Hair dyes | Hair styling products
+330510: Shampoos
+330520: Hair straightening
+330530: Hair sprays
+3506: Manicure glues
+3926: False nails | Nail art kits & accessories
+3303: Perfumes
+3004: Eye drops
+3307: Eyewash
+8212: Razors
+3307,3401: Moist wipes
+4014: Condoms
+3406: Massage candle
+5601: Cotton buds
+
+# --- Corrected after comparing with the search references of the UK tariff
+3006,3307: Personal lubricants
+3304,3307,3401: Baby wipes

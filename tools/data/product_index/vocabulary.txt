@@ -1,0 +1,1927 @@
+# Everyday French names written by hand for each HS code, heading by heading, after reading the
+# search references of the UK tariff: they are what people type, which official texts never say.
+# "codes: name | name". Several codes mean that the material or the type decides.
+010620: tortue vivante | gecko vivant | serpent vivant
+010641: reine d'abeille | essaim d'abeilles
+030111: poisson d'aquarium vivant | poisson rouge vivant | guppy | combattant poisson vivant
+040900: miel | miel en pot | miel en rayon | miel de fleurs | miel d'acacia | miel de lavande | miel toutes fleurs
+041010: insectes comestibles | grillons comestibles | vers de farine comestibles
+050100: cheveux bruts
+051191: œufs d'artémias | cystes d'artémia
+060110: bulbe de fleur | bulbes de tulipes | bulbes de jacinthes | bulbes de narcisses | oignons de fleurs
+060220: arbre fruitier en pot | plant d'arbre fruitier | plant de vigne
+060230: azalée en pot | plant de rhododendron
+060240: rosier | plant de rosier | rosier grimpant
+060290: plante verte en pot | plante d'intérieur | cactus en pot | plante grasse en pot | bonsaï | plante aquatique d'aquarium vivante | bouture de plante
+06029030: plant de légume
+06029010: mycélium de champignon
+060311: roses coupées | bouquet de roses
+060390: fleurs séchées | bouquet de fleurs séchées | fleurs stabilisées | rose éternelle | rose stabilisée
+060420: feuillage coupé | sapin de noël naturel coupé
+060490: mousse stabilisée | feuillage stabilisé | herbe de la pampa séchée
+070999: christophine | chayote | chouchou (légume)
+090111: café vert | grains de café vert
+090121: café en grains | café moulu | café torréfié | dosettes de café | capsules de café | café filtre moulu
+090122: café décaféiné en grains | café décaféiné moulu | capsules de café décaféiné
+090210: thé vert en sachets | thé vert en vrac | matcha en poudre
+090230: thé noir en sachets | thé noir en vrac
+090300: maté | yerba maté
+090411: poivre en grains | poivre noir en grains
+090412: poivre moulu | poivre noir moulu
+090422: paprika en poudre | piment en poudre | piment de cayenne moulu
+090510: gousse de vanille | vanille en gousses | vanille bourbon
+090520: vanille en poudre | poudre de vanille
+090611: cannelle en bâton | bâtons de cannelle
+090620: cannelle moulue | cannelle en poudre
+091020: safran
+09102010: safran en pistils
+091030: curcuma en poudre | curcuma
+091091: curry en poudre | colombo épices | mélange d'épices | ras el hanout | quatre épices
+100620: riz complet | riz brun
+100630: riz basmati | riz thaï | riz long grain | riz rond | riz arborio
+110100: farine de blé | farine de froment | farine de blé complète
+11010015: farine t55
+110220: farine de maïs
+110313: polenta | semoule de maïs
+110812: fécule de maïs | amidon de maïs | maïzena
+110813: fécule de pomme de terre
+110814: fécule de manioc | tapioca fécule
+120400: graines de lin
+120600: graines de tournesol
+120740: graines de sésame
+120750: graines de moutarde
+120925: gazon à semer | semences de gazon | graines de gazon
+120930: graines de fleurs | semences de fleurs
+120991: graines de tomates | graines de légumes | graines potagères | graines de carottes | graines de salade | semences potagères
+12119086: tisane de plantes en vrac | plantes séchées à infuser | camomille séchée | verveine séchée | romarin séché | thym séché à infuser | menthe séchée à infuser | poudre de moringa | encens résine plante | poudre de henné neutre | palo santo
+130120: gomme arabique
+130190: encens en résine | oliban | myrrhe | benjoin résine
+130219: extrait végétal | extrait de ginseng | extrait de vanille oléorésine
+130231: agar agar | agar-agar en poudre
+140110: canne de bambou | tuteur en bambou | tiges de bambou
+140120: rotin brut | moelle de rotin
+150920: huile d'olive vierge extra | huile d'olive extra vierge
+151311: huile de coco vierge | huile de coco brute
+151550: huile de sésame
+151590: huile d'argan | huile de nigelle | huile d'avocat | huile de noix | huile de noisette
+151530: huile de ricin
+15159011: huile de jojoba
+152110: cire de carnauba | cire de soja
+152190: cire d'abeille | pain de cire d'abeille | pastilles de cire d'abeille
+170114: sucre de canne roux | sucre roux | cassonade | sucre complet muscovado
+170199: sucre en poudre | sucre en morceaux | sucre glace | sucre semoule
+17019910: sucre blanc
+170220: sirop d'érable | sucre d'érable
+170260: sirop d'agave
+170290: sucre inverti | miel artificiel | caramel liquide
+170410: chewing-gum | gomme à mâcher
+170490: bonbon | réglisse bonbon | pâte d'amande | pastilles à la menthe
+17049099: guimauve | marshmallow | nougat
+17049075: caramels bonbons
+17049071: sucette
+17049065: bonbons gélifiés
+17049061: dragées
+17049055: pastilles pour la gorge
+180500: cacao en poudre non sucré | poudre de cacao
+180610: chocolat en poudre sucré | poudre pour chocolat chaud
+180631: tablette de chocolat fourrée | barre chocolatée fourrée
+180632: tablette de chocolat | tablette de chocolat noir | tablette de chocolat au lait
+180690: bonbons de chocolat | boîte de chocolats | œuf en chocolat | truffes au chocolat | pralinés | ballotin de chocolats
+18069060: pâte à tartiner au chocolat
+190110: lait infantile en poudre | lait en poudre pour bébé | farine infantile | céréales pour bébé
+190120: préparation pour gâteau | mélange pour pain | pâte à pizza crue | mix pour pancakes
+190190: extrait de malt | boisson maltée en poudre
+190211: pâtes aux œufs | tagliatelles aux œufs
+190219: pâtes alimentaires | spaghetti | coquillettes | penne | macaroni | vermicelles de riz | nouilles de riz | vermicelles
+190220: raviolis | tortellini | gnocchis farcis
+19023010: nouilles instantanées | nouilles chinoises instantanées | ramen instantané
+190240: couscous
+19024010: graine de couscous
+190300: perles de tapioca | perles du japon
+190410: céréales du petit déjeuner | céréales soufflées
+19041030: riz soufflé
+19041010: corn flakes | flocons de maïs grillés | popcorn soufflé
+190420: muesli | granola
+190430: boulgour
+190510: pain croustillant knäckebrot
+190520: pain d'épices
+190531: biscuit sucré | cookies | sablés | biscuits au beurre | petits-beurre
+190532: gaufres | gaufrettes | stroopwafel
+19054090: pain grillé | croûtons
+19054010: biscottes
+190590: pain | brioche | croissant surgelé | crackers | tortillas de blé | galettes de riz soufflé | chips de crevettes | feuilles de riz | bretzels | cake
+19059070: gâteau | madeleines
+19059020: hosties
+200110: cornichons au vinaigre | cornichons
+200190: câpres au vinaigre | oignons au vinaigre | pickles | piments au vinaigre
+200210: tomates pelées en conserve | tomates concassées en boîte
+200290: concentré de tomate | purée de tomates
+200310: champignons de paris en conserve
+200520: chips de pomme de terre | chips | purée de pommes de terre en flocons
+200540: petits pois en conserve
+200551: haricots blancs en conserve | haricots rouges en conserve
+200559: haricots verts en conserve
+200570: olives en bocal | olives noires dénoyautées | olives vertes en conserve
+200580: maïs doux en conserve | maïs en boîte
+200600: fruits confits | écorces d'orange confites | marrons glacés | gingembre confit
+200710: compote pour bébé | purée de fruits pour bébé
+200791: marmelade d'orange
+200799: confiture | confiture de fraises | gelée de fruits | compote de pommes | crème de marrons
+200811: cacahuètes grillées salées | arachides grillées
+20081110: beurre de cacahuète
+200819: amandes grillées | noix de cajou grillées | mélange apéritif de noix | purée d'amandes
+200820: ananas en conserve | ananas au sirop
+200870: pêches au sirop
+200899: fruits au sirop | mangue au sirop | litchis au sirop
+200919: jus d'orange
+200979: jus de pomme
+200989: jus de fruits | jus de mangue | jus de carotte | jus de goyave
+210111: café soluble | café instantané | café lyophilisé
+210120: thé instantané | extrait de thé | thé soluble
+210130: chicorée soluble | chicorée torréfiée
+210210: levure boulangère | levure de bière active
+21021031: levure de boulanger sèche
+210220: levure de bière en paillettes | spiruline en comprimés | levure maltée
+210230: levure chimique | poudre à lever
+210310: sauce soja
+210320: ketchup | sauce tomate | sauce bolognaise
+21033090: moutarde | moutarde de dijon | moutarde à l'ancienne
+210390: mayonnaise | vinaigrette | sauce piquante | sauce barbecue | sauce worcestershire | sauce pesto | sauce béarnaise | sauce curry | assaisonnement en poudre | tabasco | sauce sriracha
+210410: soupe en sachet | soupe déshydratée | bouillon cube | bouillon de légumes en poudre | velouté en brique
+210500: crème glacée | glace en bac | sorbet | bâtonnets glacés
+210690: complément alimentaire | complément alimentaire en gélules | whey protéine | protéine en poudre | créatine en poudre | bcaa en poudre | vitamine c à croquer | magnésium complément alimentaire | collagène en poudre | gelée royale en ampoules | oméga 3 en capsules | édulcorant de table | barre protéinée | brûleur de graisse gélules | gummies vitaminés | probiotiques en gélules | mélatonine en gommes
+21069059: sirop pour boisson | sirop de menthe | sirop de grenadine
+220110: eau minérale | eau gazeuse
+220210: soda | limonade | boisson énergisante | cola | eau aromatisée
+220299: lait d'amande | boisson à l'avoine | boisson végétale | boisson au soja
+220900: vinaigre | vinaigre balsamique | vinaigre de cidre | vinaigre blanc
+230910: croquettes pour chien | croquettes pour chat | pâtée pour chat | pâtée pour chien | friandises pour chien | friandises pour chat | aliment pour chien
+230990: aliment pour poisson | nourriture pour poissons d'aquarium | aliment pour lapin | aliment pour poules | aliment pour oiseaux préparé | aliment complémentaire pour chevaux
+25010091: sel de table | sel fin | gros sel | fleur de sel | sel rose de l'himalaya | sel de cuisine
+25010099: sel pour piscine
+250410: graphite naturel en poudre
+250510: sable de silice | sable pour filtre de piscine | sable siliceux
+250590: sable de jeu | sable décoratif naturel
+250700: argile kaolin | kaolin
+250810: bentonite | litière bentonite
+250840: argile verte | argile rouge | rhassoul
+251320: pierre ponce naturelle brute
+252010: gypse
+252020: plâtre | plâtre à modeler | plâtre de paris
+252220: chaux éteinte
+252321: ciment blanc
+252329: ciment gris | ciment portland
+253090: vermiculite brute | perlite brute | pouzzolane
+270119: houille
+270400: coke de houille
+271012: white spirit | essence | essence à briquet | essence f
+271019: huile moteur | huile hydraulique | huile de vaseline | huile pour chaîne | huile de boîte de vitesses | huile deux temps | dégrippant | huile minérale blanche
+271112: gaz propane
+271113: gaz butane | cartouche de gaz butane | recharge de gaz pour briquet
+271210,330499: vaseline
+271210: gelée de pétrole
+271220: paraffine | paraffine pour bougies
+271290: cire microcristalline | ozokérite
+280440: oxygène en bouteille
+281121: cartouche de co2 | dioxyde de carbone | neige carbonique | glace carbonique
+281511: soude caustique | soude caustique en paillettes
+283321: sel d'epsom | sulfate de magnésium
+283620: cristaux de soude | carbonate de sodium
+283630: bicarbonate de soude | bicarbonate de sodium
+284700: eau oxygénée | peroxyde d'hydrogène
+284920: carbure de silicium
+290511: méthanol
+290531: éthylène glycol
+290532: propylène glycol
+290543: mannitol
+290545: glycérine végétale | glycérol
+290549: érythritol | xylitol
+290613: inositol
+291411: acétone
+291814: acide citrique
+293627: acide ascorbique en poudre | vitamine c pure en poudre
+293628: vitamine e pure
+293930: caféine pure
+294000: érythrose
+300410: antibiotique à la pénicilline
+300450: comprimés de vitamines médicament
+300490: médicament | aspirine | paracétamol | ibuprofène | sirop contre la toux | crème anti-inflammatoire | gommes à la nicotine | granules homéopathiques | antihistaminique | patch à la nicotine | pansement gastrique | crème cicatrisante médicament
+300510: pansement adhésif | pansements | sparadrap | pansement hydrocolloïde | emplâtre | patch chauffant médical
+300590: compresse stérile | bande de crêpe | bandage
+30059010: coton hydrophile médical
+30059031: bande de gaze | compresses de gaze
+300610: fil de suture stérile | catgut stérile
+300640: ciment dentaire | ciment pour os | composite dentaire
+300650: trousse de secours | trousse de premiers soins | boîte à pharmacie garnie | kit de premiers secours
+300660: pilule contraceptive | spermicide
+300670: gel lubrifiant intime | gel lubrifiant médical | gel pour échographie
+310100: fumier déshydraté | guano | engrais organique | fertilisant naturel animal | compost
+310210: urée engrais
+310510: engrais en pastilles | bâtonnets d'engrais | engrais pour plantes d'intérieur en petit conditionnement
+310520: engrais npk | engrais universel
+310590: engrais liquide
+320300: colorant alimentaire naturel | henné colorant | cochenille | indigo naturel
+320416: teinture textile en poudre
+320417: pigment organique
+320611: dioxyde de titane pigment
+320649: pigments minéraux | oxyde de fer pigment | ocre
+320820: peinture acrylique solvantée | vernis acrylique en solvant
+320890: vernis polyuréthane | lasure | vernis à bois | peinture glycéro | peinture en bombe | bombe de peinture | peinture antirouille | peinture époxy
+320910: peinture acrylique | peinture murale | peinture à l'eau | peinture blanche mate | vernis acrylique à l'eau
+320990: peinture vinylique à l'eau
+321000: peinture à l'huile bâtiment | badigeon
+321310: assortiment de peintures pour artiste | coffret de peinture à l'huile | set de gouache | boîte d'aquarelle | palette d'aquarelle | coffret de peinture acrylique pour artiste
+321390: tube de peinture à l'huile | tube de gouache | tube de peinture acrylique pour artiste
+32141010: mastic silicone | mastic | mastic de carrosserie | joint silicone en cartouche | mastic d'étanchéité
+32141090: enduit de rebouchage
+321490: enduit de lissage | enduit mural
+321511: encre noire d'imprimerie
+321590: encre de chine | encre pour stylo-plume | bouteille d'encre | encre d'imprimante en bouteille | cartouche d'encre pour stylo-plume | encre à tampon
+330112: huile essentielle d'orange douce
+330113: huile essentielle de citron
+330124: huile essentielle de menthe poivrée
+330129: huile essentielle | huile essentielle de lavande | huile essentielle d'eucalyptus | huile essentielle de tea tree | huile essentielle d'ylang-ylang | huile essentielle de romarin
+330190: eau de fleur d'oranger | eau de rose | hydrolat | oléorésine d'extraction
+330210: arôme alimentaire | arôme de vanille
+330290: composition parfumante | parfum pour bougies | fragrance pour savon
+330300: parfum | eau de parfum | eau de toilette | eau de cologne | extrait de parfum | coffret parfum
+330410: rouge à lèvres | gloss | baume à lèvres teinté | crayon à lèvres
+330420: mascara | fard à paupières | eye-liner | crayon pour les yeux | crayon à sourcils | palette de fards à paupières | khôl
+330430: vernis à ongles | vernis semi-permanent | dissolvant pour ongles | gel pour ongles | poudre pour ongles
+330491: poudre de maquillage | poudre compacte | blush en poudre | talc pour bébé | poudre libre
+330499: crème hydratante | crème pour le visage | crème pour les mains | crème solaire | lait corporel | fond de teint | sérum visage | crème anti-âge | lotion tonique | masque pour le visage | autobronzant | crème pour bébé | beurre de karité cosmétique | gel d'aloe vera | contour des yeux | patch anti-points noirs | bb crème | anti-cernes | lait après-soleil | eau micellaire | gommage corporel
+330510: shampooing | shampoing | shampooing solide | shampooing antipelliculaire
+330520: défrisant | kit de lissage brésilien | permanente pour cheveux
+330530: laque pour cheveux | spray fixant pour cheveux
+330590: après-shampooing | masque capillaire | coloration pour cheveux | gel coiffant | cire coiffante | huile capillaire | décoloration cheveux | teinture pour cheveux | huile pour barbe
+330610: dentifrice | dentifrice blanchissant
+330620: fil dentaire
+330690: bain de bouche | spray pour l'haleine | crème adhésive pour dentier | pastilles nettoyantes pour dentier
+330710: mousse à raser | gel à raser | après-rasage | crème à raser | lotion après-rasage
+330720: déodorant | déodorant bille | antitranspirant | déodorant en stick
+330730: sels de bain | bombe de bain | bain moussant | boule effervescente pour le bain
+330741: encens | bâtonnets d'encens | cônes d'encens
+330749: désodorisant | parfum d'ambiance | diffuseur de parfum à bâtonnets | bougie désodorisante | désodorisant pour voiture | spray d'intérieur parfumé | recharge pour diffuseur de parfum
+330790: crème dépilatoire | cire à épiler | bandes de cire dépilatoire | solution pour lentilles de contact | shampooing pour chien | pot-pourri parfumé | larmes artificielles cosmétiques
+340111: savon de toilette | savon solide | savonnette | lingettes savonneuses
+340119: savon de marseille | savon de ménage | savon noir en pain
+340120: savon en copeaux | base de savon | savon liquide noir
+340130: gel douche | savon liquide pour les mains | gel nettoyant pour le visage | gel lavant
+340250: adoucissant détergent
+34025090: lessive | lessive liquide | capsules de lessive | liquide vaisselle | tablettes pour lave-vaisselle | nettoyant multi-surfaces | nettoyant pour vitres | nettoyant pour sols | dégraissant ménager
+340290: nettoyant industriel | dégraissant industriel
+340319: lubrifiant en aérosol | graisse au lithium | graisse mécanique | lubrifiant pour chaîne
+340391: adoucissant textile
+340399: lubrifiant silicone | graisse silicone
+340510: cirage | crème pour chaussures
+340520: encaustique | cire pour meubles | cire pour parquet
+340530: polish pour voiture | cire pour carrosserie
+340540: poudre à récurer | crème à récurer
+340590: produit pour polir les métaux | pâte à polir
+340600: bougie | bougie parfumée | cierge | bougie chauffe-plat | bougies d'anniversaire | bougie en cire de soja
+340700: pâte à modeler | cire dentaire | pâte fimo | plastiline
+350300: gélatine | gélatine en feuilles | colle de peau | ichtyocolle
+350510: dextrine | colle d'amidon en poudre
+350610: colle | colle forte | super glue | bâton de colle | colle à bois | colle époxy | colle en tube | colle vinylique | bâtons de colle pour pistolet | colle pour faux cils
+350790: enzymes | ferments enzymatiques
+360410: feu d'artifice | feux d'artifice
+360490: fusée de détresse | pétard | fumigène | feu à main de détresse
+360500: allumettes | boîte d'allumettes
+360610: recharge d'essence à briquet petit conditionnement
+360690: pierre à briquet | allume-feu | cubes allume-feu | firesteel pierre à feu
+370110: film radiographique
+370120: film instantané | film pour appareil photo instantané | recharge polaroid
+370254: pellicule photo 35 mm | pellicule photo couleur
+370390: papier photo argentique noir et blanc
+370790: toner | cartouche de toner | révélateur photographique | fixateur photographique
+380210: charbon actif | charbon actif en granulés
+380510: essence de térébenthine | térébenthine
+380610: colophane
+380700: goudron de pin | huile de cade
+380891: insecticide | anti-moustique | spray anti-moustique | spirale anti-moustique | piège à fourmis | collier antiparasitaire | poudre anti-cafards | gel anti-cafards | papier tue-mouches | pipette antiparasitaire pour chien | anti-puces | bracelet anti-moustique | bombe insecticide
+380892: fongicide | bouillie bordelaise
+380893: désherbant | herbicide | hormone de bouturage | anti-germinatif
+380894: désinfectant | lingettes désinfectantes
+38089490: gel hydroalcoolique
+38089420: eau de javel désinfectante | pastilles de chlore pour piscine | chlore choc piscine
+380899: mort-aux-rats | raticide | rodenticide | anti-limaces | répulsif pour chats
+380991: apprêt textile | imperméabilisant pour textile | amidon à repasser en spray
+380993: imperméabilisant pour cuir
+381010: décapant pour soudure | flux de soudure | pâte à braser
+381121: additif pour huile moteur
+381190: additif pour carburant | antioxydant pour carburant
+381300: charge pour extincteur
+381400: décapant peinture | diluant | dissolvant pour vernis | solvant composite | diluant cellulosique
+381600: mortier réfractaire | ciment réfractaire
+381900: liquide de frein | dot 4 liquide de frein
+382000: liquide de refroidissement | antigel | liquide dégivrant | liquide lave-glace antigel
+382100: gélose nutritive | milieu de culture préparé
+382219: test de grossesse | test d'ovulation | bandelettes de glycémie | test antigénique covid | bandelettes urinaires | test ph réactif | bandelettes de test pour piscine | autotest de dépistage
+382499: détachant | correcteur liquide | chaufferette chimique | sachets chauffants | sachet de gel de silice déshydratant | absorbeur d'humidité recharge | mortier colle | correcteur blanc blanco | résine échangeuse d'ions
+382600: biodiesel
+390110: granulés de polyéthylène
+390210: granulés de polypropylène
+390730: résine époxy | résine époxy transparente
+390799: granulés pla
+390950: polyuréthane sous forme primaire
+391000: silicone de moulage | silicone liquide | huile de silicone | caoutchouc de silicone pour moule
+391610: jonc à souder en polyéthylène
+391690: filament pour imprimante 3d | filament pla | filament petg | fil de débroussailleuse | fil nylon pour coupe-bordure | baguette en plastique
+391723: tube pvc | tuyau pvc rigide | gaine électrique rigide pvc
+391732: tuyau en plastique souple | tuyau d'aquarium | tuyau silicone | gaine thermorétractable
+391739: tuyau souple renforcé plastique | tuyau d'arrosage renforcé plastique | tuyau d'arrosage
+391740: raccord de tuyau en plastique | raccord pvc | coude pvc | raccord d'arrosage en plastique
+391810: sol vinyle | lames pvc clipsables | dalles pvc autoadhésives | revêtement de sol pvc | lino pvc
+391910: ruban adhésif | scotch | ruban adhésif double face | ruban adhésif d'emballage | ruban isolant électrique | rouleau de scotch | ruban adhésif en rouleau étroit
+391990: film adhésif | sticker mural en vinyle | film vitre autocollant | autocollant vinyle | adhésif covering voiture | film occultant autocollant | film de protection d'écran adhésif
+392010: film étirable en polyéthylène | bâche plastique transparente | film alimentaire en polyéthylène
+392020: feuille de polypropylène
+392049: film pvc
+392051: plaque de plexiglas | plaque acrylique | plaque en polyméthacrylate
+392062: film polyester | couverture de survie | film solaire polyester
+392071: cellophane | papier cellophane
+392111: plaque de polystyrène expansé | polystyrène extrudé en plaque
+392113: plaque de mousse polyuréthane | mousse polyuréthane en feuille
+392190: plaque alvéolaire | plaque de plastique alvéolaire | bâche en plastique armé
+392210: baignoire acrylique | lavabo en plastique | évier en résine | receveur de douche en résine | bac à douche acrylique
+392220: abattant de wc | lunette de toilette | siège de toilette en plastique
+392290: réservoir de chasse d'eau en plastique | bidet en plastique | mécanisme wc en plastique réservoir
+39231090: boîte en plastique | caisse en plastique | boîte de rangement en plastique d'emballage | caisse plastique gerbable
+392321: sac en plastique | sac poubelle | sacs-poubelle | sac de congélation | sachet zip | sac plastique polyéthylène | sachets de mise sous vide
+392329: sachet en plastique | sachet cellophane | sac en polypropylène
+392330: bouteille en plastique vide | flacon en plastique | flacon vide de voyage | bidon en plastique | jerrican en plastique
+392350: bouchon en plastique | couvercle en plastique | capsule en plastique
+392390: barquette en plastique | gobelet d'emballage
+392410: vaisselle en plastique | assiette en plastique | gobelet en plastique | couverts en plastique | saladier en plastique | boîte alimentaire | boîte hermétique alimentaire | boîte à goûter | lunch box | bento | gourde en plastique | planche à découper en plastique | moule en silicone | spatule en silicone | bac à glaçons | bouteille d'eau réutilisable en plastique | carafe en plastique | set de table en plastique | passoire en plastique | pailles en plastique réutilisables | bol en silicone pour bébé | tasse d'apprentissage | essoreuse à salade manuelle | presse-agrumes manuel en plastique
+392490: cintre en plastique | poubelle en plastique | rideau de douche en plastique | porte-savon en plastique | pot de bébé | baignoire pour bébé | bassine en plastique | panier à linge en plastique | pinces à linge en plastique | gamelle pour chien en plastique | bac à litière | nappe en plastique | porte-brosse à dents en plastique | seau de ménage en plastique | arrosoir d'intérieur en plastique | pot de fleurs en plastique | éponge synthétique | distributeur de savon manuel en plastique | biberon | organiseur de tiroir en plastique | dévidoir papier toilette plastique | marchepied pour enfant en plastique | table à langer d'appoint plastique | dessous de plat silicone
+392510: cuve à eau en plastique plus de 300 litres | récupérateur d'eau de pluie
+392520: porte en pvc | fenêtre en pvc | porte-fenêtre pvc
+392530: store en plastique | volet roulant pvc | store vénitien en pvc | store enrouleur plastique
+392590: gouttière en pvc | moulure en polystyrène | clôture en pvc | grille de ventilation en plastique | rail de rideau plastique
+39259020: goulotte électrique en pvc
+392610: classeur en plastique | pochette plastique perforée | protège-documents | règle à dessiner range-documents | intercalaires en plastique | trieur en plastique | pot à crayons en plastique | trousse en plastique rigide | protège-cahier | gomme en plastique | porte-vues | étui à crayons en plastique
+392620,420321: gants de boxe
+392620: poncho de pluie en plastique | tablier en plastique | gants en plastique jetables | gants en vinyle | imperméable en plastique | cape de pluie en plastique | gants jetables en polyéthylène
+392630: poignée de meuble en plastique | garniture de meuble plastique | patins de meuble en plastique
+392640: figurine en résine | statuette en plastique | objet décoratif en plastique | trophée en plastique | figurine de collection en pvc | décoration de gâteau en plastique | nain de jardin en résine | statue de bouddha en résine
+392690,630640: matelas gonflable | lit gonflable
+39269097: serre-câbles | colliers de serrage en plastique | coque de téléphone | coque pour smartphone | coque iphone | protection d'écran en plastique | bouée gonflable | matelas gonflable de piscine | support de téléphone en plastique | boîte à outils en plastique | mousqueton en plastique | crochet en plastique | crochet adhésif | badge en plastique | porte-clés en plastique | perles en plastique | faux ongles | tapis de souris en plastique | cale-porte en plastique | entonnoir en plastique | aquarium en plastique | gonflable en plastique | joint en plastique | rondelle en plastique | moule en résine | pochoir en plastique | chausse-pied en plastique | jouet pour chien en plastique | caisse de transport pour chat | gratte-givre | valisette de rangement en plastique | palette en plastique | cadre photo en plastique | éventail en plastique | porte-badge | étiquette à bagage en plastique | pince à cheveux support présentoir | échelle de bain plastique | pince ramasse-déchets
+39269060: visière de protection
+400121: feuille de caoutchouc naturel fumé
+400599: caoutchouc en plaque non vulcanisé
+400690: chambre à air rustine en caoutchouc non vulcanisé
+400700: fil élastique en caoutchouc | corde élastique en caoutchouc
+400811: mousse de caoutchouc en plaque
+400821: tapis en caoutchouc en rouleau | plaque de caoutchouc | caoutchouc néoprène en feuille
+400911: durite | tuyau en caoutchouc
+400922: tuyau hydraulique flexible renforcé métal
+400931: durite silicone renforcée textile
+401011: bande transporteuse en caoutchouc
+401031: courroie trapézoïdale | courroie d'accessoires
+401035: courroie de distribution | courroie crantée
+401110: pneu de voiture | pneu voiture | pneu tourisme neuf | pneumatique auto | pneu hiver | pneu quatre saisons
+401120: pneu de camion | pneu poids lourd | pneu d'autobus
+401140: pneu de moto | pneu de scooter
+401150: pneu de vélo | pneu vtt
+401170: pneu de tracteur | pneu agricole
+401190: pneu de brouette | pneu de trottinette | pneu de remorque agricole
+401211: pneu voiture rechapé
+401220: pneu d'occasion
+401290: pneu plein | bandage plein en caoutchouc
+401310: chambre à air de voiture
+401320: chambre à air de vélo
+401390: chambre à air de moto | chambre à air de brouette | chambre à air de trottinette
+401410: préservatif | préservatifs en latex
+401490: bouillotte | bouillotte en caoutchouc | tétine | tétine de biberon | sucette pour bébé | poire à lavement | bout de sein en silicone
+401512: gants chirurgicaux | gants d'examen en latex | gants médicaux en nitrile
+401519: gants de ménage | gants en latex | gants en caoutchouc | gants en nitrile | gants jetables en nitrile
+401590: combinaison en néoprène caoutchouc | ceinture en caoutchouc | waders en caoutchouc
+401691: tapis de bain en caoutchouc | paillasson en caoutchouc | tapis de voiture en caoutchouc | dalle amortissante en caoutchouc | tapis antidérapant en caoutchouc
+401692: gomme à effacer | gomme en caoutchouc
+401693: joint torique | joint d'étanchéité en caoutchouc | joint de robinet | joint en caoutchouc
+401695: matelas pneumatique en caoutchouc | coussin gonflable en caoutchouc
+401699: élastiques de bureau | bracelets élastiques | tapis de souris en caoutchouc | ventouse en caoutchouc | silent bloc | bouchon en caoutchouc | cale-porte en caoutchouc | jouet pour chien en caoutchouc | débouche évier ventouse | soufflet de cardan | embout de béquille | bande élastique de musculation en latex
+410150: peau de vache brute
+410799: cuir de bovin fini
+411410: peau de chamois au mètre
+411420: cuir verni
+411510: cuir reconstitué
+420100: collier pour chien | laisse pour chien | harnais pour chien | muselière | selle d'équitation | selle de cheval | bride pour cheval | licol | tapis de selle | manteau pour chien | longe pour cheval | collier pour chat | guêtres pour cheval | étriers en cuir
+420211: valise en cuir | mallette en cuir | porte-documents en cuir | cartable en cuir
+420212: valise | valise cabine | valise à roulettes | set de valises | cartable | cartable d'écolier | vanity | beauty case rigide | attaché-case | valise rigide en polycarbonate
+420221: sac à main en cuir | pochette en cuir femme
+420222: sac à main | pochette de soirée | sac bandoulière | tote bag | sac à main en simili cuir | sac à main en toile
+420231: portefeuille en cuir | porte-monnaie en cuir | étui à cigarettes en cuir | porte-cartes en cuir | étui pour clés en cuir | étui à passeport en cuir | étui à lunettes en cuir
+420232: portefeuille | porte-monnaie | porte-cartes | étui à lunettes | étui à cigarettes en tissu | portefeuille en simili cuir | étui à passeport | étui téléphone portefeuille
+420291: sac à dos en cuir | sac de voyage en cuir | sacoche en cuir | étui à couteau en cuir
+420292: sac à dos | sac de sport | sac de voyage | sac de randonnée | trousse de toilette | trousse à maquillage | sac isotherme | glacière souple | housse pour ordinateur portable | sacoche pour ordinateur | sac banane | sac de courses réutilisable | housse de guitare | housse à vêtements | sacoche de vélo textile | sac à langer | trousse d'écolier | sac à dos d'écolier | étui pour appareil photo | sac photo | sac de plage | pochette étanche | sac étanche | housse pour tablette | sac à linge | étui pour jumelles | sacoche moto | sac de golf | housse de raquette de transport
+420299: boîte à bijoux gainée | coffret à montres | étui à violon | étui pour instrument de musique rigide | écrin à bijoux
+420310: veste en cuir | blouson en cuir | manteau en cuir | pantalon en cuir | gilet en cuir | blouson moto en cuir
+420321: gants de sport en cuir | gants de moto en cuir | gants de boxe d'entraînement en cuir | gants de golf en cuir | gants de vélo en cuir | gants de baseball
+420329: gants en cuir | gants de travail en cuir | gants de soudeur | gants de protection en cuir
+420330: ceinture en cuir | ceinture homme en cuir | ceinture femme en cuir | bandoulière en cuir
+420340: tablier en cuir vêtement | cravate en cuir
+42050090: porte-clés en cuir | sous-main en cuir | lacets en cuir | étiquette à bagages en cuir | carnet couverture cuir protège-carnet | dragonne en cuir | peau chamoisée pour essuyer | dessous de verre en cuir
+420600: boyau pour cordage de raquette
+430230: peau de mouton tannée assemblée
+430310: manteau de fourrure | étole en fourrure | gilet en peau de mouton
+430390: tapis en fourrure véritable | plaid en fourrure véritable
+430400: fourrure artificielle | manteau en fausse fourrure
+440112: bois de chauffage | bûches de bois
+440122: copeaux de bois
+440131: granulés de bois | pellets de bois
+440132: briquettes de bois
+440149: sciure de bois | litière en copeaux
+440210: charbon de bambou
+440290: charbon de bois | charbon pour barbecue
+440500: laine de bois | farine de bois
+440890: feuille de placage
+440910: moulure en pin | lambris en pin | plinthe en pin
+440929: lame de terrasse en bois exotique | tourillon en bois
+441011: panneau de particules | aggloméré
+441012: panneau osb
+441112: panneau mdf | panneau de fibres moyenne densité
+441192: isorel | panneau dur de fibres
+441233: contreplaqué | plaque de contreplaqué
+441490: cadre photo en bois | cadre en bois | cadre pour tableau en bois
+441510: caisse en bois | cagette en bois | caisse à vin en bois
+441520: palette en bois
+441600: tonneau en bois | seau en bois | fût en chêne
+441700: manche d'outil en bois | manche à balai en bois | embauchoir en bois | manche de hache
+441819: fenêtre en bois
+441829: porte en bois | porte intérieure en bois | chambranle en bois
+441873: parquet en bambou
+441875: parquet stratifié massif contrecollé | parquet contrecollé
+441911: planche à découper en bambou | planche à pain en bambou
+441912: baguettes chinoises | baguettes japonaises
+441919: vaisselle en bambou | bol en bambou | couverts en bambou | ustensiles de cuisine en bambou | plateau en bambou
+441990: planche à découper en bois | planche à découper | cuillère en bois | saladier en bois | rouleau à pâtisserie en bois | plateau en bois | moulin à poivre en bois | mortier en bois | dessous de plat en bois | couverts en bois | spatule en bois | bol en bois | ustensiles de cuisine en bois | casse-noix en bois
+442019: statuette en bois | sculpture en bois | figurine en bois | objet décoratif en bois | masque africain en bois
+442090: boîte en bois décorative | coffret en bois | boîte à bijoux en bois | boîte à thé en bois | plumier en bois
+442110: cintre en bois
+442191: store en bambou
+442199: pince à linge en bois | bâtonnets de glace en bois | cure-dents en bois | perles en bois | nichoir | porte-papier toilette en bois | caisse à outils en bois | échelle en bois | piques à brochettes en bois | cale-porte en bois | lettres en bois | clôture en bois | poulailler en bois sans assemblage | cage en bois | planche de surf décorative en bois | tasseau percé décoratif | éventail en bois | planche à repasser en bois
+450310: bouchon en liège naturel
+450390: dessous de verre en liège naturel
+450410: dalle de liège aggloméré | rouleau de liège | sol en liège
+450490: tableau en liège | dessous de plat en liège | sous-verre en liège | tapis de yoga en liège
+460121: natte en bambou | tapis en bambou tressé
+460122: natte en rotin
+460129: natte en jonc | tapis en sisal tressé natte | set de table en raphia
+460194: set de table tressé en paille
+460211: panier en bambou | corbeille en bambou
+460212: panier en rotin | corbeille en rotin
+460219: panier en osier | corbeille en osier | panier de pique-nique en osier | éponge loofah | luffa | corbeille en jacinthe d'eau | vannerie | panier en raphia
+460290: panier en plastique tressé
+480100: papier journal en rouleau
+480210: papier fait main
+480256: papier a4 | ramette de papier | papier imprimante | papier photocopie | papier blanc a4
+480300: ouate de cellulose en rouleau industriel
+480411: papier kraft liner
+480439: papier kraft | rouleau de papier kraft
+480500: papier buvard
+480540: papier filtre
+480610: papier sulfurisé | parchemin végétal
+480620: papier cuisson
+480630: papier calque
+480810: carton ondulé en rouleau
+480890: papier crépon | papier de soie gaufré
+480920: papier autocopiant
+481141: ruban adhésif en papier | ruban de masquage | washi tape | papier adhésif
+481190: papier cadeau | papier d'emballage imprimé | papier cadeau de noël
+481420: papier peint vinyle
+481490: papier peint | papier peint intissé | frise murale en papier | papier peint panoramique
+481690: papier carbone petit format
+481710: enveloppe | enveloppes | enveloppe kraft | enveloppe à bulles
+481730: coffret de papeterie de correspondance
+481810: papier toilette | papier hygiénique
+481820: mouchoirs en papier | essuie-tout | serviettes démaquillantes | essuie-mains en papier
+481830: serviettes en papier | nappe en papier
+481850: vêtement jetable en papier | blouse en papier
+481890: drap d'examen en papier | masque en papier cellulose
+481910: carton de déménagement | boîte en carton ondulé | carton d'expédition | boîte d'expédition en carton
+481920: boîte en carton | boîte cadeau en carton | boîte à gâteaux en carton | boîte pliante en carton
+481930: sac en papier kraft grand
+481940: sac en papier | sachet en papier | sac cadeau en papier | pochette cadeau en papier
+481950: pochette de disque en carton
+481960: boîte à archives en carton | boîte de classement
+482010: agenda papier | carnet de notes | bloc-notes | carnet | journal intime | répertoire d'adresses | carnet de croquis relié | post-it | notes adhésives | planner | bullet journal | carnet à spirales | bloc de correspondance
+482020: cahier | cahier d'écolier | cahier grands carreaux
+482030: classeur | classeur en carton | chemise cartonnée | pochette à rabats | dossier suspendu
+482050: album photo | album pour timbres | classeur pour cartes à collectionner | scrapbooking album
+482090: sous-main en papier | registre en papier
+482110: étiquettes imprimées en papier
+482190: étiquettes autocollantes | étiquettes d'expédition | étiquettes thermiques | rouleau d'étiquettes
+482320: filtre à café en papier | filtres à café
+482340: papier diagramme pour tachygraphe
+482361: assiette en bambou jetable
+482369: assiette en carton | gobelet en carton | gobelet en papier | plateau en carton
+482370: boîte à œufs en pulpe moulée | pot en tourbe et papier pressé
+482390: paille en papier | pailles en papier | papier découpé pour origami | caissettes à cupcakes | patron de couture en papier | éventail en papier | décoration murale en papier découpé | rouleau de papier thermique | feuilles à rouler carton filtre
+490300: livre d'images pour enfants | album à colorier | livre de coloriage | cahier d'activités pour enfants
+490400: partition de musique | partitions musicales
+490520: atlas
+490590: globe terrestre | carte routière | carte de randonnée | mappemonde murale | carte du monde
+490600: plan d'architecte
+490700: timbre-poste neuf | billets de banque | chéquier
+490810: décalcomanie vitrifiable
+490890: autocollants à transférer | tatouage temporaire | transfert textile | décalcomanies | transferts thermocollants
+490900: carte postale | carte de vœux | carte d'anniversaire | faire-part de mariage | carte de noël
+491000: calendrier | calendrier mural | éphéméride
+491110: catalogue commercial | brochure publicitaire | dépliant publicitaire | flyer
+491191: affiche | poster | photographie | tirage photo | reproduction d'art imprimée | stickers imprimés | autocollants imprimés | image imprimée | gravure imprimée
+491199: carte de visite | marque-page imprimé | billet imprimé | panneau imprimé en papier | carte plastifiée imprimée
+500720: tissu en soie
+510610: fil de laine cardée industriel
+510910: pelote de laine | laine à tricoter | laine à tricoter mérinos
+510990: laine à tricoter mélangée
+511119: tissu en laine | tissu de laine cardée
+520300: coton cardé
+520420: fil à coudre en coton | fil à broder en coton | échevette de coton à broder | fil mouliné dmc
+520710: fil de coton à crocheter | coton à tricoter | pelote de coton
+520812: toile de coton écrue
+520852: tissu en coton imprimé | tissu wax | coton imprimé au mètre
+520942: tissu denim | toile de jean
+530500: fibre de coco brute | fibre de sisal | filasse de chanvre de manille
+530919: tissu en lin
+531010: toile de jute | tissu de jute
+540110: fil à coudre en polyester | bobine de fil à coudre | cône de fil surjeteuse
+540710: tissu en polyester haute ténacité | tissu cordura
+540752: tissu en polyester teint
+540754: tissu en polyester imprimé
+551110: pelote de fil acrylique | laine à tricoter acrylique | pelote acrylique
+551120: pelote de fil mélangé acrylique
+551219: tissu en polyester discontinu
+560121: coton-tige | cotons-tiges | disques à démaquiller | cotons démaquillants | boules de coton | ouate de coton
+560122: ouatine | rembourrage pour coussin | ouate de rembourrage polyester
+560221: feutrine en laine
+560229: feutrine synthétique
+560290: feutrine | feuille de feutrine
+560392: tissu non-tissé | feuille de non-tissé
+560394: feutre géotextile | géotextile
+560500: fil métallisé | fil lurex
+560600: fil chenille | cure-pipes loisirs créatifs fil chenille
+560721: ficelle de sisal pour botteleuse
+560729: corde en sisal
+560749: corde en polypropylène | corde en polyéthylène
+560750: corde en nylon | corde d'escalade | paracorde | drisse
+560790: corde en chanvre | ficelle de jute | corde en coton | ficelle | ficelle de cuisine | cordelette
+560811: filet de pêche | épervier de pêche
+560819: filet à fruits | filet de protection | filet de camouflage | filet anti-oiseaux | filet de cargaison
+560900: lacets | lacets de chaussures | tendeur élastique | corde de remorquage | sandow | élingue corde | corde d'amarrage
+570110: tapis persan noué main | tapis en laine noué à la main
+570210: kilim | tapis kilim
+570242: tapis en polypropylène tissé | tapis de salon
+570291: tapis en laine tissé
+570299: tapis en jute tissé | tapis en coton tissé
+570321,570331: gazon artificiel
+570329: tapis touffeté en nylon
+570339: tapis touffeté synthétique | tapis shaggy | tapis de couloir | moquette synthétique
+570390: tapis touffeté en coton
+570500: tapis | tapis en jute | descente de lit | tapis berbère | paillasson en fibre de coco
+580123: velours de coton au mètre
+580133: velours synthétique au mètre
+580210: tissu éponge au mètre
+580300: gaze de coton tissu | étamine
+580410: tulle | tissu tulle
+580421: dentelle mécanique synthétique | ruban de dentelle
+580500: tapisserie des gobelins | tapisserie murale tissée main
+580610: ruban en velours
+580620: ruban élastique | élastique à coudre | élastique plat au mètre
+580632: ruban | ruban satin | ruban en polyester | sangle en nylon | bande velcro | ruban auto-agrippant | scratch à coudre | biais de couture | ruban gros-grain
+580710: étiquette tissée | écusson tissé | étiquettes vêtement tissées
+580790: étiquettes textiles imprimées
+580890: galon | pompons | passementerie | glands décoratifs | frange textile
+581010: broderie chimique
+581092: écusson brodé | patch thermocollant brodé | badge brodé
+581100: tissu matelassé
+590310: simili cuir pvc au mètre | toile enduite pvc
+590320: simili cuir polyuréthane au mètre
+590390: tissu enduit | entoilage thermocollant
+590410: linoléum
+590500: revêtement mural textile
+590610: ruban adhésif toilé | duct tape | ruban adhésif textile caoutchouté | gaffer
+590700: toile cirée | fond photo en tissu peint | toile de décor
+590800: mèche de bougie | mèche en coton | mèche de lampe
+590900: tuyau d'incendie textile
+591190: tissu filtrant technique | toile à bluter
+600192: tissu polaire au mètre | tissu minky | velours tricoté au mètre
+600410: tissu lycra | tissu élasthanne au mètre
+600622: jersey de coton au mètre
+600632: jersey synthétique au mètre
+610120: manteau en maille homme
+610130: veste polaire homme | parka en maille homme
+610230: veste polaire femme
+610342: pantalon de jogging en coton homme | short en jersey homme
+610343: pantalon de jogging homme synthétique
+610422: ensemble en maille de coton femme
+610442: robe en maille de coton | robe en jersey de coton
+610443: robe en maille synthétique
+610453: jupe en maille synthétique
+610462: legging en coton | pantalon de jogging en coton femme
+610463: legging de sport | legging synthétique | legging | legging de yoga
+610510: polo homme | polo en coton homme
+610520: polo en polyester homme
+610610: polo femme | polo en coton femme
+610711: caleçon homme en coton | slip homme | boxer homme | boxer en coton homme
+610712: boxer homme synthétique | boxer en microfibre
+610721: pyjama homme en jersey de coton
+610791: peignoir en éponge homme
+610821: culotte en coton | culotte femme | string en coton
+610822: culotte synthétique | string | shorty | tanga | culotte menstruelle
+610831: chemise de nuit en coton | pyjama femme en jersey de coton
+610832: nuisette synthétique en maille
+610891: peignoir en éponge bouclette femme
+610892: peignoir polaire femme
+610910: t-shirt | t-shirt en coton | tee-shirt | débardeur en coton | t-shirt homme | t-shirt femme | t-shirt imprimé
+610990: t-shirt en polyester | t-shirt de sport | débardeur en polyester | maillot de sport | maillot thermique | maillot de football supporter | maillot de cyclisme
+611011: pull en laine | gilet en laine
+611012: pull en cachemire
+611020: pull en coton | sweat-shirt en coton | sweat à capuche | hoodie | sweat-shirt | gilet en coton
+611030: pull en acrylique | pull synthétique | pull | cardigan | polaire | sweat-shirt en polyester
+611120: body pour bébé | pyjama pour bébé | grenouillère | barboteuse | bonnet pour bébé en coton | chaussettes pour bébé | layette
+611130: vêtement synthétique pour bébé en maille
+611211: survêtement en coton
+611212: survêtement | survêtement en polyester | ensemble de jogging
+611220: combinaison de ski en maille
+611231: maillot de bain homme | slip de bain homme | short de bain en maille
+611241: maillot de bain femme | bikini | maillot de bain une pièce | monokini | tankini
+611300: combinaison de plongée | combinaison de surf | combinaison néoprène | shorty néoprène
+611420: combinaison en coton maille | body en coton femme
+611430: justaucorps | cosplay en lycra | combinaison en maille synthétique | maillot de gymnastique | tenue de danse
+611510: bas de contention | chaussettes de contention | collants de contention
+611521: collants | collants fins
+611530: bas nylon | bas autofixants
+611594: chaussettes en laine
+611595: chaussettes en coton | chaussettes | socquettes
+611596: chaussettes de sport synthétiques | chaussettes en polyester | chaussettes de sport
+611610: gants de jardinage enduits | gants de travail enduits | gants de travail en maille enduite | gants anti-coupure enduits
+611691: gants en laine | moufles en laine
+611692: gants en coton
+611693: gants tactiles | gants d'hiver | gants de vélo | gants de sport synthétiques
+611710: écharpe | écharpe en maille | châle en maille | snood | cache-cou | tour de cou | bandana tubulaire
+611780: bandeau pour cheveux en maille | cravate en tricot | bandeau de sport | bracelet éponge
+620120: manteau en laine homme | caban homme
+620130: parka en coton homme
+620140: anorak homme | parka homme | doudoune homme | veste de pluie homme | coupe-vent homme | veste de ski homme
+620220: manteau en laine femme
+620230: trench en coton femme
+620240: anorak femme | parka femme | doudoune femme | trench femme synthétique | coupe-vent femme | veste de ski femme
+620311: costume en laine homme
+620312: costume homme | costume synthétique homme
+620333: blazer homme
+620342: jean homme | pantalon homme en coton | chino homme | short en coton homme | bermuda homme | jean | jeans | salopette de travail en coton homme
+620343: pantalon homme synthétique | short de sport homme | pantalon de randonnée homme | pantalon de travail polyester
+620433: blazer femme
+620442: robe en coton | robe d'été en coton
+620443: robe en polyester | robe de mariée | robe de soirée | robe synthétique
+620444: robe en viscose
+620449: robe en soie | robe en lin
+620452: jupe en coton | jupe en jean
+620453: jupe en polyester | jupe plissée
+620462: jean femme | pantalon femme en coton | short en jean femme
+620463: pantalon femme synthétique | pantalon tailleur femme
+620520: chemise homme | chemise en coton homme | chemise à carreaux
+620530: chemise homme synthétique | chemise hawaïenne en polyester
+620590: chemise en lin homme
+620610: chemisier en soie
+620630: chemisier en coton | chemise femme
+620640: chemisier | blouse femme synthétique | chemisier en polyester
+620711: caleçon tissé homme
+620721: pyjama homme en coton tissé
+620821: pyjama en coton tissé femme
+620822: nuisette | nuisette en satin | chemise de nuit synthétique
+620892: robe de chambre synthétique femme | kimono peignoir satin femme
+620920: vêtement en coton tissé pour bébé | robe de bébé en coton
+620930: combinaison pilote bébé
+621010: blouse jetable non-tissé | combinaison jetable en non-tissé | charlotte et blouse non-tissée | surblouse jetable
+621040: vêtement de pluie homme | veste imperméable homme enduite | veste de moto textile
+621050: vêtement de pluie femme | ciré femme
+621111: short de bain | short de bain homme | boardshort
+621112: maillot de bain femme tissé
+621120: combinaison de ski | ensemble de ski
+621132: kimono de judo en coton | kimono de karaté | bleu de travail en coton
+621133: gilet haute visibilité | gilet de sécurité | combinaison de travail polyester homme
+621142: blouse en coton femme
+621143: combinaison-pantalon femme synthétique
+621210: soutien-gorge | brassière | soutien-gorge de sport | soutien-gorge d'allaitement
+621220: gaine amincissante | gaine culotte
+621230: combiné gainant | body gainant
+621290: corset | bustier corset | bretelles | jarretelles | porte-jarretelles | ceinture lombaire lingerie
+621320: mouchoir en tissu | mouchoir en coton
+621410: foulard en soie | carré de soie
+621420: écharpe en laine tissée | châle en laine | pashmina
+621430: foulard synthétique | foulard | paréo synthétique
+621490: paréo en coton | chèche | foulard en coton | keffieh
+621510: cravate en soie
+621520: cravate | nœud papillon | cravate en polyester
+621710: ceinture en tissu | chouchou pour cheveux | bandeau de cheveux en tissu | brassard textile | écharpe de portage accessoire | épaulettes en tissu | cordon de badge textile
+621790: patte de vêtement | empiècement de vêtement
+630110: couverture chauffante | couverture électrique
+630120: couverture en laine
+630130: couverture en coton
+630140: plaid polaire | couverture polaire | plaid | couverture synthétique
+630210: linge de lit en jersey | drap housse en jersey
+630221: housse de couette en coton imprimé | parure de lit en coton
+630222: housse de couette | parure de lit | housse de couette en polyester imprimé
+630231: drap-housse en coton | drap plat en coton | taie d'oreiller en coton
+630232: drap en microfibre | taie d'oreiller en satin
+630239: draps en lin | taie d'oreiller en soie
+630240: nappe en tissu tricoté
+630251: nappe en coton | serviette de table en coton
+630253: nappe en polyester | nappe anti-tache
+630259: nappe en lin
+630260: serviette de bain | drap de bain | serviette éponge | torchon éponge | serviette de plage | gant de toilette | linge de toilette en coton | cape de bain pour bébé
+630291: torchon de cuisine en coton | fouta en coton | torchon | serviette nid d'abeille
+630293: serviette en microfibre | serviette de plage microfibre | tapis de bain microfibre linge
+630312: rideau en maille synthétique
+630391: rideau en coton
+630392: rideau | rideau occultant | voilage | double rideau | rideau de douche en tissu | store en tissu
+630399: rideau en lin
+630411: couvre-lit en maille
+630419: couvre-lit | jeté de lit | boutis | dessus-de-lit
+630420: moustiquaire de lit imprégnée d'insecticide
+630492: housse de coussin en coton | jeté de canapé en coton
+630493: housse de coussin | housse de canapé | housse de chaise | moustiquaire de lit | housse de fauteuil extensible
+630510: sac en jute
+630533: sac tissé en polypropylène | big bag
+630612: bâche en tissu synthétique | bâche de protection | bâche pour piscine | voile d'ombrage | auvent | store banne toile | bâche imperméable tissée
+630622: tente | tente de camping | tente canadienne | barnum | tonnelle en toile | tente de toit | tente de plage | tipi synthétique
+630629: tente en coton | tipi en coton
+630630: voile de bateau | voile de kitesurf
+630640: matelas de camping gonflable textile
+630690: sursac de bivouac | tapis de sol de tente
+630710: serpillière | chiffon microfibre | chiffon de nettoyage | lavette | torchon de nettoyage | chamoisine | lingette microfibre | serpillère microfibre
+630720: gilet de sauvetage | ceinture de sauvetage | brassière de sauvetage
+630790: masque chirurgical | masque en tissu | sac à chaussures en tissu | housse de voiture | panier pour chien en tissu | coussin pour chien enveloppe | drapeau | banderole en tissu | porte-bébé | écharpe de portage | jouet textile pour chien | masque de sommeil | housse de rangement sous-lit | organiseur textile à suspendre | lanière porte-clés textile | bracelet festival en tissu | attrape-rêves textile | patron couture textile | sangle d'arrimage | sangle à cliquet | sac à vrac en coton | filtre à café réutilisable en tissu | gant de cuisine | manique | bannière d'anniversaire textile | tapis de souris en tissu | guirlande de fanions | housse de table à repasser | housse de valise | corbeille de rangement en tissu | tour de lit pour bébé
+63079093: masque ffp2
+630800: kit de broderie | kit de point de croix | kit canevas
+630900: vêtements d'occasion | friperie | fripes
+631090: chiffons usagés
+640110: bottes de sécurité en caoutchouc
+640192: bottes de pluie | bottes en caoutchouc | après-ski moulés étanches
+640212: chaussures de ski | boots de snowboard
+640219: chaussures de football synthétiques | chaussures à crampons | chaussures de vélo
+640220: tongs | tongs en caoutchouc
+640291: bottines en simili cuir | bottes en simili cuir femme
+640299: claquettes | crocs | sabots en plastique | sandales en plastique | escarpins en simili cuir | mocassins en simili cuir | baskets en simili cuir | chaussures aquatiques en plastique | sandales en simili cuir | chaussures de bain
+640319: chaussures de football en cuir | chaussures de golf en cuir
+640340: chaussures de sécurité en cuir | chaussures de sécurité
+640351: bottes en cuir semelle cuir
+640391: bottes en cuir | bottines en cuir | chaussures montantes en cuir | chaussures de randonnée en cuir | rangers
+640399: chaussures en cuir | mocassins en cuir | baskets en cuir | sandales en cuir | derbies | escarpins en cuir | chaussures bateau
+640411: baskets | baskets en toile de sport | chaussures de running | chaussures de sport | chaussures de tennis | chaussures de basket | baskets de course | chaussures de trail
+640419: espadrilles | chaussons | pantoufles | chaussures en toile | sandales en tissu | ballerines en tissu | chaussons d'intérieur | bottes de neige textile | chaussons de bébé marche
+640420: chaussons de danse | pointes de danse
+640510: chaussures à dessus en cuir reconstitué
+640520: chaussons en feutre
+640690: semelle | semelles | semelles intérieures | semelles en gel | semelles orthopédiques vendues sans prescription | talonnettes | guêtres | guêtres de randonnée
+650400: chapeau de paille | panama | chapeau en raphia | canotier
+650500: béret | chapeau en feutre | chapeau de cowboy en tissu
+65050090: bonnet | bonnet en laine | bob | cagoule | bonnet de nuit | filet à cheveux | charlotte jetable | turban bonnet
+65050030: casquette | casquette de baseball | visière casquette tissu
+650610: casque de moto | casque de vélo | casque de chantier | casque de ski | casque d'escalade | casque d'équitation | casque de trottinette
+650691: bonnet de bain en silicone | bonnet de bain | bonnet de douche en plastique
+650699: chapka en fourrure | chapeau en cuir
+650700: visière de casque | jugulaire | bandeau intérieur pour casque
+660110: parasol | parasol de jardin | parasol déporté
+660191: parapluie pliant | parapluie télescopique
+660199: parapluie | parapluie canne | ombrelle
+660200: canne de marche | canne | cravache | fouet | bâton de marche | canne siège
+660390: pied de parasol en pièce | poignée de parapluie
+670100: plumes décoratives | plumes teintes | boa en plumes
+670210: fleurs artificielles en plastique | plante artificielle | plante artificielle en plastique
+670290: fleurs artificielles | fleurs artificielles en tissu | bouquet artificiel | feuillage artificiel
+670300: cheveux humains préparés pour perruques
+670411: perruque synthétique | perruque
+670419: extensions de cheveux synthétiques | faux cils | extensions de cils | fausse barbe | postiche synthétique | mèches synthétiques | tresses synthétiques | moumoute
+670420: perruque en cheveux naturels | extensions de cheveux naturels | lace wig | tissage brésilien | cheveux naturels à clips
+680100: pavés en pierre naturelle | bordure en pierre naturelle
+680210: mosaïque en pierre | tesselles de mosaïque en marbre
+680291: statue en marbre | plan de travail en marbre | carrelage en marbre | planche en marbre | objet décoratif en marbre
+680293: plan de travail en granit | mortier et pilon en granit
+680299: bougeoir en pierre | statuette en stéatite | pierre à whisky
+680300: ardoise de toiture | assiette en ardoise | plateau en ardoise | dessous de verre en ardoise
+680421: disque diamant | meule diamantée
+680422: disque à tronçonner | disque à ébarber | meule abrasive | meule pour touret
+680423: meule en pierre naturelle
+680430: pierre à aiguiser | pierre à affûter japonaise | pierre à polir | pierre ponce pour les pieds
+680510: toile émeri | bande abrasive en tissu
+680520: papier de verre | papier abrasif | papier à poncer | lime à ongles en papier abrasif | disque abrasif papier
+680530: éponge abrasive | tampon abrasif | disque de ponçage non tissé
+680610: laine de roche | laine minérale | fibre céramique isolante
+680620: vermiculite expansée | perlite expansée | billes d'argile | argile expansée
+680710: rouleau bitumé | feutre bitumé | bande d'étanchéité bitumée | shingle
+680800: panneau de fibres de bois ciment
+680911: plaque de plâtre | placoplâtre
+680990: rosace en plâtre | moulure en plâtre | statue en plâtre
+681011: parpaing | bloc de béton
+681019: dalle en béton | carrelage terrazzo ciment | tuile en béton | pavé autobloquant | carreaux de ciment
+681099: pot en béton | statue en pierre reconstituée | bougeoir en béton | fontaine en pierre reconstituée | pied de parasol en béton
+681140: plaque ondulée fibrociment
+681182: ardoise fibrociment
+681320: garniture de frein en amiante
+681381: garniture de frein non montée | patin de frein en matière de friction
+681389: disque de friction d'embrayage non monté
+681410: plaque de mica | feuille de mica
+681511: fibre de carbone
+681512: tissu en fibre de carbone
+681519: plaque en fibre de carbone | tube en fibre de carbone
+690100: brique isolante réfractaire légère
+690220: brique réfractaire
+690320: creuset en céramique réfractaire
+690410: brique de construction | brique creuse
+690510: tuile en terre cuite
+690600: tuyau en grès | tuyau de drainage en céramique
+690721: carrelage | carrelage grès cérame | faïence murale | carrelage de sol | carrelage salle de bain
+690730: mosaïque en céramique
+690911: creuset de laboratoire en porcelaine | mortier de laboratoire en porcelaine
+691010: lavabo en porcelaine | cuvette de toilette | wc suspendu en porcelaine | vasque en porcelaine | toilettes en porcelaine | bidet en porcelaine
+691090: vasque en céramique | lavabo en céramique
+691110: assiette en porcelaine | tasse en porcelaine | service de table en porcelaine | théière en porcelaine | bol en porcelaine | mug en porcelaine | plat en porcelaine | service à thé en porcelaine
+691190: porte-savon en porcelaine | porte-brosse à dents en porcelaine
+691200: mug | mug en céramique | tasse en céramique | assiette en céramique | bol en céramique | plat à tajine | plat à four en céramique | cruche en terre cuite | cocotte en céramique | tajine | assiette en grès | théière en terre cuite | assiette en faïence | saladier en céramique | gamelle en céramique | tirelire utilitaire en céramique pot
+691310: figurine en porcelaine | vase en porcelaine | bibelot en porcelaine
+691390: vase en céramique | statuette en céramique | cache-pot en céramique | figurine en terre cuite | bougeoir en céramique | tirelire en céramique | brûle-parfum en céramique
+691490: pot de fleurs en terre cuite | pot en terre cuite | pot en céramique pour horticulture
+700231: tube en quartz
+700529: vitre | plaque de verre
+700600: tablette en verre | verre biseauté
+700719: verre trempé | plaque en verre trempé
+700721: pare-brise | pare-brise de voiture
+700729: verre feuilleté | pare-brise en verre feuilleté non équipé
+700800: double vitrage | vitrage isolant
+700910: rétroviseur | rétroviseur de voiture | miroir de rétroviseur | rétroviseur de moto
+700991: miroir sans cadre | glace de miroir
+700992: miroir | miroir mural | miroir encadré | miroir grossissant | miroir de poche | psyché miroir sur pied | miroir de maquillage
+701010: ampoule pharmaceutique en verre vide
+701090: bocal en verre | bouteille en verre vide | flacon en verre | bocaux à confiture | pot en verre | flacon compte-gouttes en verre | flacon de parfum vide en verre | bonbonne en verre | dame-jeanne
+701322: verre à pied en cristal
+701328: verre à pied | verre à vin | flûte à champagne | coupe à champagne | verre à cocktail à pied
+701333: verre à whisky en cristal
+701337: verre à eau | gobelet en verre | chope en verre | verre à bière | verre à shot | verres à boire | tasse en verre double paroi
+701341: carafe en cristal
+701349: saladier en verre | plat à four en verre | carafe en verre | assiette en verre | boîte de conservation en verre | bol en verre | théière en verre | planche à découper en verre | sucrier en verre
+701391: vase en cristal
+701399: vase en verre | bougeoir en verre | cendrier en verre | photophore en verre | terrarium en verre | aquarium en verre | presse-papiers en verre | photophore | porte-savon en verre | bonbonnière en verre
+701510: verre de lunettes correcteur brut
+701590: verre de montre | verre minéral de montre
+701610: mosaïque de verre | cubes de verre mosaïque
+701690: brique de verre | pavé de verre
+701790: bécher | erlenmeyer | éprouvette | pipette en verre | tube à essai | boîte de pétri en verre | ballon de laboratoire
+701810: perles en verre | perles de verre | fausses perles en verre | strass en verre | cabochon en verre
+70181019: perles de rocaille
+70189090: figurine en verre soufflé | statuette en verre
+70189010: yeux en verre pour poupée
+701919: fibre de verre | mèches de fibre de verre
+701969: tissu en fibre de verre | mat de verre
+701980: laine de verre
+702000: porte-encens en verre
+710110: perles fines
+710122: perles de culture travaillées | perles d'eau douce
+710239: diamant taillé | diamant taille brillant
+710310: pierre gemme brute | améthyste brute | quartz brut | cristal de roche brut
+710391: rubis taillé | saphir taillé | émeraude taillée
+710399: pierre précieuse taillée | améthyste | quartz rose | pierre roulée | opale | turquoise pierre | œil de tigre | labradorite | lapis-lazuli | cristaux de lithothérapie
+710491: diamant synthétique | diamant de laboratoire
+710499: zircone cubique | oxyde de zirconium pierre taillée | moissanite
+710692: feuille d'argent | fil d'argent
+710813: feuille d'or | fil d'or
+711311: bijou en argent | bague en argent | collier en argent | bracelet en argent | boucles d'oreilles en argent | pendentif en argent | chaîne en argent | gourmette en argent | charm en argent
+711319: bijou en or | bague en or | alliance | alliance en or | collier en or | bracelet en or | boucles d'oreilles en or | bague de fiançailles | chaîne en or | pendentif en or | bague diamant | bague en platine
+711320: bijou plaqué or | bracelet en plaqué or | collier en plaqué or
+711411: couverts en argent massif | timbale en argent | orfèvrerie en argent
+711420: orfèvrerie en plaqué argent
+711610: collier de perles de culture | bracelet en perles d'eau douce
+711620: bracelet en pierres naturelles | collier en pierres naturelles | bracelet en pierre | pendentif en pierre naturelle | pyramide en cristal | bracelet en jade | pendule en pierre | orgonite pierre | pendule de radiesthésie en cristal
+711711: boutons de manchette
+711719: bijou fantaisie | collier fantaisie | bracelet fantaisie | bague fantaisie | boucles d'oreilles fantaisie | bijou en acier inoxydable | bague en acier inoxydable | bracelet en acier | piercing | bague en titane | bague en tungstène | pin's | broche fantaisie | collier en acier inoxydable | bracelet de cheville | chaîne de téléphone bijou
+711790: bijou fantaisie en plastique | bracelet en perles de bois | bracelet en silicone | collier en bois | bracelet en cuir | bracelet d'amitié | boucles d'oreilles en résine | bracelet brésilien
+711890: pièce de monnaie | pièce d'or | pièce d'argent | pièce de collection en circulation
+730423: tube de forage en acier
+730640: tube en acier inoxydable soudé
+730690: tube en acier
+730711: raccord en fonte
+730729: raccord en acier inoxydable | raccord inox
+730799: raccord de tuyauterie en acier | coude acier galvanisé
+730830: porte en acier | porte blindée | portail en fer | porte de garage métallique | fenêtre en acier
+730840: échafaudage | étai de chantier
+730890: garde-corps en acier | pergola en acier | clôture en panneaux d'acier | rampe d'escalier métallique
+730900: cuve en acier plus de 300 litres
+731010: fût en acier | bidon en acier grande contenance
+731021: boîte de conserve vide
+731029: boîte en fer blanc | boîte métallique vide | jerrican en métal | boîte à thé en métal vide
+731100: bouteille de gaz vide | bouteille de plongée | réservoir d'air comprimé en acier | cylindre de co2 vide
+731210: câble en acier | câble métallique | câble de frein vélo toron | élingue en acier | filin en acier inoxydable
+731300: fil barbelé
+731414: toile métallique inox | tamis en toile inox au mètre
+731420: grillage soudé gros fil
+731431: treillis soudé galvanisé
+731441: grillage galvanisé | grillage à poules
+731442: grillage plastifié
+731450: métal déployé
+731511: chaîne de vélo | chaîne de moto | chaîne à rouleaux | chaîne de transmission
+731520: chaînes à neige | chaînes neige
+731582: chaîne en acier à maillons soudés | chaîne galvanisée
+731589: chaîne en acier | chaînette en métal
+731600: ancre de bateau | grappin de mouillage | ancre marine
+731700: clou | clous | punaises | agrafes en acier pour clôture | pointes en acier | clous de tapissier
+731812: vis à bois | vis à parquet
+731813: crochet à visser | piton à vis
+731814: vis autoperceuse | vis à tôle | vis autotaraudeuse
+731815: boulon | vis | vis en acier inoxydable | vis à métaux | tige filetée | boulon de roue
+731816: écrou | écrous | écrou papillon | écrou frein
+731819: insert fileté | circlip | anneau de retenue
+731821: rondelle grower | rondelle ressort
+731822: rondelle en acier | rondelles
+731823: rivets en acier
+731824: goupille | goupille fendue | clavette
+731940: épingle de sûreté | épingle à nourrice | épingles
+731990: aiguille à coudre | aiguilles à coudre | aiguille à tricoter en acier | crochet à tricoter en acier | aiguille à laine
+732010: ressort à lames
+732020: ressort hélicoïdal | ressort de suspension | ressort de compression
+732090: ressort | ressort plat
+732111: réchaud à gaz | gazinière | four à gaz | réchaud de camping | barbecue à gaz | plaque de cuisson à gaz | plancha à gaz | four à pizza à gaz
+732119: barbecue | barbecue à charbon | four à pizza à bois | brasero | cuisinière à bois | fumoir à charbon
+732181: chauffage d'appoint à gaz | poêle à gaz | parasol chauffant à gaz
+732182: poêle à pétrole
+732189: poêle à bois | poêle à granulés | insert de cheminée
+732190: grille de barbecue
+732211: radiateur en fonte
+732219: radiateur à eau en acier | radiateur de chauffage central
+732290: générateur d'air chaud non électrique | chauffage diesel autonome
+732310: paille de fer | éponge métallique | laine d'acier | éponge en inox
+732391: cocotte en fonte | poêle en fonte | théière en fonte | marmite en fonte | plancha en fonte
+732392: cocotte en fonte émaillée | casserole en fonte émaillée
+732393: casserole en inox | poêle en inox | faitout en inox | gourde en inox | bouteille en inox simple paroi | passoire en inox | saladier en inox | plateau en inox | paille en inox | autocuiseur | cocotte-minute | gamelle en inox | égouttoir à vaisselle en inox | boîte à lunch en inox | cendrier en inox | bouilloire en inox non électrique | batterie de cuisine en inox | moule à gâteau en inox | shaker à cocktail | poubelle à pédale en inox | étendoir à linge en inox | théière en inox | cuiseur vapeur en inox non électrique
+732394: vaisselle émaillée | mug émaillé | casserole en acier émaillé
+732399: moule à gâteau en acier | plaque à pâtisserie en acier | poêle en acier | égouttoir à vaisselle en métal | cintre en métal | corbeille à fruits en métal | poubelle en métal | étendoir à linge | étendoir à linge en acier | wok | panier métallique | séchoir à linge | planche à repasser | porte-rouleau essuie-tout en métal | support à épices en métal | étagère de douche en métal | crochets de cuisine en métal
+732410: évier en inox | évier inox | lavabo en inox
+732429: baignoire en acier
+732490: porte-serviettes en inox | dérouleur papier toilette en métal | urinoir en inox | porte-savon en inox | brosse wc support inox
+732510: article en fonte | plaque d'égout | regard en fonte | regard de chaussée
+732591: boulets de broyage
+732620: article en fil d'acier | cage à oiseaux | cage pour chien | cage pour hamster | piège à souris métallique | cage de transport en fil | tuteur en fil d'acier | porte-bouteilles en fil de fer
+732690: collier de serrage | mousqueton en acier | manille | support mural en acier | pince de fixation en acier | dévidoir en acier | étrier en acier | piquet de clôture en acier | tréteau métallique | support tv mural en acier | bougeoir en métal ferreux | étrier d'équitation en acier | fer à cheval | crochet en s | émerillon
+73269098: porte-clés en métal | anneaux porte-clés | boîte à outils en métal | menottes | tuteur métallique | piquet de tente | poids de lestage en acier
+73269030: échelle en acier | escabeau en acier
+740319: cuivre brut
+740710: barre de cuivre
+740811: fil de cuivre | fil de cuivre nu
+740911: feuille de cuivre
+741021: feuille de cuivre adhésive stratifié
+741110: tube en cuivre
+741220: raccord en laiton | raccord en cuivre | raccord laiton à compression
+741521: rondelle en cuivre
+741533: vis en laiton
+741810: casserole en cuivre | bassine à confiture en cuivre | cafetière turque en cuivre | ibrik | mug en cuivre | plateau en laiton
+741820: siphon de lavabo en laiton
+741980: article en laiton
+750890: article en nickel
+760120: lingot d'aluminium allié
+760421: profilé en aluminium creux
+760429: profilé en aluminium | barre en aluminium | profilé alu pour led
+760511: fil d'aluminium | fil aluminium pour bijoux
+760612: plaque d'aluminium | tôle en aluminium
+760711: papier aluminium | feuille d'aluminium | papier alu
+760719: feuille d'aluminium pour chicha
+760820: tube en aluminium
+760900: raccord en aluminium
+761010: fenêtre en aluminium | porte en aluminium | baie vitrée en aluminium | portail en aluminium
+76109090: pergola en aluminium | garde-corps en aluminium | véranda | serre de jardin en aluminium | carport en aluminium | abri de piscine en aluminium
+761210: tube souple en aluminium vide
+761290: bouteille en aluminium | canette vide | boîte en aluminium | flacon en aluminium
+761300: bouteille d'oxygène en aluminium vide
+761510: poêle en aluminium | poêle antiadhésive | poêle à frire | casserole en aluminium | cafetière italienne en aluminium | barquette en aluminium | gourde en aluminium | moule en aluminium | batterie de cuisine antiadhésive | plancha en aluminium pour gaz
+761520: porte-serviettes en aluminium | barre de douche en aluminium
+761699: mousqueton en aluminium | support pour ordinateur en aluminium
+76169990: échelle en aluminium | escabeau en aluminium | escabeau | plaque d'immatriculation vierge en aluminium | rampe de chargement en aluminium
+780110: plomb affiné
+780600: plomb de lestage | ceinture de plomb
+790700: arrosoir en zinc | seau en zinc | gouttière en zinc
+800300: fil à souder étain | étain à souder en fil sans flux
+800700: gobelet en étain | figurine en étain | médaille en étain
+810199: électrode en tungstène | fil de tungstène
+810890: article en titane | mug en titane | tube en titane
+820110: pelle | bêche | pelle à neige | pelle pliante
+820130: pioche | râteau | houe | binette | serfouette | griffe de jardin | croc de jardin
+820140: hache | machette | hachette | serpe | coutelas à canne
+820150: sécateur
+820160: cisaille à haie | coupe-branches | ébrancheur | cisaille de jardin
+820190: outil de jardinage | set d'outils de jardin | transplantoir | fourche de jardin | faucille
+820210: scie à main | scie égoïne | scie à métaux | scie japonaise | scie pliante | scie à bois manuelle
+820220: lame de scie à ruban
+820231: lame de scie circulaire
+820239: lame de scie circulaire au carbure
+820240: chaîne de tronçonneuse
+820299: lame de scie sauteuse | lame de scie sabre
+820310: lime à métaux | râpe à bois | jeu de limes
+820320: pince | pince coupante | pince à dénuder | tenailles | pince multiprise | pince à épiler | pince universelle | pince à bec | recourbe-cils | pince à sertir | pince à circlips
+820330: cisaille à tôle
+820340: coupe-tube | coupe-boulons | emporte-pièce à frapper
+820411: clé plate | clé à œil | clé allen | clé hexagonale | clé mixte | clé dynamométrique
+820412: clé à molette | clé anglaise | clé à pipe réglable
+820420: douille de serrage | jeu de douilles | coffret à douilles
+820510: perceuse manuelle | chignole
+820520: marteau | maillet | masse outil
+820530: ciseau à bois | rabot manuel | gouge à bois
+820540: tournevis | jeu de tournevis | tournevis de précision
+820551: ouvre-boîte manuel non mécanique | râpe à fromage | éplucheur | économe | presse-ail | mandoline de cuisine | casse-noix | presse-citron en métal | fouet de cuisine métallique | décapsuleur simple | râpe de cuisine | coupe-pizza roulette
+820559: spatule de peintre | couteau à enduire | pistolet à silicone | agrafeuse murale | pince à riveter | pistolet à graisse | truelle | pied-de-biche | démonte-pneu | ventouse de vitrier | coupe-verre | taloche | perforatrice à cuir | extracteur de roulement
+820560: lampe à souder | chalumeau à gaz | chalumeau de cuisine
+820570: étau | serre-joint | serre-joints | étau d'établi
+820590: enclume | assortiment d'outils à main
+820600: coffret à outils | mallette à outils garnie | boîte à outils complète garnie | kit d'outils de réparation
+820713: trépan de forage
+820719: foret à béton
+820720: filière de tréfilage
+820730: poinçon d'emboutissage
+820740: taraud | filière | coffret de tarauds et filières
+820750: foret | mèche de perceuse | forets à métaux | mèche à bois | jeu de forets
+820770: fraise à métaux
+820780: outil de tournage | plaquette de tour carbure
+820790: embouts de vissage | embout de tournevis | scie cloche | fraise pour défonceuse | embouts pour outil rotatif
+820810: lame pour machine à métaux
+820820: lame de raboteuse
+820830: lame de robot de cuisine | lame de trancheuse
+820840: lame de tondeuse à gazon | lame de coupe agricole
+820900: plaquette carbure non montée
+821000: moulin à café manuel | hachoir manuel | essoreuse à salade à manivelle métallique | machine à pâtes manuelle | hachoir à viande manuel | tire-bouchon mécanique | presse-agrumes à levier | moulin à légumes | ouvre-boîte
+821110: coffret de couteaux | bloc de couteaux
+821191: couteau de table | couteaux à steak
+821192: couteau de cuisine | couteau de chef | couteau à pain | couteau santoku | couteau de chasse | couteau à lame fixe | couteau japonais
+821193: couteau pliant | couteau de poche | couteau suisse | cutter | couteau à cran | opinel | couteau multifonction | couteau à greffer
+821194: lame de cutter | lame de couteau
+821210: rasoir de sûreté | rasoir manuel | rasoir
+82121090: rasoir coupe-chou
+82121010: rasoir jetable
+821220: lame de rasoir | lames de rasoir | recharge de lames de rasoir
+821300: ciseaux | ciseaux de couture | ciseaux de coiffeur | ciseaux de cuisine | ciseaux pour enfants
+821410: taille-crayon | coupe-papier | ouvre-lettres | taille-crayon manuel
+821420: coupe-ongles | lime à ongles métallique | kit de manucure | set de manucure pédicure | pince à cuticules | râpe pour les pieds
+821490: couperet de cuisine | feuille de boucher | tondeuse à cheveux manuelle | hachoir berceuse
+821510: ménagère en argent plaqué
+821520: ménagère de couverts | set de couverts | couverts en inox coffret
+821591: couverts argentés
+821599: fourchette | cuillère | cuillère à soupe | petite cuillère | couverts en inox | louche | écumoire | pince à salade | pince à barbecue | baguettes en inox | spatule de cuisine en inox | cuillère à glace | pelle à tarte
+830110: cadenas | cadenas à code | cadenas à clé
+830120: antivol de direction | serrure de voiture
+830130: serrure de meuble
+830140: serrure | serrure de porte | serrure connectée | cylindre de serrure | serrure électronique | serrure à empreinte digitale | cylindre de porte
+83014090: verrou | antivol de vélo | antivol en u | antivol de moto
+830160: pièce de serrure
+830170: clé vierge | clé de rechange | clé de voiture vierge
+830210: charnière | charnières | paumelle
+830220: roulette pour meuble | roulettes pivotantes | roue pivotante
+830230: garniture métallique pour voiture | poignée de portière en métal
+830241: poignée de porte | béquille de porte | crémone de fenêtre | loquet de porte | tringle à rideau en métal | rail de porte coulissante
+830242: poignée de meuble | bouton de meuble | glissière de tiroir | équerre pour meuble | coulisse de tiroir | pieds de meuble en métal
+830249: ferrure pour coffre | garniture de malle
+830250: patère | porte-manteau mural | crochet mural | équerre d'étagère | support d'étagère
+830260: ferme-porte
+830300: coffre-fort | caisse à monnaie | coffre à clés | coffre-fort ignifuge
+830400: bac à courrier en métal | porte-revues en métal de bureau | pot à crayons en métal
+830510: mécanisme pour classeur
+830520: agrafes | agrafes de bureau
+830590: trombones | trombone de bureau | pince à dessin | pinces double clip
+830610: cloche | clochette | gong | sonnette mécanique | carillon à vent métallique | sonnette de vélo | grelot
+830621: statuette en métal argenté
+830629: statuette en bronze | statue en métal | figurine en métal | trophée en métal | décoration murale en métal | bibelot en métal | statuette en laiton | statue de bouddha en bronze | aimant décoratif support métal
+830630: cadre photo en métal | miroir en métal poli
+830710: tuyau flexible métallique | flexible de douche en inox | flexible d'échappement
+830790: flexible de douche en laiton
+830810: œillets métalliques | agrafes pour vêtements | crochets et œillets
+830820: rivets tubulaires | rivets aveugles | rivets pop
+830890: boucle de ceinture | fermoir de sac | fermoir pour bijoux | boucle métallique pour sac | perles en métal | sequins métalliques | anneau brisé apprêt sac
+830910: capsules de bouteille | capsules à bière vides
+830990: bouchon métallique | couvercle pour bocal | bouchon verseur en métal | plomb de scellé | bouchon stoppeur pour bouteille
+831000: plaque d'immatriculation | plaque de rue émaillée | plaque de porte gravée | médaille pour chien gravée | plaque en métal décorative publicitaire | numéro de maison en métal | panneau de signalisation métallique
+831110: électrode de soudage enrobée | baguettes de soudure à l'arc
+831120: fil fourré de soudage
+831130: baguette de brasage enrobée | fil à souder avec flux
+840310: chaudière à gaz | chaudière à condensation | chaudière de chauffage central
+840690: aube de turbine à vapeur
+840721: moteur hors-bord | moteur hors-bord essence
+840734: moteur essence de voiture
+840790: moteur essence pour motoculteur | moteur de tondeuse
+840810: moteur diesel marin
+840820: moteur diesel de voiture
+840890: moteur diesel stationnaire
+840991: piston de moteur essence | carburateur | culasse de moteur | segments de piston | injecteur essence | collecteur d'admission | soupape de moteur | carburateur de moto
+840999: piston de moteur diesel | injecteur diesel
+841221: vérin hydraulique
+841231: vérin pneumatique
+841280: éolienne mécanique
+841311: pompe de distribution de carburant
+841320: pompe à main pour liquides | pompe à eau manuelle | pompe doseuse manuelle | pompe pour bidon d'eau
+841330: pompe à essence | pompe à eau de voiture | pompe à huile moteur | pompe à carburant | pompe à injection
+841340: pompe à béton
+841350: pompe doseuse électrique | pompe péristaltique
+841360: pompe à engrenages | pompe hydraulique
+841370: pompe de piscine | pompe submersible | pompe d'aquarium | pompe à eau électrique | pompe de relevage | pompe vide-cave | motopompe | pompe de puits | pompe pour fontaine | pompe solaire | surpresseur
+841381: pompe de surface diverse
+841391: turbine de pompe | pièce de pompe | corps de pompe
+841410: pompe à vide
+84141089: tire-lait
+841420: pompe à pied | gonfleur manuel | pompe à main pour ballon
+84142020: pompe à vélo
+841430: compresseur de réfrigérateur | compresseur de climatisation frigorifique
+841440: compresseur de chantier remorquable
+841451: ventilateur | ventilateur de table | ventilateur sur pied | ventilateur de plafond | ventilateur usb | ventilateur portatif | extracteur d'air mural domestique | ventilateur colonne
+841459: ventilateur industriel | extracteur d'air de gaine
+84145915: ventilateur pour ordinateur | ventilateur de boîtier pc | ventirad ventilateur processeur
+841460: hotte aspirante | hotte de cuisine
+841480: compresseur d'air | gonfleur électrique | turbocompresseur | turbo | pompe à air pour aquarium | compresseur portable pour pneu | gonfleur de matelas électrique
+841490: pièce de ventilateur | pièce de compresseur | pale de ventilateur | pièce de turbo
+841510: climatiseur | climatiseur split | climatiseur mural réversible | climatisation split
+841520: climatiseur pour voiture | climatisation automobile
+841582: climatiseur mobile | climatiseur monobloc
+841590: unité intérieure de climatiseur | pièce de climatiseur | support de climatiseur pièce
+841610: brûleur à fioul
+841620: brûleur à gaz industriel
+841780: four à céramique à gaz
+841810: réfrigérateur combiné | réfrigérateur congélateur | frigo combiné | réfrigérateur américain
+841821: réfrigérateur | frigo | mini frigo à compression | réfrigérateur table top
+841829: mini-frigo à absorption
+841830: congélateur coffre
+841840: congélateur armoire | congélateur
+841850: vitrine réfrigérée | cave à vin | armoire réfrigérée | cave à vin électrique
+841861: pompe à chaleur | pompe à chaleur de piscine
+841869: machine à glaçons | sorbetière avec compresseur | fontaine à eau réfrigérée | glacière électrique | refroidisseur d'eau | tireuse à bière réfrigérée
+841899: pièce de réfrigérateur | joint de réfrigérateur | évaporateur de réfrigérateur
+841911: chauffe-eau à gaz | chauffe-eau instantané à gaz
+841912: chauffe-eau solaire
+841919: ballon d'eau chaude non électrique
+841920: stérilisateur médical | autoclave médical
+841939: déshydrateur industriel | séchoir industriel
+841940: alambic | distillateur d'eau
+841950: échangeur de chaleur | échangeur à plaques
+841981: machine à café professionnelle | percolateur professionnel | friteuse professionnelle | chauffe-plats professionnel | bain-marie professionnel | grill professionnel | machine à hot-dogs professionnelle | crêpière professionnelle | machine à pop-corn professionnelle
+841989: thermocycleur | plastifieuse à chaud rouleau thermique | cuve de fermentation thermostatée | bain-marie de laboratoire
+842010: laminoir à pâte | laminoir pour pâte polymère
+842112: essoreuse à linge centrifuge
+842119: centrifugeuse de laboratoire
+842121: filtre à eau | carafe filtrante | purificateur d'eau | osmoseur | filtre de piscine | filtre d'aquarium | filtre de robinet | adoucisseur d'eau | paille filtrante | filtre à sable pour piscine
+842122: filtre à boissons autre que l'eau
+842123: filtre à huile | filtre à carburant | filtre à gasoil | filtre à essence
+842131: filtre à air moteur | filtre à air | filtre à air de voiture
+842132: catalyseur | pot catalytique | filtre à particules
+842139: purificateur d'air | épurateur d'air | dépoussiéreur
+842199: cartouche filtrante | cartouche de filtre à eau | filtre d'habitacle élément | cartouche pour carafe filtrante | filtre de rechange pour purificateur d'air | cartouche pour filtre de piscine | filtre hepa de rechange
+842211: lave-vaisselle | lave-vaisselle encastrable
+842219: lave-vaisselle professionnel
+842230: machine à étiqueter | capsuleuse de bouteilles | remplisseuse
+842240: machine sous vide | appareil de mise sous vide | soudeuse de sacs plastiques emballage
+842310: pèse-personne | balance de cuisine | balance de cuisine électronique | pèse-bébé | balance connectée
+842381: pèse-bagage | balance de comptoir | balance de poche | balance commerciale
+842382: balance industrielle | bascule de pesage
+842390: poids pour balance
+842410: extincteur | extincteur à poudre
+842420: pistolet à peinture | aérographe
+842430: nettoyeur haute pression | sableuse | karcher
+842441: pulvérisateur de jardin | pulvérisateur à dos | pulvérisateur manuel
+842482: arroseur | arroseur automatique | kit d'irrigation goutte à goutte | arroseur oscillant | programmateur d'arrosage avec arroseur
+842489: brumisateur | pommeau de douche | flacon pulvérisateur | distributeur automatique de savon | vaporisateur vide à gâchette | brumisateur de terrasse
+842490: buse de pulvérisation | buse de nettoyeur haute pression | lance de nettoyeur haute pression | pièce d'arroseur
+842511: palan électrique
+842519: palan à chaîne manuel
+842531: treuil électrique | treuil 4x4 électrique
+842539: treuil manuel | cabestan
+842542: cric hydraulique | cric rouleur | pont élévateur hydraulique
+842549: cric | cric losange | chandelle de levage | cric gonflable
+842611: pont roulant
+842710: chariot élévateur électrique
+842720: chariot élévateur thermique
+842790: transpalette | transpalette manuel
+842810: ascenseur | monte-charge | monte-escalier
+842833: convoyeur à bande
+842870: bras robotisé industriel
+842890: lève-personne
+842911: bulldozer
+842940: rouleau compresseur
+842951: chargeuse compacte frontale
+842952: pelleteuse | mini-pelle | excavatrice
+843020: chasse-neige | souffleuse à neige | fraise à neige
+843041: foreuse
+843143: pièce de foreuse
+843149: godet de pelleteuse | pièce de mini-pelle | dent de godet
+843210: charrue
+843229: motobineuse | cultivateur
+843239: semoir | planteuse
+843242: épandeur d'engrais
+843311: tondeuse à gazon | tondeuse autoportée | robot tondeuse | tondeuse électrique | tondeuse thermique
+843319: tondeuse à gazon manuelle hélicoïdale
+843320: motofaucheuse
+843351: moissonneuse-batteuse
+843390: pièce de tondeuse à gazon | sac de ramassage de tondeuse
+843410: machine à traire | trayeuse
+843420: baratte
+843510: pressoir à fruits | pressoir à cidre | broyeur à fruits
+843621: couveuse à œufs | incubateur d'œufs | couveuse
+843629: mangeoire automatique pour volailles | abreuvoir automatique pour volailles
+843680: broyeur de végétaux | distributeur automatique de croquettes agricole | extracteur de miel
+843780: moulin à grains | moulin à farine électrique professionnel
+843810: pétrin professionnel | machine à pâtes professionnelle | diviseuse de pâte
+843820: tempéreuse à chocolat | broyeur à cacao
+843850: trancheuse à viande professionnelle | hachoir à viande professionnel
+843860: éplucheuse à légumes professionnelle | coupe-légumes professionnel
+844010: machine à relier
+844110: massicot | rogneuse à papier | machine de découpe vinyle | plotter de découpe
+844130: machine à fabriquer des boîtes en carton
+844180: rainureuse à papier
+844250: plaque offset
+844316: machine flexographique
+844331: imprimante multifonction | imprimante scanner copieur | imprimante multifonction jet d'encre | imprimante multifonction laser
+844332: imprimante | imprimante laser | imprimante jet d'encre | imprimante thermique | imprimante d'étiquettes | imprimante photo | imprimante de tickets | imprimante à sublimation
+844339: photocopieur | presse sérigraphique
+844399: cartouche d'encre | cartouche d'encre pour imprimante | tête d'impression | tambour d'imprimante laser | pièce d'imprimante | cartouche d'imprimante | rouleau encreur d'imprimante | toner compatible avec tambour intégré
+844610: métier à tisser petit
+844621: métier à tisser à navettes
+844720: machine à tricoter
+844790: machine à broder | tufting gun | machine à tufter
+844851: aiguille pour machine à tricoter
+845011: lave-linge | machine à laver | lave-linge hublot | lave-linge séchant | machine à laver le linge
+845019: mini machine à laver | machine à laver semi-automatique
+845090: pièce de lave-linge | joint de hublot | pompe de vidange de lave-linge
+845110: machine de nettoyage à sec
+845121: sèche-linge | sèche-linge à condensation
+845130: presse à repasser | presse à chaud pour t-shirt | centrale vapeur presse | presse à transfert thermique
+845210: machine à coudre | machine à coudre domestique | surjeteuse
+845229: machine à coudre industrielle
+845230: aiguilles pour machine à coudre | aiguille de machine à coudre
+845290: pied-de-biche pour machine à coudre | canette pour machine à coudre | pièce de machine à coudre
+845310: machine pour le travail du cuir
+845611: machine de découpe laser | graveur laser | machine de gravure laser
+845640: découpeur plasma cnc
+845811: tour à métaux numérique
+845819: tour à métaux
+845929: perceuse à colonne pour métaux
+845951: fraiseuse à métaux
+846012: rectifieuse plane
+846031: affûteuse
+846039: touret à meuler
+846150: scie à ruban pour métaux | tronçonneuse à métaux
+846229: cintreuse | plieuse de tôle
+846410: scie pour carrelage | coupe-carreaux électrique
+846591: scie circulaire sur table | scie à ruban | scie à onglet | scie à chantourner | scie sur table
+846592: raboteuse | dégauchisseuse | toupie à bois
+846593: ponceuse stationnaire | ponceuse à bande stationnaire
+846595: mortaiseuse | perceuse à colonne pour bois
+846610: mandrin de perceuse | porte-outil
+846620: porte-pièce pour machine-outil | étau de machine
+846693: pièce de machine-outil
+846711: clé à chocs pneumatique | meuleuse pneumatique
+846719: cloueur pneumatique | marteau pneumatique
+846721: perceuse | perceuse sans fil | perceuse visseuse | perforateur | perceuse électrique | marteau perforateur | perceuse à percussion
+846722: scie circulaire portative | scie sauteuse | tronçonneuse électrique | scie sabre | scie circulaire | scie électrique
+846729: meuleuse | meuleuse d'angle | ponceuse | ponceuse orbitale | visseuse | défonceuse | rabot électrique | taille-haie électrique | outil multifonction oscillant | coupe-bordure électrique | débroussailleuse électrique | décapeur souffleur électrique portatif | souffleur de feuilles électrique | sécateur électrique | clé à chocs électrique | boulonneuse électrique | outil rotatif | cloueur électrique | lustreuse polisseuse électrique
+846781: tronçonneuse | tronçonneuse thermique
+846789: débroussailleuse | débroussailleuse thermique | taille-haie thermique | souffleur de feuilles thermique | tarière thermique
+846791: pièce de tronçonneuse | guide-chaîne
+846799: pièce de perceuse | tête de fil pour débroussailleuse
+846810: chalumeau soudeur
+846820: poste à souder à gaz
+847010: calculatrice | calculatrice scientifique | calculatrice graphique | traducteur électronique de poche
+847021: calculatrice imprimante
+847050: caisse enregistreuse | terminal de point de vente | terminal de paiement
+847130: ordinateur portable | tablette | tablette tactile | ipad | macbook | pc portable | chromebook | ordinateur portable gamer | netbook | tablette pour enfant | laptop
+847141: ordinateur tout-en-un | ordinateur de bureau tout-en-un | imac | console portable pc
+847149: ordinateur complet avec écran et clavier
+847150: ordinateur de bureau | unité centrale | mini pc | serveur informatique | pc gamer | raspberry pi | tour pc | nas sans disque unité
+847160: clavier | clavier d'ordinateur | souris d'ordinateur | souris sans fil | clavier sans fil | clavier mécanique | tablette graphique | stylet pour tablette | souris gamer | clavier souris | pavé numérique | scanner de documents | joystick pour ordinateur | scanner à plat | trackpad
+847170: ssd | disque ssd | ssd externe | nas | baie de stockage
+84717030: graveur dvd externe | lecteur dvd externe pour ordinateur
+84717050: disque dur | disque dur externe | disque dur interne
+847180: hub usb | carte graphique | station d'accueil | carte son | carte contrôleur pci | concentrateur usb | dock usb-c
+847190: lecteur de code-barres | douchette code-barres | lecteur de cartes à puce | scanner de code-barres | lecteur de carte sd | lecteur de carte bancaire
+847210: duplicateur
+847290: destructeur de documents | compteuse de billets | relieuse plastifieuse de bureau | perforatrice de bureau électrique | machine à écrire | agrafeuse de bureau | agrafeuse | perforatrice de bureau | plastifieuse | trieuse de monnaie | broyeur de documents
+847330: carte mère | barrette de mémoire ram | mémoire ram | boîtier pc | dissipateur thermique pour processeur | refroidisseur de processeur | support pour ordinateur portable | clavier de remplacement pour ordinateur portable | coque d'ordinateur portable | écran de remplacement pour ordinateur portable | boîtier pour disque dur | pièce détachée d'ordinateur | watercooling
+847420: concasseur | broyeur à pierres
+847431: bétonnière
+847480: tour de potier | presse à briques
+847621: distributeur automatique de boissons chauffant
+847689: distributeur automatique de snacks | changeur de monnaie
+847710: presse à injecter plastique
+847720: extrudeuse plastique
+847740: thermoformeuse
+847910: balayeuse de voirie | épandeur de sel | finisseur routier
+847950: robot industriel
+847960: rafraîchisseur d'air | refroidisseur d'air par évaporation
+847982: mélangeur industriel | agitateur mélangeur | broyeur homogénéisateur
+847989: presse à huile électrique | humidificateur industriel | nettoyeur à ultrasons | cireuse à chaussures automatique | bac à ultrasons | machine à fumée | robot laveur de vitres | nettoyeur de piscine robot
+847990: pièce de robot de piscine | pièce de machine mécanique
+848041: moule pour injection métal
+848060: moule à béton | moule à dalles
+848071: moule d'injection plastique | moule à bougies en polycarbonate injection
+848079: moule à pneu
+848110: détendeur de pression | détendeur gaz | régulateur de pression d'eau
+848130: clapet anti-retour
+848140: soupape de sécurité
+848180: robinet | mitigeur | robinet de cuisine | robinet de lavabo | mitigeur de douche | robinet de radiateur | vanne à bille | électrovanne | robinet de jardin | robinet thermostatique | colonne de douche avec mitigeur | valve de pneu | robinet flotteur | vanne papillon | robinet de baignoire
+848190: cartouche de mitigeur | pièce de robinet | aérateur de robinet | mousseur de robinet
+848210: roulement à billes | roulement de roue | roulement | roulement de skateboard
+848220: roulement à rouleaux coniques
+848240: roulement à aiguilles
+848250: roulement à rouleaux cylindriques
+848310: arbre à cames | vilebrequin | arbre de transmission
+848320: palier à roulement
+848330: palier lisse | coussinet de bielle | coussinet en bronze
+848340: engrenage | motoréducteur boîte seule | crémaillère d'engrenage
+84834051: réducteur de vitesse | boîte de vitesses industrielle
+84834030: vis à billes
+848350: poulie | volant moteur | poulie de courroie | volant d'inertie
+848360: embrayage industriel | joint de cardan | accouplement élastique | joint homocinétique industriel
+848390: pignon à chaîne | roue dentée | pignon de chaîne
+848410: joint de culasse | joint métalloplastique | pochette de joints moteur
+848420: garniture mécanique d'étanchéité
+848510: imprimante 3d métal
+848520: imprimante 3d | imprimante 3d résine | imprimante 3d à filament
+848590: buse d'imprimante 3d | plateau d'imprimante 3d | pièce d'imprimante 3d | extrudeur d'imprimante 3d
+848710: hélice de bateau | hélice de moteur hors-bord
+848790: joint spi | joint à lèvre
+850110: micromoteur électrique | servomoteur pour modélisme | moteur pas à pas petit | moteur de drone
+850131: moteur électrique à courant continu | moteur brushless | motoréducteur électrique
+850140: moteur électrique monophasé
+850152: moteur électrique triphasé
+850172: kit solaire générateur photovoltaïque
+850180: alternateur photovoltaïque onduleur générateur solaire
+850211: groupe électrogène diesel
+850220: groupe électrogène | groupe électrogène essence | générateur électrique essence
+850231: éolienne | éolienne domestique
+850300: rotor de moteur électrique | stator | pièce de moteur électrique | charbon porte-balais pièce moteur
+850410: ballast électronique
+850421: transformateur électrique haute tension à bain d'huile
+850431: petit transformateur | transformateur 220v 110v | transformateur de courant
+850440: chargeur | chargeur usb | chargeur de téléphone | chargeur de batterie | chargeur sans fil | alimentation électrique | adaptateur secteur | onduleur | convertisseur de tension | bloc d'alimentation pc | chargeur d'ordinateur portable | chargeur de voiture usb | alimentation led | borne de recharge | borne de recharge voiture électrique | chargeur à induction | mainteneur de charge | chargeur usb-c | alimentation pour pc | onduleur solaire | chargeur de piles
+850450: bobine d'inductance | self électrique
+850490: noyau de transformateur
+850511: aimant néodyme | aimant | aimant permanent
+850519: aimant en ferrite | magnet pour frigo aimanté | aimants pour réfrigérateur | bande magnétique | plaque aimantée | feuille magnétique
+850520: frein électromagnétique | embrayage électromagnétique
+850590: électroaimant | support magnétique pour téléphone électroaimant
+850610: pile alcaline | piles alcalines | pile 9v
+85061011: piles aa | piles aaa | pile lr6
+850640: pile à oxyde d'argent
+850650: pile au lithium | pile bouton lithium | pile cr2032
+850660: pile pour appareil auditif
+850680: pile saline
+850710: batterie de voiture | batterie de moto | batterie auto | batterie de démarrage
+850720: batterie au plomb stationnaire | batterie pour onduleur
+85072080: batterie agm | batterie gel
+850730: accumulateur nickel cadmium
+850750: piles rechargeables | piles rechargeables nimh
+850760: batterie externe | powerbank | batterie lithium-ion | batterie de téléphone | batterie d'ordinateur portable | batterie 18650 | batterie pour vélo électrique | batterie pour perceuse sans fil | station d'énergie portable | batterie lifepo4 | batterie pour drone | batterie d'appareil photo | power bank
+850811: aspirateur | aspirateur sans fil | aspirateur robot | aspirateur balai | aspirateur traîneau | aspirateur à main | robot aspirateur | aspirateur de voiture
+850819: aspirateur industriel | aspirateur eau et poussière
+850860: aspirateur non électrique à moteur
+850870: sac d'aspirateur en pièce | brosse d'aspirateur | filtre d'aspirateur | pièce d'aspirateur | accessoires pour robot aspirateur
+850940: blender | mixeur plongeant | robot de cuisine | robot pâtissier | centrifugeuse à jus | extracteur de jus | batteur électrique | hachoir électrique | presse-agrumes électrique | mixeur | robot multifonction | broyeur à glace électrique
+850980: brosse à dents électrique | humidificateur d'air | déshumidificateur électroménager | ouvre-boîte électrique | aiguiseur de couteaux électrique | moulin à café électrique | cireuse électrique | broyeur d'évier | nettoyeur vapeur sans chauffage balai | hydropulseur dentaire | jet dentaire | diffuseur d'huiles essentielles à ultrasons | mousseur à lait électrique | tire-bouchon électrique | trancheuse électrique domestique | gratte pieds électrique | poubelle automatique à capteur | moulin à poivre électrique
+850990: pièce de robot de cuisine | bol de blender
+851010: rasoir électrique
+851020: tondeuse à cheveux | tondeuse à barbe | tondeuse pour chien | tondeuse à poils
+851030: épilateur électrique | épilateur
+851090: grille de rasoir électrique | tête de rasoir électrique
+851110: bougie d'allumage
+851130: bobine d'allumage | allumeur distributeur
+851140: démarreur de voiture | démarreur
+851150: alternateur de voiture | alternateur
+851180: bougie de préchauffage | relais de préchauffage
+851190: pièce de démarreur | pièce d'alternateur
+851210: éclairage de vélo | phare de vélo | feu arrière de vélo | lampe de vélo
+851220: phare de voiture | feu arrière de voiture | clignotant | phare antibrouillard | feu de jour led | rampe led pour voiture | gyrophare | phare de moto | feu stop | éclairage de plaque d'immatriculation
+851230: klaxon | alarme de voiture | radar de recul | avertisseur sonore de voiture | capteurs de stationnement
+851240: essuie-glace moteur | moteur d'essuie-glace | essuie-glaces | dégivreur de pare-brise électrique
+851290: balai d'essuie-glace | bras d'essuie-glace | verre de phare
+851310: lampe torche | lampe frontale | lampe de poche | lanterne de camping à piles | lampe torche led | lampe de camping rechargeable
+851390: pièce de lampe torche
+851419: four électrique industriel à résistance
+851420: four à induction industriel
+851511: fer à souder | station de soudage | pistolet à souder
+851521: poste à souder par points
+851531: poste à souder à arc automatique
+851539: poste à souder inverter | poste à souder | poste à souder tig | poste à souder mig
+851580: soudeuse à ultrasons | soudeuse plastique à air chaud
+851590: torche de soudage | porte-électrode
+851610: chauffe-eau électrique | thermoplongeur | cumulus électrique | chauffe-eau instantané électrique
+851629: radiateur électrique | chauffage d'appoint électrique | radiateur bain d'huile | convecteur électrique | plancher chauffant électrique | radiateur soufflant | chauffage infrarouge électrique | cheminée électrique | radiateur à inertie | parasol chauffant électrique
+851631: sèche-cheveux
+851632: lisseur à cheveux | fer à lisser | fer à boucler | boucleur à cheveux | brosse soufflante | brosse lissante | bigoudis chauffants
+851633: sèche-mains
+851640: fer à repasser | fer à repasser vapeur | centrale vapeur | défroisseur vapeur | défroisseur
+851650: four à micro-ondes | micro-ondes
+851660,851679: airfryer | friteuse sans huile | friteuse à air
+851660: four électrique | cuisinière électrique | plaque de cuisson à induction | plaque à induction | plaque vitrocéramique | grill électrique | mini-four | barbecue électrique | plancha électrique | table de cuisson | four encastrable | réchaud électrique | plaque de cuisson électrique | pierrade
+851671: cafetière électrique | machine à café | machine à expresso | théière électrique | cafetière | machine à dosettes | machine à capsules
+851672: grille-pain | toasteur
+851679: friteuse électrique | bouilloire électrique | cuiseur à riz | gaufrier | appareil à raclette | autocuiseur électrique | multicuiseur | yaourtière | crêpière électrique | cuiseur vapeur électrique | diffuseur électrique de parfum chauffant | mijoteuse | machine à pain | appareil à fondue | chauffe-biberon | machine à pop-corn | bouilloire | appareil à croque-monsieur | sèche-serviettes électrique | chauffe-cire | chauffe-tasse | chauffe-plat électrique | déshydrateur alimentaire | thermoplongeur sous vide | machine à barbe à papa | sèche-chaussures électrique | stérilisateur de biberons électrique
+851680: résistance chauffante | résistance de four | résistance électrique chauffante | câble chauffant
+851690: panier de friteuse sans huile | plateau de micro-ondes | pièce de four électrique | porte-filtre de machine à café | pièce de cafetière
+851711: téléphone sans fil fixe | téléphone fixe sans fil dect
+851713: smartphone | iphone | téléphone android | smartphone android | téléphone portable tactile | samsung galaxy | smartphone reconditionné
+851714: téléphone portable | téléphone mobile à touches | téléphone satellite | téléphone portable pour senior
+851718: téléphone fixe | téléphone ip | téléphone filaire
+851761: station de base télécom | antenne relais émetteur
+851762,851830: écouteurs bluetooth | écouteurs sans fil | casque bluetooth | casque sans fil | airpods
+851762: routeur wifi | montre connectée | routeur | modem | répéteur wifi | switch réseau | bracelet connecté | carte réseau | adaptateur bluetooth | clé wifi | talkie-walkie | point d'accès wifi | adaptateur wifi | montre connectée pour enfant | commutateur ethernet | box 4g | passerelle domotique | babyphone | amplificateur wifi
+851769: interphone | interphone vidéo | portier vidéo | visiophone
+851771: antenne wifi | antenne 4g | antenne pour routeur
+851779: écran de remplacement pour smartphone | pièce de smartphone | vitre de smartphone | châssis de smartphone | nappe de smartphone | connecteur de charge pour smartphone | module photo de smartphone
+851810: microphone | micro sans fil | micro-cravate | microphone usb | pied de microphone avec micro
+851821: enceinte | enceinte bluetooth | enceinte portable | enceinte hi-fi colonne | haut-parleur unique | enceinte portable bluetooth
+851822: enceintes pour ordinateur | kit d'enceintes | caisson et satellites enceintes
+851829: haut-parleur de voiture | haut-parleur | haut-parleur sans boîtier | tweeter
+851830: casque audio | écouteurs | écouteurs filaires | casque gamer | oreillettes | casque antibruit audio | casque micro
+851840: amplificateur audio | ampli hi-fi | amplificateur pour casque | ampli guitare sans haut-parleur
+851850: sonorisation portable ensemble | ensemble de sonorisation
+851890: coussinets de casque audio | grille d'enceinte | membrane de haut-parleur
+851930: platine vinyle | tourne-disque | platine disque
+851981: lecteur mp3 | dictaphone | lecteur cd | enregistreur vocal | lecteur cassette | enregistreur numérique | boîte à histoires | lecteur cd portable | baladeur mp3
+851989: phonographe | juke-box mécanique vinyle
+852190: lecteur blu-ray | lecteur dvd | lecteur dvd portable | enregistreur vidéo numérique | dvr | lecteur multimédia vidéo
+852210: cellule de platine vinyle | cellule phono
+852290: diamant pour platine vinyle | pièce de platine vinyle | bras de platine vinyle
+852321: carte à piste magnétique
+852329: cassette audio | cassette vidéo | cassette vhs | disquette | cassette vierge
+852341: cd vierge | dvd vierge | blu-ray vierge
+852349: cd audio | cd de musique | blu-ray | jeu vidéo sur disque | jeu ps5 | jeu ps4 | jeu xbox
+85234910: dvd | dvd de film
+852351: clé usb | carte sd | carte micro sd | carte mémoire | carte mémoire pour appareil photo
+852352: carte à puce | carte sim | carte rfid | badge rfid | étiquette nfc
+852380: disque vinyle | vinyle 33 tours | 45 tours
+852411: afficheur lcd sans pilote | dalle lcd
+852412: dalle oled
+852491: module d'affichage lcd | écran tactile module | module d'affichage tft
+852550: émetteur de radiodiffusion | émetteur fm
+852560: émetteur-récepteur radio | radio cb | radio vhf marine
+852581: caméra ultra-rapide
+852583: caméra de vision nocturne
+852589: caméra de surveillance | appareil photo numérique | caméra ip | webcam | caméra sportive | caméscope | dashcam | appareil photo reflex | appareil photo hybride | caméra embarquée | caméra de recul | gopro | caméra wifi | caméra de chasse | appareil photo compact | appareil photo pour enfant | sonnette vidéo | caméra 360
+852610: radar marin | radar
+852691: gps | gps de voiture | gps de randonnée | traceur gps | balise gps | gps vélo | gps marin | traceur bluetooth
+852692: télécommande radio | télécommande de portail | télécommande de garage | radiocommande pour modélisme | émetteur radiocommande drone
+852713: radio portable avec lecteur cd | radiocassette | boombox
+852719: radio portable | radio à piles | radio dynamo
+852721: autoradio | autoradio android | autoradio cd
+852729: autoradio sans lecteur
+852791: chaîne hi-fi | mini chaîne hi-fi
+852792: radio-réveil | radio réveil
+852799: tuner radio | radio internet de salon
+852842: moniteur cathodique pour ordinateur
+852852: écran pc | écran d'ordinateur | moniteur | moniteur pc | écran gamer | moniteur portable | écran tactile pour ordinateur
+852859: moniteur vidéo | casque vr | écran d'affichage dynamique
+852862: vidéoprojecteur | projecteur vidéo | vidéoprojecteur portable
+852869: projecteur home cinéma avec tuner
+852871: box android tv | décodeur tnt | clé de streaming | chromecast | récepteur satellite | décodeur satellite | boîtier iptv | adaptateur tnt
+852872: télévision | téléviseur | smart tv | tv led | téléviseur oled | télé | tv 4k
+852910: antenne tv | parabole | antenne satellite | antenne de radio de voiture | antenne intérieure tnt | antenne radio
+852990: dalle de téléviseur pièce | cage pour caméra | pièce de téléviseur | stabilisateur de caméra pièce | module caméra
+853080: feu tricolore | feu de signalisation
+853110: alarme maison | détecteur de fumée | alarme incendie | alarme de maison sans fil | système d'alarme | détecteur de monoxyde de carbone | sirène d'alarme | détecteur de mouvement pour alarme
+853120: panneau indicateur à led | panneau d'affichage led défilant
+853180: sonnette | sonnette sans fil | carillon de porte | buzzer électronique | détecteur de fuite d'eau
+853190: pièce d'alarme
+853210: condensateur de puissance
+853221: condensateur tantale
+853222: condensateur électrolytique
+853224: condensateur céramique
+853225: condensateur film
+853290: pièce de condensateur
+853310: résistance carbone composant
+853321: résistance électronique
+853340: potentiomètre | variateur résistif
+853400: circuit imprimé | pcb nu | plaque d'essai circuit imprimé vierge
+853540: parafoudre haute tension
+853610: fusible | fusibles automobiles | fusible en verre
+853620: disjoncteur | disjoncteur différentiel
+853630: parafoudre | parasurtenseur
+853641: relais 12v | relais automobile | relais électrique
+853649: contacteur | relais haute tension
+853650: interrupteur | interrupteur mural | interrupteur connecté | bouton poussoir | interrupteur tactile | variateur interrupteur | commutateur électrique | interrupteur à bascule | télérupteur | détecteur de présence
+853661: douille d'ampoule | douille e27 | support de lampe
+853669,854442: multiprise
+853669: prise électrique | multiprise sans câble | adaptateur de voyage | fiche électrique | prise murale | prise connectée | adaptateur de prise | prise usb murale | connecteur jack | connecteur électronique fiche | connecteur hdmi | prise de courant
+853670: connecteur pour fibre optique
+853690: boîte de dérivation | borne wago | domino électrique | cosse électrique | bornier électrique | cosses à sertir | pinces crocodile | cosse de batterie | connecteur étanche électrique | plaque de prototypage breadboard
+853710: tableau électrique équipé | panneau de commande | contrôleur led | automate programmable | carte de commande électronique | clavier à code digicode | arduino | contrôleur de vitesse électrique | calculateur moteur
+853810: coffret électrique vide | tableau électrique nu | armoire électrique vide
+853890: pièce de disjoncteur | plaque d'interrupteur | cadre d'interrupteur | clavier silicone de commande
+853910: phare scellé
+853921: ampoule halogène | ampoule halogène de voiture
+853922: ampoule à incandescence | ampoule à filament
+853929: ampoule de clignotant à filament
+853931: tube fluorescent | ampoule fluocompacte | tube néon
+853932: lampe à vapeur de sodium | lampe à vapeur de mercure
+853939: ampoule xénon
+853949: ampoule uv | ampoule infrarouge | lampe germicide uv | lampe chauffante pour reptile
+853951: module led
+853952: ampoule led | ampoule connectée | ampoule e27 led | tube led | ampoule gu10 led | ampoule led de voiture
+853990: culot d'ampoule
+854071: magnétron de micro-ondes
+854081: tube électronique | lampe d'amplificateur à tubes
+854110: diode
+854121: transistor
+854129: transistor de puissance | mosfet
+854130: triac | thyristor
+854141: led composant | diode électroluminescente
+854142: cellule solaire | cellule photovoltaïque
+854143: panneau solaire | panneau photovoltaïque | panneaux solaires
+854160: quartz piézoélectrique monté | cristal oscillateur
+854231: processeur | microprocesseur | microcontrôleur | cpu | processeur intel | processeur amd
+854232: puce mémoire | mémoire eeprom
+854233: circuit intégré amplificateur
+854239: circuit intégré | puce électronique
+854320: générateur de signaux | générateur de fonctions
+854330: appareil de galvanoplastie | appareil d'électrolyse
+854340: cigarette électronique | vapoteuse | cigarette électronique rechargeable
+854370: télécommande | télécommande universelle | détecteur de métaux | liseuse | kindle | table de mixage | tueur d'insectes électrique | raquette anti-moustique électrique | pédale d'effet guitare | égaliseur audio | traducteur vocal | répulsif ultrasons | électrostimulateur musculaire | console de mixage | détecteur de billets infrarouge | télécommande de téléviseur | ultrasons anti-souris | convertisseur analogique numérique audio
+854390: pièce de cigarette électronique | résistance pour cigarette électronique
+854411: fil de bobinage en cuivre | fil émaillé
+854420: câble coaxial | câble d'antenne
+854430: faisceau électrique automobile | faisceau de câblage voiture | fils de bougie
+854442: câble usb | câble hdmi | câble de charge | rallonge électrique | câble ethernet | câble usb-c | câble lightning | câble d'alimentation | câble rj45 | câble audio jack | câble displayport | cordon d'alimentation | câble de recharge voiture électrique | câbles de démarrage | câble vga | adaptateur usb-c
+854449: câble électrique | fil électrique | câble électrique au mètre | câble haut-parleur | câble réseau en bobine
+854470: câble fibre optique | jarretière optique
+854511: électrode en graphite pour four
+854520: balais de charbon | charbons pour moteur électrique
+854610: isolateur en verre
+854620: isolateur en céramique
+854690: isolateur en plastique | isolateur de clôture électrique
+854720: gaine isolante plastique pièce | pièce isolante en plastique
+860900: conteneur maritime | conteneur
+870110: motoculteur
+870130: tracteur à chenilles
+87019110: micro tracteur | tracteur agricole
+870210: autobus | minibus
+870310: voiturette de golf | motoneige
+870321: quad | quad essence | buggy essence
+870322: voiture essence | voiture d'occasion essence
+870332: voiture diesel
+870340: voiture hybride essence
+870360: voiture hybride rechargeable
+870380: voiture électrique
+870410: tombereau dumper
+870421: camionnette diesel | fourgon utilitaire | pick-up diesel
+870600: châssis moteur de véhicule
+870710: carrosserie de voiture
+870810: pare-chocs | pare-chocs avant | pare-chocs arrière
+870821: ceinture de sécurité | ceinture de sécurité voiture
+870822: lunette arrière de voiture | vitre latérale de voiture
+870829: capot de voiture | aile de voiture | portière | barres de toit | calandre | déflecteur d'air | tableau de bord | spoiler | aileron de voiture | hayon | poignée de porte de voiture | tapis de coffre moulé bac | porte-vélo de voiture | coffre de toit
+870830: plaquettes de frein | disque de frein | disques de frein | étrier de frein | tambour de frein | maître-cylindre | servofrein | mâchoires de frein | flexible de frein
+870840: boîte de vitesses | boîte de vitesses automatique
+870850: pont arrière | arbre de roue | joint homocinétique | cardan de transmission | essieu | moyeu de roue
+870870: jante | jante alu | jantes en aluminium | enjoliveur | roue de voiture | élargisseur de voie | cache-moyeu
+870880: amortisseur | amortisseurs | bras de suspension | triangle de suspension | rotule de suspension | barre stabilisatrice | silentbloc de suspension
+870891: radiateur de voiture | radiateur moteur
+870892: pot d'échappement | silencieux d'échappement | ligne d'échappement | tuyau d'échappement voiture
+870893: embrayage de voiture | kit d'embrayage | disque d'embrayage
+870894: volant de voiture | colonne de direction | crémaillère de direction | rotule de direction | volant sport
+870895: airbag
+870899: attelage de remorque | crochet d'attelage | pièce de voiture | support moteur | marchepied de voiture | pédalier de voiture | réservoir de carburant | pommeau de levier de vitesse
+870911: chariot de manutention électrique
+870990: pièce de chariot de manutention
+871110: cyclomoteur | scooter 50 cm3
+87112092: moto 125
+87112010: scooter 125
+871130: moto 400 cm3
+871140: moto 650 cm3
+871150: moto grosse cylindrée | moto 1000 cm3
+871160: vélo électrique | vélo à assistance électrique
+87116090: trottinette électrique | scooter électrique | moto électrique | gyroroue | hoverboard | draisienne électrique | monocycle électrique
+871200: vélo cargo
+87120030: vélo | vtt | vélo de route | vélo pour enfant | bicyclette | bmx | vélo pliant | vélo de ville | vélo gravel | vélo fixie
+87120070: tricycle pour adulte | monocycle
+871310: fauteuil roulant | fauteuil roulant manuel
+871390: fauteuil roulant électrique
+871410: pièce de moto | guidon de moto | selle de moto | pot d'échappement moto | top case moto support | plaquettes de frein moto | béquille de moto | leviers de moto | carénage de moto | kit chaîne moto pignon couronne | amortisseur moto | pièce de scooter
+871420: pièce de fauteuil roulant | roue de fauteuil roulant
+871491: cadre de vélo | fourche de vélo
+871492: jante de vélo | rayons de vélo
+871493: moyeu de vélo | pignon de vélo | cassette de vélo
+871494: frein de vélo | plaquettes de frein vélo | patins de frein vélo | freins à disque vélo
+871495: selle de vélo
+871496: pédale de vélo | pédalier de vélo | pédales automatiques
+871499,940180: siège de vélo pour enfant
+871499: guidon de vélo | dérailleur de vélo | porte-bagages de vélo | tige de selle | potence de vélo | garde-boue de vélo | béquille de vélo | stabilisateurs vélo enfant | porte-bidon | poignées de vélo | panier de vélo | roue de vélo | roue avant de vélo | pièce de trottinette électrique
+871500: poussette | poussette canne | landau | poussette double | pièce de poussette | poussette pour bébé
+871610: caravane
+871639: remorque de voiture | remorque bagagère | remorque porte-moto
+871640: remorque pour bateau
+871680: brouette | diable de manutention | chariot de courses | caddie | chariot de transport | chariot de plage | chariot pliable | remorque pour vélo | poussette de marché | chariot de golf
+871690: roue de remorque | pièce de remorque | roue de brouette | timon de remorque | tête d'attelage de remorque
+880100: planeur | montgolfière | deltaplane
+880400: parapente | parachute
+880621: drone de moins de 250 g
+880622: drone | drone avec caméra | drone de loisir
+880623: drone professionnel
+880710: hélice d'avion | rotor d'hélicoptère
+880730: pièce d'avion
+880790: hélices de drone | pièce de drone
+890311: bateau pneumatique | canot pneumatique | annexe gonflable | kayak gonflable
+890321: voilier
+890331: bateau à moteur
+890393: kayak rigide | canoë | barque | pédalo
+890710: radeau de sauvetage gonflable
+890790: bouée de balisage | ponton flottant | bouée d'amarrage
+900110: faisceau de fibres optiques
+900130: lentilles de contact | lentilles de couleur
+900140: verres de lunettes en verre
+900150: verres de lunettes | verres correcteurs
+900190: filtre polarisant non monté | lentille optique | prisme optique
+900211: objectif photo | objectif d'appareil photo | objectif pour caméra | téléobjectif
+900219: objectif d'agrandisseur
+900220: filtre photo | filtre nd | filtre polarisant pour appareil photo
+900290: objectif pour smartphone | lentille montée
+900311: monture de lunettes en plastique
+900319: monture de lunettes en métal | monture de lunettes
+900390: branche de lunettes | plaquettes de lunettes
+900410: lunettes de soleil | lunettes de soleil polarisées
+900490: lunettes de vue | lunettes de lecture | lunettes de protection | lunettes de natation | masque de ski | lunettes anti-lumière bleue | lunettes de ski | masque de plongée | lunettes 3d | lunettes loupe | lunettes de sécurité | lunettes de moto
+900510: jumelles
+900580: télescope | longue-vue | lunette astronomique | monoculaire
+900590: oculaire de télescope | monture pour télescope | adaptateur pour télescope
+900640: appareil photo instantané | polaroid
+900653: appareil photo argentique | appareil photo jetable
+900661: flash photo | flash cobra | flash de studio
+900691: griffe flash | dos d'appareil photo argentique | pièce d'appareil photo argentique | bague d'adaptation d'objectif pièce argentique
+900699: réflecteur photo | déclencheur de flash
+900710: caméra de cinéma argentique
+900720: projecteur de cinéma argentique
+900850: projecteur de diapositives | agrandisseur photo
+901050: négatoscope | matériel de laboratoire photo | cuve de développement
+901060: écran de projection | toile de projection
+901110: microscope stéréoscopique | loupe binoculaire
+901180: microscope | microscope optique | microscope pour enfant
+901310: lunette de tir | viseur point rouge | lunette de visée
+901320: pointeur laser | laser module
+901380: loupe | loupe lumineuse | judas de porte | kaléidoscope | loupe de bureau
+901410: boussole | compas de navigation
+901480: sondeur de pêche | sonar | sextant | détecteur de poissons | échosondeur
+901510: télémètre laser | télémètre
+901530: niveau laser | niveau optique
+901580: station météo | anémomètre | pluviomètre | station météo sans fil
+901600: balance de précision de laboratoire
+901710: table à dessin
+901720: rapporteur | compas de géométrie | équerre à dessin | règle | règle graduée | trousse de géométrie | kit de traçage | règle de couture
+901730: pied à coulisse | micromètre | jauge d'épaisseur
+901780: mètre ruban | double décimètre | mètre ruban de couture | mètre laser ruban | toise
+901811: électrocardiographe
+901812: échographe
+901819: oxymètre de pouls
+90181910: tensiomètre avec électrocardiogramme moniteur patient | moniteur de signes vitaux
+901820: lampe à uv médicale | lampe infrarouge médicale
+901831: seringue | seringues jetables
+901832: aiguille médicale | aiguilles pour seringue | aiguilles à insuline
+901839: cathéter | sonde urinaire | canule
+901849: instrument dentaire | miroir dentaire | détartreur dentaire | fraise dentaire
+901850: lampe à fente | ophtalmoscope
+901890: aiguilles d'acupuncture | garrot médical | défibrillateur
+90189084: stéthoscope | otoscope | scalpel | pince chirurgicale | marteau à réflexes
+90189010: tensiomètre | tensiomètre électronique
+901910: appareil de massage | fauteuil de massage appareil | masseur cervical | masseur de pieds | tapis de massage | masseur
+90191090: spa gonflable | jacuzzi | ventouses de massage | rouleau de jade massage | tapis d'acupression
+90191010: pistolet de massage
+90192090: nébuliseur | inhalateur | masque cpap | concentrateur d'oxygène
+90192020: appareil cpap
+902000: masque à gaz | masque de plongée respiratoire autonome | masque respiratoire à cartouche | détendeur de plongée | équipement de plongée autonome
+902110: attelle | genouillère orthopédique | orthèse | minerve | chevillère orthopédique | attelle de poignet | bottes de marche orthopédiques | collier cervical
+90211010: béquille | béquilles | corset orthopédique | semelles orthopédiques sur mesure | ceinture lombaire orthopédique | correcteur de posture | aligneur dentaire | ceinture herniaire
+902121: dents artificielles
+902129: couronne dentaire | implant dentaire accessoire
+902131: prothèse de hanche
+902139: prothèse mammaire | œil artificiel | prothèse de main
+902140: appareil auditif | aide auditive
+902150: pacemaker
+902190: pièce d'appareil auditif | embout pour appareil auditif
+902213: appareil de radiographie dentaire
+902214: appareil de radiographie médicale
+902219: appareil à rayons x industriel
+902300: squelette anatomique | modèle anatomique | mannequin de secourisme | maquette pédagogique
+902511: thermomètre à liquide | thermomètre à alcool
+902519: thermomètre | thermomètre électronique | thermomètre infrarouge | thermomètre frontal | thermomètre de cuisine | thermomètre de piscine | sonde de température thermomètre
+902580: hygromètre | thermo-hygromètre | densimètre | pèse-acide
+90258020: baromètre
+902610: débitmètre | jauge de niveau | capteur de niveau de liquide
+902620: manomètre | manomètre pour pneus | capteur de pression des pneus | contrôleur de pression des pneus
+902680: compteur de chaleur
+902710: détecteur de gaz | analyseur de gaz
+902789: ph-mètre | testeur de qualité de l'eau | luxmètre | testeur de ph électronique | éthylotest électronique | sonomètre | alcootest
+902810: compteur à gaz
+902820: compteur d'eau
+902830: compteur électrique | wattmètre prise compteur d'énergie
+902910: podomètre | compteur manuel | compte-tours | taximètre
+902920: compteur de vitesse | tachymètre | compteur de vélo filaire | stroboscope de mesure
+903010: compteur geiger | dosimètre
+903020: oscilloscope
+903031: multimètre | multimètre numérique | pince ampèremétrique
+903033: voltmètre | ampèremètre | testeur de tension | testeur de batterie | wattmètre
+903089: testeur de composants électroniques | analyseur de spectre
+903149: projecteur de profils
+903180: niveau à bulle | outil de diagnostic automobile | valise de diagnostic obd2 | détecteur de matériaux mural | cardiofréquencemètre | gabarit de mesure | comparateur à cadran | lecteur obd2 | capteur de rotation
+903190: pièce d'instrument de mesure
+903210: thermostat | thermostat connecté | thermostat d'ambiance | tête thermostatique électronique | thermostat programmable
+903220: pressostat
+903289: régulateur de température électronique | régulateur de tension | stabilisateur de tension
+910111: montre en or à quartz
+910119: montre de luxe à affichage numérique en or
+910121: montre automatique en or
+910191: montre de poche en argent à quartz
+910211: montre à quartz | montre | montre analogique | montre homme | montre femme
+910212: montre numérique | montre digitale | montre à led
+910219: montre analogique et numérique
+910221: montre automatique | montre mécanique automatique
+910229: montre mécanique à remontage manuel
+910291: montre de poche à quartz | montre gousset | montre d'infirmière | chronomètre | chronomètre de sport
+910299: montre de poche mécanique
+910310: réveil de voyage à mouvement de montre
+910400: horloge de tableau de bord
+910511: réveil | réveil numérique | réveil matin | simulateur d'aube réveil | réveil électronique
+910519: réveil mécanique
+910521: horloge murale | pendule murale | horloge | horloge à quartz murale
+910529: coucou suisse | horloge murale mécanique
+910591: horloge de table à quartz | pendulette
+910599: pendule mécanique de cheminée
+910610: pointeuse | horodateur
+910690: minuteur de cuisine | minuteur | minuterie mécanique | horloge d'échecs
+910700: programmateur horaire | prise programmable | interrupteur horaire
+910811: mouvement de montre à quartz
+910820: mouvement de montre automatique
+910910: mouvement d'horloge à quartz | mécanisme d'horloge
+911120: boîtier de montre
+911290: boîtier d'horloge
+911320: bracelet de montre en métal | bracelet de montre en acier
+911390: bracelet de montre | bracelet de montre en cuir | bracelet de montre en silicone | bracelet pour montre connectée
+911430: cadran de montre
+911490: aiguilles de montre | pièce de montre | couronne de montre
+920110: piano droit
+920120: piano à queue
+920190: clavecin
+920210: violon | violoncelle | alto (instrument) | contrebasse
+920290: guitare | guitare acoustique | guitare classique | ukulélé | banjo | mandoline | harpe | oud | guitare folk | kora
+920510: trompette | trombone à coulisse | tuba (instrument) | cor d'harmonie | cornet à pistons
+920590: flûte | saxophone | clarinette | harmonica | accordéon | flûte à bec | flûte traversière | hautbois | mélodica | cornemuse | didgeridoo | ocarina
+920600: batterie acoustique | djembé | cajon | tambour | cymbale | xylophone | maracas | tambourin | bongo | bol tibétain | percussions | congas | tambour à languettes | triangle (instrument) | handpan | roulèr
+920710: piano numérique | clavier musical | synthétiseur | clavier arrangeur | orgue électronique | clavier maître
+920790: guitare électrique | basse électrique | batterie électronique | violon électrique | accordéon électronique | boîte à rythmes
+920810: boîte à musique
+920890: sifflet | appeau | orgue de barbarie
+920930: cordes de guitare | cordes de violon | cordes de ukulélé
+920992: capodastre | médiator | support de guitare | micro de guitare acoustique | chevalet de violon | pièce de guitare acoustique | archet de violon
+920994: pédale de guitare électrique pièce | micro de guitare électrique | support de clavier | pièce de guitare électrique
+920999: anche de saxophone | peau de tambour | baguettes de batterie | métronome mécanique | métronome | diapason | support pour instrument à vent | bec de saxophone | pédale de grosse caisse
+940110: siège d'avion
+940120: siège auto | siège de voiture | siège baquet | siège auto pour bébé | siège auto enfant | rehausseur auto
+940131: chaise de bureau en bois réglable
+940139: chaise de bureau | fauteuil de bureau | chaise gaming | chaise gamer | fauteuil gamer
+940141: canapé-lit en bois | banquette clic-clac bois
+940149: canapé-lit métal | chauffeuse convertible
+940152: chaise en bambou | fauteuil en bambou
+940153: chaise en rotin | fauteuil en rotin
+940161: canapé | canapé d'angle | fauteuil | fauteuil en bois rembourré | chaise en bois rembourrée | canapé en tissu | fauteuil relax | sofa
+940169: chaise en bois | tabouret en bois | banc en bois | rocking-chair en bois | chaise haute en bois | banc de jardin en bois
+940171: chaise en métal rembourrée | tabouret de bar rembourré | transat pour bébé | chaise de salle à manger pied métal
+940179: chaise pliante en métal | chaise de camping | chaise longue en métal | tabouret en métal | chaise de jardin en métal | transat de jardin aluminium | fauteuil de camping | tabouret pliant
+940180: chaise en plastique | chaise de jardin en plastique | tabouret en plastique | siège de douche | chaise haute pour bébé | tabouret de douche | chaise haute | fauteuil gonflable
+940191: pièce de siège en bois
+940199: pièce de siège | roulettes de chaise de bureau | accoudoir de fauteuil | vérin de chaise de bureau
+940210: fauteuil de barbier | fauteuil de coiffeur | fauteuil dentaire | fauteuil de coiffure
+940290: table de massage | lit médicalisé | table d'examen médical | table d'opération | brancard | chariot médical
+940310: bureau en métal | armoire de bureau métallique | caisson de bureau en métal | classeur à tiroirs métallique | armoire à dossiers | rayonnage de bureau métallique
+94032080: étagère en métal | table en métal | portant à vêtements | table basse en métal | table de jardin en métal | armoire métallique | rayonnage métallique | table pliante en métal | meuble à chaussures en métal | console en métal | desserte de cuisine en métal | table de camping | établi en métal | porte-manteau sur pied en métal | étagère de garage | support de tv sur pied
+94032020: lit en métal | cadre de lit en métal | lit superposé en métal
+940330: bureau en bois | bureau d'ordinateur en bois | meuble de bureau en bois
+940340: meuble de cuisine | îlot de cuisine
+94034010: placard de cuisine en bois
+940350: lit en bois | armoire en bois | commode en bois | table de chevet | table de nuit | lit superposé en bois | cadre de lit en bois | armoire de chambre | commode | dressing en bois | lit bébé | lit à barreaux | lit pour enfant | coiffeuse meuble
+940360: table en bois | table basse en bois | table à manger | bibliothèque en bois | buffet en bois | étagère en bois | meuble tv | table basse | table à manger en bois | meuble de salle de bain en bois | bibliothèque meuble | meuble à chaussures en bois | console en bois | étagère murale en bois | paravent en bois | table à langer meuble | établi en bois | chevalet de peinture | casier à vin en bois
+940370: table en plastique | table de jardin en plastique | armoire en plastique | étagère en plastique | meuble à tiroirs en plastique | parc pour bébé
+940382: meuble en bambou | étagère en bambou
+940383: meuble en rotin
+940389: table en verre | table en marbre | table en pierre | meuble en osier | arbre à chat meuble
+940391: pièce de meuble en bois | porte de meuble en bois | tiroir en bois | tête de lit en bois | pied de table en bois
+94039910: pieds de table en métal | pièce de meuble en métal
+940410: sommier | sommier à lattes | sommier tapissier
+94042190: matelas en mousse | matelas à mémoire de forme | surmatelas en mousse
+94042110: matelas en latex
+940429: matelas
+94042910: matelas à ressorts
+940430: sac de couchage | duvet de camping
+940440: couette | édredon | couvre-lit matelassé garni | couette en plumes | couverture lestée | dessus-de-lit rembourré | couette synthétique
+940490: oreiller | coussin | traversin | oreiller à mémoire de forme | coussin d'allaitement | oreiller de voyage | pouf rembourré | surmatelas garni | coussin de chaise | coussin décoratif garni | coussin pour chien | futon | coussin de méditation
+940511: lustre led | plafonnier led | applique murale led | suspension led | plafonnier
+940519: lustre | applique murale | suspension luminaire | luminaire de plafond
+940521: lampe de bureau led | lampe de chevet led | lampe de table led | veilleuse led | lampadaire led
+940529: lampe de chevet | lampe de bureau | lampadaire | lampe de table | lampe à poser | lampe berger électrique
+940531: guirlande lumineuse led de noël | guirlande de noël led | guirlande électrique pour sapin
+940539: guirlande électrique de noël à incandescence
+940541: lampe solaire | borne solaire de jardin | projecteur solaire | guirlande solaire | lampadaire solaire
+940542: ruban led | projecteur led | guirlande lumineuse | spot led | panneau led | bande led | néon led décoratif | projecteur extérieur led | guirlande guinguette | spot encastrable led | anneau lumineux | ring light | éclairage pour aquarium led | lampe horticole led | jeu de lumière disco led | bougie led | luminaire led extérieur
+940549: projecteur halogène | projecteur de scène non led
+940550: lampe à huile | lampe à pétrole | lampe tempête | bougeoir | chandelier | lanterne à bougie | porte-bougie | candélabre | photophore métallique lanterne
+940561: enseigne lumineuse led | enseigne lumineuse | enseigne néon led | panneau lumineux sortie de secours
+940569: enseigne lumineuse au néon verre
+940591: abat-jour en verre | globe en verre pour lampe | pampilles pour lustre
+940592: abat-jour en plastique | diffuseur en plastique pour luminaire
+940599: abat-jour | pied de lampe | abat-jour en tissu | pièce de luminaire | abat-jour en métal
+940610: abri de jardin en bois | chalet en bois | sauna en bois | cabane en bois pour enfants | maison en bois en kit
+940620: module d'habitation en acier
+940690: abri de jardin en métal | serre de jardin | maison préfabriquée | abri de jardin | serre tunnel
+94069090: abri de jardin en résine
+94069010: mobil-home fixe préfabriqué
+950300: jouet | poupée | peluche | puzzle | lego | jeu de construction | voiture miniature | figurine articulée | trottinette pour enfant | ours en peluche | train électrique jouet | voiture télécommandée | jouet en bois | jouet pour bébé | hochet | tricycle pour enfant | poupon | maison de poupée | cerf-volant | pistolet à eau | rubik's cube | billes | toupie jouet | robot jouet | dînette | cuisine pour enfant | ballons de baudruche | ballon gonflable de fête | instrument de musique jouet | coffret de magie pour enfant | pistolet à fléchettes en mousse | slime | bulles de savon | panoplie pour enfant | draisienne | circuit de train en bois | maquette à construire | hélicoptère télécommandé jouet | tapis d'éveil | mobile pour bébé | playmobil | drone jouet | porteur pour bébé | voiture électrique pour enfant | cheval à bascule | jouet de bain | pop it | cartes d'apprentissage jouet éducatif | kit d'expériences scientifiques pour enfant | cube magique | marionnette | boîte à formes
+950420: table de billard | queue de billard | boules de billard | tapis de billard
+950430: jeu d'arcade à pièces | flipper à monnaie | machine à sous
+950440: cartes à jouer | jeu de 52 cartes | jeu de cartes | cartes pokémon à jouer | jeu de tarot
+950450: console de jeux vidéo | playstation 5 | nintendo switch | xbox | console de jeux | manette de jeu | manette ps5 | console portable | casque de réalité virtuelle pour console | console rétro | manette switch | volant de jeu vidéo
+950490: jeu de société | jeu d'échecs | jeu de dames | jeu de dominos | dés à jouer | jetons de poker | baby-foot | jeu de fléchettes | monopoly | scrabble | mah-jong | backgammon | boule de bowling | fléchettes | cible de fléchettes | borne d'arcade domestique
+950510: décoration de noël | boules de noël | sapin de noël artificiel | guirlande de noël | crèche de noël | chaussette de noël | étoile de sapin | sapin artificiel
+950590: décoration d'halloween | article de fête | confettis | serpentins | masque de carnaval | chapeau de fête | cotillons | bâton lumineux fluorescent de fête | décoration d'anniversaire | matériel de magie | farces et attrapes | canon à confettis
+950611: skis
+95061129: ski alpin
+95061121: snowboard
+950612: fixations de ski
+950619: bâtons de ski
+950621: planche à voile
+950629: planche de surf | stand up paddle | palmes | tuba de plongée | bodyboard | kitesurf | masque et tuba | paddle gonflable | palmes courtes | ski nautique | wakeboard | planche de natation | harnais de kitesurf | pull-buoy
+950631: club de golf | clubs de golf | putter
+950632: balles de golf
+950639: tee de golf | matériel de golf | tapis de putting
+950640: table de ping-pong | raquette de ping-pong | balles de ping-pong | raquette de tennis de table | filet de ping-pong
+950651: raquette de tennis | cordage de raquette posé tennis
+950659: raquette de badminton | raquette de padel | raquette de squash | raquettes de plage
+950661: balles de tennis | balle de tennis
+950662: ballon de football | ballon de basket | ballon de rugby | ballon de volley | ballon de handball | ballon de gym | ballon de plage | swiss ball
+950669: balle de baseball | balle de hockey | balle de squash
+950670: patins à glace | rollers | patins à roulettes | roller en ligne
+950691: haltères | haltère | tapis de course | vélo d'appartement | banc de musculation | rameur | barre de traction | kettlebell | elliptique | élastique de musculation | tapis de yoga | appareil de musculation | poids de musculation | roue abdominale | sac de frappe | vélo elliptique | trampoline de fitness | corde à sauter | anneaux de gymnastique | bandes de résistance | stepper | disque de musculation | barre de musculation | rouleau de massage en mousse fitness | trampoline
+95069990: skateboard | piscine gonflable | piscine hors sol | boules de pétanque | volant de badminton | filet de volley | toboggan | balançoire | protège-tibias | but de football | frisbee | arc et flèches | arc de tir | portique de jeux | mur d'escalade prises | cible de tir à l'arc | filet de badminton | longboard | panier de basket | brassards de natation | genouillères de sport | piscine tubulaire | baudrier d'escalade | slackline | bouclier de frappe | pétanque | épée d'escrime | batte de baseball
+950710: canne à pêche | cannes à pêche
+950720: hameçon | hameçons
+950730: moulinet de pêche | moulinet
+950790: leurre de pêche | ligne de pêche montée | épuisette | flotteur de pêche | leurres de pêche | matériel de pêche | plombs de pêche montés | cuillère de pêche | appelant pour la chasse
+9508: manège forain | attraction foraine
+960190: objet en corne | bijou en os sculpté | peigne en corne | objet en nacre
+960200: capsules de gélatine vides | gélules vides | objet en cire moulée
+960310: balai en paille | balayette en fibres végétales | balai coco
+960321: brosse à dents | brosse à dents manuelle | brosse à dents en bambou | brosse pour dentier
+960329: brosse à cheveux | brosse à barbe | blaireau de rasage | brosse à ongles | brosse à cils | brosse de bain
+960330: pinceau de maquillage | pinceaux de maquillage | pinceau d'artiste | pinceaux d'artiste | pinceau aquarelle | pinceau pour vernis
+960340: rouleau de peinture | pinceau de peinture en bâtiment | pinceau plat bâtiment | rouleau à peindre | pinceau brosse à peindre
+960350: brosse pour machine | brosse rotative pour machine
+960390: balai microfibre | goupillon | brosse métallique | rouleau anti-peluches | balai à franges | goupillon pour biberon | balai serpillière | pelle et balayette | brosse de massage à poils
+96039099: plumeau | raclette | raclette à vitre
+96039091: balai | balai-brosse | brosse de toilette | brosse wc | brosse à vaisselle | brosse pour chien | brosse pour chat | brosse de nettoyage | brosse à chaussures
+960400: tamis à main | tamis à farine | passoire tamis de cuisine
+960500: nécessaire de couture de voyage | kit de couture de voyage | kit de toilette de voyage | trousse de cirage de voyage
+960610: boutons pression | bouton-pression
+960621: boutons en plastique
+960622: boutons en métal
+960629: boutons en bois | boutons en nacre | boutons de couture
+960711: fermeture éclair en métal | fermeture à glissière métallique
+960719: fermeture éclair | fermeture à glissière | zip à coudre
+960720: curseur de fermeture éclair
+960810: stylo à bille | stylo bille | stylo
+96081010: stylo gel
+960820: feutres | marqueur | surligneur | feutre de coloriage | marqueur permanent | feutre pour tableau blanc | feutres à alcool
+960830: stylo-plume | stylo plume | stylo à encre
+960840: porte-mine | critérium
+960850: coffret de stylos | parure de stylos
+960860: recharge de stylo à bille
+960891: plume de stylo | plume de calligraphie
+960899: stylet pour écran tactile | capuchon de stylo | porte-plume pièce | porte-plume
+96091090: crayons de couleur | crayon de couleur
+96091010: crayon à papier | crayon graphite
+960920: mines de crayon | mine de critérium
+960990: craie | craies | pastels gras | pastels secs | fusain | crayons de cire | craie de tailleur
+961000: ardoise d'écolier | tableau blanc | tableau noir | ardoise effaçable | tableau blanc magnétique
+961100: tampon encreur | tampon en caoutchouc | tampon dateur | tampons de scrapbooking | sceau à cacheter | tampon personnalisé
+961210: ruban encreur | ruban pour étiqueteuse | ruban de machine à écrire | ruban transfert thermique
+961220: encreur | coussin encreur
+961310: briquet jetable | briquet à gaz jetable
+961320: briquet | briquet rechargeable | briquet tempête
+961380: allume-gaz | briquet électrique | briquet plasma | allume-barbecue
+961390: pièce de briquet | mèche pour briquet
+961400: pipe | pipe à tabac | narguilé | chicha | fume-cigarette | pipe à eau | embout de chicha | tuyau de chicha
+961511: peigne | peigne en plastique | barrette à cheveux en plastique | peigne afro | pince à cheveux en plastique | serre-tête en plastique
+961519: barrette à cheveux | serre-tête | peigne en bois | peigne en métal | pince à cheveux
+961590: épingles à cheveux | bigoudis | épingle à chignon | pinces à chignon
+961610: vaporisateur de parfum vide | atomiseur de parfum rechargeable | vaporisateur de toilette
+961620: houppette | éponge à maquillage | houppette à poudre | beauty blender
+961700: thermos | bouteille isotherme | gourde isotherme | mug isotherme | bouteille thermos | gourde isotherme en inox | tasse isotherme | lunch box isotherme à vide
+961800: mannequin de couture | mannequin de vitrine | buste de couture
+961900: couches | tampons hygiéniques | protège-slip | couches lavables | tapis éducateur pour chiot
+96190089: alèse jetable | protections pour incontinence | couches pour adultes
+96190081: couches pour bébé | couche jetable | couche-culotte
+96190071: serviettes hygiéniques
+962000: trépied | trépied pour appareil photo | perche à selfie | monopode | trépied pour smartphone | stabilisateur trépied | support trépied
+970129: collage ancien
+970191: tableau peint à la main | peinture à l'huile sur toile originale | aquarelle originale
+970199: collage artistique original
+970290: estampe originale | lithographie originale
+970390: sculpture originale
+970400: timbres de collection
+970529: fossile | minéral de collection | papillon naturalisé
+970531: pièce de monnaie ancienne de collection
+970610: meuble ancien de plus de cent ans
