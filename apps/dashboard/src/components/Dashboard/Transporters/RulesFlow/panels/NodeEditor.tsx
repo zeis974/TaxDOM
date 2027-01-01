@@ -45,11 +45,13 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
     (data.operator as ConditionOperator) || "lt",
   )
   const [value, setValue] = useState((data.value as number) ?? 0)
+  const [territory, setTerritory] = useState((data.territory as string) || "")
   const [fee, setFee] = useState((data.fee as number) ?? 0)
 
   const handleSave = () => {
     if (node.type === "condition") {
-      onUpdate(node.id, { ...data, label, conditionType, operator, value })
+      const asked = conditionType === "territory" && territory ? { territory } : {}
+      onUpdate(node.id, { ...data, label, conditionType, operator, value, ...asked })
     } else if (node.type === "fee") {
       onUpdate(node.id, { ...data, label, fee })
     } else {
@@ -87,8 +89,21 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
               <option value="eu">Origine UE</option>
               <option value="individual">Particulier</option>
               <option value="amount">Montant</option>
+              <option value="territory">Territoire</option>
             </select>
           </NodeEditorField>
+          {conditionType === "territory" && (
+            <NodeEditorField>
+              <label htmlFor={`node-territory-${node.id}`}>Nom du territoire</label>
+              <input
+                id={`node-territory-${node.id}`}
+                type="text"
+                value={territory}
+                maxLength={MAX_LABEL_LENGTH}
+                onChange={(e) => setTerritory(e.target.value.toUpperCase())}
+              />
+            </NodeEditorField>
+          )}
           {conditionType === "amount" && (
             <>
               <NodeEditorField>

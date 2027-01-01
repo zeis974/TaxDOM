@@ -8,6 +8,7 @@ export type ConditionNodeData = {
   conditionType?: ConditionType
   operator?: ConditionOperator
   value?: number
+  territory?: string
   isOrphaned?: boolean
 }
 export type ConditionNodeType = Node<ConditionNodeData, "condition">
@@ -16,6 +17,7 @@ const conditionLabels: Record<ConditionType, string> = {
   eu: "Origine UE ?",
   individual: "Particulier ?",
   amount: "Montant",
+  territory: "Territoire",
 }
 
 const operatorLabels: Record<ConditionOperator, string> = {
@@ -36,10 +38,10 @@ function ConditionNode({ data }: NodeProps<ConditionNodeType>) {
   const conditionType = data.conditionType || "eu"
   const isOrphaned = data.isOrphaned ?? false
 
-  const detail =
-    conditionType === "amount" && data.operator && data.value !== undefined
-      ? `${operatorLabels[data.operator]} ${data.value}€`
-      : ""
+  let detail = conditionType === "territory" ? (data.territory ?? "") : ""
+  if (conditionType === "amount" && data.operator && data.value !== undefined) {
+    detail = `${operatorLabels[data.operator]} ${data.value}€`
+  }
 
   return (
     <ConditionNodeContainer data-condition={conditionType} data-orphaned={isOrphaned}>

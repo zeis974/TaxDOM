@@ -1,4 +1,5 @@
-import { eq, type InferSelectModel } from "drizzle-orm"
+import type { TransporterFlowEdge, TransporterFlowNode } from "@taxdom/types"
+import { and, eq, type InferSelectModel } from "drizzle-orm"
 import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import { v7 as uuidv7 } from "uuid"
 
@@ -10,6 +11,7 @@ import {
   transporters,
 } from "#database/schema"
 import { BadRequestError, NotFoundError } from "#exceptions/ServiceErrors"
+import { type CarrierFee, carrierFee, type FeeParcel } from "#services/ParcelTaxRules"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -90,6 +92,28 @@ export class TransporterRulesService {
       flowEdges: edges,
       feeRules: rules,
     }
+  }
+
+  /**
+   * What a transporter charges for a parcel, read from the flow drawn in the dashboard. Null when
+   * it is not offered in the simulators, or when its flow sets no fee for this parcel.
+   */
+  async resolveFee(transporterName: string, parcel: FeeParcel): Promise<CarrierFee | null> {
+    const transporter = await this.db.query.transporters.findFirst({
+      where: and(
+        eq(transporters.transporterName, transporterName.toUpperCase()),
+        eq(transporters.available, true),
+      ),
+      columns: { transporterID: true },
+      with: { flowNodes: true, flowEdges: true },
+    })
+    if (!transporter) return null
+
+    return carrierFee(
+      transporter.flowNodes as TransporterFlowNode[],
+      transporter.flowEdges as TransporterFlowEdge[],
+      parcel,
+    )
   }
 
   /**

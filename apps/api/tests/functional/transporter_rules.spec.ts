@@ -127,6 +127,99 @@ test.group("Transporter rules", (group) => {
     assert.lengthOf(nodes, 3)
   })
 
+  test("round-trips a flow as the dashboard editor sends it", async ({ client, assert }) => {
+    const [transporter] = await db
+      .insert(transporters)
+      .values({ transporterName: "COLISSIMO" })
+      .returning()
+    const session = await createAdminSession()
+    const url = `/v1/admin/transporters/${transporter.transporterID}/rules`
+
+    const empty = await client.get(url).header("Cookie", session)
+    empty.assertStatus(200)
+    empty.assertBodyContains({ flowNodes: [], flowEdges: [], feeRules: [] })
+
+    // The editor sends null for a missing handle or label, and the transporter id in every rule
+    const feeID = "fee-1720000000000-1-k3j9x2a"
+    const save = await client
+      .post(url)
+      .header("Cookie", session)
+      .json({
+        nodes: [
+          flowPayload.nodes[0],
+          {
+            nodeID: feeID,
+            nodeType: "fee",
+            positionX: -40,
+            positionY: 310,
+            nodeData: { label: "Frais", fee: 8.5 },
+          },
+        ],
+        edges: [
+          {
+            edgeID: `xy-edge__start-${feeID}`,
+            sourceNodeID: "start",
+            targetNodeID: feeID,
+            sourceHandle: null,
+            edgeLabel: null,
+          },
+        ],
+        rules: [
+          {
+            transporterID: transporter.transporterID,
+            minAmount: null,
+            maxAmount: null,
+            isIndividual: null,
+            originIsEU: null,
+            fee: "8.5",
+            priority: 100,
+          },
+        ],
+      })
+    save.assertStatus(200)
+
+    const reloaded = await client.get(url).header("Cookie", session)
+    reloaded.assertStatus(200)
+    const { flowNodes, flowEdges, feeRules } = reloaded.body()
+    const fee = flowNodes.find((node: { nodeType: string }) => node.nodeType === "fee")
+    assert.lengthOf(flowNodes, 2)
+    assert.deepEqual(fee.nodeData, { label: "Frais", fee: 8.5 })
+    assert.equal(fee.positionX, -40)
+    assert.lengthOf(flowEdges, 1)
+    assert.equal(flowEdges[0].targetNodeID, fee.nodeID)
+    assert.lengthOf(feeRules, 1)
+    assert.equal(feeRules[0].fee, "8.50")
+  })
+
+  test("keeps the territory and the fee on delivery", async ({ client, assert }) => {
+    const [transporter] = await db
+      .insert(transporters)
+      .values({ transporterName: "COLISSIMO" })
+      .returning()
+    const common = { positionX: 0, positionY: 0 }
+
+    const response = await client
+      .post(`/v1/admin/transporters/${transporter.transporterID}/rules/flow`)
+      .header("Cookie", await createAdminSession())
+      .json({
+        nodes: [
+          {
+            ...common,
+            nodeType: "condition",
+            nodeData: { conditionType: "territory", territory: "Guyane" },
+          },
+          { ...common, nodeType: "fee", nodeData: { fee: 5, onDeliveryFee: 7 } },
+        ],
+        edges: [],
+      })
+
+    response.assertStatus(200)
+    const nodes = await db.select().from(transporterFlowNodes)
+    const dataOf = (type: string) => nodes.find(({ nodeType }) => nodeType === type)?.nodeData
+    assert.deepEqual(dataOf("condition"), { conditionType: "territory", territory: "GUYANE" })
+    assert.deepEqual(dataOf("fee"), { fee: 5, onDeliveryFee: 7 })
+  })
+
   test("validates nodeData against the node type", async ({ client }) => {
     const [transporter] = await db
       .insert(transporters)

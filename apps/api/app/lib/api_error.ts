@@ -5,6 +5,7 @@ export type ErrorCode =
   | "FORBIDDEN"
   | "NOT_FOUND"
   | "RATES_UNAVAILABLE"
+  | "CARRIER_FEE_UNAVAILABLE"
   | "CONFLICT"
   | "INTERNAL_ERROR"
 

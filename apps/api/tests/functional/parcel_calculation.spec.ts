@@ -2,7 +2,15 @@ import { test } from "@japa/runner"
 import { eq, inArray } from "drizzle-orm"
 
 import { db } from "#config/database"
-import { categories, origins, products, taxes, taxSettings, territories } from "#database/schema"
+import {
+  categories,
+  origins,
+  products,
+  taxSettings,
+  taxes,
+  territories,
+  transporters,
+} from "#database/schema"
 import { truncateDatabase } from "#tests/helpers/database"
 import { seedTaxRules } from "#tests/helpers/tax_rules"
 
@@ -454,6 +462,22 @@ test.group("Parcel calculation", (group) => {
       )
 
     response.assertStatus(500)
+  })
+
+  test("refuses to guess the fee of a carrier that is not offered", async ({ client }) => {
+    await seedCatalogue()
+    await db.update(transporters).set({ available: false })
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 35, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(404)
+    response.assertBodyContains({ error: { code: "CARRIER_FEE_UNAVAILABLE" } })
+    response.assertTextIncludes("COLISSIMO")
   })
 
   test("reports a business Chronopost parcel as possibly taxed", async ({ client, assert }) => {

@@ -25,6 +25,13 @@ export class RatesUnavailableError extends ApplicationException {
   }
 }
 
+/** The carrier has no fee for this parcel: its flow is missing or unfinished. */
+export class CarrierFeeUnavailableError extends ApplicationException {
+  constructor(message: string) {
+    super(message, 404, "CARRIER_FEE_UNAVAILABLE")
+  }
+}
+
 export class InternalServerError extends ApplicationException {
   constructor(message: string) {
     super(message, 500, "INTERNAL_ERROR")

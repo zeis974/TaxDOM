@@ -47,14 +47,13 @@ export const Route = createFileRoute("/_dashboard-layout/transporters_/editor/$i
 
 function TransporterEditorPage() {
   const { id } = Route.useParams()
-  const { transporter, flowData } = Route.useLoaderData()
+  const { flowData } = Route.useLoaderData()
   const navigate = useNavigate()
 
   return (
     <Suspense fallback={<FlowEditorSkeleton />}>
       <RulesFlowEditor
         transporterID={id}
-        transporterName={transporter.transporterName}
         initialNodes={flowData.nodes}
         initialEdges={flowData.edges}
         onBack={() => navigate({ to: "/transporters" })}

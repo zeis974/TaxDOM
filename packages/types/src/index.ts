@@ -35,15 +35,19 @@ export type TransporterFeeRule = {
 }
 
 export type FlowNodeType = "start" | "condition" | "fee"
-export type ConditionType = "eu" | "individual" | "amount"
+export type ConditionType = "eu" | "individual" | "amount" | "territory"
 export type ConditionOperator = "lt" | "lte" | "gt" | "gte" | "eq"
 
 export type FlowNodeData = {
   label?: string
   conditionType?: ConditionType
   operator?: ConditionOperator
-  value?: number | boolean
+  value?: number
+  /** Name of the territory a `territory` condition asks about. */
+  territory?: string
   fee?: number
+  /** Fee for paying on delivery, when it is not the same as online. */
+  onDeliveryFee?: number
 }
 
 export type TransporterFlowNode = {

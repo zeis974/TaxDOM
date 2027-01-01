@@ -2,14 +2,16 @@ import vine from "@vinejs/vine"
 import type { FieldContext } from "@vinejs/vine/types"
 
 export const ConditionNodeDataSchema = vine.object({
-  conditionType: vine.enum(["eu", "individual", "amount"]),
+  conditionType: vine.enum(["eu", "individual", "amount", "territory"]),
   operator: vine.enum(["lt", "lte", "gt", "gte", "eq"]).optional(),
   value: vine.number().min(0).max(1_000_000).optional(),
+  territory: vine.string().trim().maxLength(100).toUpperCase().optional(),
   label: vine.string().maxLength(100).optional(),
 })
 
 export const FeeNodeDataSchema = vine.object({
   fee: vine.number().min(0).max(10_000).optional(),
+  onDeliveryFee: vine.number().min(0).max(10_000).optional(),
   label: vine.string().maxLength(100).optional(),
 })
 
