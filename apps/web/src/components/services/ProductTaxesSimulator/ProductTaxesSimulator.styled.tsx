@@ -16,7 +16,7 @@ export const Section = styled("section", {
       minWidth: "50%",
       display: "flex",
       flexDirection: "column",
-      gap: "10px",
+      gap: "{spacing.s20}",
     },
     "& > form ~ div": {
       flex: "1",

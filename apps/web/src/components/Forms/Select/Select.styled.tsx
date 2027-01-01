@@ -1,96 +1,102 @@
+import * as m from "motion/react-m"
 import { styled } from "@/panda/jsx"
 
-export const LoadingCircle = styled("div", {
+export const LoadingCircle = styled("span", {
   base: {
     position: "absolute",
-    right: "9px",
-    bottom: "8px",
+    right: "{spacing.s12}",
+    // Not centered with `translate`, which `rotate` would override
+    top: "calc({spacing.xs} + {spacing.sm})",
+    width: "{spacing.md}",
+    height: "{spacing.md}",
     border: "2px solid {colors.primary}",
-    borderTop: "2px solid transparent",
-    borderRadius: "50%",
-    width: "20px",
-    height: "20px",
+    borderTopColor: "transparent",
+    borderRadius: "{radii.full}",
     animation: "rotate 1s linear infinite",
-    opacity: "1",
-    transition: "opacity 250ms",
   },
 })
 
-export const OptionContainer = styled("ul", {
+/** Tells a list to pick from apart from a text field. Clicks go through to the input. */
+export const Chevron = styled("span", {
   base: {
-    width: "100%",
-    borderRadius: "{radii.sm}",
-    top: "calc(100% + 5px)",
-    zIndex: "1",
     position: "absolute",
-    border: "2px solid {colors.border}",
-    background: "{colors.elevated}",
-    '& > li[data-selected="true"], & > div > li[data-selected="true"]': {
-      background: "{colors.infoBg}",
-      color: "{colors.infoFg}",
-    },
-    "& > li, & > div > li": {
-      cursor: "pointer",
-      display: "block",
-      transition: "background 150ms",
-      boxSizing: "border-box",
-      '&[data-available="false"]': {
-        opacity: "0.5",
-      },
-    },
-    "& > div > li": {
-      position: "absolute",
-      padding: "5px",
-    },
-    '& > li:not([style*="position: absolute"])': {
-      position: "relative",
-      padding: "5px",
+    right: "{spacing.s12}",
+    top: "calc({spacing.xs} + {spacing.sm})",
+    display: "grid",
+    placeItems: "center",
+    width: "{spacing.md}",
+    height: "{spacing.md}",
+    color: "{colors.textMuted}",
+    pointerEvents: "none",
+    transition: "rotate 150ms ease",
+    '&[data-open="true"]': {
+      rotate: "180deg",
     },
   },
 })
 
-export const VirtualizerContainer = styled("div", {
+/** Interaction state, not a resting border: the list only exists while open. */
+export const Popover = styled(m.div, {
   base: {
-    height: "100%",
-    width: "100%",
-    position: "relative",
+    position: "absolute",
+    zIndex: "1",
+    top: "calc(100% + {spacing.xs})",
+    insetInline: "0",
+    padding: "{spacing.xs}",
+    fontSize: "{fontSizes.body-sm}",
+    color: "{colors.foreground}",
+    background: "{colors.background}",
+    border: "1px solid color-mix(in srgb, {colors.border} 30%, transparent)",
+    borderRadius: "{radii.md}",
+    boxShadow: "0 16px 32px -16px {colors.shadow}, 0 4px 12px -4px {colors.shadow}",
   },
 })
 
-export const VirtualItem = styled("li", {
+export const Options = styled("ul", {
+  base: {
+    overflowY: "auto",
+    overscrollBehavior: "contain",
+    scrollbarWidth: "thin",
+    "& > div": {
+      position: "relative",
+      width: "100%",
+    },
+  },
+})
+
+export const Option = styled("li", {
   base: {
     position: "absolute",
     top: "0",
     left: "0",
-    width: "100%",
-    height: "100%",
-  },
-})
-
-export const NonVirtualItem = styled("li", {
-  base: {
-    height: "35px",
     display: "flex",
     alignItems: "center",
-    padding: "0 5px",
-  },
-})
-
-export const OptionContent = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
+    gap: "{spacing.sm}",
     width: "100%",
-    height: "100%",
-    minWidth: "0",
-    "& > span": {
+    paddingInline: "{spacing.sm}",
+    borderRadius: "{radii.sm}",
+    cursor: "pointer",
+    '&[data-active="true"]:not([aria-selected="true"])': {
+      background: "{colors.elevated}",
+    },
+    '&[aria-selected="true"]': {
+      color: "{colors.infoFg}",
+      background: "{colors.infoBg}",
+    },
+    '&[data-available="false"]': {
+      opacity: "0.5",
+    },
+    "& > span:last-child": {
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
     },
-    "& .fi-fis": {
-      flexShrink: "0",
-    },
+  },
+})
+
+export const NoResults = styled("p", {
+  base: {
+    padding: "{spacing.sm}",
+    color: "{colors.textMuted}",
   },
 })

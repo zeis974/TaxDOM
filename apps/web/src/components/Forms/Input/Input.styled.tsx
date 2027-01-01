@@ -2,49 +2,90 @@ import { styled } from "@/panda/jsx"
 
 export const InputContainer = styled("div", {
   base: {
-    display: "flex",
     position: "relative",
+    display: "flex",
     flexDirection: "column",
-    marginBottom: "10px",
+    gap: "{spacing.xs}",
+    minWidth: "0",
     fontFamily: "{fonts.nativeFont}",
+    color: "{colors.foreground}",
     "& > label": {
       display: "flex",
+      flexWrap: "wrap",
       justifyContent: "space-between",
-      marginBottom: "5px",
-      fontSize: "clamp(0.875rem, 0.8529rem + 0.0941vw, 1rem)",
+      columnGap: "{spacing.sm}",
+      fontSize: "{fontSizes.body-sm}",
       fontWeight: "600",
+      lineHeight: "1.5",
       userSelect: "none",
+      // Error message
       "& > span": {
+        fontWeight: "400",
         color: "{colors.errorFg}",
-        fontSize: "0.8em",
       },
-      "&:has(span)": {
-        "& ~ input": {
-          border: "2px solid {colors.errorFg}",
+    },
+    "& input": {
+      width: "100%",
+      height: "calc({spacing.xl} + {spacing.sm})",
+      paddingInline: "{spacing.s12}",
+      fontFamily: "inherit",
+      // Below 16px, iOS zooms in on the focused field
+      fontSize: "{fontSizes.body-md}",
+      color: "{colors.foreground}",
+      textOverflow: "ellipsis",
+      background: "{colors.background}",
+      border: "1px solid transparent",
+      borderRadius: "{radii.md}",
+      outline: "none",
+      transition: "border-color 150ms ease, box-shadow 150ms ease",
+      "&::placeholder": {
+        color: "{colors.textMuted}",
+        opacity: "1",
+      },
+      "&:hover:not(:focus, :disabled)": {
+        borderColor: "{colors.border}",
+      },
+      "&:focus": {
+        borderColor: "{colors.primary}",
+        boxShadow: "0 0 0 3px color-mix(in srgb, {colors.primary} 15%, transparent)",
+      },
+      '&[aria-invalid="true"]': {
+        borderColor: "{colors.errorFg}",
+        "&:focus": {
+          boxShadow: "0 0 0 3px color-mix(in srgb, {colors.errorFg} 15%, transparent)",
+        },
+      },
+      "&[disabled]": {
+        cursor: "not-allowed",
+      },
+      '&[type="number"]': {
+        appearance: "textfield",
+        "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
+          WebkitAppearance: "none",
+          margin: "0",
         },
       },
     },
-    "& > input": {
-      outline: "none",
-      height: "35px",
-      borderRadius: "5px",
-      background: "{colors.background}",
-      border: "2px solid transparent",
-      padding: "5px",
-      fontFamily: "inherit",
-      transition: "border 150ms",
-      "&:focus": {
-        border: "2px solid {colors.primary}",
-      },
-      '&[disabled="true"], &[aria-disabled="true"]': {
-        cursor: "not-allowed",
-      },
+  },
+})
+
+/** Holds what floats over the input: unit, spinner, action. */
+export const InputBox = styled("div", {
+  base: {
+    position: "relative",
+    '&[data-unit="true"] input': {
+      paddingRight: "{spacing.xl}",
     },
-    '& > input[type="number"]': {
-      "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
-        WebkitAppearance: "none",
-        margin: "0",
-      },
-    },
+  },
+})
+
+export const Unit = styled("span", {
+  base: {
+    position: "absolute",
+    right: "{spacing.s12}",
+    top: "50%",
+    translate: "0 -50%",
+    color: "{colors.textMuted}",
+    pointerEvents: "none",
   },
 })

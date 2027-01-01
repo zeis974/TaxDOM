@@ -81,6 +81,9 @@ export const ParcelContent = styled("div", {
 
 export const Card = styled("div", {
   base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "{spacing.sm}",
     width: "calc(100% / 3 - 14px)",
     height: "220px",
     borderRadius: "{radii.lg}",
@@ -91,7 +94,6 @@ export const Card = styled("div", {
       padding: "10px",
       borderRadius: "{radii.sm}",
       border: "2px solid transparent",
-      marginTop: "5px",
       transition: "150ms",
       cursor: "pointer",
       "&:hover": {

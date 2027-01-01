@@ -12,6 +12,9 @@ export const Container = styled("div", {
       gap: "{spacing.s20}",
       "& > div:first-of-type": {
         flex: "1",
+        display: "flex",
+        flexDirection: "column",
+        gap: "{spacing.sm}",
         position: "relative",
         height: "100%",
         padding: "{spacing.s20}",
