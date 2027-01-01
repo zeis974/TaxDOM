@@ -76,6 +76,8 @@ export default function ParcelSimulator() {
       toast.warning("Captcha invalide", {
         description: "Veuillez valider le captcha",
       })
+      // Nothing is sent, but the missing fields still get marked
+      await form.handleSubmit()
       return
     }
 
