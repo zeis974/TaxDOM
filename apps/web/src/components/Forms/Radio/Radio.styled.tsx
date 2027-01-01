@@ -2,58 +2,79 @@ import { styled } from "@/panda/jsx"
 
 export const Container = styled("div", {
   base: {
-    fontFamily: "{fonts.nativeFont}",
     display: "flex",
-    marginBottom: "10px",
-    "& > div:first-of-type": {
+    flexDirection: "column",
+    gap: "{spacing.xs}",
+    minWidth: "0",
+    fontFamily: "{fonts.nativeFont}",
+    fontSize: "{fontSizes.body-sm}",
+    lineHeight: "1.5",
+    color: "{colors.foreground}",
+  },
+})
+
+export const Legend = styled("span", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    columnGap: "{spacing.sm}",
+    fontWeight: "600",
+    "& > span": {
+      fontWeight: "400",
+      color: "{colors.errorFg}",
+    },
+  },
+})
+
+export const Options = styled("div", {
+  base: {
+    display: "flex",
+    gap: "{spacing.xs}",
+    height: "calc({spacing.xl} + {spacing.sm})",
+    padding: "{spacing.xs}",
+    borderRadius: "{radii.md}",
+    background: "{colors.background}",
+  },
+})
+
+export const Option = styled("div", {
+  base: {
+    position: "relative",
+    flex: "1",
+    "& > label": {
       display: "flex",
-      flexDirection: "column",
-      justifyContent: "space-between",
-      "& > div": {
-        display: "inline-flex",
-        overflow: "hidden",
-        width: "fit-content",
-        padding: "2px",
-        height: "40px",
-        border: "2px solid {colors.border}",
-        borderRadius: "{radii.sm}",
-        "& > div": {
-          display: "inherit",
-          width: "50%",
-          height: "100%",
-          "&:first-of-type": {
-            borderRadius: "{radii.sm} 0 0 {radii.sm}",
-            borderRight: "none",
-          },
-          "&:last-of-type": {
-            borderRadius: "0 {radii.sm} {radii.sm} 0",
-            borderLeft: "none",
-          },
-          "& > input": {
-            display: "none",
-            "&:checked + label": {
-              transition: "background 250ms",
-              background: "{colors.textMuted}",
-              borderRadius: "2px",
-            },
-            "&[disabled] + label": {
-              cursor: "not-allowed",
-              opacity: "0.5",
-            },
-          },
-          "& label": {
-            width: "100%",
-            padding: "5px",
-            userSelect: "none",
-            textTransform: "capitalize",
-            cursor: "pointer",
-          },
-        },
+      alignItems: "center",
+      justifyContent: "center",
+      height: "100%",
+      borderRadius: "{radii.sm}",
+      fontWeight: "600",
+      color: "{colors.textMuted}",
+      userSelect: "none",
+      cursor: "pointer",
+      transition: "background 150ms ease, color 150ms ease",
+    },
+    // Transparent rather than hidden, so the choice stays reachable with the keyboard
+    "& > input": {
+      position: "absolute",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      opacity: "0",
+      cursor: "pointer",
+      "&:hover + label": {
+        color: "{colors.foreground}",
       },
-      "& > span": {
-        display: "block",
-        marginBottom: "5px",
-        fontWeight: "600",
+      "&:checked + label": {
+        color: "{colors.infoFg}",
+        background: "{colors.infoBg}",
+      },
+      "&:focus-visible + label": {
+        outline: "2px solid {colors.primary}",
+        outlineOffset: "2px",
+      },
+      "&:disabled": {
+        cursor: "not-allowed",
       },
     },
   },

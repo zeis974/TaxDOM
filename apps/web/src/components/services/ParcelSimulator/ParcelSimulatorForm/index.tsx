@@ -19,7 +19,7 @@ import ParcelSimulatorFormFields from "../ParcelSimulatorFormFields"
 import { Container } from "./ParcelSimulator.styled"
 
 export default function ParcelSimulator() {
-  const [state, action] = useActionState(calculateParcel, null)
+  const [state, action, isPending] = useActionState(calculateParcel, null)
   // Only a server-validation form state may be merged: mergeForm copies every key, and the
   // other action results have no values, which would wipe the form.
   const formState = state && "errors" in state ? state : null
@@ -76,6 +76,8 @@ export default function ParcelSimulator() {
       toast.warning("Captcha invalide", {
         description: "Veuillez valider le captcha",
       })
+      // Nothing is sent, but the missing fields still get marked
+      await form.handleSubmit()
       return
     }
 
@@ -96,6 +98,7 @@ export default function ParcelSimulator() {
           originOptions={originOptions}
           territoryOptions={territoryOptions}
           transporterOptions={transporterOptions}
+          isPending={isPending}
         />
         <ParcelSimulatorCards form={form} />
       </form>

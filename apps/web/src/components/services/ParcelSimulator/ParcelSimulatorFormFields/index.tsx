@@ -10,6 +10,7 @@ interface ParcelSimulatorFormFieldsProps {
   originOptions: { name: string }[]
   territoryOptions: { name: string }[]
   transporterOptions: { name: string }[]
+  isPending: boolean
 }
 
 const ParcelSimulatorFormFields = withForm({
@@ -19,6 +20,7 @@ const ParcelSimulatorFormFields = withForm({
     originOptions: [],
     territoryOptions: [],
     transporterOptions: [],
+    isPending: false,
   } as ParcelSimulatorFormFieldsProps,
   render: function Render({
     form,
@@ -26,6 +28,7 @@ const ParcelSimulatorFormFields = withForm({
     originOptions,
     territoryOptions,
     transporterOptions,
+    isPending,
   }) {
     return (
       <div>
@@ -64,7 +67,7 @@ const ParcelSimulatorFormFields = withForm({
         </form.AppField>
         <Turnstile ref={turnstileRef} />
         <form.AppForm>
-          <form.SubscribeButton label="Calculer" />
+          <form.SubscribeButton label="Calculer" pendingLabel="Calcul..." pending={isPending} />
         </form.AppForm>
       </div>
     )

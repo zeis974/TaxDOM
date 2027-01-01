@@ -2,10 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useId, useRef, useState } from "react"
+import { useId, useState } from "react"
+import { CloseIcon } from "@/components/Icons"
 import { tools } from "@/components/Navbar/NavLinks/tools"
+import IconButton from "@/components/ui/IconButton"
+import { useDialog } from "@/hooks/useDialog"
 import {
-  CloseButton,
   Sheet,
   SheetBody,
   SheetHeader,
@@ -40,16 +42,9 @@ const icons = {
 export default function MobileMenu() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useDialog(open)
   const titleId = useId()
   const sheetId = useId()
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
-  }, [open])
 
   const close = () => setOpen(false)
   const isCurrent = (path: string) => !open && pathname === path
@@ -59,14 +54,18 @@ export default function MobileMenu() {
     <>
       <TabBar aria-label="Navigation mobile" data-active-index={activeIndex}>
         <span data-indicator aria-hidden="true" />
-        <Link href="/" data-active={isCurrent("/")} aria-current={pathname === "/" && "page"}>
+        <Link
+          href="/"
+          data-active={isCurrent("/")}
+          aria-current={pathname === "/" ? "page" : undefined}
+        >
           <TabIcon d={icons.rates} />
           Taux
         </Link>
         <Link
           href="/simulator"
           data-active={isCurrent("/simulator")}
-          aria-current={pathname === "/simulator" && "page"}
+          aria-current={pathname === "/simulator" ? "page" : undefined}
         >
           <TabIcon d={icons.parcel} />
           Colis
@@ -100,9 +99,9 @@ export default function MobileMenu() {
         <SheetBody>
           <SheetHeader>
             <SheetTitle id={titleId}>Outils</SheetTitle>
-            <CloseButton type="button" aria-label="Fermer" onClick={close}>
-              <TabIcon d="M6 6l12 12M18 6L6 18" />
-            </CloseButton>
+            <IconButton label="Fermer" onClick={close}>
+              <CloseIcon />
+            </IconButton>
           </SheetHeader>
           <TileGrid role="list">
             {tools.map((tool) => (

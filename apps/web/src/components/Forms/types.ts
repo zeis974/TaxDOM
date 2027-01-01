@@ -4,6 +4,8 @@ export type InputProps = {
   label: string
   type?: "text" | "number"
   placeholder: string
+  /** Shown at the end of the field, such as "€". */
+  unit?: string
   disabled?: boolean
 }
 

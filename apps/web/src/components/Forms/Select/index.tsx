@@ -15,7 +15,7 @@ export default function SelectField({
   onSearch,
   searchDebounceMs,
   searchMinChars,
-  noResultsMessage,
+  noResultsMessage = "Aucun résultat",
 }: SelectFieldProps) {
   const field = useFieldContext<string>()
 

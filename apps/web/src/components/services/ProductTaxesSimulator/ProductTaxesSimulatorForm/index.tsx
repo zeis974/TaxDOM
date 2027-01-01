@@ -83,8 +83,10 @@ const TaxSimulatorForm = withForm({
         </CaptchaContainer>
         <form.AppForm>
           <form.SubscribeButton
-            label={isPending ? "Chargement..." : "Rechercher"}
-            disabled={isPending || hasResult}
+            label="Rechercher"
+            pendingLabel="Chargement..."
+            pending={isPending}
+            disabled={hasResult}
           />
         </form.AppForm>
       </form>
