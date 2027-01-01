@@ -15,6 +15,9 @@ const WORDS = new Map(
   ].map((word) => [word.toLowerCase(), word]),
 )
 
+/** "USB-C", "VITAMINE C": a letter alone is a name, unless French uses it as a word (D', A, L'). */
+const LETTER_NAMES = /^[bcefghjkmnpqrstuvwz]$/
+
 const LINKING_WORDS = new Set(["d", "de", "des", "du", "et", "la", "les"])
 
 /** Territories are stored without their accents nor their article. */
@@ -28,9 +31,11 @@ const isInCapitals = (name: string) => name === name.toUpperCase()
 /** "CÂBLE USB / HDMI" → "Câble USB / HDMI". Only the case changes, so the API still finds it. */
 export function formatName(name: string): string {
   if (!isInCapitals(name)) return name
-  return capitalize(
-    name.toLowerCase().replace(/[\p{L}\d]+(?:\.\d+)?/gu, (word) => WORDS.get(word) ?? word),
-  )
+  return name.toLowerCase().replace(/[\p{L}\d]+(?:\.\d+)?/gu, (word, offset) => {
+    if (LETTER_NAMES.test(word)) return word.toUpperCase()
+    // A listed word keeps its own case, even first: "iPhone"
+    return WORDS.get(word) ?? (offset === 0 ? capitalize(word) : word)
+  })
 }
 
 /** "CÔTE D'IVOIRE" → "Côte d'Ivoire", for countries, territories and carriers. */
