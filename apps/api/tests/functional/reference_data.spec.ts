@@ -13,6 +13,7 @@ import {
   origins,
   products,
   taxes,
+  taxSettings,
 } from "#database/schema"
 import { ReferenceDataService } from "#services/ReferenceDataService"
 import { truncateDatabase } from "#tests/helpers/database"
@@ -37,6 +38,18 @@ test.group("Reference data", (group) => {
 
     assert.isNull(filled.origins)
     assert.equal(await db.$count(origins), 1)
+  }).timeout(60_000)
+
+  test("the missing tax settings are added to those already set", async ({ assert }) => {
+    await db.insert(taxSettings).values({ key: "purchaseExemption", amount: 30 })
+
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.equal(filled.tax_settings, 4)
+    const rows = await db.select().from(taxSettings)
+    const amounts = Object.fromEntries(rows.map(({ key, amount }) => [key, amount]))
+    assert.equal(rows.length, 5)
+    assert.equal(amounts.purchaseExemption, 30)
   }).timeout(60_000)
 
   test("categories edited before any product are left alone", async ({ assert }) => {
