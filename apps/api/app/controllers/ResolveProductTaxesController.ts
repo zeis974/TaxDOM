@@ -2,15 +2,17 @@ import { inject } from "@adonisjs/core"
 import type { HttpContext } from "@adonisjs/core/http"
 import type {
   ProductTaxesSimulatorResult,
-  ResolvedCategoryCandidate,
+  ResolvedCandidate,
   ResolveProductTaxesResult,
 } from "@taxdom/types"
 
 import { db } from "#config/database"
 import { RatesUnavailableError } from "#exceptions/ServiceErrors"
 import { GetProductTaxesService } from "#services/GetProductTaxesService"
+import { NomenclatureSearchService } from "#services/NomenclatureSearchService"
+import type { ProductSearchHit } from "#services/ProductService"
 // Value import (not `import type`): @inject() needs the runtime class for DI metadata.
-import { ResolveProductCategoryService } from "#services/ResolveProductCategoryService"
+import { MAX_CANDIDATES, ResolveProductService } from "#services/ResolveProductService"
 import { ResolveProductTaxesValidator } from "#validators/ResolveProductTaxesValidator"
 
 /** Undefined when the rates are not available, so one product cannot fail the whole answer. */
@@ -24,64 +26,62 @@ async function availableTaxes(result: Promise<ProductTaxesSimulatorResult>) {
 }
 
 /**
- * Unified entry point for the product-tax simulator: accepts a free-text name,
- * resolves it to a curated category (catalogue name search),
- * and returns the taxes directly when the resolution is confident. Otherwise
- * each candidate category is returned WITH its taxes precomputed, so
- * the user can pick client-side without a second request (and second captcha).
+ * Unified entry point for the product-tax simulator: accepts a free-text name, resolves it to
+ * a catalogue product, and returns the taxes directly when the resolution is confident.
+ * Otherwise the products to choose from are returned WITH their taxes, so the user can pick
+ * client-side without a second request (and second captcha). When no product holds every
+ * word of the query, the lines of the official nomenclature that do come first.
  */
 @inject()
 export default class ResolveProductTaxesController {
-  constructor(private resolver: ResolveProductCategoryService) {}
+  constructor(private resolver: ResolveProductService) {}
 
   async handle({ request }: HttpContext) {
-    const payload = await request.validateUsing(ResolveProductTaxesValidator)
+    const { name, origin, territory } = await request.validateUsing(ResolveProductTaxesValidator)
 
     const taxesService = new GetProductTaxesService(db)
-    const resolution = await this.resolver.resolve(payload.name)
+    const { query, product, candidates, isRecognised } = await this.resolver.resolve(name)
 
-    if (resolution.product) {
-      const { product } = resolution
-      const taxes = await availableTaxes(
-        taxesService.getTaxesForProduct({
-          product: product.productName,
-          origin: payload.origin,
-          territory: payload.territory,
+    // Priced from the row found by the search, so namesakes keep their own rates
+    const price = (hit: ProductSearchHit) =>
+      availableTaxes(
+        taxesService.getTaxesForCategory({
+          categoryID: hit.categoryID,
+          nomenclatureCode: hit.nomenclatureCode,
+          label: hit.productName,
+          origin,
+          territory,
         }),
       )
 
+    if (product) {
       return {
-        query: resolution.query,
-        resolvedLabel: product.productName.toUpperCase(),
-        taxes,
+        query,
+        resolvedLabel: product.productName,
+        taxes: await price(product),
         candidates: [],
       } satisfies ResolveProductTaxesResult
     }
 
-    // No confident match → precompute the taxes of each category so the user can pick
-    // client-side. Empty array means nothing was recognised.
-    const candidates: ResolvedCategoryCandidate[] = await Promise.all(
-      resolution.candidates.map(async (candidate) => {
-        const taxes = await availableTaxes(
-          taxesService.getTaxesForCategory({
-            categoryID: candidate.categoryID,
-            nomenclatureCode: candidate.nomenclatureCode,
-            label: candidate.categoryName,
-            origin: payload.origin,
-            territory: payload.territory,
-          }),
-        )
-        return {
-          categoryID: candidate.categoryID,
-          categoryName: candidate.categoryName,
-          taxes,
-        }
-      }),
+    const priced: ResolvedCandidate[] = await Promise.all(
+      candidates.map(async (candidate) => ({
+        source: "catalogue" as const,
+        productID: candidate.productID,
+        label: candidate.productName,
+        categoryName: candidate.categoryName,
+        taxes: await price(candidate),
+      })),
     )
 
+    if (isRecognised) return { query, candidates: priced } satisfies ResolveProductTaxesResult
+
+    await taxesService.assertAvailable(origin.toUpperCase(), territory.toUpperCase())
+    const lines = await new NomenclatureSearchService(db).search(query, territory)
+
     return {
-      query: resolution.query,
-      candidates,
+      query,
+      // Empty when nothing was recognised
+      candidates: [...lines, ...priced].slice(0, MAX_CANDIDATES),
     } satisfies ResolveProductTaxesResult
   }
 }

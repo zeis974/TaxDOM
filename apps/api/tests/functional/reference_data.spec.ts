@@ -6,19 +6,28 @@ import app from "@adonisjs/core/services/app"
 import { test } from "@japa/runner"
 
 import { db } from "#config/database"
-import { customsDutyRates, customsNomenclatures, origins } from "#database/schema"
+import {
+  categories,
+  customsDutyRates,
+  customsNomenclatures,
+  origins,
+  products,
+  taxes,
+} from "#database/schema"
 import { ReferenceDataService } from "#services/ReferenceDataService"
 import { truncateDatabase } from "#tests/helpers/database"
 
 test.group("Reference data", (group) => {
   group.each.setup(() => truncateDatabase())
 
-  test("the committed files fill an empty database", async ({ assert }) => {
+  test("the committed files fill an empty database, catalogue included", async ({ assert }) => {
     const filled = await new ReferenceDataService(db).seed()
 
     assert.isAbove(filled.customs_duty_rates ?? 0, 100_000)
     assert.equal(await db.$count(customsDutyRates), filled.customs_duty_rates)
     assert.equal(await db.$count(customsNomenclatures), filled.customs_nomenclatures)
+    assert.isAbove(await db.$count(products), 0)
+    assert.equal(await db.$count(products), filled.products)
   }).timeout(60_000)
 
   test("a table that already holds rows is left alone", async ({ assert }) => {
@@ -30,6 +39,42 @@ test.group("Reference data", (group) => {
     assert.equal(await db.$count(origins), 1)
   }).timeout(60_000)
 
+  test("categories edited before any product are left alone", async ({ assert }) => {
+    const [tax] = await db.insert(taxes).values({ tva: "1", om: "1", omr: "1" }).returning()
+    await db
+      .insert(categories)
+      .values({ categoryName: "AUDIO", taxID: tax.taxID, nomenclatureCode: "0000000000" })
+
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.isNull(filled.products)
+    const [audio] = await db.select().from(categories)
+    assert.equal(audio.nomenclatureCode, "0000000000")
+    assert.equal(await db.$count(categories), 1)
+  }).timeout(60_000)
+
+  test("a partial nomenclature skips the catalogue with a warning", async ({ assert }) => {
+    await db.insert(customsNomenclatures).values({
+      code: "8517130000",
+      description: "Téléphones intelligents",
+      alinea: 0,
+      type: 1,
+      chapter: 85,
+      validAt: "2026-01-01",
+    })
+    const warnings: string[] = []
+
+    const filled = await new ReferenceDataService(db).seed(undefined, (warning) =>
+      warnings.push(warning),
+    )
+
+    assert.isNull(filled.products)
+    assert.equal(await db.$count(products), 0)
+    assert.lengthOf(warnings, 1)
+    assert.include(warnings[0], "rita:sync")
+    assert.include(warnings[0], "8471300000")
+  }).timeout(60_000)
+
   test("the committed files survive an export and a reload", async ({ assert, cleanup }) => {
     const directory = mkdtempSync(join(tmpdir(), "reference-"))
     cleanup(() => rmSync(directory, { recursive: true }))
@@ -39,7 +84,8 @@ test.group("Reference data", (group) => {
     const service = new ReferenceDataService(db, directory)
     await service.export()
 
-    for (const table of Object.keys(seeded)) {
+    // The catalogue has its own file, which an export does not write
+    for (const table of Object.keys(seeded).filter((name) => name !== "products")) {
       const file = `${table}.jsonl.gz`
       const exported = gunzipSync(readFileSync(join(directory, file)))
       // Not `deepEqual`: a failure would print more than 100,000 lines
@@ -58,7 +104,7 @@ test.group("Reference data", (group) => {
 
     await assert.rejects(
       () => new ReferenceDataService(db, directory).export(),
-      /territories, transporters, customs_nomenclatures, customs_duty_rates/,
+      /territories, taxes, transporters, customs_nomenclatures, customs_duty_rates/,
     )
 
     assert.deepEqual(readdirSync(directory), ["origins.jsonl.gz"])

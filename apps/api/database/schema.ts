@@ -59,6 +59,8 @@ export const products = pgTable(
   {
     productID: uuid("product_id").primaryKey().default(sql`uuidv7()`),
     productName: varchar("product_name").notNull(),
+    // Everyday words and brands the search also accepts ("frigo", "iphone")
+    aliases: text("aliases").array().notNull().default([]),
     categoryID: uuid("category_id")
       .notNull()
       .references(() => categories.categoryID, { onDelete: "restrict", onUpdate: "cascade" }),
