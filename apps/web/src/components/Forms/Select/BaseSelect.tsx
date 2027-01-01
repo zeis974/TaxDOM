@@ -312,10 +312,7 @@ export default function BaseSelect({
   const startPicking = (input: HTMLInputElement) => {
     openListbox()
     // Typing replaces the selected name instead of adding to it
-    if (!isSearchMode) {
-      input.select()
-      keepSelection.current = true
-    }
+    if (!isSearchMode) input.select()
   }
 
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -327,7 +324,12 @@ export default function BaseSelect({
     if (!isOpen) startPicking(e.currentTarget)
   }
 
-  // Safari drops the selection made on focus when the mouse button comes back up
+  // Safari drops the selection made on focus when the mouse button comes back up. Only the press
+  // that gives the focus keeps it: on the next ones, the click places the caret
+  const handleMouseDown = (e: React.MouseEvent) => {
+    keepSelection.current = !isSearchMode && document.activeElement !== e.currentTarget
+  }
+
   const handleMouseUp = (e: React.MouseEvent) => {
     if (keepSelection.current) e.preventDefault()
     keepSelection.current = false
@@ -373,6 +375,7 @@ export default function BaseSelect({
           onBlur={handleBlur}
           onFocus={handleFocus}
           onClick={handleClick}
+          onMouseDown={handleMouseDown}
           onMouseUp={handleMouseUp}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
