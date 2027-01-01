@@ -160,6 +160,7 @@ export default function BaseSelect({
 
   const inputRef = useRef<HTMLInputElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+  const keepSelection = useRef(false)
 
   const isSearchMode = Boolean(onSearch)
 
@@ -311,7 +312,10 @@ export default function BaseSelect({
   const startPicking = (input: HTMLInputElement) => {
     openListbox()
     // Typing replaces the selected name instead of adding to it
-    if (!isSearchMode) input.select()
+    if (!isSearchMode) {
+      input.select()
+      keepSelection.current = true
+    }
   }
 
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -321,6 +325,12 @@ export default function BaseSelect({
 
   const handleClick = (e: React.MouseEvent<HTMLInputElement>) => {
     if (!isOpen) startPicking(e.currentTarget)
+  }
+
+  // Safari drops the selection made on focus when the mouse button comes back up
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (keepSelection.current) e.preventDefault()
+    keepSelection.current = false
   }
 
   // Keeps the focus in the input while an option or the scrollbar is clicked
@@ -363,6 +373,7 @@ export default function BaseSelect({
           onBlur={handleBlur}
           onFocus={handleFocus}
           onClick={handleClick}
+          onMouseUp={handleMouseUp}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           value={inputValue}
