@@ -1,7 +1,7 @@
 "use client"
 
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { formatProperName, type SelectOption } from "@taxdom/types"
+import type { SelectOption } from "@taxdom/types"
 import { useOutsideClick } from "@taxdom/ui/hooks"
 import { AnimatePresence } from "motion/react"
 import {
@@ -166,7 +166,7 @@ export default function BaseSelect({
   // Until the options are loaded, the value is shown rather than an empty field
   const selectedText = isSearchMode
     ? value
-    : (options.find((option) => optionValue(option) === value)?.name ?? formatProperName(value))
+    : (options.find((option) => optionValue(option) === value)?.name ?? value)
 
   const [isOpen, setIsOpen] = useState(false)
   // Every option is listed until something is typed, so opening the list always offers a choice
