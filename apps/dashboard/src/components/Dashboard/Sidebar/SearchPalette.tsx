@@ -20,8 +20,8 @@ interface Entry {
   label: string
   hint: string
   link: NavigateOptions
-  /** Searched along with the label. */
-  keywords?: string
+  /** SH code, searched from its first digit. */
+  code?: string | null
 }
 
 const pages: Entry[] = allItems.map(({ to, icon, label }) => ({
@@ -32,18 +32,27 @@ const pages: Entry[] = allItems.map(({ to, icon, label }) => ({
   link: { to },
 }))
 
-/** Entries holding every word, those starting with the text first. */
+const digitsOf = (value: string) => value.replace(/[.\s]/g, "")
+
+/** "8517.13" and "8517 13" are both the code prefix "851713". */
+const isCodeLike = (value: string) => /^\d[\d.\s]*$/.test(value)
+
+/** Entries holding every word or code prefix, those starting with the text first. */
 function findEntries(entries: Entry[], text: string) {
   const start = normalize(text.trim())
-  const words = start.split(/\s+/)
-  const startsWith = (entry: Entry) => Number(normalize(entry.label).startsWith(start))
+  // A code written with spaces is one word, not several
+  const words = isCodeLike(start) ? [start] : start.split(/\s+/)
+
+  const hasCode = ({ code }: Entry, word: string) =>
+    isCodeLike(word) && Boolean(code?.startsWith(digitsOf(word)))
+  const rank = (entry: Entry) =>
+    Number(hasCode(entry, start) || normalize(entry.label).startsWith(start))
 
   return entries
-    .filter(({ label, keywords = "" }) => {
-      const content = normalize(`${label} ${keywords}`)
-      return words.every((word) => content.includes(word))
-    })
-    .sort((a, b) => startsWith(b) - startsWith(a))
+    .filter((entry) =>
+      words.every((word) => normalize(entry.label).includes(word) || hasCode(entry, word)),
+    )
+    .sort((a, b) => rank(b) - rank(a))
     .slice(0, MAX_PER_KIND)
 }
 
@@ -83,10 +92,7 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
               ? formatHsCode(product.nomenclatureCode)
               : "Sans code SH",
             link: { to: "/products", search: { q: formatName(product.productName) } },
-            keywords: [
-              product.nomenclatureCode,
-              product.nomenclatureCode && formatHsCode(product.nomenclatureCode),
-            ].join(" "),
+            code: product.nomenclatureCode,
           })),
           text,
         ),
