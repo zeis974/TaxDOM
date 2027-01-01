@@ -98,7 +98,7 @@ function OptionsList({
     overscan: 5,
   })
 
-  useScrollToActiveOption(virtualizer, activeIndex)
+  useScrollToActiveOption(virtualizer, activeIndex, options)
 
   return (
     <Options
