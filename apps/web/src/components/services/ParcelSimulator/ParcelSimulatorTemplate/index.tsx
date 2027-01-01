@@ -4,6 +4,7 @@ import * as m from "motion/react-m"
 import { useEffect, useMemo, useState } from "react"
 
 import { CloseIcon, NoFaceIcon } from "@/components/Icons"
+import IconButton from "@/components/ui/IconButton"
 import { templatesQueryOptions } from "@/lib/queries/templates"
 import {
   ActionContainer,
@@ -71,7 +72,9 @@ export default function ParcelSimulatorTemplate({ onAddProducts }: ParcelSimulat
               <div>
                 <div>
                   <h3>Template de produit</h3>
-                  <CloseIcon onClick={() => setOpen(false)} />
+                  <IconButton label="Fermer" onClick={() => setOpen(false)}>
+                    <CloseIcon />
+                  </IconButton>
                 </div>
                 <p>Gagnez du temps en ajoutant des ensembles de produits prédéfinis</p>
                 <hr />

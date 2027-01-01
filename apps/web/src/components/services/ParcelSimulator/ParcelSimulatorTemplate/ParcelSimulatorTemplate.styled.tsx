@@ -21,7 +21,14 @@ export const Container = styled(m.div, {
       "& > div:first-child": {
         display: "flex",
         justifyContent: "space-between",
+        alignItems: "center",
         color: "{colors.foreground}",
+        // The buttons around are sized by an ancestor: the close button keeps its own shape
+        "& > button": {
+          width: "calc({spacing.xl} + {spacing.sm})",
+          padding: "0",
+          borderRadius: "{radii.full}",
+        },
       },
       "& p": {
         margin: "5px 0",

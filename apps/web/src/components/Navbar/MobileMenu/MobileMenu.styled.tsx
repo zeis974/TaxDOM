@@ -140,24 +140,6 @@ export const SheetTitle = styled("h2", {
   },
 })
 
-export const CloseButton = styled("button", {
-  base: {
-    display: "grid",
-    placeItems: "center",
-    width: "calc({spacing.xl} + {spacing.sm})",
-    height: "calc({spacing.xl} + {spacing.sm})",
-    border: "none",
-    borderRadius: "{radii.full}",
-    background: "{colors.elevated}",
-    color: "{colors.foreground}",
-    cursor: "pointer",
-    "&:focus-visible": {
-      outline: "2px solid {colors.primary}",
-      outlineOffset: "2px",
-    },
-  },
-})
-
 export const TileGrid = styled("ul", {
   base: {
     display: "grid",
