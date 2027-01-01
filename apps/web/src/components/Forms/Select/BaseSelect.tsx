@@ -58,7 +58,8 @@ interface OptionsListProps {
   activeIndex: number
   selectedIndex: number
   onSelect: (option: SelectOption) => void
-  onHover: (index: number) => void
+  /** Left out when hovering must not decide what Enter picks. */
+  onHover?: (index: number) => void
 }
 
 const optionHeight = 40
@@ -112,7 +113,8 @@ function OptionsList({
               aria-selected={index === selectedIndex}
               data-active={index === activeIndex}
               data-available={option.available}
-              onMouseMove={() => onHover(index)}
+              data-css-hover={!onHover}
+              onMouseMove={onHover && (() => onHover(index))}
               onClick={() => onSelect(option)}
               style={{ height: size, transform: `translateY(${start}px)` }}
             >
@@ -189,10 +191,17 @@ export default function BaseSelect({
   // A search suggestion may only resemble the typed text: Enter must not swap them unasked
   const defaultIndex = isSearchMode ? -1 : 0
 
+  // An arrow pick points into one list of results: it must not carry over to the next one
+  const [listedResults, setListedResults] = useState(searchResults)
+  if (listedResults !== searchResults) {
+    setListedResults(searchResults)
+    setActiveIndex(-1)
+  }
+
   const openListbox = useCallback(() => {
     setIsOpen(true)
-    setActiveIndex(selectedIndex >= 0 ? selectedIndex : defaultIndex)
-  }, [selectedIndex, defaultIndex])
+    setActiveIndex(isSearchMode ? -1 : Math.max(selectedIndex, 0))
+  }, [isSearchMode, selectedIndex])
 
   const closeListbox = useCallback(() => {
     setIsOpen(false)
@@ -377,7 +386,7 @@ export default function BaseSelect({
                 activeIndex={activeIndex}
                 selectedIndex={selectedIndex}
                 onSelect={selectOption}
-                onHover={setActiveIndex}
+                onHover={isSearchMode ? undefined : setActiveIndex}
               />
             ) : (
               <NoResults role="status">{noResultsMessage}</NoResults>

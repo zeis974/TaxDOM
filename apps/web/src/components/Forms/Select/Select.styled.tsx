@@ -76,9 +76,10 @@ export const Option = styled("li", {
     paddingInline: "{spacing.sm}",
     borderRadius: "{radii.sm}",
     cursor: "pointer",
-    '&[data-active="true"]:not([aria-selected="true"])': {
-      background: "{colors.elevated}",
-    },
+    '&[data-active="true"]:not([aria-selected="true"]), &[data-css-hover="true"]:hover:not([aria-selected="true"])':
+      {
+        background: "{colors.elevated}",
+      },
     '&[aria-selected="true"]': {
       color: "{colors.infoFg}",
       background: "{colors.infoBg}",
