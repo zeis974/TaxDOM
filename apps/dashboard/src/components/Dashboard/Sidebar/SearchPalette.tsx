@@ -64,6 +64,7 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
   const listId = useId()
   const navigate = useNavigate()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const pressedBackdrop = useRef(false)
   const [text, setText] = useState("")
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -138,8 +139,12 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
       ref={openDialog}
       aria-label="Rechercher"
       onClose={onClose}
-      // The content covers the whole dialog: only its backdrop is left to click
-      onClick={(e) => e.target === e.currentTarget && close()}
+      // The content covers the whole dialog: only its backdrop is left to click. A selection
+      // dragged out of the field ends there too, so the press must have started there
+      onPointerDown={(e) => {
+        pressedBackdrop.current = e.target === e.currentTarget
+      }}
+      onClick={(e) => pressedBackdrop.current && e.target === e.currentTarget && close()}
     >
       <Field>
         <SearchIcon />
