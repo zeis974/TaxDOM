@@ -15,7 +15,10 @@ const WORDS = new Map(
   ].map((word) => [word.toLowerCase(), word]),
 )
 
-/** "USB-C", "VITAMINE C": a letter alone is a name, unless French uses it as a word (D', A, L'). */
+/**
+ * "USB-C", "VITAMINE C": a letter alone is a name. A, D, I, L, O, U, X and Y stay in lowercase,
+ * as in "D'ENCRE" or "10 X 20", even when they name something: "TAILLE L" gives "Taille l".
+ */
 const LETTER_NAMES = /^[bcefghjkmnpqrstuvwz]$/
 
 const LINKING_WORDS = new Set(["d", "de", "des", "du", "et", "la", "les"])
