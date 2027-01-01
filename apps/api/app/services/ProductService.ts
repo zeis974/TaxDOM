@@ -415,7 +415,8 @@ export class ProductService {
         limit,
         offset,
         with: productRelations,
-        orderBy: (products, { desc }) => [desc(products.createdAt)],
+        // Seeded products share their creation date: without the ID, pages could overlap
+        orderBy: (products, { desc }) => [desc(products.createdAt), desc(products.productID)],
       }),
     ])
 

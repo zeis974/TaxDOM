@@ -94,6 +94,38 @@ test.group("Admin products", (group) => {
     assert.equal(recent.categoryName, "ELECTRONIQUE")
   })
 
+  test("pages through products created at the same time by descending ID", async ({
+    client,
+    assert,
+  }) => {
+    const category = await seedCategoryWithProduct()
+    const session = await createAdminSession()
+    // Older than the product above, and equal to each other, as seeded products are
+    const createdAt = new Date("2020-01-01T00:00:00Z")
+    const tied = await db
+      .insert(products)
+      .values(
+        ["CLAVIER", "SOURIS", "ECRAN"].map((productName) => ({
+          productName,
+          categoryID: category.categoryID,
+          createdAt,
+        })),
+      )
+      .returning()
+
+    const listed: string[] = []
+    for (const page of [1, 2]) {
+      const response = await client
+        .get(`/v1/admin/products?page=${page}&limit=2`)
+        .header("Cookie", session)
+      response.assertStatus(200)
+      listed.push(...response.body().data.map((p: { productName: string }) => p.productName))
+    }
+
+    const byDescendingID = tied.sort((a, b) => b.productID.localeCompare(a.productID))
+    assert.deepEqual(listed, ["ROUTEUR WIFI", ...byDescendingID.map((p) => p.productName)])
+  })
+
   test("rejects an invalid page instead of paginating with NaN", async ({ client }) => {
     const session = await createAdminSession()
 

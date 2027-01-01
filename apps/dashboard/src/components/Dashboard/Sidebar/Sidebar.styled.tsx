@@ -168,7 +168,46 @@ export const Label = styled("span", {
   },
 })
 
-/** Scrolls on its own, between the header and the account. */
+export const SearchButton = styled("button", {
+  base: {
+    anchorName: "--entry",
+    anchorScope: "--entry",
+    display: "flex",
+    flexShrink: "0",
+    alignItems: "center",
+    gap: "{spacing.s12}",
+    height: "calc({spacing.xl} + {spacing.sm})",
+    // The border is part of the padding, for the icon to line up with the others
+    paddingInline: "calc({spacing.s12} - 1px)",
+    overflow: "hidden",
+    fontFamily: "inherit",
+    fontSize: "{fontSizes.body-sm}",
+    color: "{colors.textMuted}",
+    background: "{colors.background}",
+    border: "1px solid transparent",
+    borderRadius: "{radii.md}",
+    cursor: "pointer",
+    transition: "border-color 150ms ease",
+    "& > svg": {
+      flexShrink: "0",
+      width: "{spacing.s20}",
+      height: "{spacing.s20}",
+    },
+    "& > kbd": {
+      fontFamily: "inherit",
+      fontSize: "{fontSizes.label-md}",
+    },
+    "&:hover": {
+      borderColor: "{colors.border}",
+    },
+    "&:focus-visible": {
+      outline: "2px solid {colors.primary}",
+      outlineOffset: "2px",
+    },
+  },
+})
+
+/** Scrolls on its own, between the search and the account. */
 export const Nav = styled("nav", {
   base: {
     flex: "1",

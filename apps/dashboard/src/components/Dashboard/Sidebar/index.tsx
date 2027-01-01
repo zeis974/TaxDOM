@@ -1,11 +1,23 @@
 import { useState } from "react"
 import { Drawer } from "vaul"
-import { MenuIcon, SidebarIcon } from "@/components/Icons"
+import { MenuIcon, SearchIcon, SidebarIcon } from "@/components/Icons"
 import IconButton from "@/components/ui/IconButton"
+import { useHotkey } from "@/hooks/useHotkey"
 import { useMediaMatch } from "@/hooks/useMediaMatch"
 import { type SidebarPart, storeClosedParts } from "@/lib/sidebar"
 import Navigation from "./Navigation"
-import { Aside, Header, Logo, MenuContent, Overlay, Panel, TopBar } from "./Sidebar.styled"
+import SearchPalette from "./SearchPalette"
+import {
+  Aside,
+  Header,
+  Label,
+  Logo,
+  MenuContent,
+  Overlay,
+  Panel,
+  SearchButton,
+  TopBar,
+} from "./Sidebar.styled"
 import UserMenu, { type SidebarUser } from "./UserMenu"
 
 interface SidebarProps {
@@ -27,10 +39,18 @@ function closeUserMenuFirst(event: KeyboardEvent) {
 export default function Sidebar({ user, defaultClosedParts }: SidebarProps) {
   const [closedParts, setClosedParts] = useState(defaultClosedParts)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isSearching, setIsSearching] = useState(false)
 
   const isCollapsed = closedParts.includes("collapsed")
   // The drawer is portalled out of the top bar: hiding the bar would leave it open
   useMediaMatch(DESKTOP, () => setIsMenuOpen(false))
+
+  const openSearch = () => setIsSearching(true)
+
+  useHotkey("k", () => {
+    // An open drawer may hold a form, which leaving the page would lose
+    if (!document.querySelector('[role="dialog"]')) openSearch()
+  })
 
   const setClosed = (part: SidebarPart, isClosed: boolean) => {
     // A section also says it is open when it first shows
@@ -55,12 +75,20 @@ export default function Sidebar({ user, defaultClosedParts }: SidebarProps) {
             </IconButton>
             <Logo>TaxDOM</Logo>
           </Header>
+          <SearchButton type="button" aria-haspopup="dialog" onClick={openSearch}>
+            <SearchIcon />
+            <Label>Rechercher</Label>
+            <kbd>⌘K</kbd>
+          </SearchButton>
           <Navigation closedParts={closedParts} onFold={setClosed} isCollapsed={isCollapsed} />
           <UserMenu user={user} />
         </Panel>
       </Aside>
       <TopBar>
         <Logo>TaxDOM</Logo>
+        <IconButton label="Rechercher" aria-haspopup="dialog" onClick={openSearch}>
+          <SearchIcon />
+        </IconButton>
         <Drawer.Root open={isMenuOpen} onOpenChange={setIsMenuOpen} direction="left">
           <Drawer.Trigger asChild>
             <IconButton label="Ouvrir le menu">
@@ -90,6 +118,7 @@ export default function Sidebar({ user, defaultClosedParts }: SidebarProps) {
           </Drawer.Portal>
         </Drawer.Root>
       </TopBar>
+      {isSearching ? <SearchPalette onClose={() => setIsSearching(false)} /> : null}
     </>
   )
 }

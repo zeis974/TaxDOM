@@ -7,13 +7,17 @@ import ProductCard from "@/components/Dashboard/Products/ProductCard"
 import { ProductListSkeleton } from "@/components/Dashboard/Products/Skeletons"
 import { ErrorComponent } from "@/components/ErrorComponent"
 import { EntityList, PageContainer, PageHeader } from "@/components/shared"
+import { NameFilter } from "@/components/shared/NameFilter"
 import { api } from "@/lib/api"
+import { matchesName, validateNameFilter } from "@/lib/nameFilter"
+import { allProductsQuery } from "@/lib/products"
 
 export const Route = createFileRoute("/_dashboard-layout/products")({
   loader: ({ context }) => {
     const { queryClient } = context
     void queryClient.prefetchQuery(api.products.index.queryOptions())
   },
+  validateSearch: validateNameFilter,
   errorComponent: ErrorComponent,
   component: ProductsPage,
 })
@@ -35,6 +39,7 @@ const EmptyIcon = (
 )
 
 function ProductsPage() {
+  const { q } = Route.useSearch()
   const { data } = useQuery(api.products.index.queryOptions())
   const count = (data as { data?: Product[] } | undefined)?.data?.length
 
@@ -42,12 +47,12 @@ function ProductsPage() {
     <PageContainer>
       <PageHeader
         title="Gestion des produits"
-        count={count}
+        count={q ? undefined : count}
         countLabel="produits"
         actions={<AddProduct />}
       />
       <Suspense fallback={<ProductListSkeleton />}>
-        <ProductsContent />
+        {q ? <ProductMatches text={q} /> : <ProductsContent />}
       </Suspense>
     </PageContainer>
   )
@@ -58,13 +63,46 @@ function ProductsContent() {
   const products = (data as unknown as { data?: Product[] })?.data ?? []
 
   return (
+    <ProductList
+      products={products}
+      emptyTitle="Aucun produit disponible"
+      emptyDescription="Commencez par ajouter votre premier produit pour le voir apparaître ici."
+    />
+  )
+}
+
+/** Looked up in the whole catalogue: the page only lists its latest products. */
+function ProductMatches({ text }: { text: string }) {
+  const { data } = useSuspenseQuery(allProductsQuery)
+  const matches = data.filter(({ productName }) => matchesName(productName, text))
+
+  return (
+    <>
+      <NameFilter to="/products" text={text} count={matches.length} />
+      <ProductList
+        products={matches}
+        emptyTitle="Aucun produit ne correspond"
+        emptyDescription="Essayez un autre nom."
+      />
+    </>
+  )
+}
+
+type ProductListProps = {
+  products: Product[]
+  emptyTitle: string
+  emptyDescription: string
+}
+
+function ProductList({ products, emptyTitle, emptyDescription }: ProductListProps) {
+  return (
     <EntityList
       items={products}
       getKey={(product) => product.productID}
       renderItem={(product) => <ProductCard product={product} editable />}
       emptyIcon={EmptyIcon}
-      emptyTitle="Aucun produit disponible"
-      emptyDescription="Commencez par ajouter votre premier produit pour le voir apparaître ici."
+      emptyTitle={emptyTitle}
+      emptyDescription={emptyDescription}
       emptyAction={<AddProduct />}
     />
   )

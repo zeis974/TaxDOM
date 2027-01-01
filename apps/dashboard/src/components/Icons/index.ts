@@ -9,6 +9,7 @@ import {
 
 export { CustomsTreeIcon } from "./CustomsTreeIcon"
 export { MenuIcon } from "./MenuIcon"
+export { SearchIcon } from "./SearchIcon"
 export { SidebarIcon } from "./SidebarIcon"
 export { TransporterIcon } from "./TransporterIcon"
 export { CategoriesIcon, HomeIcon, LogoutIcon, OriginsIcon, ProductsIcon, TerritoriesIcon }
