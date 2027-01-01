@@ -56,14 +56,12 @@ function findEntries(entries: Entry[], text: string) {
     .slice(0, MAX_PER_KIND)
 }
 
-const scrollIntoView = (element: HTMLElement | null) =>
-  element?.scrollIntoView({ block: "nearest" })
-
 /** Goes to a page, a category or a product by its name. Mounted while it is open. */
 export default function SearchPalette({ onClose }: { onClose: () => void }) {
   const listId = useId()
   const navigate = useNavigate()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
   const pressedBackdrop = useRef(false)
   const [text, setText] = useState("")
   const [activeIndex, setActiveIndex] = useState(0)
@@ -114,10 +112,22 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
     navigate(link)
   }
 
+  // Only the keyboard scrolls: following the pointer would move the rows under it
+  const moveTo = (index: number) => {
+    setActiveIndex(index)
+    document.getElementById(`${listId}-${index}`)?.scrollIntoView({ block: "nearest" })
+  }
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const last = entries.length - 1
-    if (e.key === "ArrowDown") setActiveIndex(activeIndex >= last ? 0 : activeIndex + 1)
-    else if (e.key === "ArrowUp") setActiveIndex(activeIndex <= 0 ? last : activeIndex - 1)
+    const isArrow = e.key === "ArrowDown" || e.key === "ArrowUp"
+    // With nothing listed yet, an arrow must not lose the first result to come
+    if (isArrow && last < 0) {
+      e.preventDefault()
+      return
+    }
+    if (e.key === "ArrowDown") moveTo(activeIndex >= last ? 0 : activeIndex + 1)
+    else if (e.key === "ArrowUp") moveTo(activeIndex <= 0 ? last : activeIndex - 1)
     else if (e.key === "Enter" && entries[activeIndex]) pick(entries[activeIndex])
     else return
     e.preventDefault()
@@ -162,12 +172,13 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
           onChange={(e) => {
             setText(e.target.value)
             setActiveIndex(0)
+            listRef.current?.scrollTo(0, 0)
           }}
           onKeyDown={handleKeyDown}
         />
       </Field>
       {entries.length > 0 ? (
-        <Results id={listId} role="listbox" aria-label="Résultats">
+        <Results ref={listRef} id={listId} role="listbox" aria-label="Résultats">
           {entries.map((entry, index) => (
             <Result
               key={entry.key}
@@ -175,7 +186,6 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
               role="option"
               aria-selected={index === activeIndex}
               data-active={index === activeIndex}
-              ref={index === activeIndex ? scrollIntoView : undefined}
               onMouseMove={() => setActiveIndex(index)}
               onClick={() => pick(entry)}
             >
