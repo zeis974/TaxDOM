@@ -39,3 +39,5 @@ export const navGroups: { id: SidebarPart; label: string; items: NavItem[] }[] =
     ],
   },
 ]
+
+export const allItems = [...mainItems, ...navGroups.flatMap((group) => group.items)]
