@@ -7,13 +7,16 @@ import CategoryCard from "@/components/Dashboard/Categories/CategoryCard"
 import { CategoriesGridSkeleton } from "@/components/Dashboard/Categories/Skeletons"
 import { ErrorComponent } from "@/components/ErrorComponent"
 import { EntityList, PageContainer, PageHeader } from "@/components/shared"
+import { NameFilter } from "@/components/shared/NameFilter"
 import { api } from "@/lib/api"
+import { matchesName, validateNameFilter } from "@/lib/nameFilter"
 
 export const Route = createFileRoute("/_dashboard-layout/categories")({
   loader: ({ context }) => {
     const { queryClient } = context
     void queryClient.prefetchQuery(api.categories.index.queryOptions())
   },
+  validateSearch: validateNameFilter,
   errorComponent: ErrorComponent,
   component: CategoriesPage,
 })
@@ -36,6 +39,7 @@ const EmptyIcon = (
 )
 
 function CategoriesPage() {
+  const { q } = Route.useSearch()
   const { data } = useQuery(api.categories.index.queryOptions())
   const count = (data as Category[] | undefined)?.length
 
@@ -43,7 +47,7 @@ function CategoriesPage() {
     <PageContainer>
       <PageHeader
         title="Gestion des catégories"
-        count={count}
+        count={q ? undefined : count}
         countLabel="catégories"
         actions={<AddCategory />}
       />
@@ -55,17 +59,29 @@ function CategoriesPage() {
 }
 
 function CategoriesContent() {
+  const { q } = Route.useSearch()
   const { data } = useSuspenseQuery(api.categories.index.queryOptions())
   const categories = data as unknown as Category[]
 
+  const shown = q
+    ? categories.filter(({ categoryName }) => matchesName(categoryName, q))
+    : categories
+
   return (
-    <EntityList
-      items={categories}
-      getKey={(category) => category.categoryID}
-      renderItem={(category) => <CategoryCard category={category} editable />}
-      emptyIcon={EmptyIcon}
-      emptyTitle="Aucune catégorie disponible"
-      emptyDescription="Ajoutez votre première catégorie en cliquant sur le bouton ci-dessus."
-    />
+    <>
+      {q ? <NameFilter to="/categories" text={q} count={shown.length} /> : null}
+      <EntityList
+        items={shown}
+        getKey={(category) => category.categoryID}
+        renderItem={(category) => <CategoryCard category={category} editable />}
+        emptyIcon={EmptyIcon}
+        emptyTitle={q ? "Aucune catégorie ne correspond" : "Aucune catégorie disponible"}
+        emptyDescription={
+          q
+            ? "Essayez un autre nom."
+            : "Ajoutez votre première catégorie en cliquant sur le bouton ci-dessus."
+        }
+      />
+    </>
   )
 }
