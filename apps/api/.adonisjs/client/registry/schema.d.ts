@@ -73,6 +73,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/CalculateParcelController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'estimate_taxes': {
+    methods: ["POST"]
+    pattern: '/v1/public/simulator/estimate'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/EstimateTaxesValidator').EstimateTaxesValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/EstimateTaxesValidator').EstimateTaxesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/EstimateTaxesController').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/EstimateTaxesController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/EstimateTaxesController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'get_templates': {
     methods: ["GET","HEAD"]
     pattern: '/v1/public/simulator/templates'

@@ -9,6 +9,7 @@ export type ScannedRoutes = {
     'get_product_taxes': { paramsTuple?: []; params?: {} }
     'resolve_product_taxes': { paramsTuple?: []; params?: {} }
     'calculate_parcel': { paramsTuple?: []; params?: {} }
+    'estimate_taxes': { paramsTuple?: []; params?: {} }
     'get_templates': { paramsTuple?: []; params?: {} }
     'territories.list': { paramsTuple?: []; params?: {} }
     'transporters.list': { paramsTuple?: []; params?: {} }
@@ -129,6 +130,7 @@ export type ScannedRoutes = {
     'get_product_taxes': { paramsTuple?: []; params?: {} }
     'resolve_product_taxes': { paramsTuple?: []; params?: {} }
     'calculate_parcel': { paramsTuple?: []; params?: {} }
+    'estimate_taxes': { paramsTuple?: []; params?: {} }
     'categories.store': { paramsTuple?: []; params?: {} }
     'customs_nomenclatures.trigger_sync': { paramsTuple?: []; params?: {} }
     'origins.store': { paramsTuple?: []; params?: {} }

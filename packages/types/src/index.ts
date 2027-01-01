@@ -194,6 +194,56 @@ export type ResolveProductTaxesResult = {
   candidates: ResolvedCandidate[]
 }
 
+export type EstimatedItem = {
+  label: string
+  price: number
+  nomenclatureCode: string | null
+  /** Customs duty (%) from any non-EU country, left out when it is not a plain percentage. */
+  dutyRate?: number
+} & (
+  | {
+      rateSource: "rita"
+      rates: { tva: number; om: number; omr: number }
+      legalBasis: { tva: string | null; om: string | null; omr: string | null }
+      /** Day the rates were collected from RITA (ISO). */
+      collectedOn: string | null
+    }
+  /** The product has no customs code: rates of its category, to flag as approximate. */
+  | { rateSource: "default"; rates: { tva: number; om: number; omr: number } }
+  | { rateSource: "unavailable" }
+)
+
+/** What is due on arrival in the DOM for a purchase or a gift, on top of its price. Euros. */
+export type TaxEstimate = {
+  goodsValue: number
+  /** Goods and delivery: the value the taxes apply to. */
+  customsValue: number
+  /** Up to `threshold` euros of goods, delivery left out, no VAT nor octroi de mer is due. */
+  exemption: { threshold: number; applies: boolean }
+  /** Null when the rates of an item are unavailable. */
+  taxes: { tva: number; om: number; omr: number } | null
+  customsDuties:
+    | { status: "none" }
+    | { status: "included"; amount: number }
+    /**
+     * This parcel may owe duties, which `amountDue` leaves out. `flatAmount` is the flat duty on
+     * small purchases: the seller owes it, and may have charged it in the price.
+     */
+    | { status: "not_included"; flatAmount: number | null }
+  carrierFee:
+    | { status: "none" }
+    /**
+     * No carrier given, its rules set no fee for this parcel, or duties alone are due and the
+     * seller may have paid them.
+     */
+    | { status: "unknown" }
+    /** `onDelivery` is the higher fee for paying on delivery rather than online. */
+    | { status: "included"; amount: number; onDelivery: number | null }
+  /** Taxes, included customs duties and carrier fee, null when `taxes` is. */
+  amountDue: number | null
+  items: EstimatedItem[]
+}
+
 export type ParcelSimulatorResult = {
   carrierFee: number
   dutyPrice: number

@@ -26,6 +26,10 @@ export const calculateParcelThrottle = limiter.define("calculateParcel", (ctx) =
   return limiter.allowRequests(5).every("1 minute").usingKey(visitorKey(ctx))
 })
 
+export const estimateTaxesThrottle = limiter.define("estimateTaxes", (ctx) => {
+  return limiter.allowRequests(20).every("1 minute").usingKey(visitorKey(ctx))
+})
+
 export const getProductsTaxesThrottle = limiter.define("getProductsTaxes", (ctx) => {
   return limiter.allowRequests(5).every("1 minute").usingKey(visitorKey(ctx))
 })

@@ -38,6 +38,12 @@ const routes = {
     tokens: [[0,"v1"],[0,"public"],[0,"simulator"],[0,"parcel"]],
     types: placeholder as Registry['calculate_parcel']['types'],
   },
+  'estimate_taxes': {
+    methods: ["POST"],
+    pattern: '/v1/public/simulator/estimate',
+    tokens: [[0,"v1"],[0,"public"],[0,"simulator"],[0,"estimate"]],
+    types: placeholder as Registry['estimate_taxes']['types'],
+  },
   'get_templates': {
     methods: ["GET","HEAD"],
     pattern: '/v1/public/simulator/templates',

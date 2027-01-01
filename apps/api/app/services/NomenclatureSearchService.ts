@@ -5,7 +5,11 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 import type * as schema from "#database/schema"
 import { customsNomenclatures } from "#database/schema"
 import { MAX_CANDIDATES } from "#services/ResolveProductService"
-import { RitaTaxResolverService } from "#services/RitaTaxResolverService"
+import {
+  type DetailedTaxes,
+  type ResolvedTaxes,
+  RitaTaxResolverService,
+} from "#services/RitaTaxResolverService"
 
 type DB = NodePgDatabase<typeof schema>
 
@@ -29,6 +33,22 @@ const EXCLUSION_CLAUSE =
 /** "8712003000" -> "87120030": codes are padded with pairs of zeros below their own level. */
 function codePrefix(code: string): string {
   return code.replace(/(00)+$/, "")
+}
+
+/** Rates shared by every declarable code under `prefix`, null when they differ or one is missing. */
+function sharedRates<T extends ResolvedTaxes>(
+  prefix: string,
+  codes: string[],
+  rates: Map<string, T>,
+): T | null {
+  const [first, ...others] = codes
+    .filter((code) => code.startsWith(prefix))
+    .map((code) => rates.get(code))
+  if (!first) return null
+  const isUniform = others.every(
+    (r) => r && r.tva === first.tva && r.om === first.om && r.omr === first.omr,
+  )
+  return isUniform ? first : null
 }
 
 /** RITA encodes exponents, "n°" and code references as "cm$3", "n$o$s", "n!o!", "|8711|". */
@@ -57,16 +77,7 @@ export class NomenclatureSearchService {
     const lines = await this.findLines(query)
     if (lines.length === 0) return []
 
-    const declarable = await this.db
-      .select({ code: customsNomenclatures.code })
-      .from(customsNomenclatures)
-      .where(
-        and(
-          eq(customsNomenclatures.type, 1),
-          or(...lines.map((line) => like(customsNomenclatures.code, `${codePrefix(line.code)}%`))),
-        ),
-      )
-    const codes = declarable.map((row) => row.code)
+    const codes = await this.declarableCodesUnder(lines.map((line) => codePrefix(line.code)))
     const rates = await new RitaTaxResolverService(this.db).resolveMany(codes, territoryName)
 
     const kept: string[] = []
@@ -75,12 +86,8 @@ export class NomenclatureSearchService {
       const prefix = codePrefix(line.code)
       if (kept.some((other) => prefix.startsWith(other) || other.startsWith(prefix))) continue
 
-      const lineRates = codes.filter((code) => code.startsWith(prefix)).map((c) => rates.get(c))
-      const [taxes] = lineRates
-      const isUniform = lineRates.every(
-        (r) => r && r.tva === taxes?.tva && r.om === taxes.om && r.omr === taxes.omr,
-      )
-      if (!taxes || !isUniform) continue
+      const taxes = sharedRates(prefix, codes, rates)
+      if (!taxes) continue
 
       // Codes split by power or weight repeat the same wording ("tracteurs agricoles, à roues")
       const label = cleanDescription(line.description)
@@ -106,6 +113,39 @@ export class NomenclatureSearchService {
     }
 
     return candidates
+  }
+
+  /**
+   * Label of an official line, and its rates in the territory when `search` would offer it.
+   * Returns null when the code does not exist.
+   */
+  async describe(
+    code: string,
+    territoryName: string,
+  ): Promise<{ label: string; taxes: DetailedTaxes | null } | null> {
+    const line = await this.db.query.customsNomenclatures.findFirst({
+      where: eq(customsNomenclatures.code, code),
+      columns: { description: true },
+    })
+    if (!line) return null
+
+    const prefix = codePrefix(code)
+    const codes = await this.declarableCodesUnder([prefix])
+    const rates = await new RitaTaxResolverService(this.db).resolveDetailed(codes, territoryName)
+    return { label: cleanDescription(line.description), taxes: sharedRates(prefix, codes, rates) }
+  }
+
+  private async declarableCodesUnder(prefixes: string[]): Promise<string[]> {
+    const rows = await this.db
+      .select({ code: customsNomenclatures.code })
+      .from(customsNomenclatures)
+      .where(
+        and(
+          eq(customsNomenclatures.type, 1),
+          or(...prefixes.map((prefix) => like(customsNomenclatures.code, `${prefix}%`))),
+        ),
+      )
+    return rows.map((row) => row.code)
   }
 
   /**
