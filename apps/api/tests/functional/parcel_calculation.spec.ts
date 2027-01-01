@@ -1,13 +1,15 @@
 import { test } from "@japa/runner"
-import { eq } from "drizzle-orm"
+import { eq, inArray } from "drizzle-orm"
 
 import { db } from "#config/database"
-import { categories, origins, products, taxes, territories } from "#database/schema"
+import { categories, origins, products, taxes, taxSettings, territories } from "#database/schema"
 import { truncateDatabase } from "#tests/helpers/database"
+import { seedTaxRules } from "#tests/helpers/tax_rules"
 
 const API_KEY = "test-api-key"
 
 async function seedCatalogue() {
+  await seedTaxRules()
   const [tax] = await db.insert(taxes).values({ tva: "8.50", om: "2.00", omr: "1.50" }).returning()
   const [category] = await db
     .insert(categories)
@@ -409,6 +411,49 @@ test.group("Parcel calculation", (group) => {
 
     response.assertStatus(200)
     assert.containsSubset(response.body().taxes, { om: 20, omr: 20, tva: 20 })
+  })
+
+  test("applies the gift exemption saved in the database", async ({ client, assert }) => {
+    await seedCatalogue()
+    await db.update(taxSettings).set({ amount: 100 }).where(eq(taxSettings.key, "euGiftExemption"))
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Oui", deliveryPrice: 5, price: 96, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(200)
+    assert.equal(response.body().taxesInfo.applicable, "yes")
+  })
+
+  test("does not need the amounts it never reads", async ({ client }) => {
+    await seedCatalogue()
+    await db.delete(taxSettings).where(inArray(taxSettings.key, ["lowValueLimit", "lowValueDuty"]))
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 35, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(200)
+  })
+
+  test("fails rather than guessing a missing amount", async ({ client }) => {
+    await seedCatalogue()
+    await db.delete(taxSettings).where(eq(taxSettings.key, "purchaseExemption"))
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 35, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(500)
   })
 
   test("reports a business Chronopost parcel as possibly taxed", async ({ client, assert }) => {

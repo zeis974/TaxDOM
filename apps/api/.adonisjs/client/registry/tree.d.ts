@@ -62,6 +62,10 @@ export interface ApiDefinition {
     update: typeof routes['products.update']
     destroy: typeof routes['products.destroy']
   }
+  taxSettings: {
+    index: typeof routes['tax_settings.index']
+    update: typeof routes['tax_settings.update']
+  }
   transporterRules: {
     show: typeof routes['transporter_rules.show']
     saveFlow: typeof routes['transporter_rules.save_flow']

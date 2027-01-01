@@ -13,6 +13,7 @@ export const controllers = {
   Products: () => import('#controllers/ProductsController'),
   ResolveProductTaxes: () => import('#controllers/ResolveProductTaxesController'),
   SearchProducts: () => import('#controllers/SearchProductsController'),
+  TaxSettings: () => import('#controllers/TaxSettingsController'),
   Territories: () => import('#controllers/TerritoriesController'),
   TransporterRules: () => import('#controllers/TransporterRulesController'),
   Transporters: () => import('#controllers/TransportersController'),

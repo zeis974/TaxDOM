@@ -476,6 +476,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['destroy']>>>
     }
   }
+  'tax_settings.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/v1/admin/tax-settings'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/TaxSettingsController').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/TaxSettingsController').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/TaxSettingsController').default['index']>>>
+    }
+  }
+  'tax_settings.update': {
+    methods: ["PUT","PATCH"]
+    pattern: '/v1/admin/tax-settings/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/TaxSettingValidator').UpdateTaxSettingValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/TaxSettingValidator').UpdateTaxSettingValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/TaxSettingsController').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/TaxSettingsController').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/TaxSettingsController').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'territories.count': {
     methods: ["GET","HEAD"]
     pattern: '/v1/admin/territories/count'

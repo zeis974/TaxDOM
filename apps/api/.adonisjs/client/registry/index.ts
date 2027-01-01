@@ -224,6 +224,18 @@ const routes = {
     tokens: [[0,"v1"],[0,"admin"],[0,"products"],[1,"id"]],
     types: placeholder as Registry['products.destroy']['types'],
   },
+  'tax_settings.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/v1/admin/tax-settings',
+    tokens: [[0,"v1"],[0,"admin"],[0,"tax-settings"]],
+    types: placeholder as Registry['tax_settings.index']['types'],
+  },
+  'tax_settings.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/v1/admin/tax-settings/:id',
+    tokens: [[0,"v1"],[0,"admin"],[0,"tax-settings"],[1,"id"]],
+    types: placeholder as Registry['tax_settings.update']['types'],
+  },
   'territories.count': {
     methods: ["GET","HEAD"],
     pattern: '/v1/admin/territories/count',

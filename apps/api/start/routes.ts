@@ -12,6 +12,7 @@ import registerAdminCategories from "#routes/admin/categories"
 import registerAdminCustomsNomenclatures from "#routes/admin/customs_nomenclatures"
 import registerAdminOrigins from "#routes/admin/origins"
 import registerAdminProducts from "#routes/admin/products"
+import registerAdminTaxSettings from "#routes/admin/tax_settings"
 import registerAdminTerritories from "#routes/admin/territories"
 import registerAdminTransporters from "#routes/admin/transporters"
 import registerPublicOrigins from "#routes/public/origins"
@@ -40,6 +41,7 @@ router
     registerAdminCustomsNomenclatures(router)
     registerAdminOrigins(router)
     registerAdminProducts(router)
+    registerAdminTaxSettings(router)
     registerAdminTerritories(router)
     registerAdminTransporters(router)
   })

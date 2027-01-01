@@ -13,6 +13,7 @@ import {
   origins,
   products,
   taxes,
+  taxSettings,
   territories,
   transporters,
 } from "#database/schema"
@@ -28,6 +29,8 @@ type DB = NodePgDatabase<typeof schema>
 const TABLES = [
   { table: origins, orderBy: 'origin_name collate "C"' },
   { table: territories, orderBy: 'territory_name collate "C"' },
+  // The code needs every one of these rows: those missing are added to a filled table
+  { table: taxSettings, orderBy: 'key collate "C"', addMissingRows: true },
   // Placeholder rates of the categories, only read for a product without customs code
   { table: taxes, orderBy: "tax_id" },
   { table: transporters, orderBy: 'transporter_name collate "C", transporter_id' },
@@ -74,7 +77,8 @@ export class ReferenceDataService {
 
   /**
    * Fills the empty tables, catalogue included, and leaves the others alone: once the app runs,
-   * the dashboard is where data changes. Returns the rows inserted by table, null when skipped.
+   * the dashboard is where data changes. Tax settings are the exception: a missing one is added,
+   * a saved one is kept. Returns the rows inserted by table, null when none.
    */
   async seed(
     catalogue?: CatalogueCategory[],
@@ -82,22 +86,25 @@ export class ReferenceDataService {
   ): Promise<Record<string, number | null>> {
     const filled = await this.db.transaction(async (tx) => {
       const counts: Record<string, number | null> = {}
-      for (const { table } of TABLES) {
+      for (const { table, addMissingRows } of TABLES) {
         const name = getTableName(table)
-        if ((await tx.$count(table)) > 0) {
+        if (!addMissingRows && (await tx.$count(table)) > 0) {
           counts[name] = null
           continue
         }
         const lines = gunzipSync(readFileSync(this.fileOf(name)))
           .toString()
           .split("\n")
+        const onConflict = addMissingRows ? sql`on conflict do nothing` : sql``
+        let inserted = 0
         for (let i = 0; i < lines.length; i += BATCH_SIZE) {
           const batch = `[${lines.slice(i, i + BATCH_SIZE).join(",")}]`
-          await tx.execute(
-            sql`insert into ${table} select * from jsonb_populate_recordset(null::${table}, ${batch}::jsonb)`,
+          const { rowCount } = await tx.execute(
+            sql`insert into ${table} select * from jsonb_populate_recordset(null::${table}, ${batch}::jsonb) ${onConflict}`,
           )
+          inserted += rowCount ?? 0
         }
-        counts[name] = lines.length
+        counts[name] = inserted || null
       }
       return counts
     })
