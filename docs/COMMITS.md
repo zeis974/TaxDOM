@@ -96,34 +96,40 @@ shared.
 
 - **Title:** the primary commit's `type(scope): subject`. GitHub appends the PR number
   automatically on squash-merge (`(#136)`) — never add it by hand.
-- **Body:** Markdown, English, professional tone, structured with `##` headers. Use the sections
-  that apply — don't force empty ones:
-
-  - **Explain, don't dump.** Describe the important changes and the reasoning — not a
-    file-by-file transcript of the diff. If a bullet only restates a filename or a line the
-    reviewer can already see in the diff, cut it.
-  - **Important = behavior change, API/contract change, a non-obvious decision, or something a
-    reviewer needs to know to review well.** Mechanical stuff (renames, formatting, generated
-    files, routine dependency bumps) doesn't need its own bullet.
-  - Technical detail is expected — name the actual mechanism (which token, which endpoint, which
-    component) — but stay at the level of *what changed and why*, not a walkthrough of the code.
+- **Body:** Markdown, English, professional tone. It opens with the problem, then lists what
+  changed. Use the sections that apply — don't force empty ones:
 
 ```markdown
-## Summary
-- What changed, as bullet points. One per logical change.
+One to three sentences, without a header: the problem, and what this PR changes about it.
 
-## Why
-Motivation — what problem this solves, what triggered it. Skip for changes whose reason is
-obvious from the summary (e.g. a straightforward dependency bump).
+## Changes
+- 5 bullets at most, most important first. Behavior, contracts and decisions only.
 
 ## Verification
-How it was checked: typecheck, tests run, manual QA steps. Skip for trivial changes.
+What was run and the result, including what was not checked. Skip for trivial changes.
+
+## Deployment
+Only if something must be done: migration, env variable, command order.
 
 ## Known limitations
 Anything deliberately left out or not fully covered. Skip if none.
 ```
 
-- Reference closing issues with `Closes #NNN` at the end of `## Summary` or `## Why`, not as a
+- **Explain, don't dump.** Describe the important changes and the reasoning — not a
+  file-by-file transcript of the diff. If a bullet only restates a filename or a line the
+  reviewer can already see in the diff, cut it.
+- **Important = behavior change, API/contract change, a non-obvious decision, or something a
+  reviewer needs to know to review well.** Mechanical stuff (renames, formatting, generated
+  files, routine dependency bumps) doesn't need its own bullet.
+- Technical detail is expected — name the actual mechanism (which token, which endpoint, which
+  component) — but stay at the level of *what changed and why*, not a walkthrough of the code.
+- **More than 5 bullets?** Group the related ones. If they don't group, the PR mixes several
+  concerns: split it.
+- **No hard-wrapping.** One line per paragraph and per bullet: GitHub renders single newlines in
+  a PR body as line breaks.
+- **No AI attribution**, in PR bodies or in commits: no "Generated with" footer, no
+  `Co-Authored-By` trailer for an assistant.
+- Reference closing issues with `Closes #NNN` at the end of the opening paragraph, not as a
   standalone section.
 - Creating the branch and the commits is in scope for an assistant working on this repo; opening
   the PR itself is not — that stays with the repo owner via GitHub's UI or `gh`.
@@ -141,4 +147,8 @@ Anything deliberately left out or not fully covered. Skip if none.
 - [ ] No commit body — one line only.
 - [ ] Work is split into logical commits, not one bundled diff.
 - [ ] PR title mirrors the primary commit.
-- [ ] PR body is English Markdown using only the sections from §4 that apply.
+- [ ] PR body is English Markdown, opens with the problem and uses only the sections from §4 that
+      apply.
+- [ ] `## Changes` has 5 bullets at most, most important first.
+- [ ] PR body is not hard-wrapped.
+- [ ] No AI attribution in the commits or the PR body.
