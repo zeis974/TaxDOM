@@ -116,8 +116,16 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
     e.preventDefault()
   }
 
-  const isLoading = products.isLoading || categories.isLoading
-  const hasFailed = products.isError || categories.isError
+  // Said below the results too: a partial list must not pass for the whole catalogue
+  const catalogueStatus =
+    products.isLoading || categories.isLoading
+      ? "Chargement…"
+      : products.isError || categories.isError
+        ? "Le catalogue n'a pas pu être chargé."
+        : null
+  const status =
+    (text.trim() && catalogueStatus) ||
+    (entries.length === 0 ? `Rien ne correspond à « ${text.trim()} ».` : null)
 
   return (
     <Palette
@@ -166,15 +174,8 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
             </Result>
           ))}
         </Results>
-      ) : (
-        <Empty role="status">
-          {isLoading
-            ? "Chargement…"
-            : hasFailed
-              ? "Le catalogue n'a pas pu être chargé."
-              : `Rien ne correspond à « ${text.trim()} ».`}
-        </Empty>
-      )}
+      ) : null}
+      {status ? <Empty role="status">{status}</Empty> : null}
     </Palette>
   )
 }
