@@ -1,33 +1,42 @@
-import { AnimatePresence } from "motion/react"
-import { Backdrop, ModalContainer } from "./Modal.styled"
+"use client"
 
-type Props = {
-  children: React.ReactNode
-  show: boolean
-  setShow: React.Dispatch<React.SetStateAction<boolean>>
+import { type ReactNode, useId } from "react"
+
+import { CloseIcon } from "@/components/Icons"
+import IconButton from "@/components/ui/IconButton"
+import { useDialog } from "@/hooks/useDialog"
+
+import { Body, Dialog, Header, Title } from "./Modal.styled"
+
+interface ModalProps {
+  children: ReactNode
+  title: string
+  open: boolean
+  onClose: () => void
 }
 
-export default function Modal({ children, show, setShow }: Props) {
+export default function Modal({ children, title, open, onClose }: ModalProps) {
+  const dialogRef = useDialog(open)
+  const titleId = useId()
+
   return (
-    <AnimatePresence>
-      {show && (
-        <>
-          <ModalContainer
-            initial={{ opacity: 0, scale: 0.95, translate: "-50% -50%" }}
-            animate={{ opacity: 1, scale: 1, translate: "-50% -50%" }}
-            exit={{ opacity: 0, scale: 0.95, translate: "-50% -50%" }}
-            transition={{ duration: 0.15 }}
-          >
-            {children}
-          </ModalContainer>
-          <Backdrop
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setShow(false)}
-          />
-        </>
-      )}
-    </AnimatePresence>
+    <Dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      // Escape closes the dialog natively, keep the state in sync
+      onClose={onClose}
+      // The dialog box covers the backdrop area: a click on it, not on its content, is outside
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <Body>
+        <Header>
+          <Title id={titleId}>{title}</Title>
+          <IconButton label="Fermer" onClick={onClose}>
+            <CloseIcon />
+          </IconButton>
+        </Header>
+        {children}
+      </Body>
+    </Dialog>
   )
 }

@@ -21,12 +21,12 @@ export default function CountryFlag({ code, size = 18 }: CountryFlagProps) {
 const FlagStyled = styled("span", {
   base: {
     display: "inline-block",
-    marginLeft: "4px",
+    marginInline: "{spacing.xs} 0",
     backgroundSize: "cover",
     backgroundPosition: "center",
     flexShrink: "0",
     verticalAlign: "middle",
-    borderRadius: "50%",
+    borderRadius: "{radii.full}",
     overflow: "hidden",
     boxShadow: "0 0 0 1px {colors.border}",
   },

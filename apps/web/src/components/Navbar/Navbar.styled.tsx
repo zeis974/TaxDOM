@@ -6,7 +6,7 @@ export const Nav = styled("nav", {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: "10px 30px",
+    padding: "{spacing.s12} {spacing.xl}",
     height: "{sizes.navbarHeight}",
     _touch: {
       padding: "{spacing.s12} {spacing.md}",
@@ -16,15 +16,14 @@ export const Nav = styled("nav", {
       position: "relative",
       "& > a": {
         color: "{colors.foreground}",
-        fontSize: "clamp(1.4em, 5vw, 2em)",
+        fontSize: "clamp(1.4rem, 5vw, 2rem)",
         fontFamily: "{fonts.rowdies}",
-        position: "relative",
+        borderRadius: "{radii.sm}",
+        "&:focus-visible": {
+          outline: "2px solid {colors.primary}",
+          outlineOffset: "4px",
+        },
       },
-    },
-    "& > div:last-of-type": {
-      display: "flex",
-      alignItems: "center",
-      gap: "{spacing.s20}",
     },
   },
 })

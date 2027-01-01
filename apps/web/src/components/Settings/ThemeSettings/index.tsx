@@ -1,35 +1,16 @@
-import { useTheme } from "@wrksz/themes/client"
-import type { JSX } from "react"
+"use client"
 
+import { useTheme } from "@wrksz/themes/client"
 import DarkModeThemeIcon from "./ThemeIcons/DarkModeThemeIcon"
 import LightModeThemeIcon from "./ThemeIcons/LightModeThemeIcon"
 import SystemModeThemeIcon from "./ThemeIcons/SystemModeThemeIcon"
-
 import { Container, ThemeButton, ThemeContainer } from "./ThemeSettings.styled"
 
-type ThemesProps = {
-  name: "system" | "light" | "dark"
-  label: string
-  illustration: JSX.Element
-}
-
-const themes: ThemesProps[] = [
-  {
-    name: "system",
-    label: "Système",
-    illustration: <SystemModeThemeIcon />,
-  },
-  {
-    name: "dark",
-    label: "Mode sombre",
-    illustration: <DarkModeThemeIcon />,
-  },
-  {
-    name: "light",
-    label: "Mode clair",
-    illustration: <LightModeThemeIcon />,
-  },
-]
+const themes = [
+  { name: "system", label: "Système", illustration: <SystemModeThemeIcon /> },
+  { name: "light", label: "Clair", illustration: <LightModeThemeIcon /> },
+  { name: "dark", label: "Sombre", illustration: <DarkModeThemeIcon /> },
+] as const
 
 export default function ThemeSettings() {
   const { setTheme, theme } = useTheme()
@@ -37,17 +18,20 @@ export default function ThemeSettings() {
   return (
     <Container>
       <div>
-        <h3>Thèmes de l&apos;interface</h3>
-        <p>Personnalise le thème de l&apos;interface utilisateur</p>
+        <h3>Thème de l&apos;interface</h3>
+        <p>« Système » suit le réglage de votre appareil.</p>
       </div>
       <ThemeContainer>
         {themes.map(({ illustration, label, name }) => (
-          <div key={name}>
-            <ThemeButton onClick={() => setTheme(name)} data-selected={theme === name}>
-              {illustration}
-            </ThemeButton>
-            <span>{label}</span>
-          </div>
+          <ThemeButton
+            key={name}
+            type="button"
+            aria-pressed={theme === name}
+            onClick={() => setTheme(name)}
+          >
+            {illustration}
+            {label}
+          </ThemeButton>
         ))}
       </ThemeContainer>
     </Container>
