@@ -1,0 +1,54 @@
+/** The catalogue is stored in capitals: these keep their own case once it is turned into text. */
+const WORDS = new Map(
+  [
+    ..."3D 4K BD CCTV CD CPU DHL DPD DVD GLS GPS GPU HDD HDMI LED NAS PC RAM SSD TNT TV TWS UPS USB VTT".split(
+      " ",
+    ),
+    "Bluetooth",
+    "Ethernet",
+    "FedEx",
+    "GoPro",
+    "iPad",
+    "iPhone",
+    "M.2",
+    "microSD",
+  ].map((word) => [word.toLowerCase(), word]),
+)
+
+const LINKING_WORDS = new Set(["d", "de", "des", "du", "et", "la", "les"])
+
+/** Territories are stored without their accents nor their article. */
+const PLACES = new Map([["REUNION", "La Réunion"]])
+
+const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
+
+/** A text that already has lowercase letters was not written by the catalogue. */
+const isInCapitals = (name: string) => name === name.toUpperCase()
+
+/** "CÂBLE USB / HDMI" → "Câble USB / HDMI". Only the case changes, so the API still finds it. */
+export function formatName(name: string): string {
+  if (!isInCapitals(name)) return name
+  return capitalize(
+    name.toLowerCase().replace(/[\p{L}\d]+(?:\.\d+)?/gu, (word) => WORDS.get(word) ?? word),
+  )
+}
+
+/** "CÔTE D'IVOIRE" → "Côte d'Ivoire", for countries, territories and carriers. */
+export function formatProperName(name: string): string {
+  if (!isInCapitals(name)) return name
+  return (
+    PLACES.get(name) ??
+    name
+      .toLowerCase()
+      .replace(
+        /\p{L}+/gu,
+        (word, offset) =>
+          WORDS.get(word) ?? (offset > 0 && LINKING_WORDS.has(word) ? word : capitalize(word)),
+      )
+  )
+}
+
+const collator = new Intl.Collator("fr", { numeric: true })
+
+/** French alphabetical order: an accent does not send a name after the Z. */
+export const compareNames = collator.compare
