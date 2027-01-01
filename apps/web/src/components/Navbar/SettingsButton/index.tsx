@@ -11,7 +11,8 @@ import { Container } from "./SettingsButton.styled"
 const Settings = dynamic(() => import("@/components/Settings"))
 
 export default function SettingsButton() {
-  const [open, setOpen] = useState(false)
+  // Null until first opened: the panel is only loaded for who asks for it
+  const [open, setOpen] = useState<boolean | null>(null)
 
   return (
     <>
@@ -20,8 +21,8 @@ export default function SettingsButton() {
           <SettingIcon />
         </IconButton>
       </Container>
-      <Modal title="Réglages" open={open} onClose={() => setOpen(false)}>
-        <Settings />
+      <Modal title="Réglages" open={open === true} onClose={() => setOpen(false)}>
+        {open === null ? null : <Settings />}
       </Modal>
     </>
   )
