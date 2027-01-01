@@ -75,6 +75,12 @@ const matches = (option: SelectOption, typed: string) => {
   return name.startsWith(typed) || name.split(/[\s'-]+/).some((word) => word.startsWith(typed))
 }
 
+/** The option whose whole name was typed, if any. */
+const findByName = (options: SelectOption[], text: string) => {
+  const typed = normalize(text.trim())
+  return options.find((option) => normalize(option.name) === typed)
+}
+
 function OptionsList({
   options,
   listboxId,
@@ -182,8 +188,12 @@ export default function BaseSelect({
   const filteredOptions = useMemo(() => {
     if (isSearchMode) return searchResults
     if (!isFiltering || !inputValue) return options
-    const typed = normalize(inputValue)
-    return options.filter((option) => matches(option, typed))
+    const typed = normalize(inputValue.trim())
+    // "Niger" comes before "Nigeria": the name typed in full is the one Enter picks
+    const exact = findByName(options, inputValue)
+    return options
+      .filter((option) => matches(option, typed))
+      .sort((a, b) => Number(b === exact) - Number(a === exact))
   }, [isSearchMode, isFiltering, options, inputValue, searchResults])
 
   const selectedIndex = filteredOptions.findIndex((option) => optionValue(option) === value)
@@ -226,13 +236,7 @@ export default function BaseSelect({
     setIsOpen(true)
     setIsFiltering(true)
     setActiveIndex(defaultIndex)
-    if (isSearchMode || newValue === "") {
-      onChange(newValue)
-      return
-    }
-    // A name typed in full needs no pick in the list
-    const typed = options.find((option) => normalize(option.name) === normalize(newValue))
-    if (typed) onChange(optionValue(typed))
+    if (isSearchMode || newValue === "") onChange(newValue)
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -294,8 +298,13 @@ export default function BaseSelect({
 
   const handleBlur = () => {
     closeListbox()
-    // A name left unfinished would hide the value that is actually submitted
-    if (!isSearchMode) setInputValue(selectedText)
+    if (!isSearchMode && inputValue !== selectedText) {
+      // A name typed in full needs no pick in the list. Only now: "Niger" may start "Nigeria"
+      const typed = findByName(options, inputValue)
+      if (typed) onChange(optionValue(typed))
+      // A name left unfinished would hide the value that is actually submitted
+      setInputValue(typed?.name ?? selectedText)
+    }
     onBlur?.()
   }
 
