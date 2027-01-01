@@ -11,6 +11,7 @@ import router from "@adonisjs/core/services/router"
 import registerAdminCategories from "#routes/admin/categories"
 import registerAdminCustomsNomenclatures from "#routes/admin/customs_nomenclatures"
 import registerAdminOrigins from "#routes/admin/origins"
+import registerAdminProductSearches from "#routes/admin/product_searches"
 import registerAdminProducts from "#routes/admin/products"
 import registerAdminTaxSettings from "#routes/admin/tax_settings"
 import registerAdminTerritories from "#routes/admin/territories"
@@ -41,6 +42,7 @@ router
     registerAdminCustomsNomenclatures(router)
     registerAdminOrigins(router)
     registerAdminProducts(router)
+    registerAdminProductSearches(router)
     registerAdminTaxSettings(router)
     registerAdminTerritories(router)
     registerAdminTransporters(router)

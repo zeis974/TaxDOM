@@ -177,6 +177,8 @@ export type ResolvedCandidate = { label: string } & (
 
 export type ResolveProductTaxesResult = {
   query: string
+  /** Set when the search was recorded, to tell which candidate the visitor picks. */
+  searchID?: string
   resolvedLabel?: string
   // Set when the input resolves to a single product. `resolvedLabel` without it means the
   // product is known but its rates are not available in the territory.
@@ -188,6 +190,21 @@ export type ResolveProductTaxesResult = {
   // Set when several products match; each carries its own taxes so the user can
   // pick client-side without another round-trip.
   candidates: ResolvedCandidate[]
+}
+
+/** A search the catalogue did not recognise, for an administrator to give it a customs code. */
+export type ProductSearch = {
+  searchID: string
+  text: string
+  searchCount: number
+  status: "pending" | "validated" | "ignored"
+  /** Nomenclature prefixes confirmed for it. */
+  codes: string[]
+  lastSeenAt: string
+  /** What visitors picked, most picked first. */
+  clicks: { label: string; clicks: number }[]
+  /** Prefixes already confirmed, then those the product index finds. */
+  suggestions: { prefix: string; heading: string; description: string | null }[]
 }
 
 export type ParcelSimulatorResult = {

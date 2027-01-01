@@ -43,6 +43,13 @@
       "when": 1798717420192,
       "tag": "0005_tax_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798780578547,
+      "tag": "0006_product_searches",
+      "breakpoints": true
     }
   ]
 }

@@ -281,3 +281,39 @@ export const customsDutyRates = pgTable(
     index("customs_duty_rates_territory_idx").on(table.territory),
   ],
 )
+
+/** What visitors typed that the catalogue did not recognise, one row per wording. */
+export const productSearches = pgTable(
+  "product_searches",
+  {
+    searchID: uuid("search_id").primaryKey().default(sql`uuidv7()`),
+    // Words without accents, case or plural: "Trottinettes pliables" and "trottinette pliable"
+    searchKey: varchar("search_key", { length: 255 }).notNull().unique(),
+    text: varchar("text", { length: 200 }).notNull(),
+    searchCount: integer("search_count").notNull().default(1),
+    status: varchar("status", { enum: ["pending", "validated", "ignored"], length: 20 })
+      .notNull()
+      .default("pending"),
+    // Nomenclature prefixes confirmed by an administrator, several when the material decides
+    codes: text("codes").array().notNull().default([]),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+  },
+  (table) => [index("product_searches_status_idx").on(table.status)],
+)
+
+/** The choices offered for a search, and how many times visitors picked each. */
+export const productSearchChoices = pgTable(
+  "product_search_choices",
+  {
+    searchID: uuid("search_id")
+      .notNull()
+      .references(() => productSearches.searchID, { onDelete: "cascade", onUpdate: "cascade" }),
+    // Customs code of an official line, name of a catalogue product
+    choice: varchar("choice", { length: 255 }).notNull(),
+    label: text("label").notNull(),
+    clicks: integer("clicks").notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.searchID, table.choice] })],
+)

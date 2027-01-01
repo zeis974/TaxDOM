@@ -32,6 +32,12 @@ const routes = {
     tokens: [[0,"v1"],[0,"public"],[0,"products"],[0,"resolve"]],
     types: placeholder as Registry['resolve_product_taxes']['types'],
   },
+  'product_searches.choose': {
+    methods: ["POST"],
+    pattern: '/v1/public/products/choices',
+    tokens: [[0,"v1"],[0,"public"],[0,"products"],[0,"choices"]],
+    types: placeholder as Registry['product_searches.choose']['types'],
+  },
   'calculate_parcel': {
     methods: ["POST"],
     pattern: '/v1/public/simulator/parcel',
@@ -223,6 +229,24 @@ const routes = {
     pattern: '/v1/admin/products/:id',
     tokens: [[0,"v1"],[0,"admin"],[0,"products"],[1,"id"]],
     types: placeholder as Registry['products.destroy']['types'],
+  },
+  'product_searches.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/v1/admin/product-searches',
+    tokens: [[0,"v1"],[0,"admin"],[0,"product-searches"]],
+    types: placeholder as Registry['product_searches.index']['types'],
+  },
+  'product_searches.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/v1/admin/product-searches/:id',
+    tokens: [[0,"v1"],[0,"admin"],[0,"product-searches"],[1,"id"]],
+    types: placeholder as Registry['product_searches.update']['types'],
+  },
+  'product_searches.destroy': {
+    methods: ["DELETE"],
+    pattern: '/v1/admin/product-searches/:id',
+    tokens: [[0,"v1"],[0,"admin"],[0,"product-searches"],[1,"id"]],
+    types: placeholder as Registry['product_searches.destroy']['types'],
   },
   'tax_settings.index': {
     methods: ["GET","HEAD"],

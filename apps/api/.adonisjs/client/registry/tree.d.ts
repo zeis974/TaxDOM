@@ -14,6 +14,12 @@ export interface ApiDefinition {
   searchProducts: typeof routes['search_products']
   getProductTaxes: typeof routes['get_product_taxes']
   resolveProductTaxes: typeof routes['resolve_product_taxes']
+  productSearches: {
+    choose: typeof routes['product_searches.choose']
+    index: typeof routes['product_searches.index']
+    update: typeof routes['product_searches.update']
+    destroy: typeof routes['product_searches.destroy']
+  }
   calculateParcel: typeof routes['calculate_parcel']
   getTemplates: typeof routes['get_templates']
   territories: {

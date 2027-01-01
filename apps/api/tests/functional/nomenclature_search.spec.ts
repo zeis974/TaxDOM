@@ -1,5 +1,6 @@
 import type { ApiClient } from "@japa/api-client"
 import { test } from "@japa/runner"
+import { eq } from "drizzle-orm"
 
 import { db } from "#config/database"
 import {
@@ -11,6 +12,7 @@ import {
   taxes,
   territories,
 } from "#database/schema"
+import { NomenclatureSearchService } from "#services/NomenclatureSearchService"
 import { truncateDatabase } from "#tests/helpers/database"
 
 type Line = [code: string, parentCode: string | null, alinea: number, type: number, text: string]
@@ -115,13 +117,18 @@ async function candidatesFor(client: ApiClient, name: string) {
   return response.body().candidates
 }
 
+/** The official lines alone, without the product index that comes before them. */
+function officialLines(name: string) {
+  return new NomenclatureSearchService(db).search(name, "REUNION")
+}
+
 test.group("Nomenclature fallback", (group) => {
   group.each.setup(async () => {
     await truncateDatabase()
     await seed()
   })
 
-  test("offers the official line before a product that only shares a word", async ({
+  test("offers the indexed product before a product that only shares a word", async ({
     assert,
     client,
   }) => {
@@ -129,23 +136,59 @@ test.group("Nomenclature fallback", (group) => {
 
     assert.deepEqual(candidates[0], {
       source: "nomenclature",
+      nomenclatureCode: "9603290000",
+      label: "Brosse à cheveux",
+      heading: "Balais et brosses, à l'exclusion des peignes",
+      taxes: { tva: 8.5, om: 4, omr: 2.5 },
+    })
+    assert.equal(candidates.at(-1).label, "BROSSE À DENTS")
+  })
+
+  test("gives one choice per rate when an indexed product has several", async ({ assert }) => {
+    const found = [{ prefix: "9617", name: "bouteille isotherme" }]
+    const candidates = await new NomenclatureSearchService(db).offer(found, "REUNION")
+
+    assert.deepEqual(
+      candidates.map((c) => [c.source === "nomenclature" && c.heading, c.taxes?.om]),
+      [
+        ["Bouteilles isolantes en verre", 10],
+        ["Autres", 20],
+      ],
+    )
+  })
+
+  test("says what a rate covers when the other lines have none", async ({ assert }) => {
+    await db.delete(customsDutyRates).where(eq(customsDutyRates.attachPrefix, "9617900000"))
+
+    const found = [{ prefix: "9617", name: "bouteille isotherme" }]
+    const candidates = await new NomenclatureSearchService(db).offer(found, "REUNION")
+
+    assert.deepEqual(
+      candidates.map((c) => c.source === "nomenclature" && c.heading),
+      ["Bouteilles isolantes en verre"],
+    )
+  })
+
+  test("finds the official line of a product", async ({ assert }) => {
+    const [line] = await officialLines("brosse à cheveux")
+
+    assert.deepEqual(line, {
+      source: "nomenclature",
       nomenclatureCode: "9603293000",
       label: "Brosses à cheveux",
       heading: "Balais et brosses, à l'exclusion des peignes",
       taxes: { tva: 8.5, om: 4, omr: 2.5 },
     })
-    assert.equal(candidates[1].label, "BROSSE À DENTS")
   })
 
   test("skips a heading that excludes the product, and offers one whose codes share a rate", async ({
     assert,
-    client,
   }) => {
-    const candidates = await candidatesFor(client, "peigne")
+    const candidates = await officialLines("peigne")
 
     assert.lengthOf(candidates, 1)
     assert.equal(candidates[0].label, "Peignes à coiffer du n° 9615")
-    assert.equal(candidates[0].taxes.om, 7)
+    assert.equal(candidates[0].taxes?.om, 7)
   })
 
   test("narrows down to a line with a single rate when the heading has several", async ({
@@ -182,8 +225,8 @@ test.group("Nomenclature fallback", (group) => {
     )
   })
 
-  test("never offers a line listed without its parent", async ({ assert, client }) => {
-    assert.isEmpty(await candidatesFor(client, "mannequin"))
+  test("never offers a line listed without its parent", async ({ assert }) => {
+    assert.isEmpty(await officialLines("mannequin"))
   })
 
   test("offers a line that names a product under a label the import lost", async ({

@@ -60,6 +60,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ResolveProductTaxesController').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'product_searches.choose': {
+    methods: ["POST"]
+    pattern: '/v1/public/products/choices'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/ProductSearchValidator').ChooseProductValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/ProductSearchValidator').ChooseProductValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['choose']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['choose']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['choose']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'calculate_parcel': {
     methods: ["POST"]
     pattern: '/v1/public/simulator/parcel'
@@ -474,6 +487,45 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['destroy']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['destroy']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductsController').default['destroy']>>>
+    }
+  }
+  'product_searches.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/v1/admin/product-searches'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/ProductSearchValidator').ListProductSearchesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'product_searches.update': {
+    methods: ["PUT","PATCH"]
+    pattern: '/v1/admin/product-searches/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/ProductSearchValidator').DecideProductSearchValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/ProductSearchValidator').DecideProductSearchValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'product_searches.destroy': {
+    methods: ["DELETE"]
+    pattern: '/v1/admin/product-searches/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/ProductSearchesController').default['destroy']>>>
     }
   }
   'tax_settings.index': {
