@@ -12,6 +12,9 @@ import { TaxSettingsService } from "#services/TaxSettingsService"
 
 type DB = NodePgDatabase<typeof schema>
 
+const EXEMPTIONS = ["purchaseExemption", "euGiftExemption", "nonEuGiftExemption"] as const
+type Exemptions = Pick<TaxSettings, (typeof EXEMPTIONS)[number]>
+
 // COLISSIMO
 const COLISSIMO_CARRIER_FEE = 5
 
@@ -57,7 +60,7 @@ export class ParcelCalculationService {
     dutyPrice: number
     isBetweenIndividuals: boolean
     isEU: boolean
-    settings: TaxSettings
+    settings: Exemptions
     transporter: string
   }): "yes" | "no" | "maybe" {
     const giftExemption = isEU ? settings.euGiftExemption : settings.nonEuGiftExemption
@@ -91,7 +94,7 @@ export class ParcelCalculationService {
       dutyPrice,
       isBetweenIndividuals,
       isEU,
-      settings: await new TaxSettingsService(this.db).load(),
+      settings: await new TaxSettingsService(this.db).load([...EXEMPTIONS]),
       transporter,
     })
 

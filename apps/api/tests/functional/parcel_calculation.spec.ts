@@ -1,5 +1,5 @@
 import { test } from "@japa/runner"
-import { eq } from "drizzle-orm"
+import { eq, inArray } from "drizzle-orm"
 
 import { db } from "#config/database"
 import { categories, origins, products, taxes, taxSettings, territories } from "#database/schema"
@@ -426,6 +426,20 @@ test.group("Parcel calculation", (group) => {
 
     response.assertStatus(200)
     assert.equal(response.body().taxesInfo.applicable, "yes")
+  })
+
+  test("does not need the amounts it never reads", async ({ client }) => {
+    await seedCatalogue()
+    await db.delete(taxSettings).where(inArray(taxSettings.key, ["lowValueLimit", "lowValueDuty"]))
+
+    const response = await client
+      .post("/v1/public/simulator/parcel")
+      .header("X-Api-Key", API_KEY)
+      .json(
+        parcelPayload({ customer: "Non", deliveryPrice: 5, price: 35, transporter: "COLISSIMO" }),
+      )
+
+    response.assertStatus(200)
   })
 
   test("fails rather than guessing a missing amount", async ({ client }) => {
