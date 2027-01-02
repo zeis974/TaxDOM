@@ -1,7 +1,9 @@
-import type { ConditionOperator, ConditionType } from "@taxdom/types"
+import { useQuery } from "@tanstack/react-query"
+import type { ConditionOperator, ConditionType, Territory } from "@taxdom/types"
 import type { Node } from "@xyflow/react"
 import { useState } from "react"
 import Button from "@/components/ui/Button"
+import { api } from "@/lib/api"
 import {
   DeleteNodeButton,
   NodeEditorActions,
@@ -47,11 +49,20 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
   const [value, setValue] = useState((data.value as number) ?? 0)
   const [territory, setTerritory] = useState((data.territory as string) || "")
   const [fee, setFee] = useState((data.fee as number) ?? 0)
+  const territories = useQuery(api.territories.index.queryOptions()).data as Territory[] | undefined
+  const territoryNames = territories?.map(({ territoryName }) => territoryName) ?? []
 
   const handleSave = () => {
     if (node.type === "condition") {
-      const asked = conditionType === "territory" && territory ? { territory } : {}
-      onUpdate(node.id, { ...data, label, conditionType, operator, value, ...asked })
+      onUpdate(node.id, {
+        ...data,
+        label,
+        conditionType,
+        operator,
+        value,
+        // Set even when empty: leaving the key out would keep the previous territory
+        territory: conditionType === "territory" && territory ? territory : undefined,
+      })
     } else if (node.type === "fee") {
       onUpdate(node.id, { ...data, label, fee })
     } else {
@@ -94,14 +105,24 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
           </NodeEditorField>
           {conditionType === "territory" && (
             <NodeEditorField>
-              <label htmlFor={`node-territory-${node.id}`}>Nom du territoire</label>
-              <input
+              <label htmlFor={`node-territory-${node.id}`}>Territoire</label>
+              <select
                 id={`node-territory-${node.id}`}
-                type="text"
                 value={territory}
-                maxLength={MAX_LABEL_LENGTH}
-                onChange={(e) => setTerritory(e.target.value.toUpperCase())}
-              />
+                onChange={(e) => setTerritory(e.target.value)}
+              >
+                <option value="">Choisir un territoire</option>
+                {territoryNames.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+                {territory !== "" && !territoryNames.includes(territory) && (
+                  <option value={territory}>
+                    {territories ? `${territory} (inconnu)` : territory}
+                  </option>
+                )}
+              </select>
             </NodeEditorField>
           )}
           {conditionType === "amount" && (
