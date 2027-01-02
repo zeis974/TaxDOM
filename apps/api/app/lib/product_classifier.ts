@@ -100,6 +100,8 @@ export class ProductClassifier {
       if (words.length > 0) neighbours = this.findNeighbours(words)
     }
     if (neighbours.length === 0) return []
+    // Voting would widen the codes an administrator chose to the heading they share
+    if (isConfirmed(neighbours[0])) return confirmedBy(neighbours)
 
     const votes = neighbours.flatMap(({ entry, score }) =>
       entry.codes.map((code) => ({
@@ -115,7 +117,7 @@ export class ProductClassifier {
         prefix: descend(heading, headingVotes),
         // Votes keep the order of the neighbours, closest first
         name: headingVotes[0].name,
-        isSettled: isConfirmed(neighbours[0]),
+        isSettled: false,
         confidence: (sum(headingVotes) / total) * neighbours[0].score,
         share: sum(headingVotes) / total,
       }))
@@ -179,6 +181,20 @@ function isExact(neighbours: { score: number }[]): boolean {
 
 function isConfirmed({ entry, score }: { entry: IndexedEntry; score: number }): boolean {
   return entry.source === "learned" && score > EXACT
+}
+
+/** The codes of the confirmed names, as they were chosen. */
+function confirmedBy(neighbours: { entry: IndexedEntry }[]): Classification[] {
+  const names = new Map(
+    neighbours.flatMap(({ entry }) => entry.codes.map((code) => [code, entry.name] as const)),
+  )
+  const codes = [...names.keys()]
+  return (
+    [...names]
+      // A code inside another confirmed one would offer its lines twice
+      .filter(([code]) => !codes.some((other) => other !== code && code.startsWith(other)))
+      .map(([prefix, name]) => ({ prefix, name, confidence: 1, isSettled: true }))
+  )
 }
 
 type Vote = { code: string; name: string; value: number }

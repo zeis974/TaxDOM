@@ -49,6 +49,28 @@ test.group("Product classifier", () => {
     )
   })
 
+  test("offers the confirmed codes as they are, even under one heading", ({ assert }) => {
+    const classifier = new ProductClassifier([
+      { name: "chouchou", codes: ["392610", "392690"], source: "learned" },
+    ])
+
+    assert.deepEqual(
+      classifier.classify("chouchou").map(({ prefix }) => prefix),
+      ["392610", "392690"],
+    )
+  })
+
+  test("offers a confirmed code once, even when another one covers it", ({ assert }) => {
+    const classifier = new ProductClassifier([
+      { name: "chouchou", codes: ["3926", "392610"], source: "learned" },
+    ])
+
+    assert.deepEqual(
+      classifier.classify("chouchou").map(({ prefix }) => prefix),
+      ["3926"],
+    )
+  })
+
   test("goes down the tree only as far as the names agree", ({ assert }) => {
     const split = new ProductClassifier([
       entry("lampe de bureau", "940521"),

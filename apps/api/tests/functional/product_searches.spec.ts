@@ -172,6 +172,53 @@ test.group("Product searches", (group) => {
     assert.includeMembers(codesOf(candidates), ["3926000000", "6217000000"])
   })
 
+  /** One line per rate under 3926, next to the 3926900000 of the seed. */
+  async function addLines(codes: string[]) {
+    await db.insert(customsNomenclatures).values(
+      codes.map((code) => ({
+        code,
+        type: 1,
+        description: `Ligne ${code}`,
+        alinea: 1,
+        chapter: 39,
+        validAt: "2026-01-01",
+      })),
+    )
+    await db.insert(customsDutyRates).values(
+      codes.map((code, index) => ({
+        measureID: `OEA-${code}`,
+        territory: "REUNI",
+        domain: "OCTROIMER",
+        measureType: "OEA",
+        attachPrefix: code.slice(0, 6),
+        rawRate: `${index + 20} %`,
+        crawledAt: "2026-09-01",
+      })),
+    )
+  }
+
+  test("offers no code that was not confirmed", async ({ client, assert }) => {
+    await addLines(["3926100000", "3926300000"])
+    const session = await createAdminSession()
+    const { searchID } = await search(client, UNKNOWN)
+    await decide(client, session, searchID, { status: "validated", codes: ["392610", "392690"] })
+
+    const { candidates } = await search(client, UNKNOWN)
+
+    assert.sameMembers(codesOf(candidates), ["3926100000", "3926900000"])
+  })
+
+  test("drops no confirmed code when one has many rates", async ({ client, assert }) => {
+    await addLines(["10", "20", "30", "40", "50"].map((end) => `3926${end}0000`))
+    const session = await createAdminSession()
+    const { searchID } = await search(client, UNKNOWN)
+    await decide(client, session, searchID, { status: "validated", codes: ["3926", "6217"] })
+
+    const { candidates } = await search(client, UNKNOWN)
+
+    assert.include(codesOf(candidates), "6217000000")
+  })
+
   test("refuses a chapter, an unknown code and an empty decision", async ({ client }) => {
     const session = await createAdminSession()
     const { searchID } = await search(client, UNKNOWN)

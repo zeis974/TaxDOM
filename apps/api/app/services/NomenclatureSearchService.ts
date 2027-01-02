@@ -127,7 +127,7 @@ export class NomenclatureSearchService {
    * codes have different rates gives one choice per rate, told apart by the official wording.
    */
   async offer(
-    found: { prefix: string; name: string }[],
+    found: { prefix: string; name: string; isSettled?: boolean }[],
     territoryName: string,
   ): Promise<ResolvedCandidate[]> {
     if (found.length === 0) return []
@@ -148,29 +148,29 @@ export class NomenclatureSearchService {
       return [...new Set(below.map((code) => code.slice(0, prefix.length + 2)))].flatMap(settle)
     }
 
-    return found
-      .flatMap(({ prefix, name }) => {
-        const byRates = Map.groupBy(settle(prefix), ({ taxes }) =>
-          [taxes.tva, taxes.om, taxes.omr].join("/"),
-        )
-        // RITA has no rate for some lines: the others must then say what they cover
-        const isWhole =
-          byRates.size === 1 && codes.every((code) => !code.startsWith(prefix) || rates.has(code))
-        return [...byRates.values()].map((group): ResolvedCandidate => {
-          const wordings = new Set(group.map((line) => describe(line.prefix)).filter(Boolean))
-          const listed = [...wordings].slice(0, MAX_WORDINGS).join(" ; ")
-          return {
-            source: "nomenclature",
-            nomenclatureCode: group[0].prefix.padEnd(10, "0"),
-            label: name.charAt(0).toUpperCase() + name.slice(1),
-            heading: isWhole
-              ? (describe(prefix.slice(0, 4)) ?? null)
-              : listed + (wordings.size > MAX_WORDINGS ? " ; …" : ""),
-            taxes: group[0].taxes,
-          }
-        })
+    const choices = found.flatMap(({ prefix, name }) => {
+      const byRates = Map.groupBy(settle(prefix), ({ taxes }) =>
+        [taxes.tva, taxes.om, taxes.omr].join("/"),
+      )
+      // RITA has no rate for some lines: the others must then say what they cover
+      const isWhole =
+        byRates.size === 1 && codes.every((code) => !code.startsWith(prefix) || rates.has(code))
+      return [...byRates.values()].map((group): ResolvedCandidate => {
+        const wordings = new Set(group.map((line) => describe(line.prefix)).filter(Boolean))
+        const listed = [...wordings].slice(0, MAX_WORDINGS).join(" ; ")
+        return {
+          source: "nomenclature",
+          nomenclatureCode: group[0].prefix.padEnd(10, "0"),
+          label: name.charAt(0).toUpperCase() + name.slice(1),
+          heading: isWhole
+            ? (describe(prefix.slice(0, 4)) ?? null)
+            : listed + (wordings.size > MAX_WORDINGS ? " ; …" : ""),
+          taxes: group[0].taxes,
+        }
       })
-      .slice(0, MAX_CANDIDATES)
+    })
+    // A confirmed code must not be pushed out by the rates of another one
+    return found[0].isSettled ? choices : choices.slice(0, MAX_CANDIDATES)
   }
 
   private linesUnder(prefixes: string[]) {
