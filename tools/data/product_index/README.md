@@ -41,22 +41,21 @@ L'ODbL demande de citer la source et de partager l'index sous la même licence s
 
 ## Contenu et précision
 
-Au 24 décembre 2026 : 52 258 noms distincts, dans 1 222 positions à 4 chiffres. 17 441 textes
+Au 2 janvier 2027 : 52 258 noms distincts, dans 1 222 positions à 4 chiffres. 17 441 textes
 officiels, 15 578 catégories, 8 362 noms anglais, 6 221 mots courants, 3 249 noms Wikidata et
 1 407 produits réels.
 
 | Mesure, index seul | Bonne position (4 chiffres) en premier | Dans les 5 choix |
 |---|---|---|
 | 100 recherches de `docs/SEARCH_QUERIES.md` | 96 % | 97 % |
-| 294 produits du catalogue | 94,6 % | 97,3 % |
-| 748 synonymes du catalogue, marques comprises | 73,1 % | 82,9 % |
+| 306 produits du catalogue | 94,8 % | 97,1 % |
+| 773 synonymes du catalogue, marques comprises | 72,8 % | 83,1 % |
 
 Ces chiffres sont optimistes : 230 des 306 noms du catalogue sont déjà dans l'index, aux accents,
 pluriels et mots vides près, surtout par `vocabulary.txt`. Pour les 76 autres, la bonne position sort
-en premier dans 84 % des cas (2 janvier 2027). Les échecs ont aussi servi à régler la recherche et à
-corriger des catégories. Ce sont aussi les produits les plus courants,
-alors que l'index sert pour ceux que le catalogue ne connaît pas. Ne pas y recopier les noms ni les
-synonymes du catalogue.
+en premier dans 84 % des cas. Les échecs ont aussi servi à régler la recherche et à corriger des
+catégories. Ce sont aussi les produits les plus courants, alors que l'index sert pour ceux que le
+catalogue ne connaît pas. Ne pas y recopier les noms ni les synonymes du catalogue.
 
 **À relire** : `vocabulary.txt` et `anchors_*.txt` ont été écrits par un agent, qui a aussi relu
 l'échantillon ci-dessous, tiré au hasard. Les erreurs trouvées ont été corrigées ensuite, pour la
