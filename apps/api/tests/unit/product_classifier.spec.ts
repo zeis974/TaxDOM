@@ -16,6 +16,15 @@ test.group("Product classifier", () => {
     assert.closeTo(found.confidence, 1, 0.001)
   })
 
+  test("keeps apart a product with something and one without", ({ assert }) => {
+    const classifier = new ProductClassifier([
+      { name: "boisson sans sucre", codes: ["220210"], source: "learned" },
+    ])
+
+    assert.isTrue(classifier.classify("boisson sans sucre")[0].isSettled)
+    assert.isFalse(classifier.classify("boisson avec sucre")[0]?.isSettled ?? false)
+  })
+
   test("gives more weight to the first word, which names the thing itself", ({ assert }) => {
     const classifier = new ProductClassifier([
       entry("téléphone portable", "851713"),

@@ -15,8 +15,9 @@ export type Classification = {
   isSettled: boolean
 }
 
+/** "sans" is not one of them: "sans sucre" is the opposite of "avec sucre". */
 const STOP_WORDS = new Set(
-  "a au aux avec ce ces d dans de des du en et l la le les mon ou par pour sans sur un une vos".split(
+  "a au aux avec ce ces d dans de des du en et l la le les mon ou par pour sur un une vos".split(
     " ",
   ),
 )
