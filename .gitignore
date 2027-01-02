@@ -52,3 +52,6 @@ dist
 
 # RITA rate exports (~73 MB for a full crawl) — regenerate with tools/scrape_rita_rates.py
 tools/data/rita/rates/
+
+# Public sources of the product index (~210 MB), downloaded by tools/build_product_index.py
+tools/data/product_index/sources/

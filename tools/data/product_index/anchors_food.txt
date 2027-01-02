@@ -1,0 +1,240 @@
+# Open Food Facts category -> HS prefixes. Same format as anchors_product.txt.
+# "!" marks a state or a preparation (frozen, dried, canned, cooked): it wins over the raw product,
+# because the state changes the chapter ("Frozen green beans" is 0710, not 0708).
+
+# --- Left out: excise goods, and groupings that say nothing about the goods
+!-: Alcoholic beverages | Incorrect product type | Cocktails | Shoshu
+-: Artisan products | Pasteurised products | Unpasteurised products | Snacks | Meals | Desserts | Breakfasts | Condiments | Fermented foods | Frozen foods | Dried products | Canned foods | Spreads | Festive foods | Vegan products | Farming products | Fresh foods | Specific products | Variety packs | Mountain products | Refrigerated foods | Freeze-dried foods | Food additives | Plant-based foods and beverages | Plant-based foods | Seafood | Beverages and beverages preparations | Beverages | Cooking helpers | Fats | Dairies | Sweeteners | Baby foods | Bread coverings | Food decorations | Artificially sweetened beverages | Unsweetened beverages | Hot beverages | Sweet snacks | Salty snacks | Christmas foods and drinks | Fruits and vegetables based foods | Cereals and potatoes | Meats and their products | Fish and meat and eggs | Fermented milk products | Capsules | Beverage preparations
+
+# --- Dairy, eggs, honey
+0401: Milks | Milks (liquid and powder) | Creams | Pasteurised milks | UHT Milks
+!0402: Evaporated milks | Condensed milks
+0403: Yogurts | Fermented dairy desserts | Fermented milk drinks | Soured milks | Fermented creams | Yogurt drinks | Buttermilks | Kefir
+0404: Whey
+!2202: Flavoured milks | Dairy drinks
+0405: Butters | Milkfat | Dairy spreads
+0406: Cheeses | Quarks | Fromages blancs - petit suisses and skyr | fr:Fromages blancs | Petits suisses | Cheese preparations | Cream cheeses
+1901,2106: Dairy desserts | Panna cottas
+0407: Eggs
+0408: Egg preparations
+2106: Omelettes
+0409: Honeys
+0410,2106: Bee products
+
+# --- Meat
+0201,0202: Beef
+0201,0202: Veal meat
+0203: Pork
+0204: Lamb meat | Sheep meat | Goat meat
+0205: Horse meat
+0206,0504: Offals
+0207: Poultries | Chickens | Turkeys | Ducks | Geese
+0208: Rabbit meat | Game | Kangaroo | Hare meats | Venison
+!0202: Frozen beef
+!0207: Frozen poultry
+!1602: Cooked meats | Meat preparations | Prepared poultry meats | Potted meats | fr:Rillettes de viande rouge | Rillettes | Pâté | Terrines | Foies gras | Cooked charcuterie | Cooked poultries | Prepared chicken meats | Prepared beef meats | Pork preparations | Breaded chicken | Poultry nuggets | Cordons bleus | Breaded meat cutlets | Jugging | Tripe dishes | Meat balls | Meats in sauce | Meat spreads | Poultry hams | White hams | Beef preparations | Chicken preparations | Turkey preparations | Cooked game | Canned meats | Meat skewers | Cooked pork meat | Canned meals | Tajine | Corned beef
+!0210: Dried meats | Raw cured meats | Cured hams | Dried hams | Smoked cured hams | Cured pork meats | Bacon | Pancetta | Back bacon | fr:Allumettes de porc
+0210,1602: Hams | Prepared meats | Prepared pork meats | fr:Charcuteries diverses
+!1601: Sausages | Black and white puddings | Cured sausages | xx:Liverwurst | Black pudding
+1601,0210: Croatian meat products | Bulgarian meat products | German meat products | Italian meat products | Polish meat products | Portuguese meat products | Slovenian meat products | Spanish meat products
+0307,1605: Snails
+
+# --- Fish and seafood
+0302,0303: Fishes
+0304: Fish fillets
+!0303: Frozen fishes
+!0304: Frozen fish fillets
+!0305: Smoked fishes | Salted fishes
+!1604: Fish preparations | prepared fish | Canned fishes | Breaded fish | Fish rillettes | Fish eggs | Caviars | Surimi | Meals with fish | Canned seafood | Anchovy fillets
+0306: Crustaceans
+0307: Mollusc
+0307,0306: Frozen seafood
+1212: Seaweeds and their products
+!2106: Seaweed products
+
+# --- Vegetables
+0701: Potatoes
+!2004: Frozen fried potatoes | Fries | Potato fries | Frozen potato fries
+!2005: Prepared potatoes | Potato preparations | Mashed potatoes | Canned vegetables | Canned legumes | Prepared vegetables | Cooked vegetables | Processed vegetables | Olives | Sauerkrauts | Legume dishes | Potato dishes | Canned plant-based foods | Potato crisps | Crisps | Mashed vegetables | Hummus
+!2001: Pickled vegetables | Pickles | Plant-based pickles | Pickled cucumbers | Pickled gherkins
+!2002: Canned tomatoes | Canned tomato products | Tomato pastes | Tomato purées | Tomato pulps | Peeled tomatoes
+!0710: Frozen vegetables | Frozen legumes | Frozen plant-based foods | Frozen aromatic plants | Frozen mushrooms | Frozen mixed vegetables
+!0712: Dried vegetables | Dried mushrooms | Dried tomatoes | Dried onions
+0702: Tomatoes
+0703: Onions | Garlics | Garlics and their products | Onions and their products | Leeks | Shallots | Chives
+0704: Cabbages | Cauliflowers | Broccoli | Brussels sprouts
+0705: Lettuces | Leaf vegetables | Endives
+0706: Carrots | Radishes | Turnip | Root vegetables | Celeriac | Beetroot
+0707: Cucumbers
+0708: Green beans | Fresh legumes | Broad beans | Peas
+0709: Vegetables | Mushrooms | Artichokes | Asparagus | Spinachs | Chards | Sweet peppers | Zucchini | Pumpkins | Squash | Eggplants | Celery | Sprouts | Fresh vegetables | Mushrooms and their products | Pumpkin and Squash plant products | Chili peppers
+0713: Pulses | Chickpeas | Lentils | Common beans | Legume seeds | Legumes
+0714: Sweet potatoes and their products
+1211: Aromatic plants | Herbs | Fresh aromatic plants | Culinary plants
+0709,1211: Basils | Parsley | Mint
+!0712,1211: Dried aromatic plants | Ground dried aromatic plants
+0602: Potted aromatic plants | Potted plants
+!2106: xx:Tofu | Meat analogues | Meat alternatives | Vegetarian patties | Vegetarian sausages | Vegan sausages | Cheese substitutes | Vegetarian meals | Plant-based creams | Dairy substitutes | Legume butters
+
+# --- Fruit, nuts, seeds
+0810: Fruits | Fresh fruits | Berries | Kiwifruits | Strawberries | Tropical fruits | French fruits | Spanish fruits
+0808: Apples | Pears | Quinces
+0803: Bananas
+0804: Dates | Figs | Pineapples | Avocados | Guavas | Mangoes
+0805: Citrus
+0806: Grapes
+!0806: Raisins
+0807: Melons | Watermelons | Papayas
+0809: Apricots | Cherries | Peaches | Plums | Nectarines
+0801: Coconuts and their products | Coconuts | Cashew nuts | Brazil nuts
+0802: Nuts | Almonds | Hazelnuts | Walnuts | Chestnuts | Pistachios | Macadamia nuts | Pine nuts | Pecan nuts
+1202: Peanuts
+!0811: Frozen fruits
+!0813: Dried fruits | Prunes | Dried apricots
+0804: Dates and their products
+!2008: Canned fruits | Fruits in syrup | Canned pineapples | Roasted nuts | Fruit salads | Nut butters | Oilseed purees | Peanut butters | Roasted peanuts | Salted nuts | Prepared unshelled nuts or seeds
+!2006: Candied fruits
+!2007: Jams | Fruit preserves | Fruit jellies | Compotes | Fruit and vegetable preserves | Marmalades | Fruits coulis | Fruit pastes | Vegetable preserves | Purées
+1207: Seeds | Raw nuts or seeds | Cucurbitacea seeds
+1206: Sunflower seeds
+1204: Flax seeds
+1201: Soy beans
+
+# --- Coffee, tea, spices
+0901: Coffees
+!2101: Instant coffees | Instant beverages
+0902: Teas | Tea leaves | Black teas | Green teas
+!2202: Coffee drinks | Tea-based beverages | Iced teas | Herbal tea beverages
+1211,2106: Herbal teas
+0904: Peppers | Peppercorns
+!0904: Ground peppers | Paprika
+0905: Vanilla
+0906: Cinnamon
+0907: Cloves
+0908: Nutmeg | Cardamom
+0909: Cumin | Anise | Coriander seeds | Fennel seeds
+0910: Spices | Ginger | Saffron | Turmeric | Thyme | Bay leaves | Curry powders | Spice blends | Herbs and spices | Fenugreek products
+2501: Salts
+
+# --- Cereals, flours, pasta, bakery
+1001: Wheats
+1002: Rye
+1003: Barley
+1005: Corns
+1006: Rices
+1008: Cereal grains | Millet | Buckwheat | Quinoa
+1101: Wheat flours
+1102: Cereal flours | Flours
+1103: Cereal semolinas | Groats | Wheat semolinas
+1104: Rolled flakes | Cereal flakes | Flakes | Oats and their products | Rolled cereal flakes
+1106: Legume flours
+1108: Starches
+2302: Cereal brans | Bran
+!1904: Breakfast cereals | Puffed cereals | Puffed grains | Mueslis | Extruded cereals | Extruded flakes | Puffed cereal cakes | Cereal bars | Bars | Rice dishes | Cereal-based dishes | Porridge | Popcorn | Bulgur | Tabbouleh
+1902: Pastas | Pastas and dumplings | Pasta dishes | Noodles | Stuffed pastas | Dumplings | Gnocchi | Prepared couscous | Savory semolina dishes | Ravioli
+1905: Breads | Biscuits | Biscuits and crackers | Biscuits and cakes | Bakery products | Cakes | Pastries | Viennoiseries | Sweet pastries and pies | Crackers (Appetizers) | Crêpes and pancakes | Pizzas pies and quiches | Pizzas | Quiches | Salted pies | Sweet pies | Pies | Puff pastry meals | Gingerbreads | Rusks | Toasts | Waffles | Wafers | Frozen breads | Appetizers | Flatbreads | Calzones | Filled buckwheat crepes
+1901: Raw doughs | Pie dough | Pizza doughs | Dessert mixes | Baking Mixes | Powdered cereal milks | Cereals and their products
+1602,1604,1905: Sandwiches
+!2106: Croquettes | Filled fritters | Samosas | Cheese sandwiches
+
+# --- Cocoa, sugar, confectionery
+1806: Cocoa and its products | Chocolates | Chocolate candies | Cocoa and chocolate powders | Chocolate spreads | fr:Pâtes à tartiner | Hazelnut spreads | Chocolate desserts
+1801: Cocoa beans
+1701: Sugars
+1702: Simple syrups | Cereal syrups | Maple syrups
+!2106: Flavoured syrups | Syrups
+1704: Confectioneries | Candies | nougats | Gummi candies | Christmas sweets | Marshmallows | Chewing gum | Nut confectioneries
+2106: Sugar substitutes | Pastry helpers
+2105: Ice creams and sorbets | Frozen desserts | Ice creams | Sorbets
+!2106: Soy desserts | Non-dairy desserts | Puddings | Rice puddings | Entremets - mousses and creamy puddings | Creamy puddings | Sweet mousses | Non-dairy yogurts | Non-dairy fermented foods
+
+# --- Sauces, soups, prepared food
+2103: Sauces | Mustards | Mayonnaises | Ketchup | Soy sauces | Condiment pastes | Dips | Salad dressings | Tomato sauces | Pasta sauces | Chutneys | Curry pastes | Meat-based sauces | Dessert sauces | Salted spreads
+!2104: Soups | broths | Dehydrated soups | Dehydrated broths | Main meals for babies
+2209: Vinegars
+2106: Dietary supplements | Pan-fried dishes | Gratins | Dried meals | Combination Meals | Prepared salads | Skewers | Frozen ready-made meals | Products for specific diets | fr:Quenelles
+1604,1904: Sushi and Maki
+2102: Baking powders
+!1901: Baby milks | Infant formulas | Snacks and desserts for babies | Dairy dessert for baby | Baby drinks
+
+# --- Oils
+1507: Soybean oils
+1508: Peanut oils
+1509: Olive oils
+1511: Palm oils
+1512: Sunflower oils | Safflower oils
+1513: Coconut oils
+1514: Rapeseed oils | Colza oils
+1515: Vegetable oils | Vegetable fats | Nut oils | Corn oils | Sesame oils | Linseed oils | Fruit and fruit seed oils
+1501,1502: Animal fats
+1517: Margarines | Spreadable fats | Butter and vegetable oil blends
+-: Greek oils and fats | Plant-based spreads
+
+# --- Drinks without alcohol
+2009: Fruit juices | Juices and nectars | Vegetable juices | Apple juices | Squeezed fruit juices
+2202: Carbonated drinks | Sodas | Soft drinks | Non-alcoholic beverages | Plant-based beverages | Fruit-based beverages | Fruit nectars | Energy drinks | Flavored waters | Milk substitutes | Plant-based milk alternatives | Cereal-based drinks | Legume-based drinks | Nut-based drinks | Fruit soft drinks | Non-alcoholic beers | Lemonades | Diet beverages
+2201: Waters | Mineral waters | Spring waters
+
+# --- Corrected after comparing with the search references of the UK tariff
+!1704: White chocolates
+1804: Cocoa butter
+2106: Coconut milks
+0405: Ghee
+1504: Herring oils | Cod liver oils
+1107: Malt flours
+1902: Couscous
+0408: Egg yolk
+1703: Molasses
+1702: Glucose
+0909: Juniper berries | Caraway seeds
+!0904: Chilli powders
+0714: Jerusalem artichoke
+1214: Swede
+2005,2103: Garlic pastes
+1302: Agar agar | Carrageenans
+2106,2925: Saccharin
+2905,3824: Sorbitol
+!0713: Dried broad beans
+!2001: Mango chutneys
+!1905: Flavoured corn chips | Christmas puddings
+!0304: Frozen hake fillet | Frozen cod fillets | Frozen tuna fillets | Frozen salmon fillets
+1004: Oat
+!2003: Canned mushrooms
+!1602: Meals with meat
+1106: Banana flours
+0802,1106: Almond meal
+1001: Meslin
+0307: St. Jacques shells
+!1504: Fish oils | Sardine oils | Salmon oils
+0714: Cassava roots | Yam potatoes
+1106: Cassava flour
+!2005: Cassava crisps
+2102: Yeast | Baker's yeast
+1211: Liquorice roots
+!1704: Liquorice candies
+!1805: Cocoa powders
+!0402: Milk powders
+0408: Egg white
+
+# Corrected after comparing with vocabulary.txt
+170290: Liquid caramel | Inverted sugar syrups
+190590: Prawn crackers
+200819: Roasted almonds
+200600: Marrons glacés | Crystallized ginger
+110313: Corn semolinas
+190300,1108: Tapioca
+330210: Flavors
+330190: Herbal distillates
+170220: Maple sugars
+1704: Sprinkles
+1904,1905: Puffed rice cakes
+!1806: Candy chocolate bars
+!2105: Plant-based ice creams
+!1604: Fish terrines | Fish rillettes
+
+# --- Corrected after reading a random sample: offal is not meat, fish in sauce is not fresh fish
+0206: Beef tongues | Beef heart | Beef kidney | Beef livers | Young cow liver | Pork liver | Pork tongue | Pig heart | Pork kidney | Pork brain | Sheep foot | Lamb sweetbread | Lamb brain | Lamb heart | Lamb liver | Lamb kidneys | Calf sweetbread | Calf kidney | Calf brain | Calf liver | Calf tongue | Calf foot | Veal heart
+!1602: Preserved pork liver | Pork liver mousse
+!1604: Mackerel fillets in oil | Mackerel fillets in mustard sauce | Mackerel fillets in white wine and herbs | Mackerel fillets with tomato and basil | Mackerel fillets with tomato sauce | Mackerel fillets in escabeche | Mackerel fillets with olives and lemon | Marinated mackerel | Taramasalata
+0709: corn salad
+!2101: Cappuccino without sugar

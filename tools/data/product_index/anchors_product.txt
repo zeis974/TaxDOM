@@ -1,0 +1,874 @@
+# Open Products Facts category -> HS prefixes. "codes: Name | Name", nearest anchor wins, children inherit.
+# Several codes mean the material or the type decides. "-" leaves a node and its children out.
+
+# --- Not goods, or left out on purpose (excise, weapons, services)
+-: Incorrect product type | Software | Tickets | Event Tickets | Museum tickets | Amusement park tickets | Zoo tickets | Monument tickets
+-: Tobacco Products | Erotic | Guns | Ammunition | Collectible Guns | Digital Goods & Currency
+-: Film & Television Digital Downloads | Digital Music Downloads | E-books | Gift Cards & Certificates | Wild Game Feeders
+-: Household Appliance Accessories | Kitchen Appliance Accessories | Sports Fan Accessories | Autographed Sports Paraphernalia
+-: Uniforms | Toy Gift Baskets | Baby Gift Sets | Emergency Tools & Kits | Home Automation Kits
+-: Costume Tobacco Products | Fuel | Contract Mobile Phones | Signal Jammers | Virtual Currency
+-: Manufacturing | Film & Television | Forestry & Logging | Hotel & Hospitality | Automation Control Components
+
+# --- Beauty
+3401: Bar Soap | Powdered Hand Soap | Liquid Hand Soap
+340130: Body Wash
+330730: Bath Additives
+380894: Hand Sanitizers & Wipes | Household Disinfectants | Antiseptics & Cleaning Supplies
+3307,3401: Adult Hygienic Wipes | Pacifier Wipes | Pet Wipes
+9603: Bath Brushes | Skin Cleansing Brushes & Systems | Skin Cleansing Brush Heads
+3924: Bath Sponges & Loofahs
+6506: Shower Caps | Swim Caps
+3304: Cosmetics | Bath & Body Gift Sets | Cosmetic Sets | Makeup | Nail Care | Skin Care | Makeup Finishing Sprays
+821420: Nail Tools | Cuticle Pushers | Nail Clippers | Manicure Tool Sets | Skin Care Extractors
+-: Cosmetic Tools | Cosmetic Tool Cleansers | Eyelash Curler Refills | False Eyelash Accessories | Skin Care Tools | Refillable Makeup Palettes & Cases
+8213: Cuticle Scissors | Kitchen Shears | Craft & Office Scissors | Hair Shears
+6805,8214: Nail Buffers | Nail Files & Emery Boards
+8509: Nail Drills
+8516,8543: Nail Dryers
+960330: Makeup Brushes
+961620: Makeup Sponges
+8516: Facial Saunas
+6804,8214: Foot Files
+6804: Pumice Stones
+6704: False Eyelashes | Wigs | Hair Extensions
+3506: False Eyelash Adhesive | Double Eyelid Glue & Tape | Manicure Glue | Wig Glue & Tape
+4908: Temporary Tattoos
+3926: False Nails | Nail Art Kits & Accessories
+3303: Perfume & Cologne
+330491: Body Powder | Face Powder
+3808: Skin Insect Repellent | Pesticides | Repellents | Pet Flea & Tick Control | Herbicides | Disease Control
+3004: Wart Removers | Acne Treatments & Kits | Medicine & Drugs | Pet Medicine | Horse Wormers | Medicated Lip Treatments
+7009: Face Mirrors
+
+# --- Animals
+0106: Live Animals
+2309: Pet food | Bird Food | Bird Treats | Cat Food | Cat Treats | Dog Food | Dog Treats | Fish Food | Reptile & Amphibian Food | Small Animal Food | Small Animal Treats | Livestock Feed | Horse Feed | Horse Treats | Horse Vitamins & Supplements | Pet Vitamins & Supplements | Wildlife Bait, Feed & Minerals
+7326: Bird Cages & Stands | Small Animal Habitats & Cages | Dog Kennels & Runs | Pet Playpens
+3924,7326: Bird Cage Accessories | Small Animal Habitat Accessories
+3926,4421: Bird Gyms & Playstands | Bird Ladders & Perches
+3926,4016,6307: Bird Toys | Cat Toys | Dog Toys
+4201: Dog Apparel | Cat Apparel | Pet Collars & Harnesses | Pet Leashes | Pet Leash Extensions | Pet Muzzles | Horse Tack | Horse Boots & Leg Wraps | Horse Blankets & Sheets | Horse Fly Masks | Saddle Accessories
+9404: Cat Beds | Dog Beds | fr:Coussin pour animaux
+5609,6307: Cat Furniture
+2508,3824: Cat Litter | Pet litter
+3923: Cat Litter Box Liners | Pet Waste Bags | Garbage Bags
+3924: Cat Litter Boxes | Cat Litter Box Mats | Pet Bowl Mats | Pet Food Containers | Pet Food Scoops
+9619: Dog Diaper Pads & Liners | Dog Diapers | Pet Training Pads
+4421: Dog Houses
+950691: Dog Treadmills
+3917: Aquarium & Pond Tubing
+6804: Aquarium Air Stones & Diffusers
+842121: Aquarium Filters | Pool & Spa Filters | Water Filters | Portable Water Filters & Purifiers | In-Line Water Filters
+2517: Aquarium Gravel & Substrates
+9405: Aquarium Lighting | Reptile & Amphibian Habitat Heating & Lighting
+7013: Aquariums
+3105: Aquatic Plant Fertilizers | Fertilizers
+4602: fr:Panier pour animaux
+3924,7323: Pet Bowls, Feeders & Waterers
+4202,3926: Pet Carriers & Crates
+8306: Pet Bells & Charms
+9027: Pet Glucose Meters | Blood Glucose Meters | Cholesterol Analyzers | Body Fat Analyzers | Breathalyzers
+9025: Pet Thermometers | Aquarium Temperature Controllers
+3925,4418: Pet Doors
+3006: Pet First Aid & Emergency Kits | First Aid Kits
+9615: Pet Combs & Brushes
+3307: Pet Fragrances & Deodorizing Sprays | Pet Shampoo & Conditioner | Pet Training Sprays & Solutions
+8510: Pet Hair Clippers & Trimmers | Horse Clippers & Trimmers
+8516: Pet Hair Dryers
+821420: Pet Nail Tools
+8516,6301: Pet Heating Pads
+8716: Pet Strollers
+4401: Small Animal Bedding
+8436: Egg Incubators | Livestock Feeders & Waterers
+
+# --- Business and industry
+4911: Brochures | Retail & Sale Signs | Policy Signs
+8537: Programmable Logic Controllers
+8504: Variable Frequency & Adjustable Speed Drives
+9015: Surveying
+3926: Traffic Cones & Barrels
+3006: Dental Cement
+9018: Dental Tools | Vital Signs Monitors | Stethoscopes | Otoscopes & Ophthalmoscopes | Medical Instruments | Medical Needles & Syringes | Catheters | Blood Pressure Monitors | Electrical Muscle Stimulators | Lancing Devices | Automated External Defibrillators | Medical Reflex Hammers & Tuning Forks | Prenatal Heart Rate Monitors | Pulse Oximeters | Acupuncture Needles | Piercing Needles | Tattooing Needles
+3306: Prophy Paste
+7108: Bullion
+4819: Bakery Boxes | Take-Out Containers | Moving & Shipping Boxes | Paper & Plastic Shopping Bags
+4823,3924: Disposable Tableware | Disposable Serveware | Concession Food Containers | Disposable Lids
+8516: Hot Dog Rollers | Plate & Dish Warmers
+847621: Vending Machines
+9402: Salon Chairs | Pedicure Chairs | Medical Furniture | Surgical Tables | Medical Stretchers & Gurneys
+8436,8432: Chippers
+9403: Industrial Cabinets | Industrial Shelving
+8609: Shipping Containers
+8716: Janitorial Carts & Caddies | Medical Carts | Food Service Carts
+7326: Cuffs
+8543: Metal Detectors
+8428: Conveyors | Personnel Lifts | Patient Lifts | Stair Lifts
+8425: Hoists, Cranes & Trolleys | Jacks & Lift Trucks | Winches | Pulleys, Blocks & Sheaves | Lifts & Hoists
+4415,3923: Pallets & Loading Platforms
+6303: Hospital Curtains
+6210,6211: Hospital Gowns | Surgical Gowns | Scrubs | Hazardous Material Suits
+3926,4015: Disposable Gloves
+4014: Finger Cots | Condoms | Pacifiers & Teethers | Baby Bottle Nipples
+3006: Ostomy Supplies | Surgical Lubricants | Conductivity Gels & Lotions
+9023: Medical Teaching Equipment | Acupuncture Models
+6505,6307: Scrub Caps
+3215: Tattooing Inks
+8543: Tattooing Machines
+9403: Clothing Display Racks | Retail Display Cases
+9618: Display Mannequins
+8472: Money Handling | Coin & Bill Counters
+9031: Banknote Verifiers
+8470: Cash Registers & POS Terminals | POS Terminals | Credit Card Terminals | Calculators
+8473: Cash Drawers & Trays
+2937: Biochemicals
+3822: Laboratory Chemicals | Medical Tests | Blood Glucose Test Strips | Pregnancy Tests | Ovulation Tests | Fertility Tests & Monitors
+8419: Autoclaves | Freeze-Drying Machines
+8421: Centrifuges
+8418: Laboratory Freezers
+8514: Laboratory Ovens
+7017: Laboratory Supplies | Laboratory Funnels | Microscope Slides
+9011: Microscopes | Microscope Accessories
+9027: Spectrometers | Microtomes
+9405: Electric Signs | Digital Signs
+8310: Road & Traffic Signs | Safety & Warning Signs | Address Signs | House Numbers & Letters
+-: Laboratory Specimens | Dissection Kits | Parking Signs & Permits | Facility Identification Signs
+6211: Bullet Proof Vests
+6506: Hardhats | Welding Helmets
+3926,6211: Protective Aprons
+9004: Protective Eyewear
+6307: Protective Masks
+9020: Fireman's Masks | Gas Masks & Respirators | Altitude Training Masks
+4015,6116,4203: Safety Gloves
+6307: Safety Knee Pads | Work Safety Harnesses
+
+# --- Toys and games
+9503: Toys | Toys & Games | Puzzles | Play Tents & Tunnels | Playhouses | Inflatable toys | fr:Hamac à peluches | Baby Toys & Activity Equipment | Halloween Accessories | Kiddie Pools | Water Blasters | Water Tables | Play Sprinkers | Sandboxes | Stilts | Pogo Sticks | Toy Craft Kits
+9504: Games | Dice Sets & Games | Game Timers | Poker & Game Tables
+950440: Card Games | Tarot Cards
+950490: Board Games | Drinking Games | Party Games
+9506: Outdoor Play Equipment | Trampolines | Swing Sets & Playsets | Slides | See Saws | Inflatable Bouncers
+9103: Baby Care Timers | Cooking Timers
+9505: Prank & Gag Toys | Costumes & Accessories | Halloween Costumes | Halloween Decorations | Halloween supplies | St. Patrick's Day decorations | Magic & Novelties
+9505: Seasonal & Holiday Decorations | Party Favors | Confetti | Noisemakers & Party Blowers | Party Hats | Party Streamers & Curtains | Piñatas | Spray String | Banners | Inflatable Party Decorations | Party Supplies | Easter Egg Decorating Kits
+9401: Baby Bouncers & Rockers
+9403: Play Yards | Baby Walkers & Entertainers
+711719: Pretend Jewelry
+
+# --- Cameras and optics
+8544: Camera & Optic Replacement Cables
+9002: Camera & Video Camera Lenses | Camera Lens Accessories | Ski & Snowboard Goggle Lenses
+4202: Lens Bags | Camera Bags & Cases | Optics Bags & Cases | Tripod & Monopod Cases
+8529: Camera Parts & Accessories
+3702: Camera Film
+9006: Camera Flashes | Camera Flash Accessories | Studio Lights & Flashes | Disposable Cameras | Film Cameras | Flash Diffusers | Flash Reflectors
+8525: Digital Cameras | Surveillance Cameras | Trail Cameras | Underwater cameras | Video Cameras | Webcams | Cameras & Optics | Cameras | Document Cameras | Motor Vehicle Parking Cameras
+9018: Borescopes
+8528: On-Camera Monitors
+9620: Tripods & Monopods | Tripod & Monopod Accessories | Camera Stabilizers & Supports | Studio Stands & Mounts | Mobile Phone & Tablet Tripods & Monopods
+9005: Binoculars | Monoculars | Spotting Scopes | Telescopes | Optic Accessories | Optics
+9015: Rangefinders
+9013: Weapon Scopes & Sights | Laser Pointers
+9010: Darkroom | Projection Screens | Projection & Tripod Skirts | Projection Screen Stands
+3707: Photographic Chemicals
+3703: Photographic Paper
+9027: Light Meters
+9405: Studio Lighting Controls | Video Camera Lights
+4820: Photo Mounting Supplies | Photo Albums | Photo Negative & Slide Storage
+
+# --- Clothing
+6103,6104,6203,6204: Clothing | Pants | Shorts | One-Pieces | Suits | Outfit Sets | Women clothes | Men clothes | Bicycle Shorts & Briefs | Bicycle Tights | Bicycle Bibs | American Football Pants | Hunting & Tactical Pants | Martial Arts Shorts | Boxing Shorts | Contractor Pants & Coveralls | Chef's Pants | Riding Pants | Hockey Pants
+6203,6204: xx:Jeans | Capri Pants
+4203: fr:Pantalon en cuir | Leather jackets | Chaps | Traditional Leather Pants | fr:Gants en cuir
+6109,6110: Bicycle Jerseys | Sport clothes | Shirts & Tops | Rash Guards & Swim Shirts
+6114,6211: Bicycle Skinsuits | Leotards & Unitards | Dance Dresses, Skirts & Costumes | Sports Uniforms | Military Uniforms | Security Uniforms | School Uniforms | Flight Suits | Food Service Uniforms | Paintball Clothing | White Coats | Ghillie Suits | Martial Arts Uniforms | Drysuits | Weighted Clothing | Overalls
+6111,6209: Baby & Toddler Clothing | Baby & Toddler Clothing Accessories | Bibs | Baby Protective Wear | Burp Cloths
+6112,6211: Baby & Toddler Swimwear | Swimwear
+6109: T-shirts | Undershirts
+6104,6204: Dresses | Skirts | Skorts | Wedding & Bridal Party Dresses | Skirt Suits | Pant Suits | Viscose dress | Dirndls | Saris & Lehengas | Baptism & Communion Dresses
+6203: Tuxedos
+6101,6102,6201,6202: Outerwear | Coats & Jackets | Rainwear | Snow Pants & Suits | Waterproof jacket | Hunting & Shooting Jackets | Vests | Hunting & Fishing Vests | Motorcycle Jackets | Motorcycle Pants | Motorcycle Suits | Motorcycle Protective Clothing | Fencing Jackets & Lamés | fr:Gilets d'équitation | Kimono Outerwear
+4303: Fur Clothing
+4203,3926: Faux leather jacket
+6110: Sweatshirts | Pull-Over | Cotton sweatshirt
+6105,6106: Polo shirt
+6205,6206: Viscose shirt | Cotton shirt
+6109,6110: fr:marinière
+6107,6108,6207,6208: Sleepwear & Loungewear | Underwear & Socks | Underwear | Long Johns | Erotic Clothing
+6211,6114: Traditional & Ceremonial Clothing
+6212: Bra Accessories | Bras | Shapewear | Lingerie | Lingerie Accessories | Maternity Belts & Support Bands | Suspenders | Jock Straps
+6108,6208: Petticoats & Pettipants | Underwear Slips | Panties
+6107,6207: Boxer Briefs | Boxer Shorts | Briefs
+9619: Menstrual Underwear
+6115: Hosiery | Socks | Leg Warmers | Tabi Socks | Baby & Toddler Socks & Tights
+6505: Chef's Hats | Baby & Toddler Hats | Balaclavas | Hats | Headwear | Hair Nets | Wig Caps | Turbans
+6402,6403,6404: Shoes | Boots | Costume Shoes
+6403: Leather shoes | Dress Shoes | Loafers
+6404: Fabric shoes
+6401: Rain boots
+640212,640312: Ski Boots | Snowboard Boots | Snow Boots
+6406: Shoe Accessories | Gaiters | Insoles & Inserts | Boot Liners
+6307,3926: Shoe Covers
+6307: Shoelaces
+7326: Spurs
+6117,6217: Clothing Accessories | Arm Warmers & Sleeves | Sashes | Obis | Obi Accessories | Wristbands | Kimono Underclothes
+6213,6214,6117: Bandanas & Headties | Scarves & Shawls | Neck Gaiters
+6213: Handkerchiefs
+8308: Belt Buckles | Utility Buckles | Clasps & Hooks | Eyelets & Grommets | Craft Fasteners & Closures
+4203,3926,6217: Belts | Baby & Toddler Belts | Martial Arts Belts | Weight Lifting Belts
+6217: Bridal Accessories
+7117: Cufflinks | Tie Clips | Pinback Buttons | Tiaras | Costume Accessories | Body Jewelry | Collar Stays | Wallet Chains
+4823,3926: Decorative Fans
+8518,6117: Earmuffs
+6116,6216: Gloves & Mittens | Baby & Toddler Gloves & Mittens | Fingerless Gloves | Costume Gloves | Bicycle Gloves | Boating Gloves | Swim Gloves | Surfing Gloves | Climbing Gloves | Soccer Gloves | Rugby Gloves
+4203: Golf Gloves | Motorcycle Gloves | Weight Lifting Gloves & Hand Supports | Baseball & Softball Batting Gloves | Equestrian Gloves | Cricket Gloves | Hockey Gloves | Skateboarding Gloves
+9615: Hair Accessories | Hair Combs | Hair Pins, Claws & Clips | Combs & Brushes | Hair Curlers | Hair Curler Clips & Pins
+6117,9615: Headbands | Ponytail Holders
+6215: Neckties
+6702: Leis | Hair Wreaths | Wreaths & Garlands | Artificial Flora
+9004: Sunglasses | Eyeglasses | Swim Goggles & Masks | Ski & Snowboard Goggles | Motorcycle Goggles | Racquetball & Squash Eyewear | Diving & Snorkeling Masks | Paintball & Airsoft Goggles & Masks | 3D Glasses
+9505: Costume Hats | Costume Capes | Masks | Costumes | Bald Caps
+
+# --- Bags, jewellery, watches
+4202: Handbags, Wallets & Cases | Handbag & Wallet Accessories | Luggage & Bags | Speaker Bags, Covers & Cases | MP3 Player Cases | E-Book Reader Cases | PDA Cases | GPS Cases | Hard Drive Carrying Cases | Tool Bags | Diaper Wet Bags | Insulated Bags | Lunch Boxes & Totes | Wine Carrier Bags | Eyewear Cases & Holders | Guitar Cases & Gig Bags | Contact Lens Cases | Pen & Pencil Cases | Tackle Bags & Boxes | Golf Bags | Bicycle Bags & Panniers | Motorcycle Bags & Panniers | Tennis Racquet Bags | fr:Etui de raquettes | fr:Etui de raquettes de tennis | fr:Etui de raquettes de squash | fr:Etui de raquettes de badminton | Ski & Snowboard Bags | Surfboard Cases & Bags | Bowling Ball Bags | Billiard Cue Cases | Fishing Rod Bags & Cases | Fishing Reel Bags & Cases | Yoga Mat Bags & Straps | Compression Sacks | Climbing Rope Bags | Climbing Chalk Bags | Saddle Bags & Panniers | Disc Golf Bags | Shoe Bags | Hydration Systems | Gun Cases & Range Bags | Vehicle Organizers | Musical Keyboard Bags & Cases | Cymbal & Drum Cases | Flatware Chests
+7326,4202: Keychains
+6307: Lanyards
+7113,7117: Jewelry | Rings
+8517: Smart rings | Smart watches | Activity tracker | Fitness tracker | Activity Monitors
+9113: Watch Bands
+9101,9102: Watches
+8501: Watch Winders
+9114: Watch Accessories
+6601: Umbrellas | Parasols & Rain Umbrellas | Personal rain protection
+6603: Outdoor Umbrella & Sunshade Accessories | Umbrella Sleeves & Cases
+0505,6701: Feather & Down Fillings
+8301: Bicycle Locks | Motorcycle Alarms & Locks | Vehicle Hitch Locks | Vehicle Steering Wheel Locks | Vehicle Wheel Clamps | Baby Safety Locks & Guards | Vehicle Door Locks & Parts | Locks & Keys
+
+# --- Electronics
+851713: Smartphones | Mobile Phones
+851714: Basic phone | Satellite Phones | Communication Radios
+8517: Telephony | Smart devices | Networking | Intercoms | Conference Phones | Corded Phones | Cordless Phones | Answering Machines | Caller IDs | Video Conferencing | Pagers | Baby Monitors | Wireless Transmitters | Bluetooth Transmitters | Audio Transmitters | Signal Boosters | Print Servers
+8518: Smart speaker | Smart Glasses | Audio | Audio Components | Headphone & Headset Accessories | Bullhorns | Public Address Systems | Sports Megaphones | Motor Vehicle Speakers | Motor Vehicle Subwoofers | Motor Vehicle Amplifiers | Laptop Replacement Speakers | Marine Speakers | Musical Instrument Amplifiers | TV Replacement Speakers | Tablet Computer Replacement Speakers | Tactile Transducers | Speaker Components & Kits
+8519: Audio Players & Recorders | CD Players & Recorders | Cassette Players & Recorders | Turntables & Record Players | MP3 Players | Voice Recorders | DJ & Specialty Audio | Jukeboxes | Transcribers & Dictation Systems | Karaoke Systems | MiniDisc Players & Recorders | Reel-to-Reel Tape Players & Recorders
+8527: Boomboxes | Radios | Stereo Systems | Audio & Video Receivers | Home Theater Systems | Motor Vehicle A/V Players & In-Dash Systems | Motor Vehicle Cassette Players | Radio Scanners | Marine Audio & Video Receivers
+8522: Turntable Accessories
+9504: Arcade Equipment | Video Game Consoles | Video Game Console Accessories | Game Controllers | Poker Chips & Sets | Billiards | Bowling | Foosball | Air Hockey | Table Shuffleboard | Multi-Game Tables | Beer Pong | Game Controller Accessories
+8523: Video games | Blank Media | Flash Memory | USB Flash Drives | SIM Cards | Smart Cards & RFID Keys | DVDs & Videos | CD-ROMs | Music CDs | Music Cassette Tapes | Records & LPs | Audiobooks | Spoken Word & Field Recordings | Mobile Phone Pre-Paid Cards & SIM Cards | GPS Map Data & Software | Key Card Entry Systems
+8534: Printed Circuit Boards | Circuit Prototyping
+847330: Computer Circuit Boards | Motherboards | Computer Components | Laptop Parts | Tablet Computer Parts | Video Cards & Adapters | RAM | Memory | Computer System Cooling Parts | Computer Accessories | Keyboard Protectors | Laptop Docking Stations
+8532: Capacitors
+8533: Resistors
+8541: Semiconductors
+854143: Solar Panels
+8542: Integrated Circuits & Chips | Computer Processors | Microcontrollers | Development Boards
+8504: Inductors | Computer Power Supplies | Power Adapters & Chargers | UPS | Power Inverters | Power Converters | Voltage Transformers & Regulators | Ballasts & Starters | Vehicle Battery Chargers | Camera Battery Chargers | General Purpose Battery Chargers | Power Tool Chargers | Laptop external power supply | Smartphone external power supply | Travel Converters & Adapters | Power Over Ethernet Adapters
+8543: Electronic Oscillators | Electronic Filters | Converters | Splitters | Modulators | Components
+8517: Mobile Phone Replacement Parts | Repeaters & Transceivers
+3926,4202: Mobile Phone Cases | Computer Covers & Skins
+3926,7326: Mobile Phone Accessories | Mobile Phone Stands | Computer Risers & Stands | Tablet Computer Docks & Stands | GPS Mounts | SIM Card Ejection Tools
+8536: Electronics Component Connectors | Adapters | Electrical Switches | Power Outlets & Sockets | Surge Protection Devices | Phone & Data Jacks | Wire Terminals & Connectors | Wire Caps & Nuts | Extension Cord Accessories | Electrical Plug Caps | Wall Plates & Covers | Power Inlets | Wall Socket Controls & Sensors | Circuit Breaker Panels | Light Switches
+8471: Computers | Input Devices | Storage Devices | Graphics Tablets | Keyboards | Mice & Trackballs | Scanners | Touchpads | Hard Drives | Network Storage Systems
+8543: E-Book Readers
+852852: Computer Monitors
+8544: Cables | USB cables | Extension Cords | Electrical Wires & Cable | Vehicle Jumper Cables | Laptop Replacement Cables
+8529: Antennas | Antenna Accessories | Television Parts & Accessories
+3926: Cable Management | Wire & Cable Ties | Electronics Films & Shields | Screen Protectors | Screen protection | Electronics Accessories
+4016,3926: Mouse Pads | Keyboard & Mouse Wrist Rests
+9608: Stylus Pens | Stylus Pen Nibs & Refills | Digital Note Taking Pens
+8207: Tool Sockets | Drill & Screwdriver Accessories | Driver Accessories | Router Bits | Drill & Screwdriver Bits | Hole Saws | Taps & Dies
+3402,3405: Electronics Cleaners
+850760: Rechargeable batteries | Laptop Batteries | Mobile Phone Batteries | Tablet Computer Batteries | Camera Batteries | Power banks | Video Camera Batteries | Power Tool Batteries | Outdoor Power Equipment Batteries | E-Book Reader Batteries | MP3 Player Batteries | PDA Batteries | Cordless Phone Batteries | Video Game Console & Controller Batteries
+8506: Batteries | Alkaline batteries | Button cells | Zinc–carbon batteries | General Purpose Batteries
+8507: UPS Batteries
+9030: General Purpose Battery Testers | Vehicle Battery Testers | Electrical Testing Tools
+8543: Remote Controls
+8526: GPS Navigation Systems | GPS Tracking Devices | Radar Detectors | Marine Chartplotters & GPS | Marine Radar | Garage Door Keypads & Remotes
+9015: Fish Finders
+848520: 3D Printers
+8443: Print, Copy, Scan & Fax | Printers | Printer, Copier & Fax Machine Accessories | Printer Consumables
+9612: Printer Ribbons
+844399: Printer Filters
+9031: Speed Radars
+8528: Video | Projectors | Televisions | Satellite & Cable TV | Streaming & Home Media Players | TV Converter Boxes | Security Monitors & Recorders
+9008: Slide Projectors | Overhead Projectors
+8302: TV & Monitor Mounts | Projector Mounts
+8539: Projector Replacement Lamps | TV Replacement Lamps
+8521: Video Players & Recorders | Digital Video Recorders
+
+# --- Furniture
+9403: Furniture | Changing Tables | Workspace Tables | Tables | Cabinets & Storage | Shelving | Office Furniture | Carts & Islands | Potting Benches | Music Stands | Room Dividers | Lecterns
+940350: Bedroom Furniture Sets | Bed | Beds & Bed Frames | Cribs & Toddler Beds | Bassinets & Cradles | Nightstands | Dressers | Armoires & Wardrobes | Bedroom Vanities
+940340: Kitchen Cabinets | Kitchen Islands | Prefabricated Kitchens & Kitchenettes
+940360: Wooden table | Coffee Tables | Entertainment Centers & TV Stands | Bookcases & Standing Shelves
+940399: Table Accessories | Table Legs | Table Tops | Shelving Accessories | Office Furniture Accessories | Bed & Bed Frame Accessories | Headboards & Footboards
+9401: High Chairs & Booster Seats | Chairs | Benches | Sofas | Ottomans | Futons | Office Chairs | Outdoor Seating | Outdoor Ottomans | Sectional Sofa Units | Camp Furniture | Music Benches & Stools | Porch Swings | Stadium Seats & Cushions | Baby & Toddler Car Seats | fr:Réhausseur | Referee Stands & Chairs | Outdoor Sofas
+940199: Chair Accessories | Sofa Accessories
+940410: Mattress Foundations
+9404: Mattresses | Futon Pads | Chair & Sofa Cushions | Ottoman Cushions | Throw Pillows | Backrest Pillows | Pillows | Quilts & Comforters | Mattress Toppers | Travel Pillows | Nursing Pillows | Sleeping Pads | Bath Pillows | Massage Cushions | Back & Lumbar Support Cushions | Pillow Forms | Pet Bed Accessories | Nap Mats
+940430: Sleeping Bags
+6306: Outdoor Furniture Covers | Tents | Awnings | Tarps | Tent Accessories | Windsurfing Sails | Hammocks | Windbreaks | Canopies & Gazebos | Mosquito Nets & Insect Screens | Vehicle Covers | Air Mattresses
+4016,3926,3918: Office & Chair Mats
+
+# --- Home
+3924: Bathroom Accessories | Shower Curtains | Bath Caddies | Soap Dishes & Holders | Toothbrush Holders | Household Storage Containers | Household Drawer Organizer Inserts | Household Storage Caddies | Household Storage Drawers | Laundry Baskets | Buckets | Trash Cans & Wastebaskets | Waste Containment | Food Storage | Ice Cube Trays | Cutting Boards | Drawer & Shelf Liners | Baby Bathtubs & Bath Seats | Potty Seats | Potty Training | Diaper Pails | Baby Bottles | Sippy Cups | Breast Milk Storage Containers | Shower Visors | Water Bottles | Food Container Covers | Replacement Drink Lids | Pillboxes | Toilet Seat Covers
+5701,5702,5703,5705: Bath Mats & Rugs | Rugs | Rug Pads | Door Mats | Flooring & Carpet | Motor Vehicle Carpet & Upholstery | Stair Treads
+9025: Household Thermometers | Cooking Thermometers | Infrared Thermometers | Medical Thermometers | Hygrometers | Barometers | Humidistats
+8516: Hand Dryers | Electric Kettles | Coffee Makers & Espresso Machines | Breadmakers | Deep Fryers | Cooktops | Electric Griddles & Grills | Electric Skillets & Woks | Fondue Pots & Sets | Raclette Grills | Food Cookers & Steamers | Food Dehydrators | Food Warmers | Hot Plates | Microwave Ovens | Ovens | Popcorn Makers | Roaster Ovens & Rotisseries | Tea Makers | Hot Drink Makers | Toasters & Grills | Yogurt Makers | Irons & Ironing Systems | Garment Steamers | Water Heaters | Space Heaters | Heating Radiators | Curling Irons | Hair Dryers | Hair Straighteners | Hair Styling Tools | Hair Styling Tool Sets | Hair Steamers & Heat Caps | Bottle Warmers & Sterilizers | Beverage Warmers | Patio Heaters | Duct Heaters | Electric oven | Pod coffee machine | Steam Mops | Carpet Steamers | Wallpaper Steamers | Shoe Dryers | Cotton Candy Machines | Water Heater Elements
+851690: Coffee Maker & Espresso Machine Accessories | Deep Fryer Accessories | Electric Kettle Accessories | Toaster Accessories | Microwave Oven Accessories | Breadmaker Accessories | Water Heater Accessories | Garment Steamer Accessories | Iron Accessories | Waffle Iron Accessories | Hair Dryer Accessories | Hair Iron Accessories | Cooktop, Oven & Range Accessories
+4823: Coffee Filters
+8509: Coffee Grinders | Food Mixers & Blenders | Food Grinders & Mills | Juicers | Garbage Disposals | Milk Frothers & Steamers | Floor Polishers & Buffers | Electric Knives | Soy Milk Makers | Ice Crushers & Shavers | Vacuum Sealers | Spice Grinders | Pasta Makers | Food Grinder Accessories | Shoe Polishers | Fabric Shavers
+850990: Food Mixer & Blender Accessories | Juicer Accessories
+9403,7324: Medicine Cabinets
+8302: Robe Hooks | Safety Grab Bars | Shower Rods | Towel Racks & Holders | Coat & Hat Racks | Curtain & Drape Rods | Curtain & Drape Rings | Hardware Accessories | Cabinet Hardware | Brackets & Reinforcement Braces | Casters | Hinges | Drawer Slides | Door Hardware | Window Hardware | Utility Hooks | Storage Hooks & Racks | Window Treatment Accessories | Shower Curtain Rings | Bathroom Accessory Mounts
+9603: Toilet Brushes & Holders | Toilet Brush Replacement Heads | Brooms | Broom Heads | Mops | Mop Heads & Refills | Scrub Brushes | Scrub Brush Heads & Refills | Dusters | Duster Refills | Carpet Sweepers | Squeegees | Shoe Brushes | Paint Brushes | Paint Rollers | Paint Tools | Chimney Brushes | Pipe Brushes | Pool Brushes & Brooms | Toothbrushes | Toothbrush Replacement Heads | Shaving Brushes | Art Brushes | Basting Brushes | Car Wash Brushes | Concrete Brooms | Billiard Table Brushes | Wok Brushes | Horse Grooming | Pet Grooming Supplies | Lint Rollers | Paint Roller Accessories
+4417: Broom & Mop Handles | Shoe Trees & Shapers | Tool Handle Wedges | Axe Handles | Hammer Handles | Gardening Tool Handles
+8531: Home Alarm Systems | Fire Alarms | Fire Alarm Control Panels | Smoke & Carbon Monoxide Detectors | Smoke Detectors | Heat Detectors | Motion Sensors | Security System Sensors | Door Bells & Chimes | Water & Flood Detectors | Earthquake Alarms | Vehicle Alarms & Locks | Automotive Alarm Systems | Medical Alarm Systems | Bite Alarms
+9027: Carbon Monoxide Detectors | Gas Detectors | Air Quality Meters | pH Meters
+7009: Mirrors | Safety & Security Mirrors | Motor Vehicle Mirrors | Bicycle Mirrors | Inspection Mirrors
+8303: Security Safes | Cash Boxes
+8424: Fire Extinguishers | Fire Sprinklers | Lawn & Garden Sprayers | Pressure Washers | Sprinklers & Sprinkler Heads | Paint Sprayers | Airbrushes | Watering & Irrigation | Outdoor Misting Systems | Abrasive Blasters | Garden Hose Spray Nozzles | Shower Heads
+4911: Posters, Prints, & Visual Artwork | Home Decor Decals | Decorative Stickers | Vehicle Decals | Bumper Stickers | Growth Charts | Prayer Cards | Collectible Trading Cards
+5805,6304: Decorative Tapestries | Wall Hangings
+6913,3926,4420,8306: Sculptures & Statues | Figurines | Decorative Bowls | Decorative Plaques | Decorative Plates | Decorative Jars | Decorative Trays | Lawn Ornaments & Garden Sculptures | Dreamcatchers | Piggy Banks & Money Jars
+6702: Artificial Food
+4602: Baskets | Picnic Baskets | Flower Girl Baskets
+4421,3926: Bird & Wildlife Feeders | Bird & Wildlife Houses | Bird Baths
+9105: Clocks
+9106: Time & Attendance Clocks
+9114: Clock Parts
+8306: Decorative Bells | Trophies | Wind Chimes | Call Bells | Bicycle Bells & Horns
+4414,8306,3924: Picture Frames | Shadow Boxes
+7013: Decorative Bottles | Vases | Drinking Glasses | Stemware | Beer Glasses | Shot Glasses | Tumblers | Decanters
+6307: Flags & Windsocks | Christmas Tree Skirts | Laundry Wash Bags & Frames | Vehicle Display Flags | Linesman Flags | Shop Towels & General-Purpose Cleaning Cloths | Household Storage Bags | Life Jackets | Tie Down Straps | Baby Carriers | Hair Care Wraps | Swaddling & Receiving Blankets | Moving & Soundproofing Blankets & Covers | Emergency Blankets
+9405: Lighting | Flameless Candles | Security Lights | Emergency Lighting | Book Lights | Camping Lights & Lanterns | Special Effects Lighting | Disco Balls | Billiard Table Lights | Work Lights | Candle Holders | Candle & Oil Warmers | Light Therapy Lamps
+8413: Fountains & Ponds | Hardware Pumps | Fountain & Pond Accessories | Watercraft Fuel Pumps & Parts
+6802,6810: Garden & Stepping Stones | Tombstone
+330749: Air Fresheners | Home Fragrances | Vehicle Air Fresheners | Potpourri | Fragrance Oil | Fabric Refreshers
+330741: Incense
+3406: Candles | Wax Tarts | Birthday Candles
+9106,7013: Hourglasses
+8310: Name Plates | Novelty Signs | Vehicle License Plates
+7326,8302: Mailboxes | Mailbox Accessories
+9208: Music Boxes
+8505: Refrigerator Magnets | Window Magnets
+9505: Christmas trees | Nativity Sets | Holiday Ornaments
+9503: Japanese Traditional Dolls
+6304: Slipcovers | Bed Canopies
+7018,9503: Snow Globes
+4202: Trunks
+4814: Wallpaper
+9015: Rain Gauges | Weather Forecasters & Stations | Levels | Laser Levels | Distance Meters | Theodolites | Anemometers | Seismometer | Navigational Compasses
+6303: Window Treatments | Curtains & Drapes | Sheer Curtains | Curtain Liners
+3925,4421,6303: Window Blinds & Shades
+3919,3920: Window Films
+3926,7314: Window Screens
+9023: Astronomy Toys & Models
+7016: Stained Glass Panels
+7321: Fireplaces | Wood Stoves | Outdoor Grills | Portable Cooking Stoves | Gas Griddles | Fireplace & Wood Stove Accessories | Outdoor Grill Accessories | Tiki Torches & Oil Lamps
+4401: Firewood & Fuel | Wood fuels | Smoking Chips & Pellets | Mulch
+4402: Charcoal | Charcoal Briquettes
+2711: Propane | Butane | Autogas | Gas cartridges
+8415: Air Conditioners
+841590: Air Conditioner Accessories
+842139: Air Purifiers
+842199: Air Purifier Accessories | Air Purifier Filters | Air Conditioner Filters | Water Filtration Accessories | Shower Water Filters
+8415,8479: Evaporative Coolers
+847989: Humidifiers
+8415: Dehumidifiers
+8414: Fans | Range Hoods | Compressors | Bicycle Pumps | Ball Pumps | Bellows | Bicycle Shock Pumps | Desk & Pedestal Fans | Wood Stove Fans & Blowers
+841490: Fan Accessories
+8403: Furnaces & Boilers
+8508: Vacuums | fr:Robot-aspirateur | Lawn Vacuums | Carpet Shampooers | Floor & Steam Cleaners
+850870: Vacuum Accessories
+8451: Dryers | Steam Presses | Floor & Carpet Dryers
+8450: Washing Machines | Laundry Combo Units
+845090: Washer & Dryer Accessories
+8543: Garage Door Openers
+8479: Floor Scrubbers | Trash Compactors
+-: Household Supplies
+3919,3918: Floor Protection Films & Runners
+4016: Garage Floor Mats
+3402: Household Cleaning Products | Laundry Detergent | Household chemicals | Fabric Stain Removers | Drain Cleaners | Car Wash Solutions | Vehicle Cleaning | Concrete & Masonry Cleaners | Deck & Fence Cleaners | Watercraft Cleaners
+3405: Furniture Cleaners & Polish | Shoe Polishes & Waxes | Stainless Steel Cleaners & Polishes | Vehicle Waxes, Polishes & Protectants | Jewelry Cleaning Solutions & Polishes | Shoe Care Kits | Watercraft Polishes | String Instrument Polish | Brass Instrument Cleaners & Sanitizers
+2828: Bleach
+380991: Fabric Softeners & Dryer Sheets
+3505,3809: Fabric Starch
+4015,3926: Cleaning Gloves
+3924,7323: Dustpans | Drying Racks & Hangers
+3924,6805,7323: Sponges & Scouring Pads
+4818: Household Paper Products | Facial Tissues | Paper Napkins | Paper Towels | Toilet papers
+4421,3924: Clothespins | Hangers
+4421,7323: Ironing Boards
+6307: Ironing Board Pads & Covers
+3824: Moisture Absorbers | De-icers
+3926: Fly Swatters | Shoe Horns & Dressing Aids
+4421,7326: Pest Control Traps | Animal Traps
+9403,7323: Closet Organizers & Garment Racks | Shoe Racks & Organizers | Clothes Valets
+7323,3924,7615: Kitchenwares | Barware | Kitchen Organizers | Dish Racks & Drain Boards | Cooling Racks | Colanders & Strainers | Mixing Bowls
+7323,7615: Cookware & Bakeware | Bakeware | Cookware
+6911,6912: Ramekins & Souffle Dishes | Casserole Dishes | Tagines & Clay Cooking Pots | Dinnerware | Dinnerware Sets | Plates | Bowls | Coffee & Tea Sets | Coffee & Tea Cups | Coffee & Tea Saucers | Mugs | Egg Cups | Gravy Boats | Butter Dishes | Sugar Bowls & Creamers | Tureens | Tableware | Serveware | Drinkware | Fermentation & Pickling Crocks | Coffee Servers & Tea Pots | Serving Platters
+6804,6909: Pizza Stones
+3926,3924: Baking Mats & Liners
+7013,7323: Serving Pitchers & Carafes | French Presses | Coffee Decanters
+8205: Bottle Openers | Corkscrews | Can Openers | Kitchen Tools & Utensils | Whisks | Mashers | Garlic Presses | Tools | Nutcrackers | Hammers | Tool Sets | Hand Tool Sets | Masonry Tools | Tool Clamps & Vises | Anvils | Punches & Awls | Riveting Tools | Caulking Tools | Hardware Torches | Cooking Torches | Planes | Pickup Tools | Plungers | Bicycle Tools
+8302,4503,3923: Bottle Stoppers & Savers
+4503,4823,3926: Coasters
+7323: Cocktail Shakers & Tools | Cocktail Shakers | Stovetop Kettles | Electric & Stovetop Espresso Pots | Percolators | Wine Racks
+9617: Airpots | Thermoses | Flasks | Canteens
+3924,4202: Coolers
+7607: Foil
+4806,4823: Parchment Paper | Wax Paper
+3920,3923: Plastic Wrap | Food Storage Bags | Vacuum Sealer Bags
+8418: Freezers | Refrigerators | Wine Fridges | Ice Makers | Ice Cream Makers | Frozen Drink Makers | Water Coolers | Beer Dispensers & Taps | Water Chillers | Dry Ice Makers
+841899: Refrigerator Accessories | Freezer Accessories | Wine Fridge Accessories
+842211: Dishwashers
+842290: Dishwasher Parts & Accessories
+8438: Deli Slicers | Chocolate Tempering Machines
+8210: Kitchen Slicers | Food Graters & Zesters | Food Peelers & Corers
+8211: Kitchen Knives | Pocket Knives | Hunting & Survival Knives | Table Knives | Combat Knives | Tool Knives | Utility Knives | Knives | Craft Knives | Woodwind Reed Knives | Diving Knives & Shears | Collectible Knives | Multifunction Tools & Knives
+8208,8211: Tool Blades | Craft Knife Blades
+8215: Flatware | Ladles | Slotted Spoons | Spatulas | Tongs | Forks | Spoons | Cake Servers | Carving Forks | Flatware Sets | Fondue Forks | Scoops | Kitchen Utensil Sets | Pizza Cutters
+4419: Chopsticks | Rolling Pins | Serving Trays | Food Sticks & Skewers | Toothpicks | Baking Peels
+8205,8214: Knife Sharpeners
+6211,3926: Aprons
+6304,6302: Oven Mitts & Pot Holders
+8423: Measuring Scales | Body Weight Scales
+3924,7323: Measuring Cups & Spoons | Cake Pans & Molds | Kitchen Molds | Cake Decorating Supplies | Cookie Cutters | Funnels | Tea Strainers
+6911,6912,7013: Salt & Pepper Shakers
+4419,3924: Trivets | Knife Blocks & Holders
+8479: Soda Makers
+
+# --- Garden and outdoor
+8201: Gardening Tools | Axes | Shovels & Spades | Rakes | Pruning Shears | Mattocks & Pickaxes | Snow Shovels | Post Hole Diggers | Gardening Tool Heads | Axe Heads
+3101: Compost
+3925: Composters | Rain Barrels | Outdoor Structures | Gutters | Outdoor Storage Boxes
+940610,940690: Sheds, Garages & Carports | Greenhouses
+8202: Pruning Saws | Saw Blades | Hand Saws | Hacksaws | Band Saw Accessories | Chainsaw Chains
+8716: Wheelbarrows | Dollies & Hand Trucks | Office Carts | Golf Bag Carts | Motor Vehicle Trailers | Bicycle Trailers | Gardening Scooters, Seats & Kneelers | Waste Container Carts
+5603: Landscape Fabric
+3924,6912,6913,6914: Pots & Planters | Garden Pot Saucers & Trays | Watering Cans
+2530: Soil | Sands & Soils
+2505: Sand
+4420,7326: Plant Stands | Plant Cages & Supports | Garden Arches, Trellises, Arbors & Pergolas
+6301: Outdoor Blankets | Picnic Blankets
+4601,3926: Beach Mats
+846781: Chainsaws
+8467: Hedge Trimmers | Grass Edgers | Leaf Blowers | Weed Trimmers | Drills | Handheld Power Drills | Impact Wrenches & Drivers | Multifunction Power Tools | Grinders | Sanders | Saws | Jigsaws | Handheld Circular Saws | Reciprocating Saws | Heat Guns | Handheld Power Mixers | Polishers & Buffers | Powered Hammers | Power Tool Combo Sets | Routing Tools | Nailers & Staplers
+846791: Chainsaw Accessories
+846799: Weed Trimmer Accessories | Hedge Trimmer Accessories | Leaf Blower Accessories
+8433: Lawn Mowers | Outdoor Power Equipment
+843390: Lawn Mower Accessories
+8432: Power Tillers & Cultivators | Lawn Aerators & Dethatchers | Lawn Rollers | Spreaders
+8430: Snow Blowers
+8701: Tractors
+8708: Tractor Parts & Accessories
+3917: Garden Hoses | Pneumatic Hoses | Gas Hoses | Plumbing Hoses & Supply Lines | Pool Cleaner Hoses | Drinking straws | Hydration System Accessories
+8481: Garden Hose Fittings & Valves | Faucets | Plumbing Valves | Plumbing Regulators | fr:robinetterie | fr:mitigeur | Sprinkler Valves | Bidet Faucets & Sprayers | Bathtub Spouts | Ballcocks & Flappers | Bicycle Tire Valves
+853922: Incandescent Light Bulbs
+8539: Light Bulbs | Fluorescent Tubes | Compact Fluorescent Lamps
+853952: LED Light Bulbs
+9405: Light Ropes & Strings
+940599: Lamp Shades | Lamp Post Bases | Lamp Post Mounts | Lighting Accessories
+9107: Lighting Timers | Water Timers | Sprinkler Controls
+2710: Oil Lamp Fuel | Motor fuels | Lighter Fluid | Home Heating Oil | Kerosene | Vehicle Motor Oil | Aviation fuels | Lubricants | Vehicle Greases
+3403: Fishing Reel Lubricants | Brass Instrument Lubricants | Woodwind Cork Grease | Hair clipper oils
+3819: Vehicle Brake Fluid | Vehicle Hydraulic Clutch Fluid | Vehicle Power Steering Fluid | Vehicle Transmission Fluid
+3820: Vehicle Antifreeze | Vehicle Windshield Fluid
+3811: Vehicle Performance Additives | Vehicle Fuel System Cleaners | Vehicle Cooling System Additives
+
+# --- Linen
+6302: Linens & Bedding | Bedding | Bed Sheets | Duvet Covers | Pillowcases & Shams | Table Linens | Towels | Kitchen Linens Sets | Yoga & Pilates Towels | Golf Towels | Bedskirts
+6304: Mattress Protectors | Nursing Pillow Covers
+3924,4823,6302: Placemats
+
+# --- Plants
+0602: Plants | Bushes & Shrubs | Indoor & Outdoor Plants | Trees | Aquatic Plants
+0603: Flowers | Fresh Cut Flowers | Corsages & Boutonnières
+0601: Plant & Flower Bulbs
+1209: Seeds | Seeds & Seed Tape
+
+# --- Pool, sauna
+3922,9506: Pool & Spa | Pool & Spa Accessories
+3808,2828: Pool Cleaners & Chemicals
+9503,3926: Pool Toys | Pool Floats & Loungers
+9506: Swimming Pools | Diving Boards | Pool Water Slides
+3922,9019: Spas
+9406: Saunas
+8516: Sauna Heaters
+8413,8419: Pool Heaters
+8479,8508: Pool Sweeps & Vacuums
+3926: Pool Covers & Ground Cloths | Pool Liners
+
+# --- Smoking accessories
+6911,7013,7323: Ashtrays
+4202,4420,7326: Cigar Cases | Cigarette Cases | Humidors
+9614: Cigarette Holders | Smoking Pipes
+
+# --- Baby
+901890,3924: Nasal Aspirators
+3926: Pacifier Clips & Holders | Baby Safety | Baby Bottle Liners
+4421,7323: Baby & Pet Gates
+9503: Alphabet Toys | Baby Mobiles | Rattles
+8715: Baby Strollers | Baby Stroller Accessories | Baby Transport Accessories
+9619: Diapering | Diapers | Nursing Pads & Shields | Diaper Liners | Incontinence Aids | Feminine Sanitary Supplies
+-: Diaper Kits | Diaper Organizers | Baby Wipe Dispensers & Warmers | Diaper Pail Accessories
+330499: Diaper Rash Treatments
+190110: Baby Food | Baby Formula | Baby & Toddler Food | Baby Cereal
+2009,2202: Baby Drinks
+1905: Baby Snacks
+6217,6211: Nursing Covers
+
+# --- Religion, burial
+6914,6913,8306: Memorial Urns | Funeral ash box or cremation urn
+7117: Prayer Beads
+9403: Religious Altars
+4421: Coffin
+
+# --- Hardware and building
+3824: Building Consumables | Chemicals | Cement, Mortar & Concrete Mixes | Grout | Acid Neutralizers | Septic Tank & Cesspool Treatments
+2814: Ammonia
+3506: Hardware Glue & Adhesives | Craft & Office Glue | Adhesives & Sealants | Crafting Adhesives & Magnets | Denture Adhesives
+3919: Hardware Tape | Office Tape | Packing Tape | Decorative Tape | Correction Tapes | Tennis Racquet Grips & Tape
+6904,6810: Bricks & Concrete Blocks | Masonry Consumables
+6810: fr:Parpaings
+3208,3209: Painting Consumables | Paint | Primers | Stains | Varnishes & Finishes | Vehicle Paint
+3214: Wall Patching Compounds & Plaster | Protective Coatings & Sealants
+3810,8311: Solder & Flux
+3814: Solvents, Strippers & Thinners | Gun Cleaning Solvents | Paint Brush Cleaning Solutions
+4418: fr:Parquet | fr:porte | Home Doors | Doors | Door Frames
+4409,3925: fr:lambri | Molding | Wall Paneling | Siding
+3922,6910,7324: fr:WC toilette | fr:Lavabo | fr:Sanitaires | fr:Bidet | Plumbing Fixtures | Toilets & Bidets | Bathroom Sinks | Sinks | Toilets | Bidets | Urinals | Bathroom Suites
+3922,7324: fr:Baignoire | Bathtubs | Shower Bases | Shower Stalls & Kits
+7324: fr:Évier | Kitchen & Utility Sinks
+3922: Toilet & Bidet Seats | Toilet Tanks
+7020,3922,7610: fr:Cabine de douche | Shower Doors & Enclosures
+3925,4418,7610: fr:fenêtre | fr:huisserie | Windows | Window Frames | fr:volet | Shutters
+7308,7610: Garage Doors | Handrails & Railing Systems | Staircases | Gates | Scaffolding | Rebar & Remesh
+4418,6802: Countertops
+6809: Drywall
+7005,7007: Glass
+6806,3921: Insulation | Sound Dampening Panels & Foam
+4407,4412: Lumber & Sheet Stock
+6807: Bitumen Roofing Membranes | Roofing
+6905,6807: Roofing Shingles & Tiles
+6907: Wall & Ceiling Tile
+4016,3926: Weather Stripping & Weatherization Supplies | Door Stops | Gaskets & O-Rings
+-: Building Materials | Heating, Ventilation & Air Conditioning | Hatches
+7314,7308,4421: Fencing & Barriers
+7310,3923: Fuel Containers & Tanks | Portable Fuel Cans
+7315: Chains | Anchor Chains | Pull Chains
+5607: Ropes & Hardware Cable | Twine | Anchor Lines & Ropes | Climbing Rope
+7217,7312: Utility Wire
+3926: Drop Cloths | Flagging & Caution Tape
+7318: Hardware Fasteners | Nuts & Bolts | Screws | Washers | Rivets | Threaded Rods
+7317: Nails | Tacks & Pushpins
+7318,3926: Drywall Anchors
+8308,7326: Hooks, Buckles & Fasteners | Lifting Hooks, Clamps & Shackles | Carabiners | Quickdraws
+7320: Springs
+3926,7326: Tool Boxes | Tool Storage & Organization | Tool Cabinets & Chests
+4203: Tool & Equipment Belts | Tool Sheaths | Gun Holsters
+9403: Work Benches
+8419: Air & Filter Dryers | Water Distillers
+7307,3917: Plumbing Fittings & Supports | Pipe Connectors | Pipe Adapters & Bushings | Air Ducts | Vents & Flues
+3917,7306,7411: Plumbing Pipes
+9032: Thermostats | HVAC Controls
+830170: Key Blanks
+7324,3922: Plumbing Fixture Hardware & Parts
+7418,3924: Drain Covers & Strainers
+8501: Electrical Motors | Armatures, Rotors & Stators
+8545: Carbon Brushes
+3917,8547: Conduit & Housings
+8502: Generators
+8503: Generator Accessories
+8501,8541: Solar Energy Kits
+8407: Small Engines | Motor Vehicle Engines | Watercraft Engines & Motors
+7309,3925: Storage Tanks
+6804,6805: Grinding Wheels & Points | Sandpaper & Sanding Sponges | Sanding Accessories | Sanding Blocks | Sharpeners
+8202: Saw Accessories
+8466: Drill Chucks | Drill Stands & Guides | Tool Stands | Jigs
+8305: Staples | Industrial Staples | Paper Clips & Clamps | Binder Clips | Paper Clips
+8203: Pliers | Bolt Cutters | Nippers | Pipe Cutters | Hand Files & Rasps | Tweezers | Handheld Metal Shears & Nibblers | Tool Files | Nail Pullers | Wire & Cable Hand Tools
+8204: Wrenches | Socket Drivers | Tool Keys
+8205: Screwdrivers | Glass Cutters | Carving Chisels & Gouges | Putty Knives & Scrapers | Manual Hammers | fr:Masse | fr:Maillet | Pry Bars | Kitchen Scrapers | Masonry Trowels | Tile & Shingle Cutters | Palette Knives | Grease Guns
+8459,8467: Drill Presses
+8465: Table Saws | Miter Saws | Band Saws | Scroll Saws | Planers | Panel Saws | Log Splitters | Carpentry Jointers | Shapers | Mortisers
+8458: Lathes
+8459: Milling Machines
+8462: Pipe & Bar Benders
+8474: Cement Mixers
+8429: Compactors
+8513: Flashlights & Headlamps | Flashlights | Headlamps
+8515: Soldering Irons | Welding Guns & Plasma Cutters | Soldering Iron Accessories | Welding Accessories
+9613,3605: Lighters & Matches
+7616,7326,4421: Ladders & Scaffolding | Ladders | Step Stools | Boat Ladders | Work Platforms
+9017: Marking Tools | Calipers | Rulers | Tape Measures | Squares | Protractors | Straight Edges | Dividers | Drafting Compasses | Pencil Boards | Craft Measuring & Marking Tools | Stencils & Die Cuts
+9026: Flow Meters & Controllers
+9030: Geiger Counters
+9031: Measuring Tools & Sensors | Stud Sensors | Moisture Meters | Vibration Meters | Measuring Wheels
+9027: UV Light Meters
+9025: Thermocouples & Thermopiles
+9025,8525: Thermal Imaging Cameras
+4421: Saw Horses
+8505: Magnetic Sweepers | Craft Magnets | Magnetizers & Demagnetizers
+9307: Swords | Collectible Swords | Spears
+3808,9304: Mace & Pepper Spray
+9304: Stun Guns & Tasers | Airsoft Guns | Paintball Guns | Clubs & Batons
+-: Weapons
+9305: Gun Care & Accessories | Airsoft Gun Parts & Accessories | Paintball Gun Parts & Accessories | Airsoft
+
+# --- Media, paper, office
+4901: Books | Print Books | Erotic Books | Product Manuals | Media | Published products | Printed publications
+4902: Magazines & Newspapers | Magazines | Newspapers | Erotic Magazines
+4904: Sheet Music
+4906,4911: Carpentry & Woodworking Project Plans
+3406: Candle Making Kits
+9503: Art & Craft Kits
+4802,4810: Art & Craft Paper | Printer & Copier Paper | Drawing & Painting Paper | Papers | Origami Paper | Paper Products
+9606: Buttons & Snaps
+9607: Zippers | Zipper Pulls
+5806: Hook and Loop Fasteners | Ribbons & Trim | Elastic | Curtain Heading Tape
+3213: Craft Paint, Ink & Glaze | Art & Craft Paint | Drawing & Painting Kits
+3207: Ceramic & Pottery Glazes
+3212: Craft Dyes | Shoe Treatments & Dyes
+4421: Craft Wood & Shapes | Craft Shapes & Bases | Dowel Pins & Rods
+5401,5508,5204: Thread & Floss
+5509,5511,5205,5109: Yarn | Crafting Fibers
+5601: Batting & Stuffing | Filling & Padding Material | Decorative Pom-Poms
+7217: Crafting Wire
+5810: Appliques & Patches
+7018: Beads | Rhinestones & Flatbacks | Sequins & Glitter | Fishing Beads
+6701: Feathers
+7117: Jewelry Findings | Embellishments & Trims | Jewelry Making Kits
+7103: Loose Stones
+5807: Sew-in Labels
+4107,4202,3921: Leather & Vinyl
+3407: Clay & Modeling Dough | Modeling Dough | Play Dough & Putty | Mounting Putty
+2508: Pottery Slips
+3404,2712: Raw Candle Wax
+5901: Crafting Canvas | Painting Canvas
+5208,5407,6006: Textiles | Fabric
+5908: Wicks
+3926: Art & Crafting Tools | Cutting Mats | Craft Organization | Craft Molds
+9618: Dress Forms
+9611: Decorative Stamps | Office Rubber Stamps | Seal Stamps
+7319: Needles & Hooks | Safety Pins | Straight Pins | Crochet Hooks | Knitting Needles | Hand-Sewing Needles
+8452: Sewing Machines | Sewing Machine Needles | Sewing Machine Feet | Sewing Machine Replacement Parts
+8446,8447,8445: Textile Craft Machines
+7326,3926: Thimbles & Sewing Palms
+4823: Crafting Patterns & Molds | Sewing Patterns
+-: Autographs | Homebrewing & Winemaking Kits | Collectibles | Special Effects | Vintage Advertisements | Collectible Weapons | Sports Collectibles
+9705: Collectible Coins & Currency | Rocks & Fossils | Collectible Coins
+9704: Postage Stamps
+950300: Scale Models | Model Making | Scale Model Accessories | Juggling
+1107: Beer Brewing Grains & Malts
+7010: Bottling Bottles | Cookie Jars | Honey Jars
+9209: Musical Instrument & Orchestra Accessories
+4202: Brass Instrument Cases & Gigbags | Bassoon Cases & Gigbags | Clarinet Cases & Gigbags | Flute Cases & Gigbags | Oboe Cases & Gigbags | Recorder Cases | Saxophone Cases & Gigbags | Orchestral String Instrument Cases | Orchestral String Instrument Bow Cases | Harmonica Cases | Hand Percussion Bags & Cases | Music Stand Bags | Speaker Stand Bags | Woodwind Reed Cases | Drum Stick & Brush Bags & Holders
+8518: Musical Instrument Amplifier Accessories | Acoustic Guitar Pickups
+9207: Electronic Musical Instruments | Electronic Drums
+9207: Audio Samplers | MIDI Controllers | Musical Keyboards | Sound Synthesizers
+9205: Brass Instruments | Woodwinds | Accordions & Concertinas | Bagpipes
+9206: Percussion
+9201: Pianos
+9202: String Instruments
+9208: Hunting & Wildlife Calls | Sport & Safety Whistles | Tin Whistles | Train Whistles
+4819: Gift Bags | Gift Boxes & Tins | File Boxes | Packing Materials
+4821: Gift Tags & Labels | Labels & Tags | Address Labels | Shipping Labels | Shipping Tags
+4811,4823: Wrapping Paper | Tissue Paper
+4909: Greeting & Note Cards | Invitations | Post Cards | Advice Cards | Response Cards | Place Cards
+9503,9505: Balloons | Balloon Kits
+3604: Fireworks & Firecrackers | Sparklers | fr:Produits pyrotechniques | Emergency Road Flares
+8306,7114: Trophies & Awards
+4820: Calendars, Organizers & Planners | Address Books | Notebooks & Notepads | File Folders | Folders & Report Covers | Binders | Business Forms & Receipts | Portfolios & Padfolios | Filing & Organization | Sticky Notes | Index Cards | Book Accessories | Business Card Books | Easel Pads | Recipe Card Boxes | Card Files | Desk Pads & Blotters
+4817: Envelopes | Stationery
+4811: Receipt & Adding Machine Paper Rolls
+4911: Business Cards | Bookmarks | Event Programs | Scratch cards
+4907: Checks
+8305: Binder Rings | Binder Accessories
+3926: Sheet Protectors | Index Dividers | Desk Organizers | CD/DVD Cases & Organizers | Card Sleeves | Clipboards | Binding Combs & Spines | General Office Supplies
+8440: Binding Machines
+3824: Correction Fluids, Pens & Tapes
+4016: Erasers | Rubber bands
+3920: Laminating Film, Pouches & Sheets
+8422: Impulse Sealers
+8472: Office Equipment | Office Shredders | Staplers | Hole Punches | Paper Handling | Typewriters | Postage Meters
+8443,8472: Label Makers
+8472,8420: Laminators
+8543: Electronic Dictionaries & Translators | Wireless Presenters
+8214: Letter Openers | Pencil Sharpeners
+8205: Staple Removers
+9013: Magnifiers
+9608: Writing & Drawing Instruments | Pens | Markers & Highlighters | Pen & Pencil Sets | Pens & Pencils | Correction Pens | Multifunction Writing Instruments
+9609: Pencils | Crayons | Pastels | Chalk | Art Charcoals | Pencil Lead & Refills | Billiard Cue Chalk
+3215: Pen Ink & Refills | Art Ink | Marker & Highlighter Ink Refills | Toner & Inkjet Cartridge Refills
+960840: Mechanical Pencils
+9610: Presentation Supplies | Chalkboards | Dry-Erase Boards | Display Boards
+4421,7326: Easels
+-: Paper Joggers | Office Instruments | Writing & Drawing Instrument Accessories
+
+# --- Vehicles
+8703: Cars, Trucks & Vans | Motor Vehicles | Golf Carts | ATVs & UTVs | Go Karts & Dune Buggies | Recreational Vehicles | Snowmobiles | Off-Road and All-Terrain Vehicles
+8711: Motorcycles & Scooters
+8802: Aircraft
+8807: Aircraft Parts & Accessories
+8903: Watercraft | Boating & Rafting | Canoes | Kayaks | Pedal Boats | Row Boats | Whitewater Rafts
+8708: Motor Vehicle Parts | Vehicle Parts & Accessories | Motor Vehicle Frame & Body Parts | Motor Vehicle Airbag Parts | Motor Vehicle Roll Cages & Bars | Vehicle Seat Belts | Vehicle Seat Belt Straps | Motor Vehicle Carrying Racks | Motor Vehicle Towing | Vehicle Shift Knobs | Vehicle Shift Boots | Vehicle Steering Wheel Covers | Vehicle Hardtops | Vehicle Soft Tops | Tonneau Covers
+8409: Motor Vehicle Engine Parts | Watercraft Engine Parts | Watercraft Pistons & Parts | Watercraft Carburetors & Parts
+8415: Motor Vehicle Climate Control
+8413,8409: Motor Vehicle Fuel Systems
+8421: Motor Vehicle Engine Oil Circulation
+8512: Motor Vehicle Lighting | Motor Vehicle Power & Electrical Systems
+9029: Motor Vehicle Sensors & Gauges
+870870: Motor Vehicle Rims & Wheels | Motor Vehicle Wheel Parts | Tractor Wheels
+871410: Motorcycle Rims & Wheels
+4011: Motor Vehicle Tires | Automotive Tires | Motorcycle Tires | Bicycle Tires | Tractor Tires | Lawn Mower Tires | fr:Pneu de voiture | fr:Pneu de moto | fr:Pneu de scooter
+4013: Bicycle Tubes | Lawn Mower Tire Tubes
+9401: Motor Vehicle Seating
+6306,3926: Vehicle Storage Covers | Bicycle Covers
+3926: Vehicle Decor | Vehicle License Plate Frames | Vehicle Dashboard Accessories
+8310,8708: Vehicle Emblems & Hood Ornaments
+9031: Vehicle Diagnostic Scanners
+8507: Vehicle Jump Starters
+4006: Vehicle Tire Repair & Tire Changing Tools | Bicycle Tire Repair Supplies & Kits
+6506: Motorcycle Helmets | Bicycle Helmets | Skate Helmets | Ski & Snowboard Helmets | Climbing Helmets | Equestrian Helmets | Water Sport Helmets | American Football Helmets | Baseball & Softball Batting Helmets | Cricket Helmets | Hockey Helmets | Field Hockey & Lacrosse Helmets | Boxing & Martial Arts Headgear | Rugby Headgear | Wrestling Headgear
+650700: Motorcycle Helmet Parts & Accessories | Bicycle Helmet Parts & Accessories
+9506: Motorcycle Protective Gear | Skateboarding Protective Gear | Off-Road & All-Terrain Vehicle Protective Gear
+8526: Vehicle Remote Keyless Systems
+5608: Motor Vehicle Cargo Nets
+7316: Anchors
+8487: Watercraft Propellers
+9014: Dive Computers
+871200: Bicycles
+8714: Bicycle Parts | Bicycle Accessories | Tricycle Accessories | Unicycle Accessories | Bicycle Frames
+8712: Tricycles | Unicycles
+9029: Bicycle Computers
+7315: Bicycle Chains
+9506: Bicycle Trainers
+8716: Boat Trailers
+8903: Watercraft Parts & Accessories
+
+# --- Sport
+9506: Sporting Goods | Athletics | Outdoor Recreation | Indoor Games | Climbing | Outdoor Games | Winter Sports & Activities | Hunting & Shooting | Swimming | Surfing | Ping Pong | Golf | Tennis
+950691: Exercise & Fitness | Cardio Machines | Weight Lifting | Yoga & Pilates | Fitness equipment
+-: Shooting & Range Accessories | Hunting | Wildlife Attractants | Coaching & Officiating
+9504: Throwing Darts | Darts | Dartboards
+4203: Boxing Gloves & Mitts | Baseball & Softball Gloves & Mitts
+9507: Fishing
+640110,6401: Fishing & Hunting Waders
+0307,0106: Live Bait
+9020: Diving Regulators | Oxygen Tanks
+4015,6113: Wetsuits | Wetsuit Pieces
+6210,6113: Air Suits
+8801: Hang Gliders
+8804: Parachutes
+6602: Hiking Poles | Riding Crops & Whips | Canes & Walking Sticks
+3922: Portable Toilets & Showers
+7321,7323,7615: Camping Cookware & Dinnerware
+3824: Chemical Hand Warmers
+9507: Fishing Rods | Fishing Reels
+5608: Fishing Nets | Practice Nets & Screens
+5404: Fishing Lines & Leaders
+8711,9503: Riding Scooters
+950670: Inline & Roller Skating | Ice Skates | Ice Skate Parts & Accessories
+4201: Equestrian | Hunting Dog Equipment
+3405: Surfboard Wax | Ski & Snowboard Wax
+9106: Pitch Counters
+9303: Starter Pistols
+6307: Boxing & MMA Hand Wraps | Stump Shrinkers
+9106: Umpire Indicators
+9021: Supports & Braces | Hearing Aids | Crutches | Dentures | fr:attelles
+
+# --- Health
+3924,7323: Bed Pans
+3005: Medical Tape & Bandages | Pet Medical Tape & Bandages
+3004,3304: Heat Rubs
+6307,3824: Ice Packs
+8516,6301: Heating Pads
+2106: Nutrition Bars | Nutrition Drinks & Shakes | Nutrition Gels & Chews | Tube Feeding Supplements | Vitamins & Supplements | Dietary Supplements | Vitamins | Fitness & Nutrition
+2007: Nutritional Food Purées
+8713: Wheelchairs | Mobility Scooters
+9021: Walking Aids | Walkers
+9019: Respiratory Care | Nebulizers | PAP Machines | PAP Masks | Massagers | Electric Massagers | Manual Massage Tools | Steam Inhalers
+3006: Spermicides
+7117,8310: Medical Identification Tags & Jewelry
+7326,9615: Jewelry Cleaning Tools
+4202,4420: Jewelry Holders
+3005,5601: Cotton Balls | Cotton Swabs
+330720: Deodorant & Anti-Perspirant | Feminine Deodorant
+3004: Ear Drops | Ear Wax Removal Kits | Eye Drops & Lubricants | Pet Eye Drops & Lubricants
+3406: Ear Candles
+3926,4014: Earplugs
+9018: Enema Kits & Supplies | Ear Syringes
+9619: Feminine Pads & Protectors | Tampons | Sanitary napkins | Panty Liners
+3924: Menstrual Cups
+3307: Foot Odor Removers | Hair Removal | Depilatories | Waxing Kits & Supplies | Eye Wash Supplies | Contact Lens Solution | Contact Lens Care
+3304,3005: Corn & Callus Care Supplies
+3305: Hair Care | Hair Styling Products | Hair Color | Shampoo & Conditioner
+330510: Shampoo
+330520: Hair Permanents & Straighteners
+3304: Massage Oil
+4421: Back Scratchers
+9019: Massage Chairs | Massage & Relaxation
+9402: Massage Tables
+3306: Oral Care | Mouthwash | Toothpaste | Breath Spray | Dental Floss | Denture Cleaners | Teeth Whiteners
+3926: Dental Mouthguards | Sports Mouthguards | Orthodontic Appliance Cases
+8509: Dental Water Jets | Power Flossers
+330710: Aftershave | Shaving Cream
+8510: Electric Razors | Hair Clippers & Trimmers | fr:Tondeuses à barbe | Epilators | Electric Razor Accessories | Hair Clipper & Trimmer Accessories
+8543: Laser & IPL Hair Removal Devices | Electrolysis Devices | White Noise Machines
+8212: Razors & Razor Blades | fr:rasoirs jetables | Shaving Kits
+6911,7323: Shaving Bowls & Mugs
+6307: Eye Masks | Eye Pillows
+9018: Tanning Beds
+9001: Contact Lenses | Eyeglass Lenses | Sunglass Lenses
+9003: Eyewear Replacement Parts
+
+# --- Corrected after comparing with the search references of the UK tariff
+9031: Accelerometers | Bubble Levels
+3215,8443: Inkjet cartridges
+4911,8310: Signage
+4910,9505: Advent Calendars
+8414: Breast Pumps
+3006,3307: Personal Lubricants
+3304,3307,3401: Baby Wipes
+5609: Bungee Cords
+9014,9015: Altimeters
+8207: Reamers
+2507,2508: Clay
+8424: Glue Guns
+9102: Stopwatches
+8203,8214: Eyelash Curlers
+8205: Clamps
+
+# Corrected after comparing with vocabulary.txt
+9606: Button Studs
+852550: FM Transmitters
+854370: DJ Systems
+852560: CB Radios
+853669,854442: Power Strips & Surge Suppressors
+901710: Art & Drafting Tables
+9105,852792: Alarm Clocks
+060390: Dried Flowers
+490590: World Globes
+847989: Ultrasonic Cleaners
+7321,851660: Ranges
+630612,6601: Outdoor Umbrellas & Sunshades
+820840: Lawn Mower Blades
+6301,940440: Blankets
+848060: Concrete Molds
+9026: Gauges
+9027: Sound Meters
+961220: Ink Pads
+5606: Craft Pipe Cleaners
+9202,920790: Guitars
+321410: Vehicle Body Filler
+482010: Paper pads
+847330,9403: Lap Desks
+940180,871499: Bicycle Child Seats
+8714: Bicycle Wheel Axles & Skewers
+851679: Hair Removal Wax Warmers
+-: Electronics
+
+# --- Corrected after reading a random sample
+3924,9404: Changing Mats & Trays
+-: Changing Mat & Tray Covers

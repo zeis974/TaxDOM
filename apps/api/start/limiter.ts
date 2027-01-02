@@ -53,3 +53,7 @@ export const resolveProductThrottle = limiter.define("resolveProduct", (ctx) => 
 export const resolveProductDailyThrottle = limiter.define("resolveProductDaily", (ctx) => {
   return limiter.allowRequests(300).every("1 day").usingKey(visitorKey(ctx))
 })
+
+export const chooseProductThrottle = limiter.define("chooseProduct", (ctx) => {
+  return limiter.allowRequests(30).every("1 minute").usingKey(visitorKey(ctx))
+})

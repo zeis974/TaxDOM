@@ -16,6 +16,9 @@ node ace test --files tests/unit/cloudflare.spec.ts  # from apps/api; or `unit` 
 node ace db:migrate               # apply pending migrations; needs an empty or already migrated database
 node ace db:seed                  # fill the empty tables from the committed reference data and catalogue
 node ace rita:sync [--chapter N]  # import HS nomenclatures from the committed XML in tools/data/rita/xml
+
+# From the root
+python3 tools/build_product_index.py  # rebuild the product index; the first run downloads ~210 MB
 ```
 
 Only commands with a non-obvious prerequisite or side effect belong here; the rest is in each `package.json`. If you rename or remove one listed in this file, update it in the same commit.
@@ -26,6 +29,7 @@ Only commands with a non-obvious prerequisite or side effect belong here; the re
 - **`styled-system/` is gitignored** in every frontend. `panda codegen` runs on `pnpm prepare`; if imports from `@/panda` fail, run `pnpm install` or `pnpm prepare` in the app.
 - **Drizzle migrations are committed** (`apps/api/database/migrations`). After changing `schema.ts`, run `drizzle-kit generate` from `apps/api` and commit the result: the API suite builds its database from the migrations. `drizzle-kit push` skips them and drops every table and column missing from the current branch's schema: don't run it on a database you want to keep.
 - **Reference data is committed too** (`apps/api/database/seeds`). `db:seed` only fills empty tables, so it never overwrites dashboard edits. The catalogue (`catalogue_categories.json`) is added when there is no category nor product; `node ace catalogue:categories` applies it to a catalogue that has some, overwriting the products of the same name. A table with any row is skipped whole: seed a new database before `rita:sync`. After importing new rates or changing the columns of a reference table, run `db:export` and commit the files.
+- **The product index is generated** (`apps/api/database/seeds/product_index.jsonl.gz`): 52,000 product names (everyday, official and English) with their HS prefixes, used when the catalogue does not recognise a search. Fix a name in `tools/data/product_index/`, never in the file, and don't add catalogue names to it: they measure its accuracy. See the README there. Names confirmed through the admin API (`/v1/admin/product-searches`) are read from the `product_searches` table, win over the file and are not part of `db:export`.
 - **`database/auth-schema.ts` is auto-generated** by Better Auth CLI. The `db:generate` script runs both `drizzle-kit generate` and `auth generate`. Never edit it by hand.
 - **AdonisJS auto-generates `.adonisjs/`** (server indexes + Tuyau client registry) via `init` hooks in `adonisrc.ts`. Do not edit these files. Route files reference controllers through `#generated/controllers`, so run `node ace codegen` after adding a controller or changing a route.
 - **Dashboard is TanStack Start, not a plain SPA.** The `tanstackStart()` Vite plugin generates `routeTree.gen.ts`; route files go in `apps/dashboard/src/routes/`. `pnpm build` emits a Nitro server in `.output/`, served by `pnpm start`. `getRouter()` in `src/router.tsx` builds a fresh `QueryClient` per request, exposes it as router context and wires `@tanstack/react-router-ssr-query`, so data prefetched in route loaders is dehydrated to the client; the `QueryClientProvider` lives in `__root.tsx`.

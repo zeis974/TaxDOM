@@ -1,6 +1,7 @@
 import type { HttpRouterService } from "@adonisjs/core/types"
 import { controllers } from "#generated/controllers"
 import {
+  chooseProductThrottle,
   getProductsTaxesThrottle,
   resolveProductDailyThrottle,
   resolveProductThrottle,
@@ -22,4 +23,7 @@ export default function registerPublicProductsRoutes(router: HttpRouterService) 
   router
     .post("/products/resolve", [ResolveProductTaxesController, "handle"])
     .use([resolveProductThrottle, resolveProductDailyThrottle])
+  router
+    .post("/products/choices", [controllers.ProductSearches, "choose"])
+    .use([chooseProductThrottle])
 }

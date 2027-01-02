@@ -11,6 +11,7 @@ export const controllers = {
   GetTemplates: () => import('#controllers/GetTemplatesController'),
   Origins: () => import('#controllers/OriginsController'),
   Products: () => import('#controllers/ProductsController'),
+  ProductSearches: () => import('#controllers/ProductSearchesController'),
   ResolveProductTaxes: () => import('#controllers/ResolveProductTaxesController'),
   SearchProducts: () => import('#controllers/SearchProductsController'),
   TaxSettings: () => import('#controllers/TaxSettingsController'),
