@@ -25,9 +25,10 @@ interface NodeEditorProps {
   onDelete: (nodeId: string) => boolean
 }
 
+/** An empty field stays empty: 0 € is an amount of its own. */
 const toNumber = (raw: string, max: number) => {
   const parsed = Number(raw)
-  if (Number.isNaN(parsed)) return 0
+  if (raw === "" || Number.isNaN(parsed)) return undefined
   return Math.min(Math.max(parsed, 0), max)
 }
 
@@ -46,9 +47,9 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
   const [operator, setOperator] = useState<ConditionOperator>(
     (data.operator as ConditionOperator) || "lt",
   )
-  const [value, setValue] = useState((data.value as number) ?? 0)
+  const [value, setValue] = useState(data.value as number | undefined)
   const [territory, setTerritory] = useState((data.territory as string) || "")
-  const [fee, setFee] = useState((data.fee as number) ?? 0)
+  const [fee, setFee] = useState(data.fee as number | undefined)
   const territories = useQuery(api.territories.index.queryOptions()).data as Territory[] | undefined
   const territoryNames = territories?.map(({ territoryName }) => territoryName) ?? []
 
@@ -149,7 +150,7 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
                   min={0}
                   max={MAX_AMOUNT}
                   step={0.01}
-                  value={value}
+                  value={value ?? ""}
                   onChange={(e) => setValue(toNumber(e.target.value, MAX_AMOUNT))}
                 />
               </NodeEditorField>
@@ -167,7 +168,7 @@ export function NodeEditor({ node, onUpdate, onDelete }: NodeEditorProps) {
             min={0}
             max={MAX_FEE}
             step={0.01}
-            value={fee}
+            value={fee ?? ""}
             onChange={(e) => setFee(toNumber(e.target.value, MAX_FEE))}
           />
         </NodeEditorField>
