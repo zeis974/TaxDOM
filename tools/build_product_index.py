@@ -312,11 +312,12 @@ def fetch_politely(url):
 
 
 def wikidata_names(items):
-    """French label and aliases of each Wikidata item, downloaded once."""
+    """French label and aliases of each Wikidata item, each downloaded once."""
     path = SOURCES / "wikidata_fr.json"
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf8"))
-    names = {}
+    names = json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
+    items = [item for item in items if item not in names]
+    if not items:
+        return names
     for start in range(0, len(items), WIKIDATA_BATCH):
         query = urllib.parse.urlencode(
             {
@@ -329,12 +330,16 @@ def wikidata_names(items):
         )
         url = f"https://www.wikidata.org/w/api.php?{query}"
         entities = json.loads(fetch_politely(url))["entities"]
+        # An item without a French name is cached too, so that it is not asked for again
+        names |= {item: [] for item in items[start : start + WIKIDATA_BATCH]}
         for item, entity in entities.items():
             texts = [*entity.get("labels", {}).values(), *entity.get("aliases", {}).get("fr", [])]
             if texts:
                 names[item] = [text["value"] for text in texts]
         time.sleep(2)
-    path.write_text(json.dumps(names, ensure_ascii=False), encoding="utf8")
+    partial = path.with_name(f"{path.name}.part")
+    partial.write_text(json.dumps(names, ensure_ascii=False), encoding="utf8")
+    partial.replace(path)
     return names
 
 
@@ -399,7 +404,10 @@ def download_missing():
     for name, url in DOWNLOADS.items():
         if not (SOURCES / name).exists():
             print(f"Downloading {name}")
-            urllib.request.urlretrieve(url, SOURCES / name)
+            # Renamed once complete: a file cut short would pass for a downloaded one
+            partial = SOURCES / f"{name}.part"
+            urllib.request.urlretrieve(url, partial)
+            partial.replace(SOURCES / name)
 
 
 def build():
