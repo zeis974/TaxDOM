@@ -21,7 +21,7 @@ export type SearchDecision = {
 const PERSONAL_DATA = /@|(\d[^\p{L}\d×*]{0,3}){8}/u
 /** A search made once may hold anything: it is not kept longer than this. */
 const RETENTION_DAYS = 90
-const LIST_LIMIT = 200
+const PAGE_SIZE = 200
 
 /**
  * The searches the catalogue did not recognise. Visitors say what they look for and which choice
@@ -82,14 +82,22 @@ export class ProductSearchService {
   }
 
   /** Searches waiting for a decision, or those already decided, the most useful first. */
-  async findAll({ isDecided }: { isDecided: boolean }): Promise<ProductSearch[]> {
-    const { status, searchCount, lastSeenAt } = productSearches
+  async findAll({
+    isDecided,
+    page = 1,
+  }: {
+    isDecided: boolean
+    page?: number
+  }): Promise<ProductSearch[]> {
+    const { status, searchCount, lastSeenAt, searchID } = productSearches
     const rows = await this.db
       .select()
       .from(productSearches)
       .where(isDecided ? ne(status, "pending") : eq(status, "pending"))
-      .orderBy(desc(searchCount), desc(lastSeenAt))
-      .limit(LIST_LIMIT)
+      // The ID settles ties, so that no search is listed on two pages
+      .orderBy(desc(searchCount), desc(lastSeenAt), desc(searchID))
+      .limit(PAGE_SIZE)
+      .offset((page - 1) * PAGE_SIZE)
     if (rows.length === 0) return []
 
     const clicked = await this.db

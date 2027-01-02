@@ -1,7 +1,10 @@
 import vine from "@vinejs/vine"
 
 export const ListProductSearchesValidator = vine.create(
-  vine.object({ decided: vine.boolean().optional() }),
+  vine.object({
+    decided: vine.boolean().optional(),
+    page: vine.number().withoutDecimals().min(1).max(10_000).optional(),
+  }),
 )
 
 export const DecideProductSearchValidator = vine.create(

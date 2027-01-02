@@ -264,6 +264,26 @@ test.group("Product searches", (group) => {
     assert.deepEqual(ids(decided), [ignored.searchID])
   })
 
+  test("lists the searches beyond the first page", async ({ client, assert }) => {
+    const session = await createAdminSession()
+    await db.insert(productSearches).values(
+      Array.from({ length: 201 }, (_, index) => ({
+        searchKey: `blurp ${index}`,
+        text: `blurp ${index}`,
+        searchCount: index + 2,
+      })),
+    )
+
+    const first = await list(client, session)
+    const second = await list(client, session, "?page=2")
+
+    assert.lengthOf(first, 200)
+    assert.deepEqual(
+      second.map((row: { text: string }) => row.text),
+      ["blurp 0"],
+    )
+  })
+
   test("forgets old searches made once, but no confirmed name", async ({ client, assert }) => {
     const session = await createAdminSession()
     const forgotten = await search(client, "blurp")

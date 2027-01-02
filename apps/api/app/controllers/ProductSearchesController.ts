@@ -15,8 +15,8 @@ export default class ProductSearchesController {
   private searches = new ProductSearchService(db)
 
   async index({ request }: HttpContext) {
-    const { decided } = await request.validateUsing(ListProductSearchesValidator)
-    return await this.searches.findAll({ isDecided: decided ?? false })
+    const { decided, page } = await request.validateUsing(ListProductSearchesValidator)
+    return await this.searches.findAll({ isDecided: decided ?? false, page })
   }
 
   async update({ params, request }: HttpContext) {
