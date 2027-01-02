@@ -1,6 +1,6 @@
 import { test } from "@japa/runner"
 
-import { attachPrefixesOf, type RateRow, resolveTaxes } from "#services/RitaTaxRules"
+import { attachPrefixesOf, type RateRow, resolveDuty, resolveTaxes } from "#services/RitaTaxRules"
 
 const DATE = "2026-10-24"
 
@@ -10,6 +10,7 @@ function row(overrides: Partial<RateRow>): RateRow {
     territory: "REUNI",
     attachPrefix: "85",
     cana: null,
+    country: null,
     rawRate: "Conditions",
     legalBase: null,
     startDate: "2015-07-01",
@@ -136,5 +137,16 @@ test.group("RitaTaxRules", () => {
     const [reunion] = resolveTaxes([row({ cana: "Z771", rawRate: "5 %" })], "8517130000", DATE)
 
     assert.deepInclude(reunion, { om: null, omr: null, tva: null })
+  })
+
+  test("reads the duty of the most specific code, never a compound one", ({ assert }) => {
+    const duty = (attachPrefix: string, rawRate: string) =>
+      row({ measureType: "103", territory: "", country: "1011", attachPrefix, rawRate })
+
+    assert.equal(resolveDuty([duty("61", "12 %"), duty("6109", "8.5 %")], "6109100010", DATE), 8.5)
+    // The compound rate wins over the plain one it refines, and has no single percentage
+    const compound = duty("1806", "8.30 % + EA MAX 18.70 % +ADSZ")
+    assert.isNull(resolveDuty([duty("18", "5 %"), compound], "1806906099", DATE))
+    assert.isNull(resolveDuty([], "6109100010", DATE))
   })
 })

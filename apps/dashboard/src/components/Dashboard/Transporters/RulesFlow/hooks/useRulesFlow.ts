@@ -10,10 +10,14 @@ import {
   useNodesState,
 } from "@xyflow/react"
 import { useCallback, useMemo, useRef, useState } from "react"
-import { getDefaultFlow } from "../defaultFlows"
 
 type FlowPosition = { x: number; y: number }
 type NodeType = "condition" | "fee"
+
+/** A flow never drawn holds its start alone: a sample amount would be saved as a real fee. */
+const EMPTY_FLOW: Node[] = [
+  { id: "start", type: "start", position: { x: 250, y: 0 }, data: { label: "Début" } },
+]
 
 /** What the editor shows for an untouched node, so the rules say the same thing. */
 const DEFAULT_DATA: Record<NodeType, Record<string, unknown>> = {
@@ -43,7 +47,6 @@ export function dbEdgesToFlowEdges(dbEdges: TransporterFlowEdge[]): Edge[] {
 
 interface UseRulesFlowOptions {
   transporterID: string
-  transporterName?: string
   initialNodes?: TransporterFlowNode[]
   initialEdges?: TransporterFlowEdge[]
   onSave?: (nodes: Node[], edges: Edge[]) => Promise<boolean>
@@ -51,13 +54,11 @@ interface UseRulesFlowOptions {
 
 export function useRulesFlow({
   transporterID,
-  transporterName = "",
   initialNodes = [],
   initialEdges = [],
   onSave,
 }: UseRulesFlowOptions) {
   const nodeIdCounterRef = useRef(0)
-  const defaultFlow = useMemo(() => getDefaultFlow(transporterName), [transporterName])
 
   const generateNodeId = useCallback((type: NodeType): string => {
     nodeIdCounterRef.current += 1
@@ -65,14 +66,11 @@ export function useRulesFlow({
   }, [])
 
   const startNodes = useMemo<Node[]>(() => {
-    const flowNodes = initialNodes.length > 0 ? dbNodesToFlowNodes(initialNodes) : defaultFlow.nodes
+    const flowNodes = initialNodes.length > 0 ? dbNodesToFlowNodes(initialNodes) : EMPTY_FLOW
     // Rules are read from the start: the Delete key must not take it away
     return flowNodes.map((node) => ({ ...node, deletable: node.type !== "start" }))
-  }, [initialNodes, defaultFlow.nodes])
-  const startEdges = useMemo(
-    () => (initialEdges.length > 0 ? dbEdgesToFlowEdges(initialEdges) : defaultFlow.edges),
-    [initialEdges, defaultFlow.edges],
-  )
+  }, [initialNodes])
+  const startEdges = useMemo(() => dbEdgesToFlowEdges(initialEdges), [initialEdges])
 
   const [nodes, setNodes, onNodesChange] = useNodesState(startNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState(startEdges)

@@ -15,6 +15,8 @@ import {
   taxes,
   taxSettings,
   territories,
+  transporterFlowEdges,
+  transporterFlowNodes,
   transporters,
 } from "#database/schema"
 import {
@@ -34,6 +36,17 @@ const TABLES = [
   // Placeholder rates of the categories, only read for a product without customs code
   { table: taxes, orderBy: "tax_id" },
   { table: transporters, orderBy: 'transporter_name collate "C", transporter_id' },
+  // A database filled before the fees existed may lack some carriers: their flows are left out
+  {
+    table: transporterFlowNodes,
+    orderBy: "node_id",
+    onlyWhere: sql`transporter_id in (select transporter_id from transporters)`,
+  },
+  {
+    table: transporterFlowEdges,
+    orderBy: "edge_id",
+    onlyWhere: sql`source_node_id in (select node_id from transporter_flow_nodes)`,
+  },
   { table: customsNomenclatures, orderBy: 'code collate "C"' },
   { table: customsDutyRates, orderBy: 'measure_id collate "C", territory collate "C"' },
 ]
@@ -86,7 +99,7 @@ export class ReferenceDataService {
   ): Promise<Record<string, number | null>> {
     const filled = await this.db.transaction(async (tx) => {
       const counts: Record<string, number | null> = {}
-      for (const { table, addMissingRows } of TABLES) {
+      for (const { table, addMissingRows, onlyWhere } of TABLES) {
         const name = getTableName(table)
         if (!addMissingRows && (await tx.$count(table)) > 0) {
           counts[name] = null
@@ -96,11 +109,12 @@ export class ReferenceDataService {
           .toString()
           .split("\n")
         const onConflict = addMissingRows ? sql`on conflict do nothing` : sql``
+        const filter = onlyWhere ? sql`where ${onlyWhere}` : sql``
         let inserted = 0
         for (let i = 0; i < lines.length; i += BATCH_SIZE) {
           const batch = `[${lines.slice(i, i + BATCH_SIZE).join(",")}]`
           const { rowCount } = await tx.execute(
-            sql`insert into ${table} select * from jsonb_populate_recordset(null::${table}, ${batch}::jsonb) ${onConflict}`,
+            sql`insert into ${table} select * from jsonb_populate_recordset(null::${table}, ${batch}::jsonb) ${filter} ${onConflict}`,
           )
           inserted += rowCount ?? 0
         }

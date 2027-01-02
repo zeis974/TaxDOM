@@ -87,8 +87,8 @@ export default async function calculateParcel(_prev: unknown, formData: FormData
 
     if (e instanceof TuyauHTTPError) {
       const error = (e.response as { error?: { code?: string; message?: string } })?.error
-      // Its message names the products concerned
-      if (error?.code === "RATES_UNAVAILABLE") {
+      // Their messages name the products or the transporter concerned
+      if (error?.code === "RATES_UNAVAILABLE" || error?.code === "CARRIER_FEE_UNAVAILABLE") {
         return { apiError: error.message } as const
       }
       if (e.status === 404) {

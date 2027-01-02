@@ -27,6 +27,29 @@ function hasLoop(edges: Edge[], nodeId: string, path = new Set<string>()): boole
   return loops
 }
 
+/** The nodes a parcel can go through. */
+function reachableNodes(nodes: Node[], edges: Edge[], startID: string): Node[] {
+  const reached = new Set([startID])
+  // A set visits what is added to it while it is iterated
+  for (const id of reached) {
+    for (const edge of edges) if (edge.source === id) reached.add(edge.target)
+  }
+  return nodes.filter((node) => reached.has(node.id))
+}
+
+/** What a node lacks to lead a parcel to a fee, if anything. */
+function missingData(node: Node): string | null {
+  const data = node.data as Record<string, unknown>
+  if (node.type === "fee") return data.fee === undefined ? "un montant" : null
+  if (data.conditionType === "territory") return data.territory ? null : "un territoire"
+  if (data.conditionType === "amount") {
+    return data.operator && data.value !== undefined ? null : "une valeur"
+  }
+  return null
+}
+
+const nodeName = (node: Node) => (node.data as Record<string, unknown>).label || node.id
+
 export function validateFlow(nodes: Node[], edges: Edge[]): FlowValidationResult {
   const errors: FlowValidationError[] = []
   const warnings: string[] = []
@@ -37,10 +60,28 @@ export function validateFlow(nodes: Node[], edges: Edge[]): FlowValidationResult
     errors.push({ type: "loop", message: "Le flow ne doit pas contenir de boucle" })
   const edgeTargets = new Set(edges.map((e) => e.target))
   const orphanedNodes = nodes.filter((n) => n.type !== "start" && !edgeTargets.has(n.id))
-  for (const node of orphanedNodes)
-    warnings.push(
-      `Le nœud "${(node.data as Record<string, unknown>).label || node.id}" n'est pas connecté`,
-    )
+  for (const node of orphanedNodes) warnings.push(`Le nœud "${nodeName(node)}" n'est pas connecté`)
+  for (const node of startNode ? reachableNodes(nodes, edges, startNode.id) : []) {
+    if (node.type === "start") continue
+    const missing = missingData(node)
+    if (missing) {
+      errors.push({
+        type: "incomplete_node",
+        nodeId: node.id,
+        message: `Il manque ${missing} au nœud "${nodeName(node)}"`,
+      })
+    }
+    if (node.type !== "condition") continue
+    for (const [handle, answer] of [
+      ["yes", "Oui"],
+      ["no", "Non"],
+    ]) {
+      // Allowed: the fee is then unknown for the parcels taking this answer
+      if (!edges.some((e) => e.source === node.id && e.sourceHandle === handle)) {
+        warnings.push(`La réponse "${answer}" du nœud "${nodeName(node)}" ne mène à aucun frais`)
+      }
+    }
+  }
   const feeNodes = nodes.filter((n) => n.type === "fee")
   if (feeNodes.length === 0)
     errors.push({ type: "missing_fee", message: "Le flow doit contenir au moins un nœud de frais" })

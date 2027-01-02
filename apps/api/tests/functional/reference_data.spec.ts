@@ -14,6 +14,9 @@ import {
   products,
   taxes,
   taxSettings,
+  transporterFlowEdges,
+  transporterFlowNodes,
+  transporters,
 } from "#database/schema"
 import { ReferenceDataService } from "#services/ReferenceDataService"
 import { truncateDatabase } from "#tests/helpers/database"
@@ -38,6 +41,21 @@ test.group("Reference data", (group) => {
 
     assert.isNull(filled.origins)
     assert.equal(await db.$count(origins), 1)
+  }).timeout(60_000)
+
+  test("the fee flows of missing carriers are left out", async ({ assert }) => {
+    // As seeded before the fees existed: Colissimo alone
+    await db.insert(transporters).values({
+      transporterID: "019fe570-fba8-77e8-9603-31e2e8544cd2",
+      transporterName: "COLISSIMO",
+    })
+
+    const filled = await new ReferenceDataService(db).seed()
+
+    assert.isNull(filled.transporters)
+    assert.equal(await db.$count(transporterFlowNodes), filled.transporter_flow_nodes)
+    assert.equal(await db.$count(transporterFlowEdges), filled.transporter_flow_edges)
+    assert.isAbove(await db.$count(transporterFlowNodes), 0)
   }).timeout(60_000)
 
   test("the missing tax settings are added to those already set", async ({ assert }) => {
@@ -117,7 +135,7 @@ test.group("Reference data", (group) => {
 
     await assert.rejects(
       () => new ReferenceDataService(db, directory).export(),
-      /territories, tax_settings, taxes, transporters, customs_nomenclatures, customs_duty_rates/,
+      /territories, tax_settings, taxes, transporters, transporter_flow_nodes, transporter_flow_edges, customs_nomenclatures, customs_duty_rates/,
     )
 
     assert.deepEqual(readdirSync(directory), ["origins.jsonl.gz"])

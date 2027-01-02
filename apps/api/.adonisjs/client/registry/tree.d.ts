@@ -15,6 +15,7 @@ export interface ApiDefinition {
   getProductTaxes: typeof routes['get_product_taxes']
   resolveProductTaxes: typeof routes['resolve_product_taxes']
   calculateParcel: typeof routes['calculate_parcel']
+  estimateTaxes: typeof routes['estimate_taxes']
   getTemplates: typeof routes['get_templates']
   territories: {
     list: typeof routes['territories.list']

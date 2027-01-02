@@ -20,12 +20,22 @@ export const RITA_TERRITORY_CODES: Record<string, DomTerritory> = {
 /** The measure types `deriveTaxes` reads. */
 export const TAX_MEASURE_TYPES = ["OEA", "ORA", "TVA"]
 
+const NORMAL_DUTY = "103"
+/** RITA's group of every non-EU country. */
+const ALL_COUNTRIES = "1011"
+/** Anti-dumping, countervailing and additional duties, due on top of the normal one. */
+const ADDITIONAL_DUTIES = ["551", "552", "553", "554", "695", "696"]
+
+/** The measure types `resolveDuty` reads. */
+export const DUTY_MEASURE_TYPES = [NORMAL_DUTY, ...ADDITIONAL_DUTIES]
+
 /** The subset of a `customsDutyRates` row the rules need. */
 export type RateRow = {
   measureType: string
   territory: string
   attachPrefix: string
   cana: string | null
+  country: string | null
   rawRate: string
   legalBase: string | null
   startDate: string | null
@@ -47,8 +57,11 @@ export type DerivedTax = {
   tva: number | null
   om: number | null
   omr: number | null
+  tvaLegalBasis: string | null
   omLegalBasis: string | null
   omrLegalBasis: string | null
+  /** Oldest crawl date (ISO) of the rows used, null when none was. */
+  collectedOn: string | null
 }
 
 /** "25,5 %" and "25.5 %" -> 25.5; "NAPPL", "Conditions", "" -> null. */
@@ -118,15 +131,14 @@ function nominalRate(
   rows: RateRow[],
   measureType: string,
   territory: string,
-): { rate: number; legalBasis: string | null } | null {
+): { rate: number; row: RateRow } | null {
   const candidates = rows
     .filter((r) => r.measureType === measureType && r.territory === territory)
     .filter((r) => r.cana === "" || r.cana === "Z002" || r.cana === null)
     .map((r) => ({ row: r, rate: parseRate(r.rawRate) }))
     .filter((c): c is { row: RateRow; rate: number } => c.rate !== null)
 
-  const chosen = mostSpecific(candidates, "Z002")
-  return chosen ? { rate: chosen.rate, legalBasis: chosen.row.legalBase } : null
+  return mostSpecific(candidates, "Z002") ?? null
 }
 
 /**
@@ -163,6 +175,7 @@ export function deriveTaxes(rows: RateRow[]): DerivedTax[] {
     const tva = tvaRow(rows, territory)
     const om = nominalRate(rows, "OEA", territory)
     const omr = nominalRate(rows, "ORA", territory)
+    const used = [tva, om?.row, omr?.row].filter((row) => row !== undefined)
 
     return {
       territory,
@@ -171,8 +184,10 @@ export function deriveTaxes(rows: RateRow[]): DerivedTax[] {
       tva: tva ? (parseRate(tva.rawRate) ?? 0) : null,
       om: om?.rate ?? null,
       omr: omr?.rate ?? null,
-      omLegalBasis: om?.legalBasis ?? null,
-      omrLegalBasis: omr?.legalBasis ?? null,
+      tvaLegalBasis: tva?.legalBase ?? null,
+      omLegalBasis: om?.row.legalBase ?? null,
+      omrLegalBasis: omr?.row.legalBase ?? null,
+      collectedOn: used.map((row) => row.crawledAt).toSorted()[0] ?? null,
     }
   })
 }
@@ -180,4 +195,23 @@ export function deriveTaxes(rows: RateRow[]): DerivedTax[] {
 /** TVA/OM/OMR per DOM for a nomenclature code on a given ISO date. */
 export function resolveTaxes(rows: RateRow[], code: string, date: string): DerivedTax[] {
   return deriveTaxes(rowsForCode(rows, code, date))
+}
+
+/**
+ * Customs duty (%) of a code whatever the non-EU country, reduced rates left out since they
+ * need a proof of origin. Null when a percentage alone does not tell the amount: duty by
+ * weight or composition, or an additional duty aimed at some countries.
+ */
+export function resolveDuty(rows: RateRow[], code: string, date: string): number | null {
+  const applicable = rowsForCode(rows, code, date)
+  if (applicable.some((r) => ADDITIONAL_DUTIES.includes(r.measureType))) return null
+
+  const normal = applicable.filter(
+    (r) => r.measureType === NORMAL_DUTY && r.country === ALL_COUNTRIES,
+  )
+  const row = mostSpecific(
+    normal.map((r) => ({ row: r })),
+    "",
+  )?.row
+  return row ? parseRate(row.rawRate) : null
 }

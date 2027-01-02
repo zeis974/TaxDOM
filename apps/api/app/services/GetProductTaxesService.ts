@@ -133,11 +133,11 @@ export class GetProductTaxesService {
   }
 
   /** Rates only depend on the product and the territory: the origin just has to be available. */
-  async assertAvailable(originName: string, territoryName: string): Promise<void> {
+  async assertAvailable(originName: string, territoryName: string): Promise<{ isEU: boolean }> {
     const [originRow, territoryRow] = await Promise.all([
       this.db.query.origins.findFirst({
         where: and(eq(origins.originName, originName), eq(origins.available, true)),
-        columns: { originID: true },
+        columns: { isEU: true },
       }),
       this.db.query.territories.findFirst({
         where: and(eq(territories.territoryName, territoryName), eq(territories.available, true)),
@@ -151,6 +151,7 @@ export class GetProductTaxesService {
     if (!territoryRow) {
       throw new NotFoundError("Territory not found")
     }
+    return { isEU: originRow.isEU }
   }
 
   /**

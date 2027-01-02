@@ -60,7 +60,6 @@ function FlowErrorFallback() {
 
 interface RulesFlowEditorProps {
   transporterID: string
-  transporterName: string
   initialNodes?: TransporterFlowNode[]
   initialEdges?: TransporterFlowEdge[]
   onBack?: () => void
@@ -68,7 +67,6 @@ interface RulesFlowEditorProps {
 
 function RulesFlowEditorInner({
   transporterID,
-  transporterName,
   initialNodes = [],
   initialEdges = [],
   onBack,
@@ -162,7 +160,6 @@ function RulesFlowEditorInner({
     flowStats,
   } = useRulesFlow({
     transporterID,
-    transporterName,
     initialNodes,
     initialEdges,
     onSave: handleSaveRules,

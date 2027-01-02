@@ -4,24 +4,22 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres"
 
 import type * as schema from "#database/schema"
 import { categories, origins, products as productsTable, taxes } from "#database/schema"
-import { NotFoundError, RatesUnavailableError } from "#exceptions/ServiceErrors"
+import {
+  CarrierFeeUnavailableError,
+  NotFoundError,
+  RatesUnavailableError,
+} from "#exceptions/ServiceErrors"
 import { normalizeCountryName } from "#lib/normalize_name"
+import type { FeeParcel } from "#services/ParcelTaxRules"
 import { type ResolvedTaxes, RitaTaxResolverService } from "#services/RitaTaxResolverService"
 import { pricingCode } from "#services/RitaTaxRules"
 import { TaxSettingsService } from "#services/TaxSettingsService"
+import { TransporterRulesService } from "#services/TransporterRulesService"
 
 type DB = NodePgDatabase<typeof schema>
 
 const EXEMPTIONS = ["purchaseExemption", "euGiftExemption", "nonEuGiftExemption"] as const
 type Exemptions = Pick<TaxSettings, (typeof EXEMPTIONS)[number]>
-
-// COLISSIMO
-const COLISSIMO_CARRIER_FEE = 5
-
-// CHRONOPOST
-const CHRONOPOST_CARRIER_FEE_INF_1000 = 21
-const CHRONOPOST_CARRIER_FEE_SUP_1000 = 29
-const CHRONOPOST_CARRIER_FEE = 10
 
 export type ParcelProductInput = {
   name: string
@@ -75,11 +73,15 @@ export class ParcelCalculationService {
     return isPrivateApplicable || isCustomerApplicable ? "yes" : "no"
   }
 
-  private getChronopostFee(dutyPrice: number, isBetweenIndividuals: boolean): number {
-    if (dutyPrice < 100 && !isBetweenIndividuals) {
-      return CHRONOPOST_CARRIER_FEE
+  /** From the flow of the transporter. An unset fee is an error: 0 € would pass for a real one. */
+  private async getCarrierFee(transporter: string, parcel: FeeParcel): Promise<number> {
+    const fee = await new TransporterRulesService(this.db).resolveFee(transporter, parcel)
+    if (!fee) {
+      throw new CarrierFeeUnavailableError(
+        `Frais non disponibles pour le transporteur ${transporter}`,
+      )
     }
-    return dutyPrice < 1000 ? CHRONOPOST_CARRIER_FEE_INF_1000 : CHRONOPOST_CARRIER_FEE_SUP_1000
+    return fee.amount
   }
 
   async calculate(input: ParcelCalculationInput): Promise<ParcelSimulatorResult> {
@@ -191,13 +193,16 @@ export class ParcelCalculationService {
     const omr = effectiveRate(amounts.omr)
     const tva = effectiveRate(amounts.tva)
 
-    let carrierFee = 0
-
-    if (transporter === "CHRONOPOST" && isEU) {
-      carrierFee = this.getChronopostFee(dutyPrice, isBetweenIndividuals)
-    } else if (transporter === "COLISSIMO" && isEU) {
-      carrierFee = COLISSIMO_CARRIER_FEE
-    }
+    // The flows ask about the recipient, but the sender is what is passed here: the fees of this
+    // route stay as they were. `/simulator/estimate` follows docs/TAX_RULES.md
+    const carrierFee = isEU
+      ? await this.getCarrierFee(transporter, {
+          amount: dutyPrice,
+          isIndividual: !isBetweenIndividuals,
+          originIsEU: isEU,
+          territory: territory.toUpperCase(),
+        })
+      : 0
 
     const totalTaxes = omrPrice + omPrice + tvaPrice + carrierFee
 
