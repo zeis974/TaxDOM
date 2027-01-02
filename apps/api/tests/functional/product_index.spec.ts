@@ -9,7 +9,10 @@ import { CatalogueCategoriesService } from "#services/CatalogueCategoriesService
 import { ProductIndexService } from "#services/ProductIndexService"
 
 const MIN_ENTRIES = 50_000
-/** Share of the catalogue, never used to build the index, that it must classify alone. */
+/**
+ * Share of the catalogue the index must classify alone. Most of these everyday names are also in
+ * the index, so this catches regressions: it does not measure names the index has never seen.
+ */
 const MIN_ACCURACY = 0.9
 
 function readLines<T>(file: string): T[] {
@@ -29,7 +32,7 @@ test.group("Product index", () => {
     assert.isEmpty(entries.filter((e) => e.codes.some((code) => !codes.has(code.padEnd(10, "0")))))
   })
 
-  test("classifies the catalogue without having seen it", async ({ assert }) => {
+  test("classifies the catalogue from the index alone", async ({ assert }) => {
     const index = await new ProductIndexService(db).getClassifier()
     const products = new CatalogueCategoriesService(db)
       .readSeed()

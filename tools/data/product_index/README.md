@@ -51,8 +51,10 @@ officiels, 15 578 catégories, 8 362 noms anglais, 6 221 mots courants, 3 249 no
 | 294 produits du catalogue | 94,6 % | 97,3 % |
 | 748 synonymes du catalogue, marques comprises | 73,1 % | 82,9 % |
 
-Ces chiffres sont optimistes : aucun nom n'a été recopié de ces listes, mais leurs échecs ont servi
-à régler la recherche et à corriger des catégories. Ce sont aussi les produits les plus courants,
+Ces chiffres sont optimistes : 230 des 306 noms du catalogue sont déjà dans l'index, aux accents,
+pluriels et mots vides près, surtout par `vocabulary.txt`. Pour les 76 autres, la bonne position sort
+en premier dans 84 % des cas (2 janvier 2027). Les échecs ont aussi servi à régler la recherche et à
+corriger des catégories. Ce sont aussi les produits les plus courants,
 alors que l'index sert pour ceux que le catalogue ne connaît pas. Ne pas y recopier les noms ni les
 synonymes du catalogue.
 
