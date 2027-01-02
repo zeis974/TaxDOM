@@ -17,7 +17,8 @@ export type SearchDecision = {
 }
 
 /** An email address, or a phone, parcel or order number: not the name of a product. */
-const PERSONAL_DATA = /@|(\d[ .-]?){8}/
+// "×" and "*" separate dimensions, not the digits of a number
+const PERSONAL_DATA = /@|(\d[^\p{L}\d×*]{0,3}){8}/u
 /** A search made once may hold anything: it is not kept longer than this. */
 const RETENTION_DAYS = 90
 const LIST_LIMIT = 200

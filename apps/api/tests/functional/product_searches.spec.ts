@@ -113,11 +113,22 @@ test.group("Product searches", (group) => {
   })
 
   test("keeps no email address nor phone number", async ({ client, assert }) => {
-    for (const text of ["colis de jean@example.com", "zorglub 06 92 12 34 56"]) {
+    for (const text of [
+      "colis de jean@example.com",
+      "zorglub 06 92 12 34 56",
+      "zorglub 06/92/12/34/56",
+      "zorglub 06 - 92 - 12 - 34 - 56",
+      "zorglub 06 / 92 / 12 / 34 / 56",
+      "zorglub +262 (0)692 12 34 56",
+    ]) {
       const { searchID } = await search(client, text)
       assert.isUndefined(searchID)
     }
     assert.equal(await db.$count(productSearches), 0)
+    for (const text of ["zorglub 120 x 200 x 35 cm", "zorglub 120×200×35"]) {
+      const { searchID } = await search(client, text)
+      assert.exists(searchID)
+    }
   })
 
   test("counts a choice, only among those offered", async ({ client, assert }) => {
